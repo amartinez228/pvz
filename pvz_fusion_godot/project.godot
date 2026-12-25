@@ -12,6 +12,7 @@ config_version=5
 
 config/name="PvZ Fusion Remake"
 config/description="Data-driven Plants vs. Zombies Fusion remake built in Godot 4 for iOS landscape."
+run/main_scene="res://scenes/world/main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"
 run/max_fps=60
@@ -37,6 +38,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/window_width_override=1280
 window/size/window_height_override=720
+window/size/resizable=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4

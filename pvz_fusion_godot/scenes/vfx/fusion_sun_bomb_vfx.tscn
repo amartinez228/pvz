@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/burst_vfx.gd" id="1_burst"]
+
+[node name="FusionSunBombVfx" type="Node2D"]
+script = ExtResource("1_burst")
+preset_id = "fusion_sun_bomb"
+primary_color = Color(1, 0.76, 0.14, 1)
+secondary_color = Color(1, 1, 0.76, 1)
+particle_count = 44
+burst_radius = 215.0
+burst_lifetime = 0.74
+min_speed = 150.0
+max_speed = 390.0
+particle_scale_min = 0.65
+particle_scale_max = 1.5
+gravity_y = 40.0
+ring_enabled = true
+smoke_enabled = true
+callout_text = "SOLAR BOOM!"
+callout_color = Color(1, 0.98, 0.45, 1)
+
+[node name="Particles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 44
+lifetime = 0.74
+one_shot = true
+explosiveness = 0.92

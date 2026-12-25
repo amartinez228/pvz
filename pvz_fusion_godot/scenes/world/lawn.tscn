@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/lawn_controller.gd" id="1_lawn_controller"]
+[ext_resource type="Script" path="res://scripts/visuals/lawn_visuals.gd" id="2_lawn_visuals"]
+[ext_resource type="Script" path="res://scripts/gameplay/wave_manager.gd" id="3_wave_manager"]
+[ext_resource type="Script" path="res://scripts/gameplay/touch_input_controller.gd" id="4_touch_input"]
+[ext_resource type="Script" path="res://scripts/vfx/vfx_manager.gd" id="5_vfx_manager"]
+
+[node name="Lawn" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_lawn_controller")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="LawnVisuals" type="Node2D" parent="."]
+script = ExtResource("2_lawn_visuals")
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("3_wave_manager")
+
+[node name="TouchInputController" type="Node2D" parent="."]
+script = ExtResource("4_touch_input")
+
+[node name="EntitiesLayer" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="MowersContainer" type="Node2D" parent="EntitiesLayer"]
+y_sort_enabled = true
+
+[node name="PlantsContainer" type="Node2D" parent="EntitiesLayer"]
+y_sort_enabled = true
+
+[node name="ZombiesContainer" type="Node2D" parent="EntitiesLayer"]
+y_sort_enabled = true
+
+[node name="ProjectilesContainer" type="Node2D" parent="EntitiesLayer"]
+z_index = 40
+
+[node name="SunOrbsContainer" type="Node2D" parent="EntitiesLayer"]
+z_index = 80
+
+[node name="VfxManager" type="Node2D" parent="."]
+z_index = 90
+script = ExtResource("5_vfx_manager")

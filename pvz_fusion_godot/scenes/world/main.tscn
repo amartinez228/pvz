@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/main_controller.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/lawn.tscn" id="2_lawn"]
+[ext_resource type="Script" path="res://scripts/visuals/sfx_synthesizer.gd" id="3_sfx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_select_overlay.tscn" id="5_levels"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fusion_almanac.tscn" id="6_almanac"]
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="Lawn" parent="." instance=ExtResource("2_lawn")]
+process_mode = 1
+
+[node name="SfxSynthesizer" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("3_sfx")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+
+[node name="HUD" parent="HudLayer" instance=ExtResource("4_hud")]
+
+[node name="OverlayLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+
+[node name="LevelSelect" parent="OverlayLayer" instance=ExtResource("5_levels")]
+
+[node name="FusionAlmanac" parent="OverlayLayer" instance=ExtResource("6_almanac")]

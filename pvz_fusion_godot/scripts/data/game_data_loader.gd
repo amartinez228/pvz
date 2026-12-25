@@ -190,6 +190,7 @@ const ZOMBIE_ABILITY_SCHEMAS: Dictionary = {
 		"armor_stage_ratios": "float_array",
 		"blocks_chill": "bool",
 		"blocks_splash": "bool",
+		"cherry_damage_mult": "float",
 	},
 	"shoot_projectile": {
 		"projectile_id": "string",

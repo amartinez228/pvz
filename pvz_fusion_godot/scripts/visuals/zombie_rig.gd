@@ -1,0 +1,843 @@
+class_name ZombieRig
+extends Node2D
+
+## Modular PvZ2-styled cutout Node2D zombie rig (facing left) supporting all
+## Adventure 1-5 normal, armored, athletic, and PvZ Fusion hybrid zombies.
+
+const HIT_FLASH_SHADER: Shader = preload("res://assets/shaders/hit_flash.gdshader")
+const HIT_FLASH_DURATION: float = 0.20
+
+const OUTLINE_DARK: Color = Color(0.11, 0.13, 0.14, 1.0)
+const SKIN_ZOMBIE: Color = Color(0.58, 0.70, 0.53, 1.0)
+const SKIN_SHADE: Color = Color(0.44, 0.55, 0.40, 1.0)
+const COAT_BROWN: Color = Color(0.36, 0.27, 0.22, 1.0)
+const COAT_LIGHT: Color = Color(0.47, 0.36, 0.29, 1.0)
+const PANTS_SLATE: Color = Color(0.24, 0.28, 0.35, 1.0)
+
+var rig_root: Node2D = null
+var shadow_node: Polygon2D = null
+var body_pivot: Node2D = null
+var legs_pivot: Node2D = null
+var back_leg: Node2D = null
+var front_leg: Node2D = null
+var torso_pivot: Node2D = null
+var back_arm: Node2D = null
+var front_arm: Node2D = null
+var head_pivot: Node2D = null
+var armor_pivot: Node2D = null
+var prop_pivot: Node2D = null
+var muzzle_marker: Marker2D = null
+var vfx_anchor: Marker2D = null
+
+var _zombie_id: String = "normal_zombie"
+var _armor_type: String = "none"
+var _hit_material: ShaderMaterial = null
+var _flash_timer: float = 0.0
+var _anim_time: float = 0.0
+var _anim_phase: float = 0.0
+var _is_walking: bool = true
+var _walk_speed_scale: float = 1.0
+var _is_eating: bool = false
+var _is_vaulting: bool = false
+var _is_dead: bool = false
+var _armor_stage: int = 0
+var _armor_broken: bool = false
+var _limb_stage: int = 0
+
+var _armor_dent_1: Node2D = null
+var _armor_dent_2: Node2D = null
+var _flag_cloth: Polygon2D = null
+var _pea_snout: Node2D = null
+var _active_tween: Tween = null
+var _action_tween: Tween = null
+var _debris_nodes: Array[Node2D] = []
+
+
+func _init() -> void:
+	_anim_phase = fmod(float(get_instance_id() % 991) * 0.41, TAU)
+	_ensure_skeleton_nodes()
+
+
+func _ready() -> void:
+	_ensure_skeleton_nodes()
+
+
+func setup(zombie_data: ZombieData) -> void:
+	_ensure_skeleton_nodes()
+	_kill_all_tweens()
+	_clear_debris_nodes()
+	_clear_visual_layers()
+
+	_flash_timer = 0.0
+	_is_walking = true
+	_walk_speed_scale = 1.0
+	_is_eating = false
+	_is_vaulting = false
+	_is_dead = false
+	_armor_stage = 0
+	_armor_broken = false
+	_limb_stage = 0
+	_armor_dent_1 = null
+	_armor_dent_2 = null
+	_flag_cloth = null
+	_pea_snout = null
+
+	if zombie_data != null:
+		_zombie_id = zombie_data.id
+		_armor_type = zombie_data.armor_type
+	else:
+		_zombie_id = "normal_zombie"
+		_armor_type = "none"
+
+	body_pivot.position = Vector2(0.0, 46.0)
+	body_pivot.rotation = 0.0
+	body_pivot.scale = Vector2.ONE
+	body_pivot.modulate = Color.WHITE
+	shadow_node.visible = true
+	shadow_node.modulate = Color.WHITE
+	shadow_node.scale = Vector2.ONE
+	prop_pivot.z_index = 0
+
+	_build_zombie_artwork(_zombie_id, _armor_type)
+	_apply_parent_material_recursive(body_pivot)
+	_update_shader_uniforms()
+
+
+func set_walking(is_walking: bool, speed_scale: float = 1.0) -> void:
+	_is_walking = is_walking
+	_walk_speed_scale = clampf(speed_scale, 0.25, 3.0)
+	if is_walking:
+		_is_eating = false
+
+
+func set_eating(is_eating: bool) -> void:
+	_is_eating = is_eating
+	if is_eating:
+		_is_walking = false
+
+
+func play_bite_lunge() -> void:
+	if _is_dead or not is_inside_tree():
+		return
+	_kill_action_tween()
+	_action_tween = create_tween()
+	_action_tween.tween_property(torso_pivot, "rotation", -0.32, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "position:x", -10.0, 0.09)
+	_action_tween.tween_property(torso_pivot, "rotation", -0.10, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "position:x", -2.0, 0.16)
+
+
+func play_shoot() -> void:
+	if _is_dead or not is_inside_tree():
+		return
+	_kill_action_tween()
+	head_pivot.position.x = -2.0
+	head_pivot.scale = Vector2.ONE
+	if _pea_snout != null:
+		_pea_snout.scale = Vector2.ONE
+	_action_tween = create_tween()
+	_action_tween.tween_property(head_pivot, "position:x", 8.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.88, 1.15), 0.07)
+	if _pea_snout != null:
+		_action_tween.parallel().tween_property(_pea_snout, "scale", Vector2(1.28, 1.22), 0.07)
+	_action_tween.tween_property(head_pivot, "position:x", -2.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _pea_snout != null:
+		_action_tween.parallel().tween_property(_pea_snout, "scale", Vector2.ONE, 0.14)
+
+
+func play_vault(duration: float) -> void:
+	_ensure_skeleton_nodes()
+	_is_vaulting = true
+	var dur: float = maxf(duration, 0.35)
+	if not is_inside_tree():
+		prop_pivot.visible = false
+		_is_vaulting = false
+		return
+
+	_kill_active_tween()
+	_active_tween = create_tween()
+	# Parabolic leap up and smooth landing while spinning forward over the plant.
+	_active_tween.tween_property(body_pivot, "position:y", 46.0 - 94.0, dur * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_active_tween.parallel().tween_property(body_pivot, "rotation", -0.62, dur * 0.45)
+	_active_tween.parallel().tween_property(shadow_node, "scale", Vector2(0.55, 0.55), dur * 0.45)
+	_active_tween.tween_property(body_pivot, "position:y", 46.0, dur * 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_active_tween.parallel().tween_property(body_pivot, "rotation", 0.0, dur * 0.55)
+	_active_tween.parallel().tween_property(shadow_node, "scale", Vector2.ONE, dur * 0.55)
+	_active_tween.tween_callback(_on_vault_finished)
+
+
+func play_hit_flash() -> void:
+	_flash_timer = HIT_FLASH_DURATION
+	_update_shader_uniforms()
+
+
+func set_armor_stage(stage: int, armor_broken: bool) -> void:
+	_armor_stage = clampi(stage, 0, 2)
+	if _armor_dent_1 != null:
+		_armor_dent_1.visible = (_armor_stage >= 1)
+	if _armor_dent_2 != null:
+		_armor_dent_2.visible = (_armor_stage >= 2)
+	if armor_broken and not _armor_broken:
+		_armor_broken = true
+		if armor_pivot.visible:
+			_spawn_pop_off_debris(armor_pivot, Vector2(24.0, -48.0), 4.8)
+			armor_pivot.visible = false
+	elif not armor_broken:
+		_armor_broken = false
+		armor_pivot.visible = true
+
+
+func set_limb_stage(stage: int) -> void:
+	var clamped: int = clampi(stage, 0, 2)
+	if clamped >= 1 and _limb_stage < 1 and front_arm.visible:
+		_spawn_pop_off_debris(front_arm, Vector2(18.0, -24.0), 3.6)
+		front_arm.visible = false
+	if clamped >= 2 and _limb_stage < 2 and head_pivot.visible:
+		_spawn_pop_off_debris(head_pivot, Vector2(30.0, -56.0), 6.2)
+		head_pivot.visible = false
+	_limb_stage = clamped
+
+
+func play_death(ash_burned: bool = false) -> void:
+	_ensure_skeleton_nodes()
+	_is_dead = true
+	_is_walking = false
+	_is_eating = false
+	_kill_all_tweens()
+
+	if ash_burned:
+		if _hit_material != null:
+			_hit_material.set_shader_parameter(&"_AshAmount", 1.0)
+			_hit_material.set_shader_parameter(&"_Brightness", 1.0)
+			_hit_material.set_shader_parameter(&"_FlashMix", 0.0)
+		if is_inside_tree():
+			_active_tween = create_tween()
+			_active_tween.tween_interval(0.28)
+			_active_tween.tween_property(body_pivot, "scale", Vector2(1.12, 0.14), 0.36).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			_active_tween.parallel().tween_property(body_pivot, "modulate:a", 0.0, 0.38)
+			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.35)
+	else:
+		if is_inside_tree():
+			_active_tween = create_tween()
+			_active_tween.tween_property(body_pivot, "rotation", 1.48, 0.42).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			_active_tween.parallel().tween_property(body_pivot, "position:y", 52.0, 0.42)
+			_active_tween.tween_property(body_pivot, "modulate:a", 0.0, 0.35)
+			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.35)
+
+
+func _process(delta: float) -> void:
+	_anim_time += delta
+
+	if _flash_timer > 0.0:
+		_flash_timer = maxf(_flash_timer - delta, 0.0)
+		_update_shader_uniforms()
+
+	if _is_dead or _is_vaulting:
+		return
+
+	if _flag_cloth != null:
+		var wave: float = sin(_anim_time * 7.5 + _anim_phase) * 5.0
+		_flag_cloth.polygon = PackedVector2Array([
+			Vector2(0.0, -24.0),
+			Vector2(-20.0, -22.0 + wave * 0.5),
+			Vector2(-44.0, -26.0 + wave),
+			Vector2(-36.0, -10.0 + wave * 0.7),
+			Vector2(-44.0, 5.0 + wave),
+			Vector2(-18.0, 3.0 + wave * 0.4),
+			Vector2(0.0, 6.0),
+		])
+
+	if _is_eating:
+		var chomp: float = sin(_anim_time * 11.0 + _anim_phase)
+		torso_pivot.rotation = -0.14 + chomp * 0.09
+		back_arm.rotation = -0.55 + chomp * 0.25
+		front_arm.rotation = -0.42 - chomp * 0.28
+		head_pivot.rotation = -0.06 + chomp * 0.10
+		back_leg.rotation = 0.05
+		front_leg.rotation = -0.05
+	elif _is_walking:
+		var stride_freq: float = (5.4 if _zombie_id != "polevaulter_zombie" else 8.8) * _walk_speed_scale
+		var stride: float = sin(_anim_time * stride_freq + _anim_phase)
+		var lift: float = absf(cos(_anim_time * stride_freq + _anim_phase))
+		back_leg.rotation = stride * 0.38
+		front_leg.rotation = -stride * 0.38
+		body_pivot.position.y = 46.0 - lift * 3.8
+		torso_pivot.rotation = -0.08 + stride * 0.07
+		head_pivot.rotation = -0.04 + sin(_anim_time * stride_freq * 0.5 + _anim_phase) * 0.08
+		back_arm.rotation = -0.32 - stride * 0.20
+		front_arm.rotation = -0.22 + stride * 0.22
+	else:
+		var idle_sway: float = sin(_anim_time * 2.2 + _anim_phase)
+		torso_pivot.rotation = idle_sway * 0.04
+		head_pivot.rotation = -idle_sway * 0.05
+
+
+func _on_vault_finished() -> void:
+	_is_vaulting = false
+	prop_pivot.visible = false
+	body_pivot.position.y = 46.0
+	body_pivot.rotation = 0.0
+	shadow_node.scale = Vector2.ONE
+
+
+func _ensure_skeleton_nodes() -> void:
+	if rig_root != null:
+		return
+
+	rig_root = Node2D.new()
+	rig_root.name = "RigRoot"
+	add_child(rig_root)
+
+	shadow_node = _make_ellipse_poly(Vector2(0.0, 46.0), 34.0, 12.0, Color(0.05, 0.14, 0.04, 0.36), 18)
+	shadow_node.name = "Shadow"
+	rig_root.add_child(shadow_node)
+
+	_hit_material = ShaderMaterial.new()
+	_hit_material.shader = HIT_FLASH_SHADER
+
+	body_pivot = Node2D.new()
+	body_pivot.name = "BodyPivot"
+	body_pivot.position = Vector2(0.0, 46.0)
+	body_pivot.material = _hit_material
+	rig_root.add_child(body_pivot)
+
+	legs_pivot = Node2D.new()
+	legs_pivot.name = "LegsPivot"
+	legs_pivot.position = Vector2(0.0, -34.0)
+	body_pivot.add_child(legs_pivot)
+
+	back_leg = Node2D.new()
+	back_leg.name = "BackLeg"
+	back_leg.position = Vector2(6.0, 0.0)
+	legs_pivot.add_child(back_leg)
+
+	front_leg = Node2D.new()
+	front_leg.name = "FrontLeg"
+	front_leg.position = Vector2(-6.0, 0.0)
+	legs_pivot.add_child(front_leg)
+
+	torso_pivot = Node2D.new()
+	torso_pivot.name = "TorsoPivot"
+	torso_pivot.position = Vector2(0.0, -34.0)
+	body_pivot.add_child(torso_pivot)
+
+	back_arm = Node2D.new()
+	back_arm.name = "BackArm"
+	back_arm.position = Vector2(-8.0, -36.0)
+	torso_pivot.add_child(back_arm)
+
+	prop_pivot = Node2D.new()
+	prop_pivot.name = "PropPivot"
+	prop_pivot.position = Vector2(-18.0, -28.0)
+	torso_pivot.add_child(prop_pivot)
+
+	head_pivot = Node2D.new()
+	head_pivot.name = "HeadPivot"
+	head_pivot.position = Vector2(-2.0, -52.0)
+	torso_pivot.add_child(head_pivot)
+
+	armor_pivot = Node2D.new()
+	armor_pivot.name = "ArmorPivot"
+	armor_pivot.position = Vector2(0.0, -20.0)
+	head_pivot.add_child(armor_pivot)
+
+	front_arm = Node2D.new()
+	front_arm.name = "FrontArm"
+	front_arm.position = Vector2(8.0, -34.0)
+	torso_pivot.add_child(front_arm)
+
+	muzzle_marker = Marker2D.new()
+	muzzle_marker.name = "MuzzleMarker"
+	muzzle_marker.position = Vector2(-46.0, -56.0)
+	rig_root.add_child(muzzle_marker)
+
+	vfx_anchor = Marker2D.new()
+	vfx_anchor.name = "VfxAnchor"
+	vfx_anchor.position = Vector2(0.0, -24.0)
+	rig_root.add_child(vfx_anchor)
+
+
+func _clear_visual_layers() -> void:
+	for container: Node2D in [back_leg, front_leg, back_arm, front_arm, armor_pivot, prop_pivot]:
+		for child: Node in container.get_children():
+			child.queue_free()
+	for child: Node in torso_pivot.get_children():
+		if child != back_arm and child != front_arm and child != head_pivot and child != prop_pivot:
+			child.queue_free()
+	for child: Node in head_pivot.get_children():
+		if child != armor_pivot:
+			child.queue_free()
+	front_arm.visible = true
+	head_pivot.visible = true
+	armor_pivot.visible = true
+	prop_pivot.visible = true
+	torso_pivot.rotation = 0.0
+	head_pivot.position = Vector2(-2.0, -52.0)
+	head_pivot.rotation = 0.0
+	head_pivot.scale = Vector2.ONE
+
+
+func _update_shader_uniforms() -> void:
+	if _hit_material == null:
+		return
+	var brightness: float = 1.0
+	var flash_mix: float = 0.0
+	if _flash_timer > 0.0:
+		brightness = clampf(15.0 * _flash_timer + 1.0, 1.0, 4.0)
+		flash_mix = clampf((_flash_timer / HIT_FLASH_DURATION) * 0.45, 0.0, 0.48)
+	_hit_material.set_shader_parameter(&"_Brightness", brightness)
+	_hit_material.set_shader_parameter(&"_FlashMix", flash_mix)
+	if not _is_dead:
+		_hit_material.set_shader_parameter(&"_AshAmount", 0.0)
+
+
+func _kill_active_tween() -> void:
+	if _active_tween != null and _active_tween.is_valid():
+		_active_tween.kill()
+	_active_tween = null
+
+
+func _kill_action_tween() -> void:
+	if _action_tween != null and _action_tween.is_valid():
+		_action_tween.kill()
+	_action_tween = null
+
+
+func _kill_all_tweens() -> void:
+	_kill_active_tween()
+	_kill_action_tween()
+
+
+func _clear_debris_nodes() -> void:
+	for debris: Node2D in _debris_nodes:
+		if is_instance_valid(debris):
+			debris.queue_free()
+	_debris_nodes.clear()
+
+
+func _apply_parent_material_recursive(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is CanvasItem:
+			(child as CanvasItem).use_parent_material = true
+		_apply_parent_material_recursive(child)
+
+
+# ------------------------------------------------------------------------------
+# Zombie Artwork Builders (All 8 Adventure 1-5 Species)
+# ------------------------------------------------------------------------------
+
+func _build_zombie_artwork(zombie_id: String, armor_type: String) -> void:
+	var is_athlete: bool = (zombie_id == "polevaulter_zombie")
+	var coat_col: Color = Color(0.84, 0.22, 0.20) if is_athlete else COAT_BROWN
+	var coat_hi: Color = Color(0.96, 0.94, 0.90) if is_athlete else COAT_LIGHT
+	var pants_col: Color = Color(0.74, 0.16, 0.16) if is_athlete else PANTS_SLATE
+
+	# Legs (back + front with chunky shoes).
+	_build_leg(back_leg, pants_col.darkened(0.16), Color(0.24, 0.16, 0.12))
+	_build_leg(front_leg, pants_col, Color(0.32, 0.22, 0.16))
+
+	# Back arm reaching left.
+	_build_arm(back_arm, coat_col.darkened(0.15), SKIN_SHADE)
+
+	# Torso coat / athletic jersey (inserted behind HeadPivot & FrontArm).
+	var coat_node: Node2D = Node2D.new()
+	coat_node.name = "TorsoCoat"
+	torso_pivot.add_child(coat_node)
+	torso_pivot.move_child(coat_node, back_arm.get_index() + 1)
+
+	var torso_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-15.0, -44.0), Vector2(16.0, -44.0), Vector2(18.0, -6.0),
+		Vector2(10.0, 4.0), Vector2(-14.0, 2.0), Vector2(-18.0, -14.0),
+	])
+	_add_outlined_poly(coat_node, torso_pts, coat_col, OUTLINE_DARK, 3.0)
+	if is_athlete:
+		# Athletic white jersey stripe.
+		_add_poly(coat_node, PackedVector2Array([
+			Vector2(-15.0, -28.0), Vector2(16.0, -28.0), Vector2(17.0, -18.0), Vector2(-16.0, -18.0),
+		]), coat_hi)
+	else:
+		# Crumpled white shirt V + crooked red necktie.
+		_add_outlined_poly(coat_node, PackedVector2Array([
+			Vector2(-9.0, -44.0), Vector2(-2.0, -22.0), Vector2(5.0, -44.0),
+		]), Color(0.93, 0.92, 0.87), OUTLINE_DARK, 2.0)
+		_add_outlined_poly(coat_node, PackedVector2Array([
+			Vector2(-5.0, -42.0), Vector2(-1.0, -42.0), Vector2(0.0, -14.0), Vector2(-4.0, -8.0), Vector2(-8.0, -14.0),
+		]), Color(0.86, 0.14, 0.16), OUTLINE_DARK, 1.8)
+		# Jacket lapel highlight.
+		_add_poly(coat_node, PackedVector2Array([
+			Vector2(4.0, -42.0), Vector2(14.0, -40.0), Vector2(13.0, -14.0), Vector2(6.0, -14.0),
+		]), coat_hi)
+
+	# Front arm reaching left.
+	_build_arm(front_arm, coat_col, SKIN_ZOMBIE)
+
+	# Head & Hybrid Head variants!
+	match zombie_id:
+		"peashooter_zombie":
+			_build_peashooter_zombie_head()
+		"wall_nut_zombie":
+			_build_standard_zombie_head(false)
+			_build_nut_armor(Color(0.76, 0.52, 0.27), Color(0.92, 0.74, 0.48), false)
+		"cherry_nut_zombie":
+			_build_standard_zombie_head(false)
+			_build_nut_armor(Color(0.86, 0.16, 0.26), Color(1.0, 0.56, 0.58), true)
+		_:
+			_build_standard_zombie_head(is_athlete)
+
+	# Standard Head Armor (Cone / Bucket) when present.
+	if armor_type == "cone" or zombie_id == "cone_zombie":
+		_build_cone_armor()
+	elif armor_type == "bucket" or zombie_id == "bucket_zombie":
+		_build_bucket_armor()
+
+	# Props (Flag / Vaulting Pole).
+	if zombie_id == "flag_zombie":
+		_build_flag_prop()
+	elif zombie_id == "polevaulter_zombie":
+		_build_pole_prop()
+
+
+func _build_leg(parent: Node2D, leg_col: Color, shoe_col: Color) -> void:
+	var leg_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-6.0, 0.0), Vector2(6.0, 0.0), Vector2(5.0, 28.0), Vector2(-6.0, 28.0),
+	])
+	_add_outlined_poly(parent, leg_pts, leg_col, OUTLINE_DARK, 2.6)
+	var shoe_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-15.0, 26.0), Vector2(7.0, 26.0), Vector2(8.0, 35.0), Vector2(-17.0, 35.0),
+	])
+	_add_outlined_poly(parent, shoe_pts, shoe_col, OUTLINE_DARK, 2.6)
+
+
+func _build_arm(parent: Node2D, sleeve_col: Color, hand_col: Color) -> void:
+	var arm_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-4.0, -5.0), Vector2(5.0, -5.0), Vector2(-24.0, 14.0), Vector2(-30.0, 7.0),
+	])
+	_add_outlined_poly(parent, arm_pts, sleeve_col, OUTLINE_DARK, 2.6)
+	_add_outlined_ellipse(parent, Vector2(-30.0, 12.0), 7.0, 5.5, hand_col, OUTLINE_DARK, 2.2)
+
+
+func _build_standard_zombie_head(is_athlete: bool) -> void:
+	var head_base: Node2D = Node2D.new()
+	head_base.name = "HeadVisual"
+	head_pivot.add_child(head_base)
+	head_pivot.move_child(head_base, 0)
+
+	# Drooping zombie jaw + rounded cranium.
+	_add_outlined_ellipse(head_base, Vector2(-4.0, -4.0), 17.0, 13.0, SKIN_SHADE, OUTLINE_DARK, 2.8)
+	_add_outlined_ellipse(head_base, Vector2(0.0, -18.0), 22.0, 21.0, SKIN_ZOMBIE, OUTLINE_DARK, 3.0)
+	_add_ellipse_child(head_base, Vector2(-6.0, -25.0), 10.0, 7.0, Color(0.72, 0.84, 0.66, 0.55))
+
+	# Asymmetrical iconic PvZ2 googly eyes!
+	_add_outlined_ellipse(head_base, Vector2(-12.0, -19.0), 7.6, 8.2, Color(0.98, 0.97, 0.86), OUTLINE_DARK, 2.0)
+	_add_ellipse_child(head_base, Vector2(-14.0, -19.0), 2.6, 2.6, OUTLINE_DARK)
+	_add_outlined_ellipse(head_base, Vector2(2.0, -18.0), 5.6, 6.2, Color(0.98, 0.97, 0.86), OUTLINE_DARK, 2.0)
+	_add_ellipse_child(head_base, Vector2(0.0, -18.0), 2.2, 2.2, OUTLINE_DARK)
+
+	# Toothy goofy mouth.
+	_add_outlined_poly(head_base, PackedVector2Array([
+		Vector2(-15.0, -6.0), Vector2(-2.0, -5.0), Vector2(-3.0, 3.0), Vector2(-14.0, 2.0),
+	]), Color(0.24, 0.12, 0.14), OUTLINE_DARK, 2.0)
+	_add_poly(head_base, PackedVector2Array([
+		Vector2(-13.0, -5.0), Vector2(-9.0, -5.0), Vector2(-9.0, -1.0), Vector2(-13.0, -1.0),
+	]), Color(0.96, 0.94, 0.78))
+	_add_poly(head_base, PackedVector2Array([
+		Vector2(-7.0, -5.0), Vector2(-4.0, -5.0), Vector2(-4.0, 0.0), Vector2(-7.0, 0.0),
+	]), Color(0.96, 0.94, 0.78))
+
+	if is_athlete:
+		# Bright red sweatband + fluttering ribbon tails + wild spiky hair!
+		_add_outlined_poly(head_base, PackedVector2Array([
+			Vector2(-21.0, -29.0), Vector2(21.0, -29.0), Vector2(20.0, -22.0), Vector2(-21.0, -22.0),
+		]), Color(0.92, 0.16, 0.16), OUTLINE_DARK, 2.2)
+		_add_outlined_poly(head_base, PackedVector2Array([
+			Vector2(19.0, -27.0), Vector2(36.0, -32.0), Vector2(32.0, -22.0), Vector2(18.0, -23.0),
+		]), Color(0.92, 0.16, 0.16), OUTLINE_DARK, 2.0)
+		_add_outlined_poly(head_base, PackedVector2Array([
+			Vector2(-16.0, -32.0), Vector2(-10.0, -48.0), Vector2(-2.0, -36.0),
+			Vector2(8.0, -49.0), Vector2(14.0, -36.0), Vector2(22.0, -42.0), Vector2(18.0, -30.0),
+		]), Color(0.18, 0.14, 0.12), OUTLINE_DARK, 2.2)
+	else:
+		# Classic 3 wispy zombie hair strands.
+		_add_line(head_base, PackedVector2Array([Vector2(-4.0, -38.0), Vector2(-8.0, -47.0)]), OUTLINE_DARK, 2.6)
+		_add_line(head_base, PackedVector2Array([Vector2(3.0, -39.0), Vector2(7.0, -49.0)]), OUTLINE_DARK, 2.6)
+		_add_line(head_base, PackedVector2Array([Vector2(11.0, -36.0), Vector2(17.0, -44.0)]), OUTLINE_DARK, 2.4)
+
+
+func _build_peashooter_zombie_head() -> void:
+	var head_base: Node2D = Node2D.new()
+	head_base.name = "HeadVisual"
+	head_pivot.add_child(head_base)
+	head_pivot.move_child(head_base, 0)
+
+	var green_head: Color = Color(0.42, 0.84, 0.22)
+	var green_shade: Color = Color(0.24, 0.62, 0.14)
+	_add_outlined_ellipse(head_base, Vector2(2.0, -18.0), 23.0, 21.0, green_head, OUTLINE_DARK, 3.0)
+	_add_ellipse_child(head_base, Vector2(6.0, -25.0), 10.0, 6.0, Color(0.72, 0.96, 0.48, 0.65))
+	# Back leaf tuft (on right side since facing left!).
+	_add_outlined_poly(head_base, PackedVector2Array([
+		Vector2(20.0, -24.0), Vector2(36.0, -34.0), Vector2(32.0, -18.0),
+	]), green_shade, OUTLINE_DARK, 2.4)
+
+	# Left-facing Peashooter snout!
+	_pea_snout = Node2D.new()
+	_pea_snout.position = Vector2(-18.0, -18.0)
+	head_base.add_child(_pea_snout)
+	_add_outlined_poly(_pea_snout, PackedVector2Array([
+		Vector2(4.0, -9.0), Vector2(-20.0, -13.0), Vector2(-24.0, -14.0),
+		Vector2(-24.0, 14.0), Vector2(-20.0, 13.0), Vector2(4.0, 9.0),
+	]), green_head, OUTLINE_DARK, 2.8)
+	_add_outlined_ellipse(_pea_snout, Vector2(-23.0, 0.0), 6.0, 13.5, green_shade, OUTLINE_DARK, 2.4)
+	_add_ellipse_child(_pea_snout, Vector2(-24.0, 0.0), 3.6, 8.2, Color(0.08, 0.16, 0.06))
+
+	# Menacing yellow zombie-peashooter eyes!
+	_add_outlined_ellipse(head_base, Vector2(-7.0, -24.0), 6.8, 7.6, Color(1.0, 0.94, 0.36), OUTLINE_DARK, 2.0)
+	_add_ellipse_child(head_base, Vector2(-9.0, -24.0), 2.8, 2.8, OUTLINE_DARK)
+	_add_line(head_base, PackedVector2Array([Vector2(-15.0, -31.0), Vector2(2.0, -27.0)]), OUTLINE_DARK, 3.2)
+
+
+func _build_cone_armor() -> void:
+	armor_pivot.position = Vector2(2.0, -34.0)
+	armor_pivot.rotation = 0.14
+	var cone_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-24.0, 8.0), Vector2(-20.0, 2.0), Vector2(-3.0, -44.0),
+		Vector2(5.0, -44.0), Vector2(20.0, 2.0), Vector2(24.0, 8.0),
+	])
+	_add_outlined_poly(armor_pivot, cone_pts, Color(0.98, 0.46, 0.10), OUTLINE_DARK, 3.0)
+	# Bright reflective stripe.
+	_add_poly(armor_pivot, PackedVector2Array([
+		Vector2(-13.0, -16.0), Vector2(13.0, -16.0), Vector2(16.0, -6.0), Vector2(-16.0, -6.0),
+	]), Color(1.0, 0.96, 0.86, 0.92))
+	_build_armor_dents(Vector2(0.0, -14.0), 16.0)
+
+
+func _build_bucket_armor() -> void:
+	armor_pivot.position = Vector2(2.0, -28.0)
+	armor_pivot.rotation = 0.10
+	var bucket_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-23.0, 12.0), Vector2(-20.0, -32.0), Vector2(20.0, -32.0), Vector2(23.0, 12.0),
+	])
+	_add_outlined_poly(armor_pivot, bucket_pts, Color(0.66, 0.72, 0.78), OUTLINE_DARK, 3.2)
+	# Metallic sheen strip & rim.
+	_add_poly(armor_pivot, PackedVector2Array([
+		Vector2(-12.0, -29.0), Vector2(-4.0, -29.0), Vector2(-5.0, 9.0), Vector2(-14.0, 9.0),
+	]), Color(0.92, 0.96, 1.0, 0.65))
+	# Classic PvZ red paint drip Easter egg!
+	_add_poly(armor_pivot, PackedVector2Array([
+		Vector2(4.0, -30.0), Vector2(16.0, -30.0), Vector2(17.0, -10.0), Vector2(12.0, -2.0), Vector2(8.0, -16.0), Vector2(4.0, -12.0),
+	]), Color(0.84, 0.16, 0.18, 0.90))
+	# Metal handle bail.
+	_add_line(armor_pivot, PackedVector2Array([
+		Vector2(-22.0, -14.0), Vector2(-12.0, 18.0), Vector2(12.0, 18.0), Vector2(22.0, -14.0),
+	]), Color(0.42, 0.46, 0.52), 3.0)
+	_build_armor_dents(Vector2(0.0, -10.0), 18.0)
+
+
+func _build_nut_armor(fill_col: Color, hi_col: Color, is_cherry_nut: bool) -> void:
+	armor_pivot.position = Vector2(-2.0, -13.0)
+	armor_pivot.rotation = 0.0
+	var nut_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-25.0, 14.0), Vector2(-28.0, -10.0), Vector2(-21.0, -30.0),
+		Vector2(0.0, -36.0), Vector2(21.0, -28.0), Vector2(27.0, -6.0),
+		Vector2(23.0, 15.0), Vector2(0.0, 20.0),
+	])
+	_add_outlined_poly(armor_pivot, nut_pts, fill_col, OUTLINE_DARK, 3.2)
+	_add_ellipse_child(armor_pivot, Vector2(-8.0, -14.0), 9.0, 12.0, Color(hi_col.r, hi_col.g, hi_col.b, 0.55))
+	if is_cherry_nut:
+		_add_outlined_poly(armor_pivot, PackedVector2Array([
+			Vector2(-2.0, -34.0), Vector2(4.0, -52.0), Vector2(12.0, -54.0), Vector2(8.0, -34.0),
+		]), Color(0.30, 0.78, 0.18), OUTLINE_DARK, 2.2)
+		_add_outlined_poly(armor_pivot, PackedVector2Array([
+			Vector2(10.0, -50.0), Vector2(26.0, -56.0), Vector2(22.0, -44.0),
+		]), Color(0.38, 0.86, 0.22), OUTLINE_DARK, 2.0)
+
+	# Angry nut-zombie eyes facing left.
+	_add_outlined_ellipse(armor_pivot, Vector2(-12.0, -8.0), 6.2, 6.8, Color(1.0, 0.96, 0.86), OUTLINE_DARK, 2.0)
+	_add_ellipse_child(armor_pivot, Vector2(-14.0, -8.0), 2.4, 2.4, OUTLINE_DARK)
+	_add_outlined_ellipse(armor_pivot, Vector2(2.0, -8.0), 6.2, 6.8, Color(1.0, 0.96, 0.86), OUTLINE_DARK, 2.0)
+	_add_ellipse_child(armor_pivot, Vector2(0.0, -8.0), 2.4, 2.4, OUTLINE_DARK)
+	_add_line(armor_pivot, PackedVector2Array([Vector2(-20.0, -18.0), Vector2(-6.0, -14.0)]), OUTLINE_DARK, 3.2)
+	_add_line(armor_pivot, PackedVector2Array([Vector2(-4.0, -14.0), Vector2(10.0, -18.0)]), OUTLINE_DARK, 3.2)
+	_build_armor_dents(Vector2(0.0, -6.0), 20.0)
+
+
+func _build_armor_dents(center: Vector2, spread: float) -> void:
+	_armor_dent_1 = Node2D.new()
+	_armor_dent_1.visible = false
+	armor_pivot.add_child(_armor_dent_1)
+	_add_line(_armor_dent_1, PackedVector2Array([
+		center + Vector2(-spread * 0.6, -spread * 0.5),
+		center + Vector2(-spread * 0.1, 0.0),
+		center + Vector2(-spread * 0.4, spread * 0.5),
+	]), OUTLINE_DARK, 3.2)
+
+	_armor_dent_2 = Node2D.new()
+	_armor_dent_2.visible = false
+	armor_pivot.add_child(_armor_dent_2)
+	_add_line(_armor_dent_2, PackedVector2Array([
+		center + Vector2(spread * 0.5, -spread * 0.6),
+		center + Vector2(spread * 0.1, -spread * 0.1),
+		center + Vector2(spread * 0.6, spread * 0.4),
+	]), OUTLINE_DARK, 3.8)
+	_add_line(_armor_dent_2, PackedVector2Array([
+		center + Vector2(-spread * 0.2, -spread * 0.7),
+		center + Vector2(spread * 0.2, spread * 0.6),
+	]), OUTLINE_DARK, 3.2)
+
+
+func _build_flag_prop() -> void:
+	prop_pivot.position = Vector2(-28.0, -26.0)
+	prop_pivot.z_index = 2
+	# Tall wooden flagpole held out in front of Flag Zombie.
+	_add_outlined_poly(prop_pivot, PackedVector2Array([
+		Vector2(-2.5, 22.0), Vector2(2.5, 22.0), Vector2(2.5, -78.0), Vector2(-2.5, -78.0),
+	]), Color(0.58, 0.36, 0.18), OUTLINE_DARK, 2.2)
+
+	var flag_holder: Node2D = Node2D.new()
+	flag_holder.position = Vector2(-2.0, -52.0)
+	prop_pivot.add_child(flag_holder)
+	_flag_cloth = _add_outlined_poly(flag_holder, PackedVector2Array([
+		Vector2(0.0, -24.0), Vector2(-44.0, -25.0), Vector2(-36.0, -10.0), Vector2(-44.0, 5.0), Vector2(0.0, 6.0),
+	]), Color(0.88, 0.12, 0.16), OUTLINE_DARK, 2.4)
+	# Pale brain/skull emblem waving clearly on crimson flag!
+	_add_outlined_ellipse(flag_holder, Vector2(-19.0, -9.0), 8.5, 7.2, Color(0.98, 0.80, 0.84), OUTLINE_DARK, 1.8)
+
+
+func _build_pole_prop() -> void:
+	prop_pivot.position = Vector2(-8.0, -22.0)
+	# Long diagonal metallic vaulting pole with yellow athletic stripe.
+	_add_outlined_poly(prop_pivot, PackedVector2Array([
+		Vector2(-68.0, 12.0), Vector2(54.0, -10.0), Vector2(55.0, -3.0), Vector2(-67.0, 19.0),
+	]), Color(0.86, 0.88, 0.92), OUTLINE_DARK, 2.4)
+	_add_poly(prop_pivot, PackedVector2Array([
+		Vector2(-18.0, 3.0), Vector2(4.0, -1.0), Vector2(5.0, 5.0), Vector2(-17.0, 9.0),
+	]), Color(0.98, 0.80, 0.16))
+
+
+func _spawn_pop_off_debris(source_node: Node2D, launch_offset: Vector2, spin: float) -> void:
+	if not is_inside_tree():
+		return
+	var debris: Node2D = Node2D.new()
+	debris.name = "PopOffDebris"
+	debris.position = rig_root.to_local(source_node.global_position)
+	rig_root.add_child(debris)
+	_copy_visual_subtree_for_debris(source_node, debris)
+	if debris.get_child_count() == 0:
+		debris.queue_free()
+		return
+	_debris_nodes.append(debris)
+	var tw: Tween = create_tween()
+	tw.tween_property(debris, "position", debris.position + launch_offset, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(debris, "rotation", spin, 0.45)
+	tw.parallel().tween_property(debris, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(_cleanup_debris_node.bind(debris))
+
+
+func _copy_visual_subtree_for_debris(source: Node, target_parent: Node2D) -> void:
+	for child: Node in source.get_children():
+		if not (child is CanvasItem):
+			continue
+		var ci: CanvasItem = child as CanvasItem
+		if not ci.visible:
+			continue
+		if child is Polygon2D:
+			var dup_p: Polygon2D = (child as Polygon2D).duplicate() as Polygon2D
+			dup_p.use_parent_material = false
+			target_parent.add_child(dup_p)
+		elif child is Line2D:
+			var dup_l: Line2D = (child as Line2D).duplicate() as Line2D
+			dup_l.use_parent_material = false
+			target_parent.add_child(dup_l)
+		elif child is Node2D:
+			var src_n2d: Node2D = child as Node2D
+			var group: Node2D = Node2D.new()
+			group.position = src_n2d.position
+			group.rotation = src_n2d.rotation
+			group.scale = src_n2d.scale
+			_copy_visual_subtree_for_debris(src_n2d, group)
+			if group.get_child_count() > 0:
+				target_parent.add_child(group)
+			else:
+				group.free()
+
+
+func _cleanup_debris_node(debris: Node2D) -> void:
+	_debris_nodes.erase(debris)
+	if is_instance_valid(debris):
+		debris.queue_free()
+
+
+# ------------------------------------------------------------------------------
+# Vector Helpers
+# ------------------------------------------------------------------------------
+
+func _add_outlined_ellipse(
+	parent: Node2D,
+	center: Vector2,
+	rx: float,
+	ry: float,
+	fill_col: Color,
+	outline_col: Color,
+	outline_width: float,
+	segments: int = 18
+) -> Polygon2D:
+	if outline_width > 0.0 and outline_col.a > 0.01:
+		parent.add_child(_make_ellipse_poly(center, rx + outline_width, ry + outline_width, outline_col, segments))
+	var fill: Polygon2D = _make_ellipse_poly(center, rx, ry, fill_col, segments)
+	parent.add_child(fill)
+	return fill
+
+
+func _add_ellipse_child(parent: Node2D, center: Vector2, rx: float, ry: float, col: Color, segments: int = 14) -> Polygon2D:
+	var poly: Polygon2D = _make_ellipse_poly(center, rx, ry, col, segments)
+	parent.add_child(poly)
+	return poly
+
+
+func _make_ellipse_poly(center: Vector2, rx: float, ry: float, col: Color, segments: int = 18) -> Polygon2D:
+	var pts: PackedVector2Array = PackedVector2Array()
+	pts.resize(segments)
+	for i: int in range(segments):
+		var ang: float = TAU * float(i) / float(segments)
+		pts[i] = center + Vector2(cos(ang) * rx, sin(ang) * ry)
+	var poly: Polygon2D = Polygon2D.new()
+	poly.polygon = pts
+	poly.color = col
+	return poly
+
+
+func _add_outlined_poly(parent: Node2D, pts: PackedVector2Array, fill_col: Color, outline_col: Color, outline_width: float) -> Polygon2D:
+	var fill: Polygon2D = Polygon2D.new()
+	fill.polygon = pts
+	fill.color = fill_col
+	parent.add_child(fill)
+	if outline_width > 0.0 and outline_col.a > 0.01:
+		var line: Line2D = Line2D.new()
+		line.points = pts
+		line.closed = true
+		line.width = outline_width
+		line.default_color = outline_col
+		line.joint_mode = Line2D.LINE_JOINT_ROUND
+		line.antialiased = true
+		parent.add_child(line)
+	return fill
+
+
+func _add_poly(parent: Node2D, pts: PackedVector2Array, col: Color) -> Polygon2D:
+	var poly: Polygon2D = Polygon2D.new()
+	poly.polygon = pts
+	poly.color = col
+	parent.add_child(poly)
+	return poly
+
+
+func _add_line(parent: Node2D, pts: PackedVector2Array, col: Color, width: float) -> void:
+	var line: Line2D = Line2D.new()
+	line.points = pts
+	line.width = width
+	line.default_color = col
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.antialiased = true
+	parent.add_child(line)

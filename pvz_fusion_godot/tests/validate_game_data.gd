@@ -44,12 +44,14 @@ func _initialize() -> void:
 				base_count += 1
 		if base_count < 5:
 			failures.append("Expected >= 5 base plants, found %d." % base_count)
-		if cat.recipes.size() < 6:
-			failures.append("Expected >= 6 fusion recipes, found %d." % cat.recipes.size())
-		if cat.zombies.size() < 4:
-			failures.append("Expected >= 4 zombies, found %d." % cat.zombies.size())
-		if cat.levels.size() < 1:
-			failures.append("Expected >= 1 level definition, found %d." % cat.levels.size())
+		if cat.recipes.size() < 11:
+			failures.append("Expected >= 11 fusion recipes, found %d." % cat.recipes.size())
+		if cat.zombies.size() < 8:
+			failures.append("Expected >= 8 zombies (including hybrids), found %d." % cat.zombies.size())
+		if cat.levels.size() < 5:
+			failures.append("Expected >= 5 Adventure levels, found %d." % cat.levels.size())
+		else:
+			_verify_adventure_levels_1_to_5(registry, failures)
 
 		# Verify O(1) fusion lookups (forward + symmetric reverse)
 		for recipe: FusionRecipe in cat.recipes:
@@ -329,3 +331,44 @@ func _test_hp_inheritance(registry: Node, failures: Array[String]) -> void:
 
 	if failures.size() == start_failures:
 		print("[PASS] Deterministic HP inheritance modes, NaN guards, and sub-1.0 clamp verified.")
+
+
+func _verify_adventure_levels_1_to_5(registry: Node, failures: Array[String]) -> void:
+	var start_failures: int = failures.size()
+	var expected_waves: Array[int] = [10, 10, 10, 20, 20]
+	for idx: int in range(expected_waves.size()):
+		var lv_num: int = idx + 1
+		var lv_raw: Variant = registry.call(&"get_level", lv_num)
+		if not (lv_raw is LevelData):
+			failures.append("Missing Level %d in FusionRegistry." % lv_num)
+			continue
+		var lv: LevelData = lv_raw as LevelData
+		if lv.starting_sun != 500:
+			failures.append("Level %d expected starting_sun=500, got %d." % [lv_num, lv.starting_sun])
+		if lv.wave_count != expected_waves[idx] or lv.spawn_timeline.size() != expected_waves[idx]:
+			failures.append("Level %d expected %d waves, got %d." % [lv_num, expected_waves[idx], lv.wave_count])
+		for wave: WaveData in lv.spawn_timeline:
+			var count: int = wave.get_total_zombie_count()
+			if count > 50:
+				failures.append("Level %d wave %d exceeds 50 zombie cap (%d)." % [lv_num, wave.wave_index, count])
+			var expected_flag: bool = (wave.wave_index % 10 == 0)
+			if wave.is_flag_wave != expected_flag:
+				failures.append("Level %d wave %d is_flag_wave mismatch." % [lv_num, wave.wave_index])
+			if (wave.wave_index + 1) % 10 == 0 and not is_equal_approx(wave.hp_advance_threshold, 0.0):
+				failures.append("Level %d pre-huge wave %d expected hp_advance_threshold=0.0." % [lv_num, wave.wave_index])
+
+	var required_hybrids: PackedStringArray = ["peashooter_zombie", "wall_nut_zombie", "cherry_nut_zombie"]
+	for i: int in range(required_hybrids.size()):
+		var zid: String = required_hybrids[i]
+		var z_raw: Variant = registry.call(&"get_zombie", zid)
+		if not (z_raw is ZombieData) or not (z_raw as ZombieData).is_hybrid:
+			failures.append("Missing or non-hybrid zombie '%s'." % zid)
+
+	var cn_raw: Variant = registry.call(&"get_zombie", "cherry_nut_zombie")
+	if cn_raw is ZombieData:
+		var mult_raw: Variant = (cn_raw as ZombieData).get_ability_param("armor_absorb", "cherry_damage_mult", 1.0)
+		if not (mult_raw is float) or not is_equal_approx(mult_raw as float, 0.5):
+			failures.append("cherry_nut_zombie expected cherry_damage_mult=0.5, got %s." % str(mult_raw))
+
+	if failures.size() == start_failures:
+		print("[PASS] Adventure Levels 1-5 (10/10/10/20/20 waves) and all 8 zombies verified.")

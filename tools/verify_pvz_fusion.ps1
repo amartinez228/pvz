@@ -27,7 +27,11 @@ try {
     $env:LOCALAPPDATA = $checks
     $common = @('--headless','--disable-crash-handler','--path',('"' + $project + '"'))
     Invoke-ProjectCheck 'import' $engine ($common + @('--import','--quit'))
-    foreach ($test in (Get-ChildItem -LiteralPath "$project\tests" -Filter 'validate_*.gd' | Sort-Object Name)) {
+    $testScripts = @(Get-ChildItem -LiteralPath "$project\tests" -Filter 'validate_*.gd' | Sort-Object Name)
+    if ($testScripts.Count -eq 0) {
+        throw "No validate_*.gd test scripts found under $project\tests."
+    }
+    foreach ($test in $testScripts) {
         Invoke-ProjectCheck $test.BaseName $engine ($common + @('--script', ('res://tests/' + $test.Name)))
     }
     $mainScene = Join-Path $project 'scenes\world\main.tscn'

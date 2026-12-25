@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/burst_vfx.gd" id="1_burst"]
+
+[node name="CherrySplatVfx" type="Node2D"]
+script = ExtResource("1_burst")
+preset_id = "cherry_splat"
+primary_color = Color(0.95, 0.18, 0.34, 1)
+secondary_color = Color(1, 0.74, 0.78, 1)
+particle_count = 18
+burst_radius = 58.0
+burst_lifetime = 0.4
+min_speed = 85.0
+max_speed = 210.0
+particle_scale_min = 0.4
+particle_scale_max = 0.9
+gravity_y = 240.0
+ring_enabled = true
+smoke_enabled = false
+
+[node name="Particles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.94

@@ -101,3 +101,30 @@ func remove(cell: Vector2i) -> Variant:
 
 func clear() -> void:
 	_occupants.clear()
+
+
+## Convenience (lane, col) bounds check matching PvZ Fusion coordinate contracts.
+func is_in_bounds(lane: int, col: int) -> bool:
+	return is_inside(Vector2i(col, lane))
+
+
+## Convenience (lane, col) center lookup returning Vector2.INF if out of bounds.
+func cell_to_world_center(lane: int, col: int) -> Vector2:
+	return cell_to_world(Vector2i(col, lane))
+
+
+## Maps continuous cell-space (x_cell in [0..cols], y_lane in [0..rows-1]) to world space.
+## Plant cell (col, lane) sits at x_cell = col + 0.5, y_lane = lane, matching cell_to_world().
+func continuous_cell_to_world(cell_pos: Vector2) -> Vector2:
+	return Vector2(
+		_bounds.position.x + cell_pos.x * cell_size.x,
+		_bounds.position.y + (cell_pos.y + 0.5) * cell_size.y
+	)
+
+
+## Inverse of continuous_cell_to_world() for converting world coordinates to cell space.
+func world_to_continuous_cell(world_position: Vector2) -> Vector2:
+	return Vector2(
+		(world_position.x - _bounds.position.x) / cell_size.x,
+		(world_position.y - _bounds.position.y) / cell_size.y - 0.5
+	)

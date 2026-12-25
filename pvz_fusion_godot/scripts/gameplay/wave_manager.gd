@@ -159,6 +159,38 @@ func advance_wave() -> bool:
 	return true
 
 
+## Returns seconds remaining until the next wave activates, or INF if none is pending.
+func get_remaining_wave_time() -> float:
+	if not _running or not is_finite(_next_activation):
+		return INF
+	return maxf(0.0, _next_activation - _time)
+
+
+## Clamps the remaining countdown until the next non-final wave to at most max_remaining seconds.
+## Used by PvZ Fusion's dynamic HP early-advance rule (e.g. clamp remaining timer to 1.8s).
+func clamp_next_activation_delay(max_remaining: float) -> bool:
+	if not _running or _wave_index == 0 or _wave_index >= _waves.size():
+		return false
+	if not _nonnegative_finite(max_remaining):
+		return false
+	var target: float = _time + max_remaining
+	if not is_finite(target):
+		return false
+	if target < _next_activation:
+		_next_activation = target
+	return true
+
+
+## Returns total wave count in the currently loaded schedule.
+func get_total_waves() -> int:
+	return _waves.size()
+
+
+## Returns true if there are still queued zombie spawns pending emission.
+func has_pending_spawns() -> bool:
+	return not _queue.is_empty()
+
+
 ## Consume all due events chronologically, independent of tick size. Reject negative,
 ## non-finite/overflowing deltas and nested ticks without changing simulation state.
 ## Signal handlers may safely stop/reset/start or request advance_wave().

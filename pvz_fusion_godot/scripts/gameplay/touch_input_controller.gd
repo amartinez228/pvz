@@ -9,6 +9,9 @@ extends Node2D
 signal pointer_started(cell: Vector2i, local_position: Vector2)
 signal pointer_moved(cell: Vector2i, local_position: Vector2)
 signal pointer_released(cell: Vector2i, local_position: Vector2, cancelled: bool)
+signal hover_moved(cell: Vector2i, local_position: Vector2)
+signal right_clicked(local_position: Vector2)
+signal off_grid_pressed(local_position: Vector2)
 
 const NO_POINTER: int = -2
 const MOUSE_POINTER: int = -1
@@ -39,13 +42,30 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event
-		if touch.index >= 0 and touch.pressed and not touch.canceled and begin_pointer(touch.index, _to_local(touch.position)):
-			get_viewport().set_input_as_handled()
+		if touch.index >= 0 and touch.pressed and not touch.canceled:
+			var local_pos: Vector2 = _to_local(touch.position)
+			var was_idle: bool = (_pointer == NO_POINTER)
+			if begin_pointer(touch.index, local_pos):
+				get_viewport().set_input_as_handled()
+			elif was_idle and grid != null and local_pos.is_finite() and grid.world_to_cell(local_pos) == LawnGrid.INVALID_CELL:
+				off_grid_pressed.emit(local_pos)
 	elif event is InputEventMouseButton:
 		var mouse: InputEventMouseButton = event
 		if mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed and not mouse.canceled:
-			if begin_pointer(MOUSE_POINTER, _to_local(mouse.position)):
+			var local_pos: Vector2 = _to_local(mouse.position)
+			var was_idle: bool = (_pointer == NO_POINTER)
+			if begin_pointer(MOUSE_POINTER, local_pos):
 				get_viewport().set_input_as_handled()
+			elif was_idle and grid != null and local_pos.is_finite() and grid.world_to_cell(local_pos) == LawnGrid.INVALID_CELL:
+				off_grid_pressed.emit(local_pos)
+		elif mouse.button_index == MOUSE_BUTTON_RIGHT and mouse.pressed and not mouse.canceled:
+			right_clicked.emit(_to_local(mouse.position))
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _pointer == NO_POINTER:
+		var motion: InputEventMouseMotion = event
+		var local_pos: Vector2 = _to_local(motion.position)
+		if grid != null and local_pos.is_finite():
+			hover_moved.emit(grid.world_to_cell(local_pos), local_pos)
 
 
 func _input(event: InputEvent) -> void:
@@ -114,6 +134,10 @@ func cancel_pointer() -> void:
 		end_pointer(_pointer, _last_position, true)
 
 
+func has_active_pointer() -> bool:
+	return _pointer != NO_POINTER
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_EXIT_TREE, NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -122,3 +146,8 @@ func _notification(what: int) -> void:
 
 func _to_local(viewport_position: Vector2) -> Vector2:
 	return get_global_transform_with_canvas().affine_inverse() * viewport_position
+
+
+## Public coordinate helper for converting HUD viewport positions (e.g. seed drags) to board local space.
+func viewport_to_local(viewport_position: Vector2) -> Vector2:
+	return _to_local(viewport_position)
