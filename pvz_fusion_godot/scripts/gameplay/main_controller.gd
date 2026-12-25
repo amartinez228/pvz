@@ -102,11 +102,33 @@ func start_level(level_number: int) -> void:
 		if tree != null:
 			tree.paused = false
 
-	# Initialize HUD before LawnController emits initial cooldown & level_loaded signals.
+	# Clear transient selection state (seed, shovel, Plant Food) before switching levels.
+	var bus: Node = _get_event_bus()
+	if bus != null:
+		if bus.has_signal(&"plant_food_selected"):
+			bus.emit_signal(&"plant_food_selected", false)
+		if bus.has_signal(&"seed_selection_cleared"):
+			bus.emit_signal(&"seed_selection_cleared")
+		if bus.has_signal(&"shovel_toggled"):
+			bus.emit_signal(&"shovel_toggled", false)
+
+	# Initialize HUD before LawnController emits initial cooldown, Plant Food & level_loaded signals.
 	if _hud != null:
 		_hud.setup_for_level(level_data, level_data.starting_sun)
 	if _lawn != null:
 		_lawn.start_level(level_data.level_number)
+
+
+func skip_intro() -> void:
+	_resolve_children()
+	if _lawn != null:
+		_lawn.skip_level_intro()
+
+
+func set_intro_enabled(enabled: bool, allow_in_headless: bool = false) -> void:
+	_resolve_children()
+	if _lawn != null:
+		_lawn.set_intro_enabled(enabled, allow_in_headless)
 
 
 func get_current_level_number() -> int:
@@ -190,6 +212,9 @@ func _on_level_retry_requested() -> void:
 
 
 func _on_level_select_requested() -> void:
+	var bus: Node = _get_event_bus()
+	if bus != null and bus.has_signal(&"plant_food_selected"):
+		bus.emit_signal(&"plant_food_selected", false)
 	if _hud != null:
 		_hud.reset_speed_to_normal()
 	else:
@@ -201,6 +226,9 @@ func _on_level_select_requested() -> void:
 
 
 func _on_almanac_open_requested(initial_tab: String, focus_id: String) -> void:
+	var bus: Node = _get_event_bus()
+	if bus != null and bus.has_signal(&"plant_food_selected"):
+		bus.emit_signal(&"plant_food_selected", false)
 	if _hud != null:
 		_hud.reset_speed_to_normal()
 	else:

@@ -15,6 +15,12 @@ static var _icon_cache: Dictionary = {}
 
 static func get_plant_icon(plant_id: String, size: int = DEFAULT_SIZE) -> Texture2D:
 	var s: int = clampi(size, MIN_SIZE, MAX_SIZE)
+	var painted_path: String = "res://assets/art/plants/%s.png" % plant_id
+	if ResourceLoader.exists(painted_path):
+		var loaded: Resource = ResourceLoader.load(painted_path)
+		if loaded is Texture2D:
+			return loaded as Texture2D
+
 	var key: String = "plant:%s:%d" % [plant_id, s]
 	var cached: Texture2D = _get_cached_texture(key)
 	if cached != null:
@@ -35,6 +41,12 @@ static func get_plant_icon(plant_id: String, size: int = DEFAULT_SIZE) -> Textur
 
 static func get_zombie_icon(zombie_id: String, size: int = DEFAULT_SIZE) -> Texture2D:
 	var s: int = clampi(size, MIN_SIZE, MAX_SIZE)
+	var painted_path: String = "res://assets/art/zombies/%s.png" % zombie_id
+	if ResourceLoader.exists(painted_path):
+		var loaded: Resource = ResourceLoader.load(painted_path)
+		if loaded is Texture2D:
+			return loaded as Texture2D
+
 	var key: String = "zombie:%s:%d" % [zombie_id, s]
 	var cached: Texture2D = _get_cached_texture(key)
 	if cached != null:
@@ -47,6 +59,40 @@ static func get_zombie_icon(zombie_id: String, size: int = DEFAULT_SIZE) -> Text
 	if is_hybrid:
 		_draw_sparkle_star(img, float(s) * 0.84, float(s) * 0.16, float(s) * 0.10, Color(0.75, 1.0, 0.42, 1.0))
 
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_icon_cache[key] = weakref(tex)
+	return tex
+
+
+static func get_ui_icon(icon_id: String, size: int = DEFAULT_SIZE) -> Texture2D:
+	var s: int = clampi(size, MIN_SIZE, MAX_SIZE)
+	var resolved_name: String = icon_id.strip_edges().to_lower()
+	match resolved_name:
+		"sun", "sun_orb":
+			resolved_name = "sun_orb"
+		"plant_food", "plant_food_leaf", "leaf":
+			resolved_name = "plant_food_leaf"
+		"mower", "lawn_mower":
+			resolved_name = "lawn_mower"
+		"shovel":
+			resolved_name = "shovel"
+		"zombie_head":
+			resolved_name = "zombie_head"
+
+	var png_path: String = "res://assets/art/ui/%s.png" % resolved_name
+	if ResourceLoader.exists(png_path):
+		var loaded: Resource = ResourceLoader.load(png_path)
+		if loaded is Texture2D:
+			return loaded as Texture2D
+
+	var key: String = "ui:%s:%d" % [resolved_name, s]
+	var cached: Texture2D = _get_cached_texture(key)
+	if cached != null:
+		return cached
+
+	var img: Image = Image.create(s, s, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+	_draw_ui_icon(img, float(s), resolved_name)
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
 	_icon_cache[key] = weakref(tex)
 	return tex
@@ -533,3 +579,40 @@ static func _draw_smile_curve(img: Image, cx: float, cy: float, half_w: float, d
 	_draw_capsule(img, cx - half_w, cy - depth * 0.3, cx - half_w * 0.35, cy + depth * 0.65, thickness, col, col, 0.0)
 	_draw_capsule(img, cx - half_w * 0.35, cy + depth * 0.65, cx + half_w * 0.35, cy + depth * 0.65, thickness, col, col, 0.0)
 	_draw_capsule(img, cx + half_w * 0.35, cy + depth * 0.65, cx + half_w, cy - depth * 0.3, thickness, col, col, 0.0)
+
+
+# ------------------------------------------------------------------------------
+# UI HUD Icons (Sun Medallion, Plant Food Leaf, Shovel, Zombie Head, Flag)
+# ------------------------------------------------------------------------------
+
+static func _draw_ui_icon(img: Image, f: float, icon_id: String) -> void:
+	var outline: Color = Color(0.16, 0.10, 0.04, 1.0)
+	match icon_id:
+		"sun_orb", "sun":
+			_draw_petal_ring(img, f * 0.50, f * 0.50, f * 0.44, 12, Color(1.0, 0.68, 0.06), Color(1.0, 0.90, 0.22), Color(0.54, 0.28, 0.02))
+			_draw_outlined_ellipse(img, f * 0.50, f * 0.50, f * 0.28, f * 0.28, Color(1.0, 0.86, 0.16), Color(0.62, 0.34, 0.02), f * 0.025)
+			_draw_ellipse(img, f * 0.44, f * 0.43, f * 0.14, f * 0.12, Color(1.0, 1.0, 0.86, 0.90))
+		"plant_food", "leaf":
+			_draw_ellipse(img, f * 0.50, f * 0.50, f * 0.44, f * 0.44, Color(0.18, 1.0, 0.38, 0.30))
+			_draw_outlined_ellipse(img, f * 0.52, f * 0.48, f * 0.30, f * 0.24, Color(0.22, 0.94, 0.34), Color(0.06, 0.28, 0.10), f * 0.036)
+			_draw_capsule(img, f * 0.24, f * 0.78, f * 0.74, f * 0.26, f * 0.042, Color(0.86, 1.0, 0.72), Color(0.06, 0.28, 0.10), f * 0.018)
+			_draw_sparkle_star(img, f * 0.78, f * 0.22, f * 0.10, Color(0.88, 1.0, 0.62))
+		"shovel":
+			_draw_capsule(img, f * 0.24, f * 0.78, f * 0.58, f * 0.44, f * 0.055, Color(0.68, 0.44, 0.20), outline, f * 0.026)
+			_draw_outlined_ellipse(img, f * 0.20, f * 0.82, f * 0.11, f * 0.08, Color(0.86, 0.20, 0.16), outline, f * 0.024)
+			_draw_triangle(img, Vector2(f * 0.52, f * 0.30), Vector2(f * 0.86, f * 0.16), Vector2(f * 0.72, f * 0.50), Color(0.76, 0.82, 0.88), outline, f * 0.030)
+		"zombie_head":
+			var z_out: Color = Color(0.10, 0.12, 0.13)
+			_draw_outlined_ellipse(img, f * 0.48, f * 0.68, f * 0.26, f * 0.18, Color(0.45, 0.56, 0.40), z_out, f * 0.032)
+			_draw_outlined_ellipse(img, f * 0.50, f * 0.46, f * 0.32, f * 0.31, Color(0.58, 0.70, 0.53), z_out, f * 0.036)
+			_draw_outlined_ellipse(img, f * 0.36, f * 0.46, f * 0.105, f * 0.11, Color(0.98, 0.97, 0.86), z_out, f * 0.024)
+			_draw_ellipse(img, f * 0.34, f * 0.46, f * 0.04, f * 0.04, z_out)
+			_draw_outlined_ellipse(img, f * 0.58, f * 0.48, f * 0.082, f * 0.088, Color(0.98, 0.97, 0.86), z_out, f * 0.024)
+			_draw_ellipse(img, f * 0.56, f * 0.48, f * 0.034, f * 0.034, z_out)
+			_draw_capsule(img, f * 0.38, f * 0.66, f * 0.58, f * 0.66, f * 0.052, Color(0.24, 0.12, 0.14), z_out, f * 0.020)
+		"flag":
+			_draw_capsule(img, f * 0.28, f * 0.88, f * 0.28, f * 0.14, f * 0.036, Color(0.58, 0.36, 0.18), outline, f * 0.020)
+			_draw_box(img, f * 0.28, f * 0.16, f * 0.80, f * 0.52, Color(0.88, 0.14, 0.18), outline, f * 0.026)
+			_draw_ellipse(img, f * 0.54, f * 0.34, f * 0.11, f * 0.09, Color(0.98, 0.84, 0.86))
+		_:
+			_draw_sparkle_star(img, f * 0.50, f * 0.50, f * 0.34, Color(1.0, 0.88, 0.24))

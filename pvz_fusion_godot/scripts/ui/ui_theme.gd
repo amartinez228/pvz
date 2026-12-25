@@ -30,6 +30,9 @@ const HYBRID_GOLD: Color = Color(0.94, 0.69, 0.15, 1.0)
 
 static var _ui_icon_cache: Dictionary = {}
 static var _fallback_icon_cache: Dictionary = {}
+static var _ui_icon_factory_checked: bool = false
+static var _ui_icon_factory_has_method: bool = false
+static var _ui_icon_factory_arg_count: int = 0
 
 
 static func _get_weak_cached_texture(cache: Dictionary, key: String) -> Texture2D:
@@ -47,6 +50,9 @@ static func _get_weak_cached_texture(cache: Dictionary, key: String) -> Texture2
 static func clear_icon_caches() -> void:
 	_ui_icon_cache.clear()
 	_fallback_icon_cache.clear()
+	_ui_icon_factory_checked = false
+	_ui_icon_factory_has_method = false
+	_ui_icon_factory_arg_count = 0
 
 
 ## Atomically writes text/JSON to target_path via a sibling .tmp file and rename.
@@ -454,6 +460,61 @@ static func get_zombie_icon(zombie_id: String, size: int = 96) -> Texture2D:
 	return _get_fallback_entity_icon("zombie", zombie_id, size)
 
 
+## Loads a painted PvZ2 UI prop icon from ProceduralIconFactory.get_ui_icon() when
+## available, gracefully falling back to crisp WeakRef-cached procedural UI art.
+static func get_ui_icon(icon_id: String, size: int = 64) -> Texture2D:
+	var factory_tex: Texture2D = _try_get_factory_ui_icon(icon_id, size)
+	if factory_tex != null:
+		return factory_tex
+	match icon_id:
+		"sun_orb":
+			return get_sun_icon(size)
+		"shovel":
+			return get_shovel_icon(size)
+		"plant_food", "plant_food_leaf":
+			return get_plant_food_icon(size, true)
+		"zombie_head":
+			return get_zombie_head_icon(size)
+		"flag":
+			return get_flag_icon(size, false)
+		_:
+			return get_sun_icon(size)
+
+
+static func _try_get_factory_ui_icon(icon_id: String, size: int) -> Texture2D:
+	if not ResourceLoader.exists(ICON_FACTORY_PATH):
+		return null
+	var loaded: Resource = ResourceLoader.load(ICON_FACTORY_PATH)
+	if not (loaded is Script):
+		return null
+	var scr: Script = loaded as Script
+	if not _ui_icon_factory_checked:
+		_ui_icon_factory_checked = true
+		_ui_icon_factory_has_method = false
+		var methods: Array[Dictionary] = scr.get_script_method_list()
+		for i: int in range(methods.size()):
+			var entry: Dictionary = methods[i]
+			var name_raw: Variant = entry.get("name", "")
+			if name_raw is String and (name_raw as String) == "get_ui_icon":
+				_ui_icon_factory_has_method = true
+				var args_raw: Variant = entry.get("args", [])
+				if args_raw is Array:
+					_ui_icon_factory_arg_count = (args_raw as Array).size()
+				else:
+					_ui_icon_factory_arg_count = 1
+				break
+	if not _ui_icon_factory_has_method:
+		return null
+	var raw: Variant = null
+	if _ui_icon_factory_arg_count >= 2:
+		raw = scr.call(&"get_ui_icon", icon_id, size)
+	else:
+		raw = scr.call(&"get_ui_icon", icon_id)
+	if raw is Texture2D:
+		return raw as Texture2D
+	return null
+
+
 static func _get_fallback_entity_icon(category: String, entity_id: String, size: int) -> Texture2D:
 	var safe_size: int = clampi(size, 24, 256)
 	var key: String = "%s|%s|%d" % [category, entity_id, safe_size]
@@ -755,6 +816,81 @@ static func get_star_icon(size: int = 28, filled: bool = true) -> Texture2D:
 				var col: Color = edge_col if d > max_r - 1.8 else fill_col
 				col.a = minf(col.a, clampf(max_r - d + 0.6, 0.0, 1.0))
 				img.set_pixel(x, y, col)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_ui_icon_cache[key] = weakref(tex)
+	return tex
+
+
+static func get_plant_food_icon(size: int = 56, lit: bool = true) -> Texture2D:
+	var key: String = "plant_food|%d|%s" % [size, str(lit)]
+	var cached: Texture2D = _get_weak_cached_texture(_ui_icon_cache, key)
+	if cached != null:
+		return cached
+
+	var s: int = clampi(size, 20, 128)
+	var img: Image = Image.create(s, s, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var sf: float = float(s)
+
+	var col_core: Color = Color(0.76, 1.0, 0.42, 1.0) if lit else Color(0.24, 0.34, 0.25, 0.55)
+	var col_mid: Color = Color(0.20, 0.88, 0.34, 1.0) if lit else Color(0.16, 0.24, 0.17, 0.50)
+	var col_edge: Color = Color(0.05, 0.44, 0.16, 1.0) if lit else Color(0.09, 0.15, 0.10, 0.50)
+
+	for y: int in range(s):
+		for x: int in range(s):
+			var nx: float = ((float(x) + 0.5) / sf) * 2.0 - 1.0
+			var ny: float = ((float(y) + 0.5) / sf) * 2.0 - 1.0
+			# Rotate leaf diagonally (-35 deg)
+			var u: float = nx * 0.82 - ny * 0.57
+			var v: float = nx * 0.57 + ny * 0.82
+			if u >= -0.78 and u <= 0.82:
+				var t: float = (u + 0.78) / 1.60
+				var half_w: float = sin(t * PI) * 0.52 * (1.0 - 0.18 * t)
+				var av: float = absf(v)
+				if av <= half_w:
+					var edge_t: float = av / maxf(0.001, half_w)
+					var col: Color = col_core.lerp(col_mid, clampf(edge_t * 0.9, 0.0, 1.0))
+					if edge_t > 0.78:
+						col = col_edge
+					elif av < 0.055 and lit:
+						col = Color(0.92, 1.0, 0.72, 1.0)
+					col.a = minf(col.a, clampf((half_w - av) * sf * 0.35 + 0.5, 0.0, 1.0))
+					img.set_pixel(x, y, col)
+			# Small stem at bottom-left
+			if u >= -0.92 and u < -0.70 and absf(v) <= 0.065:
+				img.set_pixel(x, y, col_edge)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_ui_icon_cache[key] = weakref(tex)
+	return tex
+
+
+static func get_zombie_head_icon(size: int = 44) -> Texture2D:
+	var key: String = "zombie_head|%d" % size
+	var cached: Texture2D = _get_weak_cached_texture(_ui_icon_cache, key)
+	if cached != null:
+		return cached
+
+	var s: int = clampi(size, 20, 128)
+	var img: Image = Image.create(s, s, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+	var c: Vector2 = Vector2(float(s) * 0.5, float(s) * 0.48)
+	var r: float = float(s) * 0.41
+
+	# Outer dark outline + pale green zombie cranium
+	_draw_circle(img, c, r, Color(0.10, 0.14, 0.08, 1.0))
+	_draw_circle(img, c, r * 0.88, Color(0.55, 0.67, 0.47, 1.0))
+	_draw_circle(img, c + Vector2(-r * 0.12, -r * 0.18), r * 0.56, Color(0.66, 0.77, 0.56, 1.0))
+	# Asymmetric goofy PvZ zombie eyes (left big, right smaller)
+	_draw_circle(img, c + Vector2(-r * 0.32, -r * 0.05), r * 0.25, Color(0.98, 0.96, 0.84, 1.0))
+	_draw_circle(img, c + Vector2(r * 0.26, -r * 0.08), r * 0.19, Color(0.98, 0.96, 0.84, 1.0))
+	_draw_circle(img, c + Vector2(-r * 0.36, -r * 0.05), r * 0.10, Color(0.08, 0.06, 0.06, 1.0))
+	_draw_circle(img, c + Vector2(r * 0.22, -r * 0.08), r * 0.08, Color(0.08, 0.06, 0.06, 1.0))
+	# Grinning mouth + tooth
+	_draw_rect(img, int(roundf(c.x - r * 0.38)), int(roundf(c.y + r * 0.26)), int(roundf(r * 0.76)), maxi(3, int(roundf(r * 0.22))), Color(0.24, 0.11, 0.12, 1.0))
+	_draw_rect(img, int(roundf(c.x - r * 0.18)), int(roundf(c.y + r * 0.26)), maxi(2, int(roundf(r * 0.16))), maxi(2, int(roundf(r * 0.12))), Color(0.95, 0.94, 0.82, 1.0))
+	_draw_rect(img, int(roundf(c.x + r * 0.10)), int(roundf(c.y + r * 0.26)), maxi(2, int(roundf(r * 0.15))), maxi(2, int(roundf(r * 0.11))), Color(0.95, 0.94, 0.82, 1.0))
 
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
 	_ui_icon_cache[key] = weakref(tex)

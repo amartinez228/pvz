@@ -23,6 +23,12 @@ var _almanac_closed_count: int = 0
 var _level_start_events: Array[int] = []
 var _level_select_req_count: int = 0
 var _pause_events: Array[bool] = []
+var _sun_hud_targets: Array[Vector2] = []
+var _pf_hud_targets: Array[Vector2] = []
+var _pf_selected_events: Array[bool] = []
+var _pf_drag_starts: Array[Dictionary] = []
+var _pf_drag_moves: Array[Dictionary] = []
+var _pf_drag_ends: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -111,9 +117,17 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 
 	var level1: LevelData = registry.call(&"get_level", 1) as LevelData
 	_expect(level1 != null, "Level 1 must exist in FusionRegistry")
+	_sun_hud_targets.clear()
+	_pf_hud_targets.clear()
 	hud.setup_for_level(level1, 500)
 	_expect(hud.get_current_sun() == 500, "HUD initial sun must be 500")
 	_expect(hud.get_flag_marker_count() == 1, "Level 1 must create 1 Flag marker (W10)")
+	_expect(hud.get_left_rail_max_x() <= 214.0, "All left-rail PvZ2 HUD panels must stay strictly <= X=214 (got %.1f)" % hud.get_left_rail_max_x())
+	_expect(not _sun_hud_targets.is_empty() and _sun_hud_targets[-1].is_finite(), "HUD must emit sun_hud_target_updated on setup_for_level")
+	_expect(not _pf_hud_targets.is_empty() and _pf_hud_targets[-1].is_finite(), "HUD must emit plant_food_hud_target_updated on setup_for_level")
+
+	var seed_col: VBoxContainer = hud.get_node_or_null("SafeAreaRoot/SeedRailPanel/SeedColumn") as VBoxContainer
+	_expect(seed_col != null, "SeedRailPanel must stack horizontal PvZ2 SeedPackets vertically in SeedColumn")
 
 	var packets: Array[SeedPacket] = hud.get_seed_packets()
 	_expect(packets.size() >= 5, "HUD must create at least 5 base seed packets")
@@ -171,15 +185,20 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 		var touch_cancel: bool = (touch_cancel_raw as bool) if (touch_cancel_raw is bool) else false
 		_expect(_drag_ends.size() == 1 and touch_cancel, "Canceled touch must emit seed_drag_ended(cancelled=true)")
 
-		# Native touch suppresses duplicate DEVICE_ID_EMULATION mouse press immediately after
+		# B1 regression: emulated mouse press BEFORE native touch must NEVER lock _press_active
 		_selected_seeds.clear()
 		var emu_press: InputEventMouseButton = _make_mouse_btn(Vector2(40.0, 40.0), true)
 		emu_press.device = InputEvent.DEVICE_ID_EMULATION
 		var emu_rel: InputEventMouseButton = _make_mouse_btn(Vector2(40.0, 40.0), false)
 		emu_rel.device = InputEvent.DEVICE_ID_EMULATION
 		pea_pkt._gui_input(emu_press)
+		_expect(not pea_pkt.is_press_active(), "B1 regression: DEVICE_ID_EMULATION mouse press must be ignored on SeedPacket")
+		pea_pkt._gui_input(_make_touch(0, Vector2(40.0, 40.0), true))
 		pea_pkt._gui_input(emu_rel)
-		_expect(_selected_seeds.is_empty(), "Emulated mouse event during native touch window must be ignored")
+		pea_pkt._gui_input(_make_touch(0, Vector2(40.0, 40.0), false))
+		_expect(not pea_pkt.is_press_active(), "B1 regression: SeedPacket _press_active must not stay locked after iOS short tap")
+		_expect(_selected_seeds == ["peashooter"], "B1 regression: native touch tap must succeed cleanly after ignored emulated mouse press")
+		bus.emit_signal(&"seed_selection_cleared")
 
 		# Fast single-frame swipe (>= 10 px between press and release without motion event) must not trigger tap
 		_selected_seeds.clear()
@@ -270,21 +289,156 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 	_expect(is_equal_approx(Engine.time_scale, 1.0), "2x speed toggle must be ignored while SceneTree is paused")
 	paused = false
 
-	# Sun delta label must sit cleanly below SunCounterCard (no overlap)
-	var sun_card_node: Control = hud.get_node_or_null("SafeAreaRoot/TopBar/SeedBankPanel/BankRow/SunCounterCard") as Control
+	# Sun delta label must sit cleanly outside SunCounterCard (to the right in open sky strip, no overlap)
+	var sun_card_node: Control = hud.get_node_or_null("SafeAreaRoot/SunCounterCard") as Control
 	var sun_delta_node: Control = hud.get_node_or_null("SafeAreaRoot/SunDeltaLabel") as Control
 	_expect(sun_card_node != null and sun_delta_node != null, "SunCounterCard and SunDeltaLabel must exist")
 	if sun_card_node != null and sun_delta_node != null:
-		_expect(sun_delta_node.offset_top >= 162.0, "SunDeltaLabel must sit below TopBar (y >= 162) so it never overlaps sun digits")
+		_expect(sun_delta_node.offset_left > sun_card_node.offset_right, "SunDeltaLabel must sit cleanly right of SunCounterCard so it never overlaps sun digits")
 
-	# Level 4 (20 waves, 2 flags) Flag Markers + Wave progress + Banners + Victory/Defeat Modals
+	# Bottom-Left PvZ2 Plant Food Tray: count (0..4), tap-to-select, continuous drag, cancel on pause
+	var pf_tray: PlantFoodTray = hud.get_plant_food_tray()
+	_expect(pf_tray != null, "HUD must create Bottom-Left PlantFoodTray")
+	if pf_tray != null:
+		bus.emit_signal(&"plant_food_changed", 0, 4)
+		_expect(pf_tray.get_count() == 0 and pf_tray.get_max_count() == 4, "PlantFoodTray must show 0/4")
+		_pf_selected_events.clear()
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), false))
+		_expect(_pf_selected_events.is_empty(), "Empty PlantFoodTray (0/4) must ignore tap activation")
+
+		bus.emit_signal(&"plant_food_changed", 2, 4)
+		_expect(pf_tray.get_count() == 2, "PlantFoodTray must update to 2/4 on plant_food_changed")
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_btn(Vector2(62.0, 62.0), false))
+		_expect(_pf_selected_events == [true] and pf_tray.is_selected(), "Tap on filled PlantFoodTray must emit plant_food_selected(true)")
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), false))
+		_expect(_pf_selected_events == [true, false] and not pf_tray.is_selected(), "Second tap on PlantFoodTray must deselect")
+
+		# Continuous drag on PlantFoodTray
+		_pf_selected_events.clear()
+		_pf_drag_starts.clear()
+		_pf_drag_moves.clear()
+		_pf_drag_ends.clear()
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_motion(Vector2(140.0, 60.0)))
+		pf_tray._gui_input(_make_mouse_motion(Vector2(420.0, 300.0)))
+		pf_tray._gui_input(_make_mouse_btn(Vector2(420.0, 300.0), false))
+		_expect(_pf_selected_events.is_empty(), "Plant Food drag must suppress tap selection")
+		_expect(_pf_drag_starts.size() == 1 and _pf_drag_moves.size() == 1 and _pf_drag_ends.size() == 1, "Plant Food drag must emit started/moved/ended lifecycle")
+		var pf_end_cancel_raw: Variant = _pf_drag_ends[0].get("cancelled", true)
+		var pf_end_cancel: bool = (pf_end_cancel_raw as bool) if (pf_end_cancel_raw is bool) else true
+		_expect(not pf_end_cancel, "Normal Plant Food drop must set cancelled=false")
+
+		# Pause cancels active Plant Food drag
+		_pf_drag_ends.clear()
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_motion(Vector2(120.0, 60.0)))
+		_expect(pf_tray.is_dragging(), "PlantFoodTray must enter dragging state")
+		bus.emit_signal(&"pause_toggled", true)
+		_expect(not pf_tray.is_dragging(), "Pause must cancel active PlantFoodTray drag")
+		var pf_pause_cancel_raw: Variant = _pf_drag_ends[0].get("cancelled", false) if not _pf_drag_ends.is_empty() else false
+		var pf_pause_cancel: bool = (pf_pause_cancel_raw as bool) if (pf_pause_cancel_raw is bool) else false
+		_expect(_pf_drag_ends.size() == 1 and pf_pause_cancel, "Pause Plant Food cancel must emit cancelled=true")
+
+		# Plant Food activated clears selection
+		bus.emit_signal(&"plant_food_selected", true)
+		_expect(pf_tray.is_selected(), "External plant_food_selected(true) must select tray")
+		bus.emit_signal(&"plant_food_activated", 1, "peashooter", 0, 0)
+		_expect(not pf_tray.is_selected(), "plant_food_activated must clear tray selection")
+
+		# B1 regression on PlantFoodTray: emulated mouse press BEFORE native touch must not lock _press_active
+		_pf_selected_events.clear()
+		var pf_emu_press: InputEventMouseButton = _make_mouse_btn(Vector2(60.0, 60.0), true)
+		pf_emu_press.device = InputEvent.DEVICE_ID_EMULATION
+		pf_tray._gui_input(pf_emu_press)
+		_expect(not pf_tray.is_press_active(), "B1 regression: DEVICE_ID_EMULATION mouse press must be ignored on PlantFoodTray")
+		pf_tray._gui_input(_make_touch(1, Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_touch(1, Vector2(60.0, 60.0), false))
+		_expect(not pf_tray.is_press_active() and _pf_selected_events == [true], "B1 regression: PlantFoodTray native tap must complete without locking")
+
+		# B2 regression: spending last leaf stops infinite _pulse_tween and restores modulate
+		_expect(pf_tray.is_pulse_active(), "Selected PlantFoodTray must have active selection pulse")
+		bus.emit_signal(&"plant_food_changed", 0, 4)
+		_expect(not pf_tray.is_selected(), "Count dropping to 0 must clear selection")
+		_expect(not pf_tray.is_pulse_active(), "B2 regression: count dropping to 0 must kill infinite _pulse_tween")
+		_expect(pf_tray.modulate.is_equal_approx(Color.WHITE), "B2 regression: empty PlantFoodTray must reset modulate to Color.WHITE")
+
+		# B4 regression: NOTIFICATION_PAUSED cancels active PlantFoodTray drag
+		bus.emit_signal(&"plant_food_changed", 2, 4)
+		_pf_drag_ends.clear()
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_motion(Vector2(120.0, 60.0)))
+		_expect(pf_tray.is_dragging(), "PlantFoodTray must be dragging before NOTIFICATION_PAUSED")
+		pf_tray.notification(Node.NOTIFICATION_PAUSED)
+		_expect(not pf_tray.is_dragging() and _pf_drag_ends.size() == 1, "B4 regression: NOTIFICATION_PAUSED must cancel PlantFoodTray drag")
+
+		# B6 regression: mutual exclusion cancels PlantFoodTray drag when seed selected and vice versa
+		if pea_pkt != null:
+			_pf_drag_ends.clear()
+			pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+			pf_tray._gui_input(_make_mouse_motion(Vector2(120.0, 60.0)))
+			_expect(pf_tray.is_dragging(), "PlantFoodTray must be dragging before seed_selected")
+			bus.emit_signal(&"seed_selected", "peashooter")
+			_expect(not pf_tray.is_dragging() and _pf_drag_ends.size() == 1, "B6 regression: seed_selected must cancel active PlantFoodTray drag")
+
+			_drag_ends.clear()
+			pea_pkt._gui_input(_make_mouse_btn(Vector2(40.0, 40.0), true))
+			pea_pkt._gui_input(_make_mouse_motion(Vector2(90.0, 40.0)))
+			_expect(pea_pkt.is_dragging(), "SeedPacket must be dragging before plant_food_selected")
+			bus.emit_signal(&"plant_food_selected", true)
+			_expect(not pea_pkt.is_dragging() and _drag_ends.size() == 1, "B6 regression: plant_food_selected must cancel active SeedPacket drag")
+			bus.emit_signal(&"plant_food_selected", false)
+
+	# B3 + B7 regression: Intro blocking prevents phantom selections, and 'complete' clears intro banner without hiding real wave banners
+	bus.emit_signal(&"level_intro_stage_changed", "pan_zombies")
+	_expect(hud.is_intro_blocking(), "B3 regression: pan_zombies must enable intro input blocking")
+	if pea_pkt != null:
+		_selected_seeds.clear()
+		pea_pkt._gui_input(_make_mouse_btn(Vector2(40.0, 40.0), true))
+		pea_pkt._gui_input(_make_mouse_btn(Vector2(40.0, 40.0), false))
+		_expect(_selected_seeds.is_empty() and not pea_pkt.is_selected(), "B3 regression: SeedPacket tap must be blocked during intro")
+	_shovel_events.clear()
+	hud.trigger_shovel_press()
+	_expect(_shovel_events.is_empty() and not hud.is_shovel_active(), "B3 regression: Shovel must be blocked during intro")
+	if pf_tray != null:
+		_pf_selected_events.clear()
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), true))
+		pf_tray._gui_input(_make_mouse_btn(Vector2(60.0, 60.0), false))
+		_expect(_pf_selected_events.is_empty() and not pf_tray.is_selected(), "B3 regression: PlantFoodTray must be blocked during intro")
+
+	# Bold comic "READY..." / "SET..." / "PLANT!" intro banner progression
+	bus.emit_signal(&"level_intro_stage_changed", "ready")
+	_expect(hud.is_intro_blocking() and hud.is_banner_visible() and hud.get_banner_text() == "READY...", "Intro 'ready' stage must block input and display READY... banner")
+	bus.emit_signal(&"level_intro_stage_changed", "set")
+	_expect(hud.is_intro_blocking() and hud.is_banner_visible() and hud.get_banner_text() == "SET...", "Intro 'set' stage must block input and display SET... banner")
+	bus.emit_signal(&"level_intro_stage_changed", "plant")
+	_expect(not hud.is_intro_blocking() and hud.is_banner_visible() and hud.get_banner_text() == "PLANT!", "Intro 'plant' stage must unlock input and display PLANT! banner")
+	bus.emit_signal(&"level_intro_stage_changed", "complete")
+	_expect(not hud.is_banner_visible(), "Intro 'complete' stage must clear intro banner")
+
+	# B7 regression: 'complete' must NOT hide an active real wave banner
+	bus.emit_signal(&"huge_wave_approaching", 10)
+	_expect(hud.is_banner_visible() and hud.get_banner_text().contains("HUGE WAVE"), "Huge wave banner must show")
+	bus.emit_signal(&"level_intro_stage_changed", "complete")
+	_expect(hud.is_banner_visible() and hud.get_banner_text().contains("HUGE WAVE"), "B7 regression: intro 'complete' must not prematurely hide a real wave banner")
+
+	# Level 4 (20 waves, 2 flags) Flag Markers + Right-to-Left Zombie-Head Wave Progress + Banners + Modals
 	var level4: LevelData = registry.call(&"get_level", 4) as LevelData
 	if level4 != null:
 		hud.setup_for_level(level4, 500)
 		_expect(hud.get_flag_marker_count() == 2, "20-wave Level 4 must display 2 Flag markers (W10, W20)")
+		_expect(is_equal_approx(hud.get_wave_fill_left_anchor(), 1.0), "Right-to-left wave fill must start at anchor_left=1.0")
+		_expect(hud.get_zombie_head_anchor_x() >= 0.95, "Zombie head marker must start at right edge of wave bar")
 
 	bus.emit_signal(&"wave_progress_changed", 5, 20, 0.25)
 	_expect(hud.get_wave_label_text() == "Wave 5 / 20", "Wave progress must update label to 'Wave 5 / 20'")
+	_expect(is_equal_approx(hud.get_wave_fill_left_anchor(), 0.75), "Right-to-left wave fill at 25% must move anchor_left to 0.75")
+	_expect(is_equal_approx(hud.get_zombie_head_anchor_x(), 0.75), "Zombie head marker at 25% must march left to 0.75")
+	bus.emit_signal(&"wave_progress_changed", 20, 20, 1.0)
+	_expect(is_equal_approx(hud.get_wave_fill_left_anchor(), 0.0), "Right-to-left wave fill at 100% must reach anchor_left=0.0")
+	_expect(hud.get_zombie_head_anchor_x() <= 0.05, "Zombie head marker at 100% must reach far-left edge")
 	bus.emit_signal(&"huge_wave_approaching", 10)
 	_expect(hud.get_banner_text().contains("HUGE WAVE"), "huge_wave_approaching must set Huge Wave banner text")
 	bus.emit_signal(&"final_wave_approaching")
@@ -485,6 +639,12 @@ func _connect_test_listeners(bus: Node) -> void:
 	bus.connect(&"level_start_requested", _on_level_start_requested)
 	bus.connect(&"level_select_requested", _on_level_select_requested)
 	bus.connect(&"pause_toggled", _on_pause_toggled)
+	bus.connect(&"sun_hud_target_updated", _on_sun_hud_target_updated)
+	bus.connect(&"plant_food_hud_target_updated", _on_pf_hud_target_updated)
+	bus.connect(&"plant_food_selected", _on_pf_selected)
+	bus.connect(&"plant_food_drag_started", _on_pf_drag_started)
+	bus.connect(&"plant_food_drag_moved", _on_pf_drag_moved)
+	bus.connect(&"plant_food_drag_ended", _on_pf_drag_ended)
 
 
 func _disconnect_test_listeners(bus: Node) -> void:
@@ -500,6 +660,12 @@ func _disconnect_test_listeners(bus: Node) -> void:
 	bus.disconnect(&"level_start_requested", _on_level_start_requested)
 	bus.disconnect(&"level_select_requested", _on_level_select_requested)
 	bus.disconnect(&"pause_toggled", _on_pause_toggled)
+	bus.disconnect(&"sun_hud_target_updated", _on_sun_hud_target_updated)
+	bus.disconnect(&"plant_food_hud_target_updated", _on_pf_hud_target_updated)
+	bus.disconnect(&"plant_food_selected", _on_pf_selected)
+	bus.disconnect(&"plant_food_drag_started", _on_pf_drag_started)
+	bus.disconnect(&"plant_food_drag_moved", _on_pf_drag_moved)
+	bus.disconnect(&"plant_food_drag_ended", _on_pf_drag_ended)
 
 
 func _on_seed_selected(plant_id: String) -> void:
@@ -548,6 +714,30 @@ func _on_level_select_requested() -> void:
 
 func _on_pause_toggled(is_paused: bool) -> void:
 	_pause_events.append(is_paused)
+
+
+func _on_sun_hud_target_updated(pos: Vector2) -> void:
+	_sun_hud_targets.append(pos)
+
+
+func _on_pf_hud_target_updated(pos: Vector2) -> void:
+	_pf_hud_targets.append(pos)
+
+
+func _on_pf_selected(is_active: bool) -> void:
+	_pf_selected_events.append(is_active)
+
+
+func _on_pf_drag_started(pointer_index: int, vp_pos: Vector2) -> void:
+	_pf_drag_starts.append({"pointer_index": pointer_index, "pos": vp_pos})
+
+
+func _on_pf_drag_moved(pointer_index: int, vp_pos: Vector2) -> void:
+	_pf_drag_moves.append({"pointer_index": pointer_index, "pos": vp_pos})
+
+
+func _on_pf_drag_ended(pointer_index: int, vp_pos: Vector2, cancelled: bool) -> void:
+	_pf_drag_ends.append({"pointer_index": pointer_index, "pos": vp_pos, "cancelled": cancelled})
 
 
 func _make_mouse_btn(pos: Vector2, pressed_state: bool) -> InputEventMouseButton:

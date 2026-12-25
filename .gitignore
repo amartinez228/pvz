@@ -1,5 +1,10 @@
-# Reference game binary build (617 MB Unity IL2CPP build — kept local only)
+# Reference game binary builds & archives (kept local only)
 PC_PVZ-Fusion-4.2/
+*.apk
+*.apkm
+*.xapk
+*.obb
+*.part
 
 # Local portable Godot 4 engine binaries & compiled demo outputs
 tools/godot/

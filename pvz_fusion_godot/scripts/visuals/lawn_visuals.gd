@@ -9,9 +9,12 @@ extends Node2D
 
 const FUSION_AURA_SHADER: Shader = preload("res://assets/shaders/fusion_aura.gdshader")
 const PLANT_RIG_SCRIPT: GDScript = preload("res://scripts/visuals/plant_rig.gd")
+const PAINTED_LAWN_PATH: String = "res://assets/art/lawn/modern_day_lawn.png"
 
 const WORLD_MIN: Vector2 = Vector2(-560.0, -320.0)
 const WORLD_MAX: Vector2 = Vector2(2520.0, 1440.0)
+const BACKDROP_WORLD_ORIGIN: Vector2 = Vector2(-240.0, -60.0)
+const BACKDROP_WORLD_SIZE: Vector2 = Vector2(2600.0, 1200.0)
 
 var _grid_origin: Vector2 = Vector2(360.0, 175.0)
 var _cell_size: Vector2 = Vector2(142.0, 175.0)
@@ -24,6 +27,8 @@ var _highlight_state: String = "none"
 var _preview_plant_id: String = ""
 var _pulse_time: float = 0.0
 
+var _backdrop_sprite: Sprite2D = null
+var _has_painted_backdrop: bool = false
 var _highlight_layer: Node2D = null
 var _highlight_overlay: _TileHighlightOverlay = null
 var _fusion_tile_rect: ColorRect = null
@@ -42,6 +47,7 @@ class _TileHighlightOverlay extends Node2D:
 
 func _ready() -> void:
 	z_index = -10
+	_ensure_painted_backdrop()
 	_ensure_highlight_nodes()
 	queue_redraw()
 
@@ -103,6 +109,32 @@ func _process(delta: float) -> void:
 		_fuse_badge.scale = Vector2(sc, sc)
 	if _highlight_overlay != null:
 		_highlight_overlay.queue_redraw()
+
+
+func _ensure_painted_backdrop() -> void:
+	if _backdrop_sprite != null:
+		return
+	if not ResourceLoader.exists(PAINTED_LAWN_PATH):
+		_has_painted_backdrop = false
+		return
+	var loaded: Resource = ResourceLoader.load(PAINTED_LAWN_PATH)
+	if loaded is Texture2D:
+		var tex: Texture2D = loaded as Texture2D
+		if tex.get_width() > 0 and tex.get_height() > 0:
+			_backdrop_sprite = Sprite2D.new()
+			_backdrop_sprite.name = "ModernDayLawnBackdrop"
+			_backdrop_sprite.texture = tex
+			_backdrop_sprite.centered = false
+			_backdrop_sprite.position = BACKDROP_WORLD_ORIGIN
+			_backdrop_sprite.scale = Vector2(
+				BACKDROP_WORLD_SIZE.x / float(tex.get_width()),
+				BACKDROP_WORLD_SIZE.y / float(tex.get_height())
+			)
+			# Relative z_index = 0 draws cleanly ON TOP of LawnVisuals._draw() overscan fill
+			# and well beneath _highlight_layer (z_index = 18) and lawn entities (LawnVisuals z_index = -10).
+			_backdrop_sprite.z_index = 0
+			add_child(_backdrop_sprite)
+			_has_painted_backdrop = true
 
 
 func _ensure_highlight_nodes() -> void:
@@ -167,8 +199,12 @@ func _refresh_highlight_visuals(rebuild_ghost: bool = false) -> void:
 		var tile_rect: Rect2 = _get_cell_rect(_highlight_lane, _highlight_col)
 		_fusion_tile_rect.position = tile_rect.position
 		_fusion_tile_rect.size = tile_rect.size
+		_fusion_tile_mat.set_shader_parameter(&"_AuraColor", Color(1.0, 0.84, 0.16, 1.0))
+		_fusion_tile_mat.set_shader_parameter(&"_CoreColor", Color(1.0, 0.99, 0.74, 1.0))
 		_fusion_tile_rect.visible = true
 		if _fuse_badge != null:
+			_fuse_badge.text = "FUSE!"
+			_fuse_badge.add_theme_color_override("font_color", Color(1.0, 0.96, 0.36, 1.0))
 			_fuse_badge.visible = true
 			_fuse_badge.position = _get_cell_center(_highlight_lane, _highlight_col) + Vector2(-70.0, -_cell_size.y * 0.56)
 		if _ghost_rig != null:
@@ -181,6 +217,20 @@ func _refresh_highlight_visuals(rebuild_ghost: bool = false) -> void:
 				_ghost_rig.visible = true
 			else:
 				_ghost_rig.visible = false
+	elif _highlight_state == "plant_food":
+		var pf_rect: Rect2 = _get_cell_rect(_highlight_lane, _highlight_col)
+		_fusion_tile_rect.position = pf_rect.position
+		_fusion_tile_rect.size = pf_rect.size
+		_fusion_tile_mat.set_shader_parameter(&"_AuraColor", Color(0.18, 1.0, 0.38, 1.0))
+		_fusion_tile_mat.set_shader_parameter(&"_CoreColor", Color(0.78, 1.0, 0.82, 1.0))
+		_fusion_tile_rect.visible = true
+		if _fuse_badge != null:
+			_fuse_badge.text = "PLANT FOOD!"
+			_fuse_badge.add_theme_color_override("font_color", Color(0.45, 1.0, 0.58, 1.0))
+			_fuse_badge.visible = true
+			_fuse_badge.position = _get_cell_center(_highlight_lane, _highlight_col) + Vector2(-70.0, -_cell_size.y * 0.56)
+		if _ghost_rig != null:
+			_ghost_rig.visible = false
 	else:
 		_fusion_tile_rect.visible = false
 		if _fuse_badge != null:
@@ -229,8 +279,16 @@ func _draw() -> void:
 	var grid_h: float = float(_rows) * _cell_size.y
 	var grid_rect: Rect2 = Rect2(_grid_origin, Vector2(grid_w, grid_h))
 
-	# 1. Overscan lush backyard base fill (zero gray bars on 19.5:9 & 4:3!).
-	draw_rect(Rect2(WORLD_MIN, WORLD_MAX - WORLD_MIN), Color(0.28, 0.58, 0.19, 1.0), true)
+	# 1. Overscan lush backyard base fill (zero gray bars beyond 2600x1200 on ultra-wide / iPad!).
+	draw_rect(Rect2(WORLD_MIN, WORLD_MAX - WORLD_MIN), Color(0.28, 0.56, 0.20, 1.0), true)
+
+	if _has_painted_backdrop:
+		# Sky & asphalt overscan extensions strictly outside the 2600x1200 painted canvas.
+		draw_rect(Rect2(WORLD_MIN.x, WORLD_MIN.y, WORLD_MAX.x - WORLD_MIN.x, maxf(BACKDROP_WORLD_ORIGIN.y - WORLD_MIN.y + 8.0, 0.0)), Color(0.45, 0.78, 0.96, 1.0), true)
+		var road_ext_x: float = BACKDROP_WORLD_ORIGIN.x + BACKDROP_WORLD_SIZE.x - 4.0
+		if WORLD_MAX.x > road_ext_x:
+			draw_rect(Rect2(road_ext_x, WORLD_MIN.y, WORLD_MAX.x - road_ext_x, WORLD_MAX.y - WORLD_MIN.y), Color(0.52, 0.52, 0.50, 1.0), true)
+		return
 
 	# 2. Bright sunlit sky strip & clouds above top hedge.
 	var sky_bottom: float = _grid_origin.y - 34.0
@@ -348,6 +406,8 @@ func _draw_tile_highlight_on(canvas: Node2D) -> void:
 		guide_col = Color(0.45, 1.0, 0.55, 0.14)
 	elif _highlight_state == "fusion":
 		guide_col = Color(1.0, 0.88, 0.24, 0.18 + 0.06 * pulse)
+	elif _highlight_state == "plant_food":
+		guide_col = Color(0.24, 1.0, 0.44, 0.20 + 0.08 * pulse)
 	elif _highlight_state == "invalid":
 		guide_col = Color(1.0, 0.28, 0.24, 0.12)
 	elif _highlight_state == "shovel":
@@ -365,6 +425,8 @@ func _draw_tile_highlight_on(canvas: Node2D) -> void:
 			_draw_corner_brackets_on(canvas, cell_rect.grow(-10.0), Color(0.92, 1.0, 0.88, 0.95), 18.0, 4.0)
 		"fusion":
 			_draw_corner_brackets_on(canvas, cell_rect.grow(-4.0), Color(1.0, 0.98, 0.62, 0.98), 22.0, 5.0)
+		"plant_food":
+			_draw_corner_brackets_on(canvas, cell_rect.grow(-4.0), Color(0.56, 1.0, 0.66, 0.98), 24.0, 5.5)
 		"invalid":
 			canvas.draw_rect(cell_rect.grow(-3.0), Color(0.95, 0.16, 0.16, 0.32 + 0.08 * pulse), true)
 			canvas.draw_rect(cell_rect.grow(-3.0), Color(1.0, 0.36, 0.34, 0.95), false, 5.0)

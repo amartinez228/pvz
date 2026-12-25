@@ -136,6 +136,18 @@ func _resolve_alias(raw_name: String) -> String:
 			return "arm"
 		"cherry_heal", "heal":
 			return "heal"
+		"plant_food", "pf_activate", "super":
+			return "plant_food"
+		"plant_food_drop", "plant_food_collect", "pf_collect":
+			return "plant_food_drop"
+		"gatling", "gatling_pea", "barrage":
+			return "gatling_pea"
+		"iron_armor", "armor_up":
+			return "iron_armor"
+		"ready_set", "ready_set_plant", "intro_slam":
+			return "ready_set"
+		"plant_go", "intro_plant":
+			return "plant_go"
 		_:
 			return "ui_click"
 
@@ -179,6 +191,12 @@ func _build_all_clips() -> void:
 	_clips["error"] = _synth_sweep(0.15, 175.0, 120.0, 0.46, 0.16)
 	_clips["arm"] = _synth_arpeggio(PackedFloat32Array([620.0, 930.0]), 0.06, 0.09, 0.42)
 	_clips["heal"] = _synth_arpeggio(PackedFloat32Array([587.33, 739.99, 880.0]), 0.065, 0.12, 0.44)
+	_clips["plant_food"] = _synth_arpeggio(PackedFloat32Array([440.0, 554.37, 659.25, 880.0, 1108.73, 1318.51]), 0.055, 0.22, 0.58)
+	_clips["plant_food_drop"] = _synth_arpeggio(PackedFloat32Array([783.99, 1046.5, 1567.98]), 0.05, 0.16, 0.48)
+	_clips["gatling_pea"] = _synth_sweep(0.055, 620.0, 210.0, 0.38, 0.22)
+	_clips["iron_armor"] = _synth_metallic(0.22, 620.0, 1180.0, 0.54)
+	_clips["ready_set"] = _synth_sweep(0.15, 340.0, 150.0, 0.50, 0.18)
+	_clips["plant_go"] = _synth_arpeggio(PackedFloat32Array([523.25, 783.99, 1046.5]), 0.055, 0.20, 0.56)
 
 
 func _create_wav(samples: PackedFloat32Array) -> AudioStreamWAV:

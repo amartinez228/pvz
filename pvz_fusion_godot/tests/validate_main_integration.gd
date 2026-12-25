@@ -127,11 +127,22 @@ func _process(_delta: float) -> bool:
 			if almanac.visible or paused or not lawn.can_process():
 				failures.append("Closing standalone Almanac did not resume Lawn processing.")
 
-		# 4. Retry request restarts current level cleanly
+		# 4. Retry request restarts current level cleanly + Plant Food initial count & intro skip
 		_bus.emit_signal(&"level_start_requested", 3)
 		_bus.emit_signal(&"level_retry_requested")
 		if _main_ctrl.get_current_level_number() != 3:
 			failures.append("level_retry_requested did not reload Level 3.")
+		if lawn != null:
+			if lawn.get_plant_food() != 1 or lawn.get_max_plant_food() != 4:
+				failures.append("Expected starting Plant Food 1/4, got %d/%d." % [lawn.get_plant_food(), lawn.get_max_plant_food()])
+			_main_ctrl.set_intro_enabled(true, true)
+			_main_ctrl.start_level(1)
+			if not lawn.is_intro_active():
+				failures.append("Expected level intro active after set_intro_enabled(true, true).")
+			_main_ctrl.skip_intro()
+			if lawn.is_intro_active() or lawn.get_intro_stage() != "complete":
+				failures.append("MainController.skip_intro() did not complete level intro cleanly.")
+			_main_ctrl.set_intro_enabled(true, false)
 
 		# 5. Teardown cleanly (zero leaked nodes)
 		root.remove_child(_main_ctrl)

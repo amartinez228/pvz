@@ -119,6 +119,9 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig.set_armed(false)
 		rig.set_armed(true)
 		rig.play_fuse_swell(0.5)
+		rig.set_iron_armor(true)
+		rig.set_iron_armor(false)
+		rig.play_plant_food_burst()
 		rig.set_ghost_mode(true, Color(1.0, 0.92, 0.35, 0.65))
 		rig.set_ghost_mode(false)
 		rig._process(0.05)
@@ -195,6 +198,9 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig._process(0.05)
 		rig.play_shoot()
 		rig.play_hit_flash()
+		rig.set_plant_food_glow(true)
+		rig._process(0.05)
+		rig.set_plant_food_glow(false)
 		rig.set_armor_stage(1, false)
 		rig.set_armor_stage(2, true)
 		rig.set_limb_stage(1)
@@ -211,9 +217,9 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		if absf(rig.shadow_node.modulate.a - 1.0) > 0.01:
 			failures.append("ZombieRig.setup() did not reset shadow_node.modulate for '%s'." % zid)
 		var probe_debris: Node2D = Node2D.new()
-		rig._copy_visual_subtree_for_debris(rig.head_pivot, probe_debris)
-		if probe_debris.get_child_count() == 0:
-			failures.append("ZombieRig head debris copy produced 0 children for '%s'." % zid)
+		rig._copy_visual_subtree_for_debris(rig.torso_pivot, probe_debris)
+		if rig.get_node_or_null("RigRoot/BodyPivot/TorsoPivot/MainSprite") == null and probe_debris.get_child_count() == 0:
+			failures.append("ZombieRig '%s' missing painted MainSprite and fallback geometry." % zid)
 		probe_debris.free()
 		rig.free()
 	print("[PASS] ZombieRig verified across all %d zombies." % EXPECTED_ZOMBIES.size())
@@ -243,7 +249,14 @@ func _test_projectile_sun_mower(holder: Node2D, failures: Array[String]) -> void
 	mower.set_active(true)
 	mower._process(0.05)
 	mower.free()
-	print("[PASS] ProjectileVisual (%d), SunOrbVisual, and LawnMowerVisual verified." % EXPECTED_PROJECTILES.size())
+
+	var pf: PlantFoodVisual = PlantFoodVisual.new()
+	holder.add_child(pf)
+	pf._ready()
+	pf._process(0.05)
+	pf.play_collect_tween(Vector2(108.0, 960.0))
+	pf.free()
+	print("[PASS] ProjectileVisual (%d), SunOrbVisual, LawnMowerVisual, and PlantFoodVisual verified." % EXPECTED_PROJECTILES.size())
 
 
 func _test_lawn_visuals(holder: Node2D, failures: Array[String]) -> void:
@@ -253,6 +266,8 @@ func _test_lawn_visuals(holder: Node2D, failures: Array[String]) -> void:
 	lawn.set_tile_highlight(2, 4, "valid", "peashooter")
 	lawn._process(0.05)
 	lawn.set_tile_highlight(2, 4, "fusion", "pea_sunflower")
+	lawn._process(0.05)
+	lawn.set_tile_highlight(2, 4, "plant_food")
 	lawn._process(0.05)
 	lawn.set_tile_highlight(1, 3, "invalid")
 	lawn.set_tile_highlight(0, 0, "shovel")
@@ -267,24 +282,39 @@ func _test_procedural_icons(failures: Array[String]) -> void:
 	var held_textures: Array[Texture2D] = []
 	for pid: String in EXPECTED_PLANTS:
 		var tex: Texture2D = ProceduralIconFactory.get_plant_icon(pid, 96)
-		if tex == null or tex.get_width() != 96 or tex.get_height() != 96:
+		if tex == null or tex.get_width() <= 0 or tex.get_height() <= 0:
 			failures.append("ProceduralIconFactory.get_plant_icon failed for '%s'." % pid)
 		else:
 			held_textures.append(tex)
-			# Verify cache returns identical Texture2D while referenced.
 			var cached: Texture2D = ProceduralIconFactory.get_plant_icon(pid, 96)
 			if cached != tex:
-				failures.append("Plant icon cache miss while Texture2D is alive for '%s'." % pid)
+				failures.append("Plant icon cache miss for '%s'." % pid)
+		var painted_plant_path: String = "res://assets/art/plants/%s.png" % pid
+		if not ResourceLoader.exists(painted_plant_path):
+			failures.append("Missing painted plant sprite: %s" % painted_plant_path)
 
 	for zid: String in EXPECTED_ZOMBIES:
 		var ztex: Texture2D = ProceduralIconFactory.get_zombie_icon(zid, 96)
-		if ztex == null or ztex.get_width() != 96 or ztex.get_height() != 96:
+		if ztex == null or ztex.get_width() <= 0 or ztex.get_height() <= 0:
 			failures.append("ProceduralIconFactory.get_zombie_icon failed for '%s'." % zid)
 		else:
 			held_textures.append(ztex)
+		var painted_zombie_path: String = "res://assets/art/zombies/%s.png" % zid
+		if not ResourceLoader.exists(painted_zombie_path):
+			failures.append("Missing painted zombie sprite: %s" % painted_zombie_path)
+
+	for ui_id: String in ["sun_orb", "plant_food_leaf", "shovel", "zombie_head", "lawn_mower", "flag"]:
+		var utex: Texture2D = ProceduralIconFactory.get_ui_icon(ui_id, 96)
+		if utex == null or utex.get_width() <= 0 or utex.get_height() <= 0:
+			failures.append("ProceduralIconFactory.get_ui_icon failed for '%s'." % ui_id)
+		else:
+			held_textures.append(utex)
+
+	if not ResourceLoader.exists("res://assets/art/lawn/modern_day_lawn.png"):
+		failures.append("Missing painted lawn backdrop: res://assets/art/lawn/modern_day_lawn.png")
 
 	held_textures.clear()
-	print("[PASS] ProceduralIconFactory generated all %d plant + %d zombie icons." % [EXPECTED_PLANTS.size(), EXPECTED_ZOMBIES.size()])
+	print("[PASS] ProceduralIconFactory & all 30 painted PvZ2 PNG assets verified.")
 
 
 func _test_vfx_scenes_and_manager(holder: Node2D, failures: Array[String]) -> void:

@@ -1,13 +1,16 @@
 class_name SunOrb
 extends Node2D
 
-## Collectible sun orb (sky drop or plant/fusion arc) with generous mobile touch/swipe hitbox (>= 72px).
+## Collectible PvZ2 sun orb (sky drop or plant/fusion arc) with generous mobile touch/swipe
+## hitbox (>= 72px) and snappy 0.42s quadratic Bezier flight straight into the top-left Sun Counter.
+
+signal arrived_at_hud(orb: SunOrb, amount: int, target_pos: Vector2)
 
 const COLLECT_RADIUS_PX: float = 84.0
 const LIFETIME_SEC: float = 14.0
 const SKY_FALL_SPEED_PX: float = 95.0
 const ARC_DURATION_SEC: float = 0.55
-const COLLECT_CLEANUP_SEC: float = 0.46
+const COLLECT_DURATION_SEC: float = 0.42
 
 var amount: int = 25
 var is_collected: bool = false
@@ -21,6 +24,9 @@ var _elapsed: float = 0.0
 var _landed_elapsed: float = 0.0
 var _has_landed: bool = false
 var _collect_anim_elapsed: float = 0.0
+var _bezier_p0: Vector2 = Vector2.ZERO
+var _bezier_p1: Vector2 = Vector2.ZERO
+var _bezier_p2: Vector2 = Vector2.ZERO
 
 
 func setup(p_amount: int, p_start_pos: Vector2, p_target_pos: Vector2, p_from_sky: bool) -> void:
@@ -34,6 +40,8 @@ func setup(p_amount: int, p_start_pos: Vector2, p_target_pos: Vector2, p_from_sk
 	is_collected = false
 	is_expired = false
 	position = p_start_pos
+	scale = Vector2.ONE
+	modulate = Color.WHITE
 	z_index = 200
 	name = "SunOrb_%d" % amount
 
@@ -48,8 +56,18 @@ func tick_orb(delta: float) -> void:
 		return
 	if is_collected:
 		_collect_anim_elapsed += delta
-		if _collect_anim_elapsed >= COLLECT_CLEANUP_SEC:
+		var t: float = clampf(_collect_anim_elapsed / COLLECT_DURATION_SEC, 0.0, 1.0)
+		# Snappy cubic ease-in-out curve along quadratic Bezier arc into the Sun Counter medallion.
+		var ease_t: float = t * t * (3.0 - 2.0 * t)
+		var u: float = 1.0 - ease_t
+		position = u * u * _bezier_p0 + 2.0 * u * ease_t * _bezier_p1 + ease_t * ease_t * _bezier_p2
+		var sc: float = lerpf(1.16, 0.34, ease_t) if t > 0.14 else lerpf(1.0, 1.16, t / 0.14)
+		scale = Vector2(sc, sc)
+		if t > 0.72:
+			modulate.a = lerpf(1.0, 0.25, (t - 0.72) / 0.28)
+		if t >= 1.0:
 			is_expired = true
+			arrived_at_hud.emit(self, amount, _bezier_p2)
 			queue_free()
 		return
 
@@ -89,6 +107,13 @@ func collect(fly_target_world_pos: Vector2) -> void:
 		return
 	is_collected = true
 	_collect_anim_elapsed = 0.0
+	_bezier_p0 = position
+	_bezier_p2 = fly_target_world_pos
+	var mid: Vector2 = _bezier_p0.lerp(_bezier_p2, 0.45)
+	_bezier_p1 = mid + Vector2(-42.0, -148.0)
 	modulate.a = 1.0
-	if visual != null:
-		visual.play_collect_tween(fly_target_world_pos)
+	z_index = 260
+
+
+func get_collect_target_world_pos() -> Vector2:
+	return _bezier_p2

@@ -14,8 +14,25 @@ const ZOMBIE_SPAWN_X_CELL: float = 9.4
 const TOUCH_DRAG_Y_OFFSET: float = -72.0
 const MAX_SUN: int = 50000
 const SKY_SUN_AMOUNT: int = 25
-const SUN_COUNTER_TARGET_WORLD: Vector2 = Vector2(145.0, 72.0)
+const SUN_COUNTER_TARGET_WORLD: Vector2 = Vector2(108.0, 56.0)
+const PLANT_FOOD_TARGET_WORLD: Vector2 = Vector2(114.0, 956.0)
 const CORPSE_CLEANUP_SEC: float = 0.65
+
+const MAX_PLANT_FOOD: int = 4
+const STARTING_PLANT_FOOD: int = 1
+const IRON_ARMOR_BONUS_HP: float = 4000.0
+const PLANT_FOOD_WAVES: PackedInt32Array = [2, 5, 8, 10, 13, 16, 19, 20]
+
+const CAMERA_HOME_POS: Vector2 = Vector2(960.0, 540.0)
+const CAMERA_PAN_RIGHT_POS: Vector2 = Vector2(1260.0, 540.0)
+const INTRO_PAN_OUT_SEC: float = 0.85
+const INTRO_HOLD_ZOMBIES_SEC: float = 0.65
+const INTRO_PAN_BACK_SEC: float = 0.85
+const INTRO_READY_SEC: float = 0.50
+const INTRO_SET_SEC: float = 0.50
+const INTRO_PLANT_BANNER_SEC: float = 0.55
+
+@export var enable_level_intro: bool = true
 
 @onready var _camera: Camera2D = get_node_or_null("Camera2D") as Camera2D
 @onready var _lawn_visuals: LawnVisuals = get_node_or_null("LawnVisuals") as LawnVisuals
@@ -45,12 +62,32 @@ var _sim_time: float = 0.0
 
 var _sun: int = 500
 var _sky_sun_timer: float = 7.5
+var _sun_hud_target_viewport: Vector2 = SUN_COUNTER_TARGET_WORLD
+var _has_sun_hud_target: bool = false
+
+# Plant Food state (PvZ2 super-abilities).
+var _plant_food_count: int = STARTING_PLANT_FOOD
+var _plant_food_selected: bool = false
+var _plant_food_drag_active: bool = false
+var _plant_food_drag_pointer_index: int = -1
+var _plant_food_hud_target_viewport: Vector2 = PLANT_FOOD_TARGET_WORLD
+var _has_plant_food_hud_target: bool = false
+var _wave_plant_food_spawned: Dictionary = {}
+
+# PvZ2 Intro Camera Pan + "READY... SET... PLANT!" state.
+var _allow_intro_in_headless: bool = false
+var _intro_active: bool = false
+var _intro_stage: String = "complete"
+var _intro_stage_timer: float = 0.0
+var _intro_plant_banner_timer: float = 0.0
+var _intro_preview_container: Node2D = null
 
 # Entity registries indexed by LaneSimulator entity_id (plain Dictionary for Godot 4.3 compat).
 var _plants_by_id: Dictionary = {}
 var _zombies_by_id: Dictionary = {}
 var _projectiles_by_id: Dictionary = {}
 var _sun_orbs: Array[SunOrb] = []
+var _plant_food_orbs: Array[PlantFoodOrb] = []
 var _mowers: Array[LawnMower] = []
 var _dying_corpses: Array[Dictionary] = []
 
@@ -102,10 +139,12 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-			if _drag_active or _sun_swipe_active:
+			if _drag_active or _sun_swipe_active or _plant_food_drag_active:
 				_drag_active = false
 				_drag_plant_id = ""
 				_drag_pointer_index = -1
+				_plant_food_drag_active = false
+				_plant_food_drag_pointer_index = -1
 				_sun_swipe_active = false
 				_clear_highlight()
 
@@ -159,6 +198,11 @@ func start_level(level_number: int) -> void:
 
 	_sun = clampi(level.starting_sun, 0, MAX_SUN)
 	_sky_sun_timer = maxf(1.0, level.sun_drop_interval)
+	_plant_food_count = STARTING_PLANT_FOOD
+	_plant_food_selected = false
+	_plant_food_drag_active = false
+	_plant_food_drag_pointer_index = -1
+	_wave_plant_food_spawned.clear()
 
 	# Initialize cooldowns for unlocked base plants (ready at start of level).
 	_seed_cooldowns.clear()
@@ -174,21 +218,47 @@ func start_level(level_number: int) -> void:
 	_spawn_lane_mowers(rows)
 	_wave_manager.start(level)
 
+	if _camera != null:
+		_camera.position = CAMERA_HOME_POS
+
 	_emit_bus(&"level_loaded", [level.level_number, level.level_id])
 	_emit_bus(&"sun_changed", [_sun, _sun])
+	_emit_bus(&"plant_food_changed", [_plant_food_count, MAX_PLANT_FOOD])
 	_emit_bus(&"wave_progress_changed", [0, level.wave_count, 0.0])
+
+	if _should_play_intro():
+		_begin_level_intro(level)
+	else:
+		_intro_active = false
+		_intro_stage = "complete"
+		_intro_stage_timer = 0.0
+		_intro_plant_banner_timer = 0.0
+		_emit_bus(&"level_intro_stage_changed", ["complete"])
 
 
 func stop_level() -> void:
+	var was_in_intro: bool = _intro_active or _intro_stage != "complete" or _intro_plant_banner_timer > 0.0
 	_level_active = false
 	_level_ended = false
 	_schedule_finished = false
 	_final_wave_banner_sent = false
+	_intro_active = false
+	_intro_stage = "complete"
+	_intro_stage_timer = 0.0
+	_intro_plant_banner_timer = 0.0
+	_clear_intro_preview_zombies()
+	if _camera != null:
+		_camera.position = CAMERA_HOME_POS
+	if was_in_intro:
+		_emit_bus(&"level_intro_stage_changed", ["complete"])
 	_selected_seed_id = ""
 	_shovel_active = false
 	_drag_active = false
 	_drag_plant_id = ""
 	_drag_pointer_index = -1
+	_plant_food_selected = false
+	_plant_food_drag_active = false
+	_plant_food_drag_pointer_index = -1
 	_sun_swipe_active = false
 	_clear_highlight()
 
@@ -209,6 +279,11 @@ func stop_level() -> void:
 			orb.queue_free()
 	_sun_orbs.clear()
 
+	for pf_orb: PlantFoodOrb in _plant_food_orbs:
+		if is_instance_valid(pf_orb):
+			pf_orb.queue_free()
+	_plant_food_orbs.clear()
+
 	for mower: LawnMower in _mowers:
 		if is_instance_valid(mower):
 			mower.queue_free()
@@ -223,6 +298,7 @@ func stop_level() -> void:
 	_seed_cooldowns.clear()
 	_seed_cooldown_totals.clear()
 	_wave_pending_hp.clear()
+	_wave_plant_food_spawned.clear()
 
 
 func get_sun() -> int:
@@ -231,6 +307,61 @@ func get_sun() -> int:
 
 func get_current_level_number() -> int:
 	return _current_level_number
+
+
+func get_plant_food() -> int:
+	return _plant_food_count
+
+
+func get_max_plant_food() -> int:
+	return MAX_PLANT_FOOD
+
+
+func add_plant_food(delta: int) -> void:
+	if delta == 0:
+		return
+	var next_val: int = clampi(_plant_food_count + delta, 0, MAX_PLANT_FOOD)
+	if next_val != _plant_food_count:
+		_plant_food_count = next_val
+		_emit_bus(&"plant_food_changed", [_plant_food_count, MAX_PLANT_FOOD])
+
+
+func set_intro_enabled(enabled: bool, allow_in_headless: bool = false) -> void:
+	enable_level_intro = enabled
+	_allow_intro_in_headless = allow_in_headless
+
+
+func skip_level_intro() -> void:
+	if not _intro_active and _intro_plant_banner_timer <= 0.0 and _intro_stage == "complete":
+		return
+	_intro_active = false
+	_intro_stage = "complete"
+	_intro_stage_timer = 0.0
+	_intro_plant_banner_timer = 0.0
+	_clear_intro_preview_zombies()
+	if _camera != null:
+		_camera.position = CAMERA_HOME_POS
+	_emit_bus(&"level_intro_stage_changed", ["complete"])
+
+
+func skip_intro() -> void:
+	skip_level_intro()
+
+
+func is_intro_active() -> bool:
+	return _intro_active
+
+
+func get_intro_stage() -> String:
+	return _intro_stage
+
+
+func get_active_plant_food_orbs() -> Array[PlantFoodOrb]:
+	var out: Array[PlantFoodOrb] = []
+	for orb: PlantFoodOrb in _plant_food_orbs:
+		if is_instance_valid(orb) and not orb.is_collected and not orb.is_expired:
+			out.append(orb)
+	return out
 
 
 # ------------------------------------------------------------------------------
@@ -349,6 +480,7 @@ func _physics_process(delta: float) -> void:
 	if not _level_active or _level_ended:
 		_tick_dying_corpses(delta)
 		_tick_sun_orbs(delta)
+		_tick_plant_food_orbs(delta)
 		return
 	step_simulation(delta)
 
@@ -366,6 +498,18 @@ func step_simulation(delta: float) -> void:
 
 
 func _step_fixed(dt: float) -> void:
+	if _intro_active:
+		_step_intro(dt)
+		return
+
+	if _intro_plant_banner_timer > 0.0:
+		_intro_plant_banner_timer -= dt
+		if _intro_plant_banner_timer <= 0.0:
+			_intro_plant_banner_timer = 0.0
+			if _intro_stage != "complete":
+				_intro_stage = "complete"
+				_emit_bus(&"level_intro_stage_changed", ["complete"])
+
 	_sim_time += dt
 
 	# 1. Seed cooldowns
@@ -418,13 +562,266 @@ func _step_fixed(dt: float) -> void:
 	if not _level_active or _level_ended:
 		return
 
-	# 9. Sun orbs & fading corpses
+	# 9. Sun orbs, Plant Food orbs & fading corpses
 	_tick_sun_orbs(dt)
+	_tick_plant_food_orbs(dt)
 	_tick_dying_corpses(dt)
 
 	# 10. Victory condition: all waves spawned AND all active zombies eliminated
 	if _schedule_finished and not _level_ended and _zombies_by_id.is_empty():
 		_trigger_level_victory()
+
+
+# ------------------------------------------------------------------------------
+# PvZ2 Level Intro Camera Pan + "READY... SET... PLANT!"
+# ------------------------------------------------------------------------------
+
+func _should_play_intro() -> bool:
+	if not enable_level_intro:
+		return false
+	if DisplayServer.get_name() == "headless" and not _allow_intro_in_headless:
+		return false
+	return true
+
+
+func _begin_level_intro(level: LevelData) -> void:
+	_clear_intro_preview_zombies()
+	_intro_active = true
+	_intro_stage = "pan_zombies"
+	_intro_stage_timer = 0.0
+	_intro_plant_banner_timer = 0.0
+	if _camera != null:
+		_camera.position = CAMERA_HOME_POS
+	_spawn_intro_preview_zombies(level)
+	_emit_bus(&"level_intro_stage_changed", ["pan_zombies"])
+
+
+func _step_intro(dt: float) -> void:
+	_intro_stage_timer += dt
+	match _intro_stage:
+		"pan_zombies":
+			var pan_t: float = clampf(_intro_stage_timer / INTRO_PAN_OUT_SEC, 0.0, 1.0)
+			var ease_t: float = pan_t * pan_t * (3.0 - 2.0 * pan_t)
+			if _camera != null:
+				_camera.position = CAMERA_HOME_POS.lerp(CAMERA_PAN_RIGHT_POS, ease_t)
+			if _intro_stage_timer >= INTRO_PAN_OUT_SEC + INTRO_HOLD_ZOMBIES_SEC:
+				_intro_stage = "pan_back"
+				_intro_stage_timer = 0.0
+				_emit_bus(&"level_intro_stage_changed", ["pan_back"])
+		"pan_back":
+			var back_t: float = clampf(_intro_stage_timer / INTRO_PAN_BACK_SEC, 0.0, 1.0)
+			var ease_b: float = back_t * back_t * (3.0 - 2.0 * back_t)
+			if _camera != null:
+				_camera.position = CAMERA_PAN_RIGHT_POS.lerp(CAMERA_HOME_POS, ease_b)
+			if _intro_stage_timer >= INTRO_PAN_BACK_SEC:
+				if _camera != null:
+					_camera.position = CAMERA_HOME_POS
+				_intro_stage = "ready"
+				_intro_stage_timer = 0.0
+				_emit_bus(&"level_intro_stage_changed", ["ready"])
+				_emit_bus(&"sfx_requested", ["ready_set"])
+		"ready":
+			if _intro_stage_timer >= INTRO_READY_SEC:
+				_intro_stage = "set"
+				_intro_stage_timer = 0.0
+				_emit_bus(&"level_intro_stage_changed", ["set"])
+				_emit_bus(&"sfx_requested", ["ready_set"])
+		"set":
+			if _intro_stage_timer >= INTRO_SET_SEC:
+				_clear_intro_preview_zombies()
+				_intro_active = false
+				_intro_stage = "plant"
+				_intro_stage_timer = 0.0
+				_intro_plant_banner_timer = INTRO_PLANT_BANNER_SEC
+				_emit_bus(&"level_intro_stage_changed", ["plant"])
+				_emit_bus(&"sfx_requested", ["plant_go"])
+
+
+func _spawn_intro_preview_zombies(level: LevelData) -> void:
+	if _intro_preview_container == null or level == null:
+		return
+	var pool: Array[String] = []
+	for z_id: String in level.allowed_zombies:
+		if not z_id.is_empty() and z_id != "flag_zombie":
+			pool.append(z_id)
+	if pool.is_empty():
+		pool.append("normal_zombie")
+
+	var preview_count: int = clampi(maxi(4, pool.size()), 4, 6)
+	var x_positions: Array[float] = [1780.0, 1885.0, 1965.0, 2050.0, 1835.0, 2125.0]
+	var lane_order: Array[int] = [1, 3, 0, 4, 2, 1]
+	for i: int in range(preview_count):
+		var z_id: String = pool[i % pool.size()]
+		var z_data: ZombieData = _reg_get_zombie(z_id)
+		if z_data == null:
+			continue
+		var rig: ZombieRig = ZombieRig.new()
+		rig.name = "IntroPreview_%d" % i
+		var lane_idx: int = clampi(lane_order[i % lane_order.size()], 0, _grid.rows - 1)
+		var y_world: float = GRID_ORIGIN.y + (float(lane_idx) + 0.5) * CELL_SIZE.y
+		rig.position = Vector2(x_positions[i % x_positions.size()], y_world)
+		_intro_preview_container.add_child(rig)
+		rig.setup(z_data)
+		rig.set_walking(false, 0.7)
+
+
+func _clear_intro_preview_zombies() -> void:
+	if _intro_preview_container == null:
+		return
+	for child: Node in _intro_preview_container.get_children():
+		_intro_preview_container.remove_child(child)
+		child.queue_free()
+
+
+# ------------------------------------------------------------------------------
+# PvZ2 Plant Food Activation & Super-Abilities
+# ------------------------------------------------------------------------------
+
+## Activates Plant Food on the living plant at (lane, col), consuming 1 leaf
+## and triggering its PvZ2 super ability (Gatling, Mega-Sun, Iron Armor, Mine Launch, or Mega-Blast).
+func try_activate_plant_food(lane: int, col: int) -> Dictionary:
+	if _is_gameplay_paused():
+		return {"ok": false, "super_type": "", "reason": "paused"}
+	if not _level_active or _level_ended or _intro_active:
+		return {"ok": false, "super_type": "", "reason": "level_inactive"}
+	if _plant_food_count <= 0:
+		_emit_bus(&"sfx_requested", ["error"])
+		return {"ok": false, "super_type": "", "reason": "no_plant_food"}
+	var plant: PlantEntity = get_plant_at(lane, col)
+	if plant == null or plant.is_dead or plant.plant_data == null:
+		_emit_bus(&"sfx_requested", ["error"])
+		return {"ok": false, "super_type": "", "reason": "no_plant"}
+	if plant.is_plant_food_barrage_active():
+		_emit_bus(&"sfx_requested", ["error"])
+		return {"ok": false, "super_type": "", "reason": "super_already_active"}
+
+	var p_data: PlantData = plant.plant_data
+	var is_pure_shooter_super: bool = (
+		not p_data.has_behavior("instant_explode")
+		and not (p_data.has_behavior("armed_landmine") and not p_data.has_behavior("produce_sun"))
+		and not (p_data.has_behavior("defensive_wall") and not p_data.has_behavior("produce_sun"))
+		and p_data.has_behavior("shoot_projectile")
+	)
+	var shooter_proj_data: ProjectileData = null
+	if is_pure_shooter_super:
+		if p_data.projectile_id.is_empty():
+			_emit_bus(&"sfx_requested", ["error"])
+			return {"ok": false, "super_type": "", "reason": "invalid_projectile"}
+		shooter_proj_data = _reg_get_projectile(p_data.projectile_id)
+		if shooter_proj_data == null:
+			_emit_bus(&"sfx_requested", ["error"])
+			return {"ok": false, "super_type": "", "reason": "invalid_projectile"}
+
+	_plant_food_count -= 1
+	_emit_bus(&"plant_food_changed", [_plant_food_count, MAX_PLANT_FOOD])
+	_emit_bus(&"plant_food_activated", [plant.entity_id, p_data.id, lane, col])
+	_emit_bus(&"sfx_requested", ["plant_food"])
+
+	var world_pos: Vector2 = _grid.cell_to_world_center(lane, col)
+	plant.play_plant_food_burst()
+	if _vfx_manager != null:
+		_vfx_manager.spawn_fusion_burst(world_pos, false)
+
+	var super_type: String = ""
+
+	if p_data.has_behavior("instant_explode"):
+		super_type = "mega_blast"
+		var is_sun_bomb: bool = p_data.has_behavior("sun_on_explode")
+		var res: Dictionary = _handle_trigger_explosion(
+			plant,
+			plant.pos_cell,
+			LaneSimulator.Faction.HOSTILE,
+			3600.0,
+			2.5,
+			2,
+			true,
+			"cherry_explode",
+			true,
+			is_sun_bomb
+		)
+		var hit_ids: Array[int] = _extract_int_array(res.get("hit_ids", []))
+		var killed_ids: Array[int] = _extract_int_array(res.get("killed_ids", []))
+		plant.notify_explosion_resolved(hit_ids, killed_ids)
+		if is_sun_bomb:
+			_spawn_sun_fountain(world_pos, 4, 25)
+		_remove_plant_internal(plant.entity_id, "detonated")
+
+	elif p_data.has_behavior("armed_landmine") and not p_data.has_behavior("produce_sun"):
+		super_type = "mine_launch"
+		var mine_comp: PlantArmedLandmineBehavior = plant.get_behavior_by_id("armed_landmine") as PlantArmedLandmineBehavior
+		if mine_comp != null:
+			mine_comp.set_remaining_arm_time(0.0)
+		_spawn_random_armed_mines(2)
+
+	elif p_data.has_behavior("defensive_wall") and not p_data.has_behavior("produce_sun"):
+		super_type = "iron_armor"
+		_handle_heal_plant(plant.entity_id, plant.max_hp)
+		var target_armor: float = maxf(plant.iron_armor_hp, IRON_ARMOR_BONUS_HP)
+		_sim.set_unit_armor(plant.entity_id, target_armor)
+		plant.sync_armor(target_armor)
+		_emit_bus(&"sfx_requested", ["iron_armor"])
+		if p_data.has_behavior("shoot_projectile") and not p_data.projectile_id.is_empty():
+			if _reg_get_projectile(p_data.projectile_id) != null:
+				plant.start_plant_food_barrage(p_data.projectile_id, 12, 1.2)
+				_emit_bus(&"sfx_requested", ["gatling_pea"])
+
+	elif is_pure_shooter_super:
+		super_type = "gatling"
+		var shot_count: int = 12 if (shooter_proj_data != null and shooter_proj_data.has_behavior("explode_on_hit")) else 30
+		plant.start_plant_food_barrage(p_data.projectile_id, shot_count, 1.4)
+		_emit_bus(&"sfx_requested", ["gatling_pea"])
+		if p_data.has_behavior("produce_sun"):
+			_spawn_sun_fountain(world_pos, 2, 25)
+
+	elif p_data.has_behavior("produce_sun"):
+		super_type = "mega_sun"
+		_spawn_sun_fountain(world_pos, 6, 25)
+		_emit_bus(&"sfx_requested", ["sun_spawn"])
+
+	else:
+		super_type = "full_heal"
+		_handle_heal_plant(plant.entity_id, plant.max_hp)
+
+	return {"ok": true, "super_type": super_type, "plant_id": p_data.id, "reason": ""}
+
+
+func _spawn_sun_fountain(origin_world: Vector2, orb_count: int, amount_per_orb: int) -> void:
+	for i: int in range(orb_count):
+		var angle: float = TAU * float(i) / float(maxi(1, orb_count))
+		var spread: Vector2 = Vector2(cos(angle) * 64.0, sin(angle) * 44.0 - 18.0)
+		var target_pos: Vector2 = Vector2(
+			clampf(origin_world.x + spread.x, GRID_ORIGIN.x + 28.0, GRID_ORIGIN.x + CELL_SIZE.x * float(_grid.columns) - 28.0),
+			clampf(origin_world.y + spread.y, GRID_ORIGIN.y + 38.0, GRID_ORIGIN.y + CELL_SIZE.y * float(_grid.rows) - 28.0)
+		)
+		var orb: SunOrb = SunOrb.new()
+		orb.setup(amount_per_orb, origin_world + Vector2(0.0, -24.0), target_pos, false)
+		orb.arrived_at_hud.connect(_on_sun_orb_arrived)
+		_sun_orbs_container.add_child(orb)
+		_sun_orbs.append(orb)
+
+
+func _spawn_random_armed_mines(count: int) -> int:
+	var empty_cells: Array[Vector2i] = []
+	for r: int in range(_grid.rows):
+		for c: int in range(_grid.columns):
+			if get_plant_at(r, c) == null:
+				empty_cells.append(Vector2i(c, r))
+	if empty_cells.is_empty():
+		return 0
+	# Deterministic Fisher-Yates shuffle using _rng.
+	for i: int in range(empty_cells.size() - 1, 0, -1):
+		var j: int = _rng.randi_range(0, i)
+		var tmp: Vector2i = empty_cells[i]
+		empty_cells[i] = empty_cells[j]
+		empty_cells[j] = tmp
+	var spawned: int = 0
+	var limit: int = mini(count, empty_cells.size())
+	for i: int in range(limit):
+		var cell: Vector2i = empty_cells[i]
+		var node: Node = _handle_spawn_free_plant("potato_mine", cell.y, cell.x, 0.0)
+		if node != null:
+			spawned += 1
+	return spawned
 
 
 # ------------------------------------------------------------------------------
@@ -662,6 +1059,7 @@ func _remove_plant_internal(plant_sim_id: int, reason: String) -> void:
 
 	# Synchronous dead guard before any death behaviors run!
 	plant.is_dead = true
+	plant.cancel_plant_food_barrage()
 	_plants_by_id.erase(plant_sim_id)
 	var cell: Vector2i = Vector2i(plant.col, plant.lane)
 	if is_same(_grid.get_occupant(cell), plant):
@@ -683,7 +1081,8 @@ func spawn_zombie_direct(
 	zombie_id: String,
 	lane: int,
 	x_cell: float = ZOMBIE_SPAWN_X_CELL,
-	wave_index: int = 1
+	wave_index: int = 1,
+	with_plant_food: bool = false
 ) -> ZombieEntity:
 	var z_data: ZombieData = _reg_get_zombie(zombie_id)
 	if z_data == null or _current_level == null:
@@ -716,6 +1115,8 @@ func spawn_zombie_direct(
 	_zombies_container.add_child(zombie)
 	_zombies_by_id[sim_id] = zombie
 	zombie.run_on_spawn()
+	if with_plant_food:
+		zombie.set_has_plant_food(true)
 
 	_reg_mark_entity_discovered("zombie", z_data.id)
 	_emit_bus(&"zombie_spawned", [sim_id, z_data.id, clamped_lane])
@@ -729,9 +1130,12 @@ func _handle_zombie_killed(zombie: ZombieEntity, is_ash: bool) -> void:
 	_zombies_by_id.erase(zombie.entity_id)
 	var z_id: String = zombie.zombie_data.id if zombie.zombie_data != null else ""
 	var world_pos: Vector2 = zombie.position
+	var dropped_pf: bool = zombie.has_plant_food
 	zombie.notify_death("killed", is_ash)
 	_emit_bus(&"zombie_died", [zombie.entity_id, z_id, zombie.lane, world_pos])
 	_emit_bus(&"sfx_requested", ["zombie_die"])
+	if dropped_pf:
+		_spawn_plant_food_orb(world_pos)
 	_dying_corpses.append({"node": zombie, "timer": CORPSE_CLEANUP_SEC})
 
 
@@ -838,6 +1242,7 @@ func _handle_spawn_sun(amount: int, world_pos: Vector2, from_sky: bool) -> void:
 		)
 	var orb: SunOrb = SunOrb.new()
 	orb.setup(amount, world_pos, target_pos, from_sky)
+	orb.arrived_at_hud.connect(_on_sun_orb_arrived)
 	_sun_orbs_container.add_child(orb)
 	_sun_orbs.append(orb)
 
@@ -851,8 +1256,23 @@ func _spawn_sky_sun() -> void:
 	var ty: float = _rng.randf_range(min_y, max_y) if not _deterministic_mode else (min_y + max_y) * 0.5
 	var orb: SunOrb = SunOrb.new()
 	orb.setup(SKY_SUN_AMOUNT, Vector2(sx, 72.0), Vector2(sx, ty), true)
+	orb.arrived_at_hud.connect(_on_sun_orb_arrived)
 	_sun_orbs_container.add_child(orb)
 	_sun_orbs.append(orb)
+
+
+func _spawn_plant_food_orb(world_pos: Vector2) -> void:
+	var clamped_target: Vector2 = Vector2(
+		clampf(world_pos.x, GRID_ORIGIN.x + 48.0, GRID_ORIGIN.x + CELL_SIZE.x * float(_grid.columns) - 48.0),
+		clampf(world_pos.y + 18.0, GRID_ORIGIN.y + 48.0, GRID_ORIGIN.y + CELL_SIZE.y * float(_grid.rows) - 36.0)
+	)
+	var pf_orb: PlantFoodOrb = PlantFoodOrb.new()
+	pf_orb.setup(world_pos + Vector2(0.0, -28.0), clamped_target)
+	pf_orb.auto_collect_due.connect(_on_plant_food_orb_auto_collect)
+	pf_orb.arrived_at_hud.connect(_on_plant_food_orb_arrived)
+	_sun_orbs_container.add_child(pf_orb)
+	_plant_food_orbs.append(pf_orb)
+	_emit_bus(&"sfx_requested", ["plant_food_drop"])
 
 
 func _handle_trigger_explosion(
@@ -918,6 +1338,8 @@ func _handle_trigger_explosion(
 				if p != null and not p.is_dead:
 					var snap_p: Dictionary = _sim.get_unit(uid)
 					var p_hp: float = _dict_float(snap_p.get("hp", 0.0), 0.0)
+					var p_armor: float = _dict_float(snap_p.get("armor", 0.0), 0.0)
+					p.sync_armor(p_armor)
 					p.sync_hp(p_hp)
 					p.notify_damaged(damage, damage_type)
 					_emit_bus(&"plant_damaged", [uid, p.lane, p.col, p.current_hp, p.max_hp])
@@ -954,6 +1376,7 @@ func _handle_apply_direct_damage(
 
 	var plant: PlantEntity = _get_plant_by_sim_id(target_sim_id) as PlantEntity
 	if plant != null and not plant.is_dead:
+		plant.sync_armor(new_armor)
 		plant.sync_hp(new_hp)
 		plant.notify_damaged(amount_dealt, damage_type)
 		_emit_bus(&"plant_damaged", [plant.entity_id, plant.lane, plant.col, plant.current_hp, plant.max_hp])
@@ -1048,6 +1471,8 @@ func _on_before_sim_damage(dmg_ctx: DamageContext) -> void:
 
 func _process_sim_events(events: Array[Dictionary]) -> void:
 	for ev: Dictionary in events:
+		if _level_ended or not _level_active:
+			break
 		var ev_type: String = str(ev.get("type", ""))
 		match ev_type:
 			"projectile_hit":
@@ -1102,6 +1527,7 @@ func _process_sim_events(events: Array[Dictionary]) -> void:
 				else:
 					var plant: PlantEntity = _get_plant_by_sim_id(uid) as PlantEntity
 					if plant != null and not plant.is_dead:
+						plant.sync_armor(armor)
 						plant.sync_hp(hp)
 						plant.notify_damaged(amount, dmg_type)
 						_emit_bus(&"plant_damaged", [uid, plant.lane, plant.col, plant.current_hp, plant.max_hp])
@@ -1216,7 +1642,14 @@ func _on_wave_spawn_requested(zombie_id: String, lane: int, wave_index: int) -> 
 		_final_wave_banner_sent = true
 		_emit_bus(&"final_wave_approaching", [])
 
-	spawn_zombie_direct(zombie_id, lane, ZOMBIE_SPAWN_X_CELL, wave_index)
+	var grant_pf: bool = false
+	if PLANT_FOOD_WAVES.has(wave_index) and not _wave_plant_food_spawned.has(wave_index):
+		if zombie_id != "flag_zombie":
+			grant_pf = true
+
+	var spawned_z: ZombieEntity = spawn_zombie_direct(zombie_id, lane, ZOMBIE_SPAWN_X_CELL, wave_index, grant_pf)
+	if spawned_z != null and grant_pf:
+		_wave_plant_food_spawned[wave_index] = true
 
 
 func _on_wave_schedule_finished() -> void:
@@ -1339,6 +1772,17 @@ func _tick_sun_orbs(dt: float) -> void:
 			_sun_orbs.remove_at(i)
 
 
+func _tick_plant_food_orbs(dt: float) -> void:
+	for i: int in range(_plant_food_orbs.size() - 1, -1, -1):
+		var orb: PlantFoodOrb = _plant_food_orbs[i]
+		if not is_instance_valid(orb) or orb.is_expired:
+			_plant_food_orbs.remove_at(i)
+			continue
+		orb.tick_orb(dt)
+		if orb.is_expired:
+			_plant_food_orbs.remove_at(i)
+
+
 func _tick_dying_corpses(dt: float) -> void:
 	for i: int in range(_dying_corpses.size() - 1, -1, -1):
 		var entry: Dictionary = _dying_corpses[i]
@@ -1351,25 +1795,74 @@ func _tick_dying_corpses(dt: float) -> void:
 			_dying_corpses.remove_at(i)
 
 
+func _get_sun_target_world_pos() -> Vector2:
+	if _has_sun_hud_target and _touch_input != null and _touch_input.is_inside_tree():
+		return _touch_input.viewport_to_local(_sun_hud_target_viewport)
+	return _sun_hud_target_viewport
+
+
+func _get_plant_food_target_world_pos() -> Vector2:
+	if _has_plant_food_hud_target and _touch_input != null and _touch_input.is_inside_tree():
+		return _touch_input.viewport_to_local(_plant_food_hud_target_viewport)
+	return _plant_food_hud_target_viewport
+
+
+func _on_sun_orb_arrived(_orb: SunOrb, amount: int, target_pos: Vector2) -> void:
+	if _vfx_manager != null:
+		_vfx_manager.spawn_sun_pop(target_pos, amount)
+
+
+func _on_plant_food_orb_auto_collect(orb: PlantFoodOrb) -> void:
+	if is_instance_valid(orb) and not orb.is_collected and not orb.is_expired:
+		_collect_single_plant_food_orb(orb)
+
+
+func _on_plant_food_orb_arrived(_orb: PlantFoodOrb, target_pos: Vector2) -> void:
+	if _vfx_manager != null:
+		_vfx_manager.spawn_fusion_burst(target_pos, false)
+
+
+func _collect_single_plant_food_orb(orb: PlantFoodOrb) -> bool:
+	if _is_gameplay_paused() or orb == null or orb.is_collected or orb.is_expired:
+		return false
+	orb.collect(_get_plant_food_target_world_pos())
+	add_plant_food(1)
+	_emit_bus(&"sfx_requested", ["plant_food"])
+	return true
+
+
 ## Collects all uncollected sun orbs within generous touch/swipe radius of world_pos.
 func collect_sun_at_world_pos(world_pos: Vector2) -> int:
-	if not world_pos.is_finite():
+	if _is_gameplay_paused() or not world_pos.is_finite():
 		return 0
 	var collected_total: int = 0
+	var hud_target: Vector2 = _get_sun_target_world_pos()
 	for orb: SunOrb in _sun_orbs:
 		if not is_instance_valid(orb) or orb.is_collected or orb.is_expired:
 			continue
 		if orb.contains_world_point(world_pos):
 			var amt: int = orb.amount
 			var orb_pos: Vector2 = orb.position
-			orb.collect(SUN_COUNTER_TARGET_WORLD)
+			orb.collect(hud_target)
 			collected_total += amt
 			add_sun(amt)
 			_emit_bus(&"sun_collected", [amt, orb_pos])
 			_emit_bus(&"sfx_requested", ["sun_collect"])
-			if _vfx_manager != null:
-				_vfx_manager.spawn_sun_pop(orb_pos, amt)
 	return collected_total
+
+
+## Collects all uncollected Plant Food leaves within generous touch/swipe radius of world_pos.
+func collect_plant_food_at_world_pos(world_pos: Vector2) -> int:
+	if _is_gameplay_paused() or not world_pos.is_finite():
+		return 0
+	var collected_count: int = 0
+	for orb: PlantFoodOrb in _plant_food_orbs:
+		if not is_instance_valid(orb) or orb.is_collected or orb.is_expired:
+			continue
+		if orb.contains_world_point(world_pos):
+			if _collect_single_plant_food_orb(orb):
+				collected_count += 1
+	return collected_count
 
 
 func _trigger_level_victory() -> void:
@@ -1399,35 +1892,50 @@ func _trigger_level_defeat(breached_lane: int) -> void:
 # ------------------------------------------------------------------------------
 
 func _on_touch_pointer_started(cell: Vector2i, local_pos: Vector2) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended:
 		return
-	if _selected_seed_id.is_empty() and not _shovel_active:
+	if _intro_active:
+		skip_level_intro()
+		return
+	if _drag_active or _plant_food_drag_active:
+		return
+	if _selected_seed_id.is_empty() and not _shovel_active and not _plant_food_selected:
 		_sun_swipe_active = true
 		collect_sun_at_world_pos(local_pos)
+		collect_plant_food_at_world_pos(local_pos)
 		return
-	_update_preview_for_cell(cell, _selected_seed_id, _shovel_active)
+	_update_preview_for_cell(cell, _selected_seed_id, _shovel_active, _plant_food_selected)
 
 
 func _on_touch_pointer_moved(cell: Vector2i, local_pos: Vector2) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active or _drag_active or _plant_food_drag_active:
 		return
 	if _sun_swipe_active:
 		collect_sun_at_world_pos(local_pos)
+		collect_plant_food_at_world_pos(local_pos)
 		return
-	_update_preview_for_cell(cell, _selected_seed_id, _shovel_active)
+	_update_preview_for_cell(cell, _selected_seed_id, _shovel_active, _plant_food_selected)
 
 
 func _on_touch_pointer_released(cell: Vector2i, local_pos: Vector2, cancelled: bool) -> void:
 	if _sun_swipe_active:
 		if not cancelled and not _is_gameplay_paused():
 			collect_sun_at_world_pos(local_pos)
+			collect_plant_food_at_world_pos(local_pos)
 		_sun_swipe_active = false
 		return
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active or _drag_active or _plant_food_drag_active:
 		_clear_highlight()
 		return
 	_clear_highlight()
 	if cancelled or cell == LawnGrid.INVALID_CELL:
+		return
+
+	if _plant_food_selected:
+		var pf_res: Dictionary = try_activate_plant_food(cell.y, cell.x)
+		if pf_res.get("ok", false) == true:
+			_plant_food_selected = false
+			_emit_bus(&"plant_food_selected", [false])
 		return
 
 	if _shovel_active:
@@ -1444,10 +1952,10 @@ func _on_touch_pointer_released(cell: Vector2i, local_pos: Vector2, cancelled: b
 
 
 func _on_touch_hover_moved(cell: Vector2i, _local_pos: Vector2) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active or _drag_active or _plant_food_drag_active:
 		return
-	if _shovel_active or not _selected_seed_id.is_empty():
-		_update_preview_for_cell(cell, _selected_seed_id, _shovel_active)
+	if _shovel_active or _plant_food_selected or not _selected_seed_id.is_empty():
+		_update_preview_for_cell(cell, _selected_seed_id, _shovel_active, _plant_food_selected)
 	else:
 		_clear_highlight()
 
@@ -1455,42 +1963,58 @@ func _on_touch_hover_moved(cell: Vector2i, _local_pos: Vector2) -> void:
 func _on_touch_right_clicked(_local_pos: Vector2) -> void:
 	if _is_gameplay_paused():
 		return
-	if _drag_active or not _selected_seed_id.is_empty() or _shovel_active:
+	if _intro_active:
+		skip_level_intro()
+		return
+	if _drag_active or _plant_food_drag_active or not _selected_seed_id.is_empty() or _shovel_active or _plant_food_selected:
 		_clear_selection_and_drag()
 		_emit_bus(&"sfx_requested", ["ui_cancel"])
 
 
 func _on_touch_off_grid_pressed(local_pos: Vector2) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended:
+		return
+	if _intro_active:
+		skip_level_intro()
+		return
+	if _drag_active or _plant_food_drag_active:
 		return
 	if _touch_input != null and _touch_input.has_active_pointer():
 		return
-	if collect_sun_at_world_pos(local_pos) > 0:
+	var got_sun: int = collect_sun_at_world_pos(local_pos)
+	var got_pf: int = collect_plant_food_at_world_pos(local_pos)
+	if got_sun > 0 or got_pf > 0:
 		return
-	if not _selected_seed_id.is_empty() or _shovel_active:
+	if not _selected_seed_id.is_empty() or _shovel_active or _plant_food_selected:
 		_clear_selection_and_drag()
 
 
 func _on_bus_seed_selected(plant_id: String) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active:
 		return
 	_selected_seed_id = plant_id
 	_drag_active = false
 	_drag_plant_id = ""
 	_drag_pointer_index = -1
+	_plant_food_drag_active = false
+	_plant_food_drag_pointer_index = -1
+	_clear_highlight()
 	if _shovel_active:
 		_shovel_active = false
 		_emit_bus(&"shovel_toggled", [false])
+	if _plant_food_selected:
+		_plant_food_selected = false
+		_emit_bus(&"plant_food_selected", [false])
 
 
 func _on_bus_seed_selection_cleared() -> void:
 	_selected_seed_id = ""
-	if not _drag_active and not _shovel_active:
+	if not _drag_active and not _shovel_active and not _plant_food_selected and not _plant_food_drag_active:
 		_clear_highlight()
 
 
 func _on_bus_shovel_toggled(is_active: bool) -> void:
-	if _is_gameplay_paused():
+	if _is_gameplay_paused() or _intro_active:
 		if not is_active:
 			_shovel_active = false
 			_clear_highlight()
@@ -1498,18 +2022,25 @@ func _on_bus_shovel_toggled(is_active: bool) -> void:
 	_shovel_active = is_active
 	if is_active:
 		var had_seed: bool = not _selected_seed_id.is_empty()
+		var had_pf: bool = _plant_food_selected
 		_selected_seed_id = ""
 		_drag_active = false
 		_drag_plant_id = ""
 		_drag_pointer_index = -1
+		_plant_food_selected = false
+		_plant_food_drag_active = false
+		_plant_food_drag_pointer_index = -1
+		_clear_highlight()
 		if had_seed:
 			_emit_bus(&"seed_selection_cleared", [])
+		if had_pf:
+			_emit_bus(&"plant_food_selected", [false])
 	else:
 		_clear_highlight()
 
 
 func _on_bus_seed_drag_started(plant_id: String, pointer_index: int, viewport_position: Vector2) -> void:
-	if _is_gameplay_paused() or not _level_active or _level_ended or _drag_active:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active or _drag_active or _plant_food_drag_active:
 		return
 	_drag_active = true
 	_drag_plant_id = plant_id
@@ -1520,15 +2051,18 @@ func _on_bus_seed_drag_started(plant_id: String, pointer_index: int, viewport_po
 	if _shovel_active:
 		_shovel_active = false
 		_emit_bus(&"shovel_toggled", [false])
+	if _plant_food_selected:
+		_plant_food_selected = false
+		_emit_bus(&"plant_food_selected", [false])
 	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
-	_update_preview_for_cell(_grid.world_to_cell(world_pos), _drag_plant_id, false)
+	_update_preview_for_cell(_grid.world_to_cell(world_pos), _drag_plant_id, false, false)
 
 
 func _on_bus_seed_drag_moved(_plant_id: String, pointer_index: int, viewport_position: Vector2) -> void:
 	if _is_gameplay_paused() or not _drag_active or pointer_index != _drag_pointer_index:
 		return
 	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
-	_update_preview_for_cell(_grid.world_to_cell(world_pos), _drag_plant_id, false)
+	_update_preview_for_cell(_grid.world_to_cell(world_pos), _drag_plant_id, false, false)
 
 
 func _on_bus_seed_drag_ended(_plant_id: String, pointer_index: int, viewport_position: Vector2, cancelled: bool) -> void:
@@ -1539,13 +2073,99 @@ func _on_bus_seed_drag_ended(_plant_id: String, pointer_index: int, viewport_pos
 	_drag_plant_id = ""
 	_drag_pointer_index = -1
 	_clear_highlight()
-	if cancelled or _is_gameplay_paused() or not _level_active or _level_ended:
+	if cancelled or _is_gameplay_paused() or not _level_active or _level_ended or _intro_active:
 		return
 	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
 	var cell: Vector2i = _grid.world_to_cell(world_pos)
 	if cell == LawnGrid.INVALID_CELL:
 		return
 	try_place_or_fuse(cell.y, cell.x, active_plant_id)
+
+
+func _on_bus_plant_food_selected(is_active: bool) -> void:
+	if _is_gameplay_paused() or _intro_active:
+		if not is_active:
+			_plant_food_selected = false
+			_clear_highlight()
+		return
+	if is_active and (_plant_food_count <= 0 or not _level_active or _level_ended):
+		_plant_food_selected = false
+		_emit_bus(&"plant_food_selected", [false])
+		_emit_bus(&"sfx_requested", ["error"])
+		return
+	_plant_food_selected = is_active
+	if is_active:
+		var had_seed: bool = not _selected_seed_id.is_empty()
+		var had_shovel: bool = _shovel_active
+		_selected_seed_id = ""
+		_shovel_active = false
+		_drag_active = false
+		_drag_plant_id = ""
+		_drag_pointer_index = -1
+		_plant_food_drag_active = false
+		_plant_food_drag_pointer_index = -1
+		_clear_highlight()
+		if had_seed:
+			_emit_bus(&"seed_selection_cleared", [])
+		if had_shovel:
+			_emit_bus(&"shovel_toggled", [false])
+	else:
+		_clear_highlight()
+
+
+func _on_bus_plant_food_drag_started(pointer_index: int, viewport_position: Vector2) -> void:
+	if _is_gameplay_paused() or not _level_active or _level_ended or _intro_active or _drag_active or _plant_food_drag_active:
+		return
+	if _plant_food_count <= 0:
+		_emit_bus(&"sfx_requested", ["error"])
+		return
+	_plant_food_drag_active = true
+	_plant_food_drag_pointer_index = pointer_index
+	if not _selected_seed_id.is_empty():
+		_selected_seed_id = ""
+		_emit_bus(&"seed_selection_cleared", [])
+	if _shovel_active:
+		_shovel_active = false
+		_emit_bus(&"shovel_toggled", [false])
+	if _plant_food_selected:
+		_plant_food_selected = false
+		_emit_bus(&"plant_food_selected", [false])
+	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
+	_update_preview_for_cell(_grid.world_to_cell(world_pos), "", false, true)
+
+
+func _on_bus_plant_food_drag_moved(pointer_index: int, viewport_position: Vector2) -> void:
+	if _is_gameplay_paused() or not _plant_food_drag_active or pointer_index != _plant_food_drag_pointer_index:
+		return
+	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
+	_update_preview_for_cell(_grid.world_to_cell(world_pos), "", false, true)
+
+
+func _on_bus_plant_food_drag_ended(pointer_index: int, viewport_position: Vector2, cancelled: bool) -> void:
+	if not _plant_food_drag_active or pointer_index != _plant_food_drag_pointer_index:
+		return
+	_plant_food_drag_active = false
+	_plant_food_drag_pointer_index = -1
+	_clear_highlight()
+	if cancelled or _is_gameplay_paused() or not _level_active or _level_ended or _intro_active:
+		return
+	var world_pos: Vector2 = _drag_viewport_to_world(viewport_position, pointer_index)
+	var cell: Vector2i = _grid.world_to_cell(world_pos)
+	if cell == LawnGrid.INVALID_CELL:
+		return
+	try_activate_plant_food(cell.y, cell.x)
+
+
+func _on_bus_sun_hud_target_updated(viewport_position: Vector2) -> void:
+	if viewport_position.is_finite():
+		_sun_hud_target_viewport = viewport_position
+		_has_sun_hud_target = true
+
+
+func _on_bus_plant_food_hud_target_updated(viewport_position: Vector2) -> void:
+	if viewport_position.is_finite():
+		_plant_food_hud_target_viewport = viewport_position
+		_has_plant_food_hud_target = true
 
 
 func _drag_viewport_to_world(viewport_position: Vector2, pointer_index: int) -> Vector2:
@@ -1558,14 +2178,16 @@ func _drag_viewport_to_world(viewport_position: Vector2, pointer_index: int) -> 
 	return local_pos
 
 
-func _update_preview_for_cell(cell: Vector2i, plant_id: String, shovel_mode: bool) -> void:
+func _update_preview_for_cell(cell: Vector2i, plant_id: String, shovel_mode: bool, plant_food_mode: bool = false) -> void:
 	if cell == LawnGrid.INVALID_CELL:
 		_clear_highlight()
 		return
 
 	var state: String = "none"
 	var preview_id: String = ""
-	if shovel_mode:
+	if plant_food_mode:
+		state = "plant_food" if get_plant_at(cell.y, cell.x) != null else "invalid"
+	elif shovel_mode:
 		state = "shovel" if get_plant_at(cell.y, cell.x) != null else "invalid"
 	elif not plant_id.is_empty():
 		var eval: Dictionary = evaluate_cell_placement(cell.y, cell.x, plant_id)
@@ -1599,17 +2221,23 @@ func _clear_highlight() -> void:
 func _clear_selection_and_drag() -> void:
 	var had_seed: bool = not _selected_seed_id.is_empty()
 	var had_shovel: bool = _shovel_active
+	var had_pf: bool = _plant_food_selected
 	_selected_seed_id = ""
 	_shovel_active = false
+	_plant_food_selected = false
 	_drag_active = false
 	_drag_plant_id = ""
 	_drag_pointer_index = -1
+	_plant_food_drag_active = false
+	_plant_food_drag_pointer_index = -1
 	_sun_swipe_active = false
 	_clear_highlight()
 	if had_seed:
 		_emit_bus(&"seed_selection_cleared", [])
 	if had_shovel:
 		_emit_bus(&"shovel_toggled", [false])
+	if had_pf:
+		_emit_bus(&"plant_food_selected", [false])
 
 
 # ------------------------------------------------------------------------------
@@ -1670,6 +2298,8 @@ func _ensure_scene_nodes() -> void:
 	if _sun_orbs_container == null:
 		_sun_orbs_container = _ensure_child_node2d(_entities_layer, "SunOrbsContainer", false)
 		_sun_orbs_container.z_index = 80
+	if _intro_preview_container == null:
+		_intro_preview_container = _ensure_child_node2d(_entities_layer, "IntroPreviewContainer", true)
 
 	if _vfx_manager == null:
 		_vfx_manager = get_node_or_null("VfxManager") as VfxManager
@@ -1734,6 +2364,18 @@ func _connect_event_bus() -> void:
 		bus.connect(&"seed_drag_moved", _on_bus_seed_drag_moved)
 	if bus.has_signal(&"seed_drag_ended"):
 		bus.connect(&"seed_drag_ended", _on_bus_seed_drag_ended)
+	if bus.has_signal(&"plant_food_selected"):
+		bus.connect(&"plant_food_selected", _on_bus_plant_food_selected)
+	if bus.has_signal(&"plant_food_drag_started"):
+		bus.connect(&"plant_food_drag_started", _on_bus_plant_food_drag_started)
+	if bus.has_signal(&"plant_food_drag_moved"):
+		bus.connect(&"plant_food_drag_moved", _on_bus_plant_food_drag_moved)
+	if bus.has_signal(&"plant_food_drag_ended"):
+		bus.connect(&"plant_food_drag_ended", _on_bus_plant_food_drag_ended)
+	if bus.has_signal(&"sun_hud_target_updated"):
+		bus.connect(&"sun_hud_target_updated", _on_bus_sun_hud_target_updated)
+	if bus.has_signal(&"plant_food_hud_target_updated"):
+		bus.connect(&"plant_food_hud_target_updated", _on_bus_plant_food_hud_target_updated)
 
 
 func _disconnect_event_bus() -> void:
@@ -1755,6 +2397,18 @@ func _disconnect_event_bus() -> void:
 		bus.disconnect(&"seed_drag_moved", _on_bus_seed_drag_moved)
 	if bus.is_connected(&"seed_drag_ended", _on_bus_seed_drag_ended):
 		bus.disconnect(&"seed_drag_ended", _on_bus_seed_drag_ended)
+	if bus.is_connected(&"plant_food_selected", _on_bus_plant_food_selected):
+		bus.disconnect(&"plant_food_selected", _on_bus_plant_food_selected)
+	if bus.is_connected(&"plant_food_drag_started", _on_bus_plant_food_drag_started):
+		bus.disconnect(&"plant_food_drag_started", _on_bus_plant_food_drag_started)
+	if bus.is_connected(&"plant_food_drag_moved", _on_bus_plant_food_drag_moved):
+		bus.disconnect(&"plant_food_drag_moved", _on_bus_plant_food_drag_moved)
+	if bus.is_connected(&"plant_food_drag_ended", _on_bus_plant_food_drag_ended):
+		bus.disconnect(&"plant_food_drag_ended", _on_bus_plant_food_drag_ended)
+	if bus.is_connected(&"sun_hud_target_updated", _on_bus_sun_hud_target_updated):
+		bus.disconnect(&"sun_hud_target_updated", _on_bus_sun_hud_target_updated)
+	if bus.is_connected(&"plant_food_hud_target_updated", _on_bus_plant_food_hud_target_updated):
+		bus.disconnect(&"plant_food_hud_target_updated", _on_bus_plant_food_hud_target_updated)
 
 
 func _get_event_bus() -> Node:
@@ -1891,3 +2545,15 @@ static func _dict_vec2(raw: Variant) -> Vector2:
 	if raw is Vector2:
 		return raw
 	return Vector2.ZERO
+
+
+static func _extract_int_array(raw: Variant) -> Array[int]:
+	var out: Array[int] = []
+	if raw is Array:
+		var arr: Array = raw
+		for i: int in range(arr.size()):
+			var v: Variant = arr[i]
+			if v is int:
+				var iv: int = v
+				out.append(iv)
+	return out

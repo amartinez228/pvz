@@ -221,6 +221,14 @@ func set_unit_second_armor(entity_id: int, amount: float) -> bool:
 	return true
 
 
+func set_unit_armor(entity_id: int, amount: float) -> bool:
+	var unit: CombatUnit = _unit_index.get(entity_id)
+	if unit == null or unit.dead or not _nonnegative(amount):
+		return false
+	unit.armor = amount
+	return true
+
+
 func get_unit_second_armor(entity_id: int) -> float:
 	var unit: CombatUnit = _unit_index.get(entity_id)
 	if unit == null or unit.dead:

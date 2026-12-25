@@ -28,6 +28,7 @@ var blocks_chill_while_armored: bool = false
 var is_eating: bool = false
 var is_vaulting: bool = false
 var is_dead: bool = false
+var has_plant_food: bool = false
 var behaviors: Array[EntityBehavior] = []
 var rig: ZombieRig = null
 
@@ -66,6 +67,7 @@ func setup(
 	is_eating = false
 	is_vaulting = false
 	is_dead = false
+	has_plant_food = false
 	_last_limb_stage = 0
 	_sim_context = p_sim_ctx
 	position = p_world_pos
@@ -255,3 +257,9 @@ func play_hit_flash() -> void:
 func set_armor_stage(stage: int, armor_broken: bool) -> void:
 	if rig != null:
 		rig.set_armor_stage(stage, armor_broken)
+
+
+func set_has_plant_food(enabled: bool) -> void:
+	has_plant_food = enabled
+	if rig != null and rig.has_method(&"set_plant_food_glow"):
+		rig.call(&"set_plant_food_glow", enabled)

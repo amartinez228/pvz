@@ -56,7 +56,12 @@ var _armed_group: Node2D = null
 var _antenna_bulb: Polygon2D = null
 var _snout_node: Node2D = null
 var _halo_petals: Node2D = null
+var _main_sprite: Sprite2D = null
+var _using_painted_sprite: bool = false
+var _iron_armor_node: Node2D = null
+var _has_iron_armor: bool = false
 var _fusion_flash_timer: float = 0.0
+var _plant_food_flash_timer: float = 0.0
 
 
 func _init() -> void:
@@ -78,9 +83,11 @@ func setup(plant_data: PlantData) -> void:
 	_swell_elapsed = 0.0
 	_flash_timer = 0.0
 	_fusion_flash_timer = 0.0
+	_plant_food_flash_timer = 0.0
 	_is_landmine = false
 	_is_armed = true
 	_is_ghost = false
+	_has_iron_armor = false
 	_crack_stage_1 = null
 	_crack_stage_2 = null
 	_eyes_healthy = null
@@ -91,6 +98,9 @@ func setup(plant_data: PlantData) -> void:
 	_antenna_bulb = null
 	_snout_node = null
 	_halo_petals = null
+	_main_sprite = null
+	_using_painted_sprite = false
+	_iron_armor_node = null
 
 	body_pivot.material = _hit_material
 	body_pivot.modulate = Color.WHITE
@@ -109,7 +119,8 @@ func setup(plant_data: PlantData) -> void:
 		_tier = 0
 
 	_configure_hybrid_aura()
-	_build_plant_artwork(_plant_id, plant_data)
+	if not _try_build_painted_plant(_plant_id, plant_data):
+		_build_plant_artwork(_plant_id, plant_data)
 	# Keep eyes, highlights/crests, and damage crack overlays layered above head silhouettes.
 	head_pivot.move_child(eyes_node, head_pivot.get_child_count() - 1)
 	head_pivot.move_child(details_node, head_pivot.get_child_count() - 1)
@@ -182,6 +193,38 @@ func play_fusion_birth() -> void:
 	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.28)
 
 
+func set_iron_armor(enabled: bool) -> void:
+	_ensure_skeleton_nodes()
+	_has_iron_armor = enabled
+	if enabled:
+		if _iron_armor_node == null:
+			_iron_armor_node = _build_iron_armor_overlay()
+			overlay_node.add_child(_iron_armor_node)
+			_apply_parent_material_recursive(_iron_armor_node)
+		_iron_armor_node.visible = true
+		if is_inside_tree():
+			play_plant_pop()
+	elif _iron_armor_node != null:
+		_iron_armor_node.visible = false
+
+
+func play_plant_food_burst() -> void:
+	_ensure_skeleton_nodes()
+	_plant_food_flash_timer = 0.55
+	_flash_timer = HIT_FLASH_DURATION
+	_update_shader_uniforms()
+	if not is_inside_tree():
+		body_pivot.scale = Vector2.ONE
+		return
+	_kill_active_tween()
+	body_pivot.scale = Vector2(0.75, 1.32)
+	_active_tween = create_tween()
+	_active_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(1.28, 1.28), 0.16)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(0.94, 1.08), 0.12)
+	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.18)
+
+
 func set_damage_stage(stage: int) -> void:
 	_damage_stage = clampi(stage, 0, 2)
 	if _crack_stage_1 != null:
@@ -245,6 +288,10 @@ func _process(delta: float) -> void:
 		_fusion_flash_timer = maxf(_fusion_flash_timer - delta, 0.0)
 		_update_shader_uniforms()
 
+	if _plant_food_flash_timer > 0.0:
+		_plant_food_flash_timer = maxf(_plant_food_flash_timer - delta, 0.0)
+		_update_shader_uniforms()
+
 	if _is_swelling:
 		_swell_elapsed += delta
 		var progress: float = clampf(_swell_elapsed / _swell_duration, 0.0, 1.0)
@@ -261,9 +308,14 @@ func _process(delta: float) -> void:
 	var sway_freq: float = 2.6 if _plant_id != "wall_nut" else 1.8
 	var sway: float = sin(_idle_time * sway_freq + _idle_phase)
 	var bob: float = sin(_idle_time * sway_freq * 2.0 + _idle_phase)
-	head_pivot.rotation = sway * (0.055 if not _is_landmine else 0.025)
-	head_pivot.position.y = bob * 1.8
-	body_node.scale = Vector2(1.0 + bob * 0.024, 1.0 - bob * 0.024)
+	head_pivot.rotation = sway * (0.042 if not _is_landmine else 0.020)
+	if _using_painted_sprite:
+		head_pivot.position.y = bob * 1.4
+		if _shoot_tween == null or not _shoot_tween.is_valid():
+			head_pivot.scale = Vector2(1.0 + bob * 0.032, 1.0 - bob * 0.032)
+	else:
+		head_pivot.position.y = bob * 1.8
+		body_node.scale = Vector2(1.0 + bob * 0.024, 1.0 - bob * 0.024)
 
 	if _halo_petals != null:
 		_halo_petals.rotation = sin(_idle_time * 1.8 + _idle_phase) * 0.09
@@ -397,7 +449,11 @@ func _update_shader_uniforms() -> void:
 	if _flash_timer > 0.0:
 		brightness = clampf(15.0 * _flash_timer + 1.0, 1.0, 4.0)
 		flash_mix = clampf((_flash_timer / HIT_FLASH_DURATION) * 0.42, 0.0, 0.45)
-	if _fusion_flash_timer > 0.0:
+	if _plant_food_flash_timer > 0.0:
+		var pt: float = _plant_food_flash_timer / 0.55
+		brightness = maxf(brightness, 1.0 + pt * 2.1)
+		_hit_material.set_shader_parameter(&"_TintColor", Color(0.55, 1.0, 0.65, 1.0).lerp(Color.WHITE, 1.0 - pt))
+	elif _fusion_flash_timer > 0.0:
 		var ft: float = _fusion_flash_timer / 0.42
 		brightness = maxf(brightness, 1.0 + ft * 1.9)
 		_hit_material.set_shader_parameter(&"_TintColor", Color(1.0, 0.96, 0.72, 1.0).lerp(Color.WHITE, 1.0 - ft))
@@ -426,6 +482,98 @@ func _apply_parent_material_recursive(node: Node) -> void:
 		if child is CanvasItem:
 			(child as CanvasItem).use_parent_material = true
 		_apply_parent_material_recursive(child)
+
+
+# ------------------------------------------------------------------------------
+# Studio-Painted PvZ2 Sprite Builder (with Cracks, Buried Mound & Iron Armor)
+# ------------------------------------------------------------------------------
+
+func _try_build_painted_plant(plant_id: String, plant_data: PlantData) -> bool:
+	var tex_path: String = "res://assets/art/plants/%s.png" % plant_id
+	if not ResourceLoader.exists(tex_path):
+		return false
+	var loaded: Resource = ResourceLoader.load(tex_path)
+	if not (loaded is Texture2D):
+		return false
+	var tex: Texture2D = loaded as Texture2D
+	if tex.get_width() <= 0 or tex.get_height() <= 0:
+		return false
+
+	_using_painted_sprite = true
+
+	var target_h: float = 132.0
+	if plant_id == "super_cherry_shooter":
+		target_h = 152.0
+		muzzle_marker.position = Vector2(56.0, -26.0)
+	elif plant_id == "potato_mine" or plant_id == "pea_mine" or plant_id == "sun_mine" or plant_id == "cherry_mine":
+		target_h = 118.0
+		muzzle_marker.position = Vector2(46.0, -8.0)
+	elif plant_id == "wall_nut" or plant_id == "cherry_nut" or plant_id == "potato_nut" or plant_id == "sun_nut" or plant_id == "pea_nut":
+		target_h = 136.0
+		muzzle_marker.position = Vector2(50.0, -18.0)
+	else:
+		muzzle_marker.position = Vector2(48.0, -26.0)
+
+	var scale_f: float = target_h / float(maxi(tex.get_width(), tex.get_height()))
+	var sprite_parent: Node2D = head_pivot
+
+	if _is_landmine:
+		# Buried dirt mound shown while unarmed; painted spud pops up when armed!
+		_buried_group = Node2D.new()
+		_buried_group.name = "BuriedState"
+		_buried_group.visible = false
+		head_pivot.add_child(_buried_group)
+		_add_outlined_ellipse(_buried_group, Vector2(0.0, -8.0), 42.0, 18.0, Color(0.44, 0.29, 0.16), OUTLINE_WARM, 3.0)
+		_add_outlined_ellipse(_buried_group, Vector2(-18.0, -4.0), 15.0, 9.0, Color(0.52, 0.35, 0.20), OUTLINE_WARM, 2.2)
+		_add_outlined_ellipse(_buried_group, Vector2(18.0, -3.0), 15.0, 9.0, Color(0.38, 0.24, 0.13), OUTLINE_WARM, 2.2)
+		_add_outlined_ellipse(_buried_group, Vector2(0.0, -24.0), 6.0, 6.0, Color(0.66, 0.22, 0.18), OUTLINE_WARM, 2.0)
+		_add_eye(_buried_group, Vector2(-8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
+		_add_eye(_buried_group, Vector2(8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
+
+		_armed_group = Node2D.new()
+		_armed_group.name = "ArmedState"
+		head_pivot.add_child(_armed_group)
+		sprite_parent = _armed_group
+
+	_main_sprite = Sprite2D.new()
+	_main_sprite.name = "MainSprite"
+	_main_sprite.texture = tex
+	_main_sprite.centered = true
+	_main_sprite.scale = Vector2(scale_f, scale_f)
+	# Extracted PNGs are bottom-aligned with ~5% bottom pad -> shift up so feet rest on y = 0 of BodyPivot.
+	_main_sprite.position = Vector2(0.0, -target_h * 0.44)
+	sprite_parent.add_child(_main_sprite)
+
+	# Build crisp dark damage crack overlays for defensive / nut species (stages 1 & 2).
+	var is_defensive: bool = (plant_data != null and (plant_data.has_tag("defensive") or plant_data.has_tag("nut")))
+	if is_defensive or plant_id.ends_with("_nut") or plant_id == "wall_nut":
+		var crack_col: Color = OUTLINE_CRIMSON if plant_id == "cherry_nut" else OUTLINE_WARM
+		_crack_stage_1 = Node2D.new()
+		_crack_stage_1.name = "CrackStage1"
+		_crack_stage_1.visible = false
+		overlay_node.add_child(_crack_stage_1)
+		_add_crack_line(_crack_stage_1, PackedVector2Array([
+			Vector2(-26.0, -82.0), Vector2(-15.0, -68.0), Vector2(-20.0, -54.0), Vector2(-10.0, -44.0),
+		]), crack_col, 3.6)
+		_add_crack_line(_crack_stage_1, PackedVector2Array([
+			Vector2(22.0, -76.0), Vector2(15.0, -62.0), Vector2(24.0, -48.0),
+		]), crack_col, 3.2)
+
+		_crack_stage_2 = Node2D.new()
+		_crack_stage_2.name = "CrackStage2"
+		_crack_stage_2.visible = false
+		overlay_node.add_child(_crack_stage_2)
+		_add_crack_line(_crack_stage_2, PackedVector2Array([
+			Vector2(-4.0, -104.0), Vector2(2.0, -82.0), Vector2(-12.0, -64.0), Vector2(-4.0, -34.0), Vector2(-14.0, -16.0),
+		]), crack_col, 4.4)
+		_add_crack_line(_crack_stage_2, PackedVector2Array([
+			Vector2(28.0, -52.0), Vector2(14.0, -38.0), Vector2(24.0, -20.0),
+		]), crack_col, 3.8)
+		_add_poly(_crack_stage_2, PackedVector2Array([
+			Vector2(2.0, -108.0), Vector2(18.0, -98.0), Vector2(8.0, -88.0), Vector2(-4.0, -96.0),
+		]), Color(crack_col.r, crack_col.g, crack_col.b, 0.85))
+
+	return true
 
 
 # ------------------------------------------------------------------------------
@@ -988,6 +1136,39 @@ func _add_frown(parent: Node2D, center: Vector2, half_w: float, depth: float, co
 	line.joint_mode = Line2D.LINE_JOINT_ROUND
 	line.antialiased = true
 	parent.add_child(line)
+
+
+func _build_iron_armor_overlay() -> Node2D:
+	var armor: Node2D = Node2D.new()
+	armor.name = "IronArmorOverlay"
+	var steel_dark: Color = Color(0.16, 0.20, 0.25, 1.0)
+	var steel_mid: Color = Color(0.70, 0.78, 0.86, 1.0)
+	var steel_hi: Color = Color(0.94, 0.98, 1.0, 0.90)
+	var sy: float = 1.24 if _using_painted_sprite else 1.0
+	var sx: float = 1.12 if _using_painted_sprite else 1.0
+	# Riveted iron helmet dome over top of Wall-nut / defensive hybrid.
+	var helm_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-38.0 * sx, -58.0 * sy), Vector2(-34.0 * sx, -82.0 * sy), Vector2(-14.0 * sx, -96.0 * sy),
+		Vector2(14.0 * sx, -96.0 * sy), Vector2(34.0 * sx, -82.0 * sy), Vector2(38.0 * sx, -58.0 * sy),
+		Vector2(26.0 * sx, -64.0 * sy), Vector2(0.0, -66.0 * sy), Vector2(-26.0 * sx, -64.0 * sy),
+	])
+	_add_outlined_poly(armor, helm_pts, steel_mid, steel_dark, 3.2)
+	_add_poly(armor, PackedVector2Array([
+		Vector2(-24.0 * sx, -82.0 * sy), Vector2(-6.0 * sx, -90.0 * sy), Vector2(4.0 * sx, -88.0 * sy), Vector2(-14.0 * sx, -70.0 * sy),
+	]), steel_hi)
+	# Bottom iron jaw-guard plate.
+	var guard_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(-36.0 * sx, -20.0 * sy), Vector2(-24.0 * sx, -26.0 * sy), Vector2(24.0 * sx, -26.0 * sy),
+		Vector2(36.0 * sx, -20.0 * sy), Vector2(28.0 * sx, -2.0), Vector2(0.0, 4.0), Vector2(-28.0 * sx, -2.0),
+	])
+	_add_outlined_poly(armor, guard_pts, steel_mid.darkened(0.12), steel_dark, 3.0)
+	# Glowing emerald Plant Food crest gem & metallic rivets.
+	_add_outlined_ellipse(armor, Vector2(0.0, -80.0 * sy), 7.5, 7.5, Color(0.28, 1.0, 0.44), steel_dark, 2.0, 12)
+	_add_ellipse_child(armor, Vector2(-24.0 * sx, -69.0 * sy), 3.2, 3.2, steel_dark, 8)
+	_add_ellipse_child(armor, Vector2(24.0 * sx, -69.0 * sy), 3.2, 3.2, steel_dark, 8)
+	_add_ellipse_child(armor, Vector2(-20.0 * sx, -12.0 * sy), 3.2, 3.2, steel_dark, 8)
+	_add_ellipse_child(armor, Vector2(20.0 * sx, -12.0 * sy), 3.2, 3.2, steel_dark, 8)
+	return armor
 
 
 func _add_crack_line(parent: Node2D, pts: PackedVector2Array, col: Color, width: float) -> void:

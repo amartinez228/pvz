@@ -12,12 +12,16 @@ var col: int = 0
 var pos_cell: Vector2 = Vector2.ZERO
 var current_hp: float = 300.0
 var max_hp: float = 300.0
+var iron_armor_hp: float = 0.0
+var has_iron_armor: bool = false
 var is_dead: bool = false
 var is_invulnerable: bool = false
 var behaviors: Array[EntityBehavior] = []
 var rig: PlantRig = null
 
 var _behaviors_root: Node = null
+var _sim_context: SimContext = null
+var _super_behavior: PlantFoodSuperBehavior = null
 
 
 func setup(
@@ -37,8 +41,12 @@ func setup(
 	pos_cell = p_pos_cell
 	max_hp = maxf(1.0, p_data.max_hp)
 	current_hp = clampf(p_initial_hp, 1.0, max_hp)
+	iron_armor_hp = 0.0
+	has_iron_armor = false
 	is_dead = false
 	is_invulnerable = false
+	_sim_context = p_sim_ctx
+	_super_behavior = null
 	position = p_world_pos
 	name = "Plant_%s_%d" % [p_data.id, p_entity_id]
 
@@ -75,6 +83,8 @@ func run_on_spawn() -> void:
 func tick_behaviors(delta: float) -> void:
 	if is_dead:
 		return
+	if _super_behavior != null and _super_behavior.is_barrage_active():
+		_super_behavior.on_sim_tick(delta)
 	for b: EntityBehavior in behaviors:
 		if is_dead:
 			break
@@ -99,6 +109,7 @@ func notify_damaged(amount: float, damage_type: String) -> void:
 
 
 func notify_death(reason: String) -> void:
+	cancel_plant_food_barrage()
 	if reason != "killed" and reason != "detonated":
 		return
 	for b: EntityBehavior in behaviors:
@@ -138,6 +149,33 @@ func sync_hp(new_hp: float) -> void:
 		wall.on_damaged(0.0, "sync")
 
 
+func sync_armor(new_armor: float) -> void:
+	iron_armor_hp = maxf(0.0, new_armor)
+	var should_have_armor: bool = iron_armor_hp > 0.0
+	if should_have_armor != has_iron_armor:
+		set_iron_armor(should_have_armor)
+
+
+func start_plant_food_barrage(projectile_id: String, shot_count: int, duration_sec: float) -> void:
+	if is_dead or _sim_context == null:
+		return
+	if _super_behavior == null:
+		_super_behavior = PlantFoodSuperBehavior.new()
+		_super_behavior.setup("plant_food_super", self, {}, _sim_context)
+		if _behaviors_root != null:
+			_behaviors_root.add_child(_super_behavior)
+	_super_behavior.start_barrage(projectile_id, shot_count, duration_sec)
+
+
+func is_plant_food_barrage_active() -> bool:
+	return _super_behavior != null and _super_behavior.is_barrage_active()
+
+
+func cancel_plant_food_barrage() -> void:
+	if _super_behavior != null:
+		_super_behavior.cancel_barrage()
+
+
 # ------------------------------------------------------------------------------
 # One-Way Presentation Hooks -> PlantRig
 # ------------------------------------------------------------------------------
@@ -160,6 +198,20 @@ func play_hit_flash() -> void:
 func play_fusion_birth() -> void:
 	if rig != null:
 		rig.play_fusion_birth()
+
+
+func play_plant_food_burst() -> void:
+	if rig != null:
+		if rig.has_method(&"play_plant_food_burst"):
+			rig.call(&"play_plant_food_burst")
+		else:
+			rig.play_fusion_birth()
+
+
+func set_iron_armor(enabled: bool) -> void:
+	has_iron_armor = enabled
+	if rig != null and rig.has_method(&"set_iron_armor"):
+		rig.call(&"set_iron_armor", enabled)
 
 
 func set_damage_stage(stage: int) -> void:

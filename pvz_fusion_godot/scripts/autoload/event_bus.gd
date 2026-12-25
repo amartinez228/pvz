@@ -12,6 +12,16 @@ extends Node
 signal sun_changed(new_total: int, delta: int)
 signal sun_collected(amount: int, world_position: Vector2)
 signal sun_spent(amount: int, plant_id: String)
+signal sun_hud_target_updated(viewport_position: Vector2)
+
+# --- Plant Food (PvZ2 Super-Abilities) ---
+signal plant_food_changed(current_count: int, max_count: int)
+signal plant_food_selected(is_active: bool)
+signal plant_food_drag_started(pointer_index: int, viewport_position: Vector2)
+signal plant_food_drag_moved(pointer_index: int, viewport_position: Vector2)
+signal plant_food_drag_ended(pointer_index: int, viewport_position: Vector2, cancelled: bool)
+signal plant_food_activated(entity_id: int, plant_id: String, lane: int, col: int)
+signal plant_food_hud_target_updated(viewport_position: Vector2)
 
 # --- Seed Selection, Planting, Shovel & Fusion ---
 signal seed_selected(plant_id: String)
@@ -57,6 +67,7 @@ signal lane_mower_triggered(lane: int)
 
 # --- Level, Wave & Match Flow ---
 signal level_loaded(level_number: int, level_id: String)
+signal level_intro_stage_changed(stage: String)
 signal level_start_requested(level_number: int)
 signal level_retry_requested()
 signal level_select_requested()

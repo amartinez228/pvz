@@ -17,6 +17,9 @@ var _final_wave_fired: bool = false
 var _completed_levels: Array[int] = []
 var _failed_levels: Array[Dictionary] = []
 var _selection_cleared_count: int = 0
+var _intro_stages: Array[String] = []
+var _plant_food_events: Array[Dictionary] = []
+var _plant_food_activated_ids: Array[String] = []
 
 
 func _initialize() -> void:
@@ -55,6 +58,7 @@ func _run() -> void:
 	_test_dynamic_wave_advance_and_victory(lawn)
 	_test_sun_swipe_shovel_and_fast_forward(lawn)
 	_test_regressions_b1_to_b8(lawn, bus)
+	_test_pvz2_intro_sun_arc_and_plant_food(lawn, bus)
 
 	lawn.stop_level()
 	lawn.queue_free()
@@ -660,6 +664,263 @@ func _test_regressions_b1_to_b8(lawn: LawnController, bus: Node) -> void:
 		"B8: Live simulator HP sync must preserve nested Potato-Nut stage blast damage (expected 580.0 armor, got %.1f)" % z_b8.armor_hp)
 
 
+func _test_pvz2_intro_sun_arc_and_plant_food(lawn: LawnController, bus: Node) -> void:
+	# 1. PvZ2 Intro Camera Pan + "READY... SET... PLANT!" + skip_level_intro()
+	_intro_stages.clear()
+	lawn.set_deterministic_mode(true, 1001)
+	lawn.set_intro_enabled(true, true)
+	lawn.start_level(2)
+	_check(lawn.is_intro_active() and lawn.get_intro_stage() == "pan_zombies",
+		"Intro must start in 'pan_zombies' stage when enabled")
+	_check(lawn._intro_preview_container.get_child_count() >= 4,
+		"Intro must spawn 4-6 preview zombies on the right street")
+	lawn.step_simulation(0.90) # Past 0.85s pan_out
+	_check(lawn._camera.position.x > 1250.0,
+		"Intro camera must pan right to ~1260px showing incoming zombies (got %.1f)" % lawn._camera.position.x)
+	lawn.step_simulation(0.70) # Past 0.65s hold -> enters pan_back
+	_check(lawn.get_intro_stage() == "pan_back", "Intro must transition to 'pan_back'")
+	lawn.step_simulation(0.95) # Past 0.85s pan_back -> enters ready
+	_check(lawn.get_intro_stage() == "ready" and is_equal_approx(lawn._camera.position.x, 960.0),
+		"Intro must pan camera back to 960 and enter 'ready'")
+	lawn.step_simulation(0.55) # Past 0.50s ready -> set
+	_check(lawn.get_intro_stage() == "set", "Intro must transition to 'set'")
+	lawn.step_simulation(0.55) # Past 0.50s set -> plant (gameplay unlocks, preview zombies freed!)
+	_check(not lawn.is_intro_active() and lawn.get_intro_stage() == "plant",
+		"Intro must unlock gameplay at 'plant' stage")
+	_check(lawn._intro_preview_container.get_child_count() == 0,
+		"Preview zombies must be cleared when 'plant' fires")
+	lawn.step_simulation(0.65) # Past 0.55s plant banner -> complete
+	_check(lawn.get_intro_stage() == "complete", "Intro must finish at 'complete'")
+	_check(_intro_stages == ["pan_zombies", "pan_back", "ready", "set", "plant", "complete"],
+		"Intro stages must emit in exact sequence (got %s)" % str(_intro_stages))
+
+	# Test skip_level_intro() mid-pan
+	_intro_stages.clear()
+	lawn.start_level(2)
+	lawn.step_simulation(0.4)
+	lawn.skip_level_intro()
+	_check(not lawn.is_intro_active() and lawn.get_intro_stage() == "complete" and is_equal_approx(lawn._camera.position.x, 960.0),
+		"skip_level_intro() must immediately complete intro and reset camera to home")
+	lawn.set_intro_enabled(true, false)
+
+	# 2. Arcing Sun Orbs targeting published HUD Sun Counter viewport position
+	lawn.start_level(1)
+	var grid: LawnGrid = lawn.get_lawn_grid()
+	var touch: TouchInputController = lawn.get_touch_input()
+	var xform: Transform2D = touch.get_global_transform_with_canvas()
+	var hud_sun_world_expected: Vector2 = Vector2(108.0, 56.0)
+	bus.emit_signal(&"sun_hud_target_updated", xform * hud_sun_world_expected)
+	var spawn_world: Vector2 = grid.cell_to_world_center(2, 4)
+	lawn._handle_spawn_sun(25, spawn_world, false)
+	var orb_arc: SunOrb = lawn.get_active_sun_orbs()[0]
+	var sun_before_arc: int = lawn.get_sun()
+	var got_sun: int = lawn.collect_sun_at_world_pos(spawn_world)
+	_check(got_sun == 25 and lawn.get_sun() == sun_before_arc + 25 and orb_arc.is_collected,
+		"Arcing sun orb must credit +25 sun once and mark collected")
+	_check(orb_arc.get_collect_target_world_pos().is_equal_approx(hud_sun_world_expected),
+		"Sun orb must arc toward published sun_hud_target_updated position")
+	_check(lawn.collect_sun_at_world_pos(spawn_world) == 0, "Collected sun orb must never double-collect")
+	lawn.step_simulation(0.50) # Past 0.42s Bezier flight
+	_check(orb_arc.is_expired, "Collected sun orb must complete Bezier arc and expire cleanly after 0.42s")
+
+	# 3. Plant Food inventory, glowing Wave 2 zombie, orb drop, tap & 6.5s auto-collect
+	_plant_food_events.clear()
+	_plant_food_activated_ids.clear()
+	lawn.start_level(2)
+	lawn.add_sun(5000)
+	_check(lawn.get_plant_food() == 1 and lawn.get_max_plant_food() == 4,
+		"Level must start with 1 free Plant Food leaf (max 4)")
+
+	# Spawn glowing Plant Food zombie, kill it -> drops emerald PlantFoodOrb -> tap collects (+1 -> 2)
+	var pf_z: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 2, 5.0, 2, true)
+	_check(pf_z.has_plant_food, "Glowing Plant Food zombie must set has_plant_food = true")
+	var pf_drop_pos: Vector2 = pf_z.position
+	lawn._handle_apply_direct_damage(pf_z.entity_id, 9999.0, "normal", -1, true, false)
+	_check(lawn.get_active_plant_food_orbs().size() == 1,
+		"Killing a Plant Food zombie must drop a collectible PlantFoodOrb")
+	var pf_hud_expected: Vector2 = Vector2(114.0, 956.0)
+	bus.emit_signal(&"plant_food_hud_target_updated", xform * pf_hud_expected)
+	var pf_orb_1: PlantFoodOrb = lawn.get_active_plant_food_orbs()[0]
+	var collected_pf: int = lawn.collect_plant_food_at_world_pos(pf_drop_pos)
+	_check(collected_pf == 1 and lawn.get_plant_food() == 2,
+		"Collecting PlantFoodOrb must increment Plant Food (1 -> 2)")
+	_check(pf_orb_1.get_collect_target_world_pos().is_equal_approx(pf_hud_expected),
+		"PlantFoodOrb must arc toward published plant_food_hud_target_updated position")
+
+	# Second Plant Food zombie drop auto-collects after 6.5s so players never lose Plant Food
+	var pf_z2: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 1, 6.0, 2, true)
+	lawn._handle_apply_direct_damage(pf_z2.entity_id, 9999.0, "normal", -1, true, false)
+	_check(lawn.get_active_plant_food_orbs().size() == 1, "Second Plant Food zombie drops orb")
+	lawn.step_simulation(7.5) # 0.48s hop + 6.5s wait + 0.45s flight
+	_check(lawn.get_plant_food() == 3, "Dropped PlantFoodOrb must auto-collect after 6.5s (2 -> 3, got %d)" % lawn.get_plant_food())
+
+	# 4a. Plant Food Super: Gatling Machine-Gun Barrage (tap-to-apply on Peashooter) + Drag on Sun-Pea
+	lawn.start_level(2)
+	lawn.add_sun(5000)
+	lawn.add_plant_food(3) # 4 leaves
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	var z_tank: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 2, 7.5, 1) # 1370 total HP
+	bus.emit_signal(&"plant_food_selected", true)
+	var pea_pos: Vector2 = grid.cell_to_world_center(2, 1)
+	touch.begin_pointer(0, pea_pos)
+	touch.end_pointer(0, pea_pos, false)
+	_check(lawn.get_plant_food() == 3 and _plant_food_activated_ids.has("peashooter"),
+		"Tap-applying Plant Food on Peashooter must consume 1 leaf and emit plant_food_activated")
+	_check(lawn.get_plant_at(2, 1).is_plant_food_barrage_active(), "Peashooter Plant Food must start Gatling barrage")
+	lawn.step_simulation(2.8) # All 30 rapid peas arrive (1.4s barrage + ~1.25s flight = 600+ dmg!)
+	_check(z_tank.armor_hp <= 500.0, "Peashooter Gatling barrage must shred >= 600 bucket armor (got armor=%.1f)" % z_tank.armor_hp)
+
+	# Drag-apply Plant Food on Sun-Pea -> Gatling + +50 sun burst
+	lawn._seed_cooldowns["peashooter"] = 0.0
+	lawn._seed_cooldowns["sunflower"] = 0.0
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	lawn.try_place_or_fuse(0, 1, "sunflower")
+	var orbs_before_sp_pf: int = lawn.get_active_sun_orbs().size()
+	var sp_vp: Vector2 = xform * (grid.cell_to_world_center(0, 1) + Vector2(0.0, 72.0))
+	bus.emit_signal(&"plant_food_drag_started", 0, sp_vp)
+	bus.emit_signal(&"plant_food_drag_moved", 0, sp_vp)
+	bus.emit_signal(&"plant_food_drag_ended", 0, sp_vp, false)
+	_check(lawn.get_plant_food() == 2 and lawn.get_plant_at(0, 1).is_plant_food_barrage_active(),
+		"Touch-dragging Plant Food onto Sun-Pea must consume 1 leaf and trigger Gatling barrage")
+	_check(lawn.get_active_sun_orbs().size() >= orbs_before_sp_pf + 2,
+		"Sun-Pea Plant Food must also burst +50 bonus sun (2 orbs)")
+
+	# 4b. Plant Food Super: Mega-Sun Fountain (+150 sun / 6 orbs on Sunflower)
+	lawn._seed_cooldowns["sunflower"] = 0.0
+	lawn.try_place_or_fuse(4, 1, "sunflower")
+	var orbs_before_sf: int = lawn.get_active_sun_orbs().size()
+	var sf_pf_res: Dictionary = lawn.try_activate_plant_food(4, 1)
+	_check(str(sf_pf_res.get("super_type", "")) == "mega_sun" and lawn.get_active_sun_orbs().size() == orbs_before_sf + 6,
+		"Sunflower Plant Food must burst 6 sun orbs (+150 sun)")
+
+	# 4c. Plant Food Super: Iron Armor Shell (+4000 armor & full heal on Wall-nut, +12 volley on Pea-Nut)
+	lawn.add_plant_food(3)
+	lawn.try_place_or_fuse(3, 3, "wall_nut")
+	var wn_pf: PlantEntity = lawn.get_plant_at(3, 3)
+	lawn._handle_apply_direct_damage(wn_pf.entity_id, 2500.0, "bite", -1, false, false) # 4000 -> 1500 HP
+	var wn_pf_res: Dictionary = lawn.try_activate_plant_food(3, 3)
+	_check(str(wn_pf_res.get("super_type", "")) == "iron_armor" and is_equal_approx(wn_pf.current_hp, 4000.0) and wn_pf.has_iron_armor and is_equal_approx(wn_pf.iron_armor_hp, 4000.0),
+		"Wall-nut Plant Food must full-heal to 4000 HP and grant 4000 Iron Armor")
+	lawn._handle_apply_direct_damage(wn_pf.entity_id, 1500.0, "bite", -1, false, false)
+	_check(is_equal_approx(wn_pf.iron_armor_hp, 2500.0) and is_equal_approx(wn_pf.current_hp, 4000.0),
+		"Iron Armor must absorb bite damage before plant body HP")
+	lawn._handle_apply_direct_damage(wn_pf.entity_id, 3000.0, "bite", -1, false, false)
+	_check(not wn_pf.has_iron_armor and is_equal_approx(wn_pf.iron_armor_hp, 0.0) and is_equal_approx(wn_pf.current_hp, 3500.0),
+		"Breaking Iron Armor must clear armor visual and overflow cleanly into body HP")
+
+	# Pea-Nut gets BOTH Iron Armor AND 12-nut piercing volley!
+	lawn._seed_cooldowns["peashooter"] = 0.0
+	lawn._seed_cooldowns["wall_nut"] = 0.0
+	lawn.try_place_or_fuse(1, 2, "peashooter")
+	lawn.try_place_or_fuse(1, 2, "wall_nut")
+	var pn_pf: PlantEntity = lawn.get_plant_at(1, 2)
+	lawn.try_activate_plant_food(1, 2)
+	_check(pn_pf.has_iron_armor and pn_pf.is_plant_food_barrage_active(),
+		"Pea-Nut Plant Food must grant Iron Armor AND fire a 12-nut piercing volley")
+
+	# 4d. Plant Food Super: Armed Landmine Launch (arms self + launches 2 armed Potato Mines)
+	lawn.start_level(1)
+	lawn.add_sun(5000)
+	lawn.try_place_or_fuse(2, 2, "potato_mine")
+	var pm_pf: PlantEntity = lawn.get_plant_at(2, 2)
+	var pm_pf_res: Dictionary = lawn.try_activate_plant_food(2, 2)
+	var pm_comp: PlantArmedLandmineBehavior = pm_pf.get_behavior_by_id("armed_landmine") as PlantArmedLandmineBehavior
+	var armed_mines_on_board: int = 0
+	for p_ent: PlantEntity in lawn.get_active_plants():
+		if p_ent.plant_data.id == "potato_mine":
+			var mb: PlantArmedLandmineBehavior = p_ent.get_behavior_by_id("armed_landmine") as PlantArmedLandmineBehavior
+			if mb != null and mb.is_armed():
+				armed_mines_on_board += 1
+	_check(str(pm_pf_res.get("super_type", "")) == "mine_launch" and pm_comp.is_armed() and armed_mines_on_board == 3,
+		"Potato Mine Plant Food must arm itself and launch 2 armed Potato Mines (total 3, got %d)" % armed_mines_on_board)
+
+	# 4e. Plant Food Super: Instant Explosive 5x5 Mega-Blast (3600 dmg + 100 bonus sun on Sun-Bomb)
+	lawn.start_level(1)
+	lawn.add_sun(5000)
+	lawn.try_place_or_fuse(2, 4, "sunflower")
+	lawn.try_place_or_fuse(2, 4, "cherry_bomb") # -> sun_bomb (mid-1s fuse)
+	var z_5x5: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 4, 6.2, 1) # 2 lanes + ~1.7 cols away (inside 5x5!)
+	var sb_pf_res: Dictionary = lawn.try_activate_plant_food(2, 4)
+	var sb_pf_sun: int = 0
+	for orb: SunOrb in lawn.get_active_sun_orbs():
+		sb_pf_sun += orb.amount
+	_check(str(sb_pf_res.get("super_type", "")) == "mega_blast" and z_5x5.is_dead and sb_pf_sun == 125,
+		"Sun-Bomb Plant Food must fire 5x5 3600 dmg mega-blast killing far zombie and awarding +125 sun (got %d)" % sb_pf_sun)
+
+	# 5. Deterministic Wave 2 Plant Food zombie tagging
+	lawn.start_level(1)
+	lawn.step_simulation(15.2) # Wave 1
+	for z_w1: ZombieEntity in lawn.get_active_zombies():
+		lawn._handle_apply_direct_damage(z_w1.entity_id, 9999.0, "normal", -1, true, false)
+	lawn.step_simulation(6.5) # Advance to Wave 2 & spawn Wave 2 zombies
+	var found_w2_pf_zombie: bool = false
+	for z_w2: ZombieEntity in lawn.get_active_zombies():
+		if z_w2.wave_index == 2 and z_w2.has_plant_food:
+			found_w2_pf_zombie = true
+			break
+	_check(found_w2_pf_zombie, "Wave 2 must deterministically spawn a glowing Plant Food zombie")
+
+	# 6. PvZ2 Overhaul Regressions (B4 pause guards, B5 duplicate barrage & cancel, B6 mutual exclusion, B7 stop_level during intro)
+	# B4: Pause guards on try_activate_plant_food, collect_sun_at_world_pos, collect_plant_food_at_world_pos
+	lawn.start_level(1)
+	lawn.add_sun(500)
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	var sun_pos_b4: Vector2 = grid.cell_to_world_center(1, 2)
+	lawn._handle_spawn_sun(25, sun_pos_b4, false)
+	var pf_z_b4: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 2, 5.0, 2, true)
+	var pf_pos_b4: Vector2 = pf_z_b4.position
+	lawn._handle_apply_direct_damage(pf_z_b4.entity_id, 9999.0, "normal", -1, true, false)
+	var sun_before_pause: int = lawn.get_sun()
+	var pf_before_pause: int = lawn.get_plant_food()
+	paused = true
+	var pf_paused_res: Dictionary = lawn.try_activate_plant_food(0, 1)
+	var pf_paused_ok: bool = (pf_paused_res.get("ok", false) == true)
+	_check(not pf_paused_ok and str(pf_paused_res.get("reason", "")) == "paused" and lawn.get_plant_food() == pf_before_pause,
+		"B4: try_activate_plant_food must reject cleanly without spending leaf while paused")
+	_check(lawn.collect_sun_at_world_pos(sun_pos_b4) == 0 and lawn.get_sun() == sun_before_pause,
+		"B4: collect_sun_at_world_pos must no-op while paused")
+	_check(lawn.collect_plant_food_at_world_pos(pf_pos_b4) == 0 and lawn.get_plant_food() == pf_before_pause,
+		"B4: collect_plant_food_at_world_pos must no-op while paused")
+	paused = false
+
+	# B5: Repeated Plant Food rejects while Gatling barrage active (zero leaf spent) + cancels on shovel/fusion
+	lawn.add_plant_food(3)
+	var pf_start_b5: int = lawn.get_plant_food()
+	var first_barrage: Dictionary = lawn.try_activate_plant_food(0, 1)
+	var first_ok: bool = (first_barrage.get("ok", false) == true)
+	var dup_barrage: Dictionary = lawn.try_activate_plant_food(0, 1)
+	var dup_ok: bool = (dup_barrage.get("ok", false) == true)
+	_check(first_ok and not dup_ok and str(dup_barrage.get("reason", "")) == "super_already_active" and lawn.get_plant_food() == pf_start_b5 - 1,
+		"B5: Repeated Plant Food during active barrage must reject without spending a second leaf")
+	var barraging_plant: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(lawn.try_shovel(0, 1) and not barraging_plant.is_plant_food_barrage_active(),
+		"B5: Shoveling a barraging plant must explicitly cancel its active PlantFoodSuperBehavior")
+
+	# B6: Multitouch Plant Food vs seed/shovel mutual exclusion
+	var vp_b6: Vector2 = xform * grid.cell_to_world_center(3, 3)
+	bus.emit_signal(&"plant_food_drag_started", -1, vp_b6)
+	_check(lawn._plant_food_drag_active, "B6: Plant Food drag starts cleanly")
+	bus.emit_signal(&"seed_selected", "sunflower")
+	_check(not lawn._plant_food_drag_active and lawn._selected_seed_id == "sunflower",
+		"B6: Selecting a seed must cancel active Plant Food drag state")
+	bus.emit_signal(&"seed_drag_started", "peashooter", -1, vp_b6)
+	_check(lawn._drag_active, "B6: Seed drag starts cleanly")
+	bus.emit_signal(&"plant_food_selected", true)
+	_check(not lawn._drag_active and lawn._plant_food_selected,
+		"B6: Selecting Plant Food must cancel active seed drag state")
+
+	# B7: stop_level() during active intro must emit level_intro_stage_changed("complete")
+	_intro_stages.clear()
+	lawn.set_intro_enabled(true, true)
+	lawn.start_level(1)
+	lawn.step_simulation(2.5) # Inside 'ready' stage
+	_check(lawn.is_intro_active() and lawn.get_intro_stage() == "ready", "B7: Intro reaches 'ready' stage")
+	lawn.stop_level()
+	_check(not lawn.is_intro_active() and lawn.get_intro_stage() == "complete" and not _intro_stages.is_empty() and _intro_stages[-1] == "complete",
+		"B7: stop_level() during intro must emit level_intro_stage_changed('complete') so HUD clears READY/SET banner")
+	lawn.set_intro_enabled(true, false)
+
+
 # ------------------------------------------------------------------------------
 # EventBus Signal Listeners & Helpers
 # ------------------------------------------------------------------------------
@@ -672,6 +933,9 @@ func _connect_bus_listeners(bus: Node) -> void:
 	bus.connect(&"level_completed", _on_level_completed)
 	bus.connect(&"level_failed", _on_level_failed)
 	bus.connect(&"seed_selection_cleared", _on_selection_cleared)
+	bus.connect(&"level_intro_stage_changed", _on_intro_stage)
+	bus.connect(&"plant_food_changed", _on_plant_food_changed)
+	bus.connect(&"plant_food_activated", _on_plant_food_activated)
 
 
 func _disconnect_bus_listeners(bus: Node) -> void:
@@ -689,6 +953,12 @@ func _disconnect_bus_listeners(bus: Node) -> void:
 		bus.disconnect(&"level_failed", _on_level_failed)
 	if bus.is_connected(&"seed_selection_cleared", _on_selection_cleared):
 		bus.disconnect(&"seed_selection_cleared", _on_selection_cleared)
+	if bus.is_connected(&"level_intro_stage_changed", _on_intro_stage):
+		bus.disconnect(&"level_intro_stage_changed", _on_intro_stage)
+	if bus.is_connected(&"plant_food_changed", _on_plant_food_changed):
+		bus.disconnect(&"plant_food_changed", _on_plant_food_changed)
+	if bus.is_connected(&"plant_food_activated", _on_plant_food_activated):
+		bus.disconnect(&"plant_food_activated", _on_plant_food_activated)
 
 
 func _on_plant_fused(
@@ -725,6 +995,18 @@ func _on_level_failed(level_number: int, breached_lane: int) -> void:
 
 func _on_selection_cleared() -> void:
 	_selection_cleared_count += 1
+
+
+func _on_intro_stage(stage: String) -> void:
+	_intro_stages.append(stage)
+
+
+func _on_plant_food_changed(current_count: int, max_count: int) -> void:
+	_plant_food_events.append({"current": current_count, "max": max_count})
+
+
+func _on_plant_food_activated(_eid: int, plant_id: String, _lane: int, _col: int) -> void:
+	_plant_food_activated_ids.append(plant_id)
 
 
 func _check(condition: bool, message: String) -> void:

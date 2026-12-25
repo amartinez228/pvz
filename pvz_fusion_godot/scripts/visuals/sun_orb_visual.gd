@@ -1,13 +1,23 @@
 class_name SunOrbVisual
 extends Node2D
 
-## Glowing rotating PvZ2-style collectible sun orb with juicy collection tween.
+## Glowing rotating PvZ2-style collectible sun orb using painted sun_orb.png
+## with rotating aura halo, scale tiers by amount, and juicy collection tween.
+
+const SUN_ORB_TEX_PATH: String = "res://assets/art/ui/sun_orb.png"
 
 var _amount: int = 25
 var _base_scale: float = 1.0
 var _time: float = 0.0
 var _is_collecting: bool = false
 var _collect_tween: Tween = null
+var _sprite: Sprite2D = null
+var _use_sprite: bool = false
+
+
+func _ready() -> void:
+	_try_load_sprite()
+	queue_redraw()
 
 
 func set_amount(amount: int) -> void:
@@ -48,24 +58,41 @@ func _process(delta: float) -> void:
 	if not _is_collecting:
 		var pulse: float = 1.0 + sin(_time * 4.5) * 0.055
 		scale = Vector2(_base_scale * pulse, _base_scale * pulse)
+	if _sprite != null:
+		_sprite.rotation = _time * 0.55
 	queue_redraw()
 
 
 func _draw() -> void:
 	var outer_glow_r: float = 48.0 + sin(_time * 4.5) * 3.5
-	draw_circle(Vector2.ZERO, outer_glow_r, Color(1.0, 0.84, 0.16, 0.22))
-	draw_circle(Vector2.ZERO, outer_glow_r * 0.76, Color(1.0, 0.90, 0.24, 0.34))
+	draw_circle(Vector2.ZERO, outer_glow_r, Color(1.0, 0.86, 0.18, 0.24))
+	draw_circle(Vector2.ZERO, outer_glow_r * 0.74, Color(1.0, 0.94, 0.34, 0.34))
 
-	# Outer 12-point warm amber sunbeams rotating clockwise.
+	if _use_sprite:
+		return
+
+	# Procedural fallback when sun_orb.png is absent.
 	_draw_sun_star(12, 38.0, 26.0, _time * 0.65, Color(1.0, 0.68, 0.06, 0.95), Color(0.56, 0.30, 0.02, 0.90))
-	# Inner 8-point bright lemon rays counter-rotating.
 	_draw_sun_star(8, 32.0, 22.0, -_time * 0.90, Color(1.0, 0.90, 0.20, 0.98), Color(0.0, 0.0, 0.0, 0.0))
-
-	# Plump sunlit glowing center orb.
 	draw_circle(Vector2.ZERO, 22.0, Color(1.0, 0.80, 0.12, 1.0))
 	draw_circle(Vector2.ZERO, 17.5, Color(1.0, 0.96, 0.56, 1.0))
 	draw_circle(Vector2(-6.0, -6.5), 7.2, Color(1.0, 1.0, 0.94, 0.92))
-	draw_circle(Vector2(6.5, 6.5), 3.4, Color(1.0, 0.82, 0.20, 0.65))
+
+
+func _try_load_sprite() -> void:
+	if _sprite != null or not ResourceLoader.exists(SUN_ORB_TEX_PATH):
+		return
+	var loaded: Resource = ResourceLoader.load(SUN_ORB_TEX_PATH)
+	if loaded is Texture2D:
+		var tex: Texture2D = loaded as Texture2D
+		if tex.get_width() > 0 and tex.get_height() > 0:
+			_sprite = Sprite2D.new()
+			_sprite.name = "SunOrbSprite"
+			_sprite.texture = tex
+			var s: float = 82.0 / float(maxi(tex.get_width(), tex.get_height()))
+			_sprite.scale = Vector2(s, s)
+			add_child(_sprite)
+			_use_sprite = true
 
 
 func _draw_sun_star(points_count: int, outer_r: float, inner_r: float, rot: float, fill_col: Color, outline_col: Color) -> void:

@@ -5,7 +5,10 @@ extends Node2D
 ## Adventure 1-5 normal, armored, athletic, and PvZ Fusion hybrid zombies.
 
 const HIT_FLASH_SHADER: Shader = preload("res://assets/shaders/hit_flash.gdshader")
+const FUSION_AURA_SHADER: Shader = preload("res://assets/shaders/fusion_aura.gdshader")
 const HIT_FLASH_DURATION: float = 0.20
+const NORMAL_ZOMBIE_TEX_PATH: String = "res://assets/art/zombies/normal_zombie.png"
+const ZOMBIE_HEAD_TEX_PATH: String = "res://assets/art/ui/zombie_head.png"
 
 const OUTLINE_DARK: Color = Color(0.11, 0.13, 0.14, 1.0)
 const SKIN_ZOMBIE: Color = Color(0.58, 0.70, 0.53, 1.0)
@@ -16,6 +19,7 @@ const PANTS_SLATE: Color = Color(0.24, 0.28, 0.35, 1.0)
 
 var rig_root: Node2D = null
 var shadow_node: Polygon2D = null
+var plant_food_aura: ColorRect = null
 var body_pivot: Node2D = null
 var legs_pivot: Node2D = null
 var back_leg: Node2D = null
@@ -32,6 +36,8 @@ var vfx_anchor: Marker2D = null
 var _zombie_id: String = "normal_zombie"
 var _armor_type: String = "none"
 var _hit_material: ShaderMaterial = null
+var _pf_aura_material: ShaderMaterial = null
+var _has_plant_food_glow: bool = false
 var _flash_timer: float = 0.0
 var _anim_time: float = 0.0
 var _anim_phase: float = 0.0
@@ -48,9 +54,26 @@ var _armor_dent_1: Node2D = null
 var _armor_dent_2: Node2D = null
 var _flag_cloth: Polygon2D = null
 var _pea_snout: Node2D = null
+var _main_sprite: Sprite2D = null
+var _using_painted_sprite: bool = false
+var _pf_sparkle_overlay: _PlantFoodSparkleOverlay = null
 var _active_tween: Tween = null
 var _action_tween: Tween = null
 var _debris_nodes: Array[Node2D] = []
+
+
+class _PlantFoodSparkleOverlay extends Node2D:
+	var elapsed: float = 0.0
+
+	func _draw() -> void:
+		for i: int in range(6):
+			var phase: float = fmod(elapsed * 0.95 + float(i) * 0.167, 1.0)
+			var sx: float = sin(float(i) * 2.1 + elapsed * 2.4) * 34.0
+			var sy: float = lerpf(32.0, -96.0, phase)
+			var alpha: float = sin(phase * PI) * 0.92
+			var rad: float = lerpf(4.8, 2.2, phase)
+			draw_circle(Vector2(sx, sy), rad * 1.6, Color(0.20, 1.0, 0.40, alpha * 0.45))
+			draw_circle(Vector2(sx, sy), rad, Color(0.86, 1.0, 0.72, alpha))
 
 
 func _init() -> void:
@@ -77,10 +100,17 @@ func setup(zombie_data: ZombieData) -> void:
 	_armor_stage = 0
 	_armor_broken = false
 	_limb_stage = 0
+	_has_plant_food_glow = false
 	_armor_dent_1 = null
 	_armor_dent_2 = null
 	_flag_cloth = null
 	_pea_snout = null
+	_main_sprite = null
+	_using_painted_sprite = false
+	if plant_food_aura != null:
+		plant_food_aura.visible = false
+	if _pf_sparkle_overlay != null:
+		_pf_sparkle_overlay.visible = false
 
 	if zombie_data != null:
 		_zombie_id = zombie_data.id
@@ -98,7 +128,8 @@ func setup(zombie_data: ZombieData) -> void:
 	shadow_node.scale = Vector2.ONE
 	prop_pivot.z_index = 0
 
-	_build_zombie_artwork(_zombie_id, _armor_type)
+	if not _try_build_painted_zombie(_zombie_id, _armor_type):
+		_build_zombie_artwork(_zombie_id, _armor_type)
 	_apply_parent_material_recursive(body_pivot)
 	_update_shader_uniforms()
 
@@ -131,6 +162,14 @@ func play_shoot() -> void:
 	if _is_dead or not is_inside_tree():
 		return
 	_kill_action_tween()
+	if _using_painted_sprite:
+		torso_pivot.scale = Vector2.ONE
+		_action_tween = create_tween()
+		_action_tween.tween_property(torso_pivot, "rotation", 0.12, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_action_tween.parallel().tween_property(torso_pivot, "scale", Vector2(0.90, 1.12), 0.07)
+		_action_tween.tween_property(torso_pivot, "rotation", 0.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_action_tween.parallel().tween_property(torso_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		return
 	head_pivot.position.x = -2.0
 	head_pivot.scale = Vector2.ONE
 	if _pea_snout != null:
@@ -172,6 +211,16 @@ func play_hit_flash() -> void:
 	_update_shader_uniforms()
 
 
+func set_plant_food_glow(enabled: bool) -> void:
+	_ensure_skeleton_nodes()
+	_has_plant_food_glow = enabled
+	if plant_food_aura != null:
+		plant_food_aura.visible = enabled
+	if _pf_sparkle_overlay != null:
+		_pf_sparkle_overlay.visible = enabled
+	_update_shader_uniforms()
+
+
 func set_armor_stage(stage: int, armor_broken: bool) -> void:
 	_armor_stage = clampi(stage, 0, 2)
 	if _armor_dent_1 != null:
@@ -180,7 +229,16 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 		_armor_dent_2.visible = (_armor_stage >= 2)
 	if armor_broken and not _armor_broken:
 		_armor_broken = true
-		if armor_pivot.visible:
+		if _using_painted_sprite:
+			_spawn_painted_armor_pop_off()
+			if armor_pivot != null:
+				armor_pivot.visible = false
+			if (_zombie_id == "cone_zombie" or _zombie_id == "bucket_zombie") and _main_sprite != null:
+				if ResourceLoader.exists(NORMAL_ZOMBIE_TEX_PATH):
+					var norm_res: Resource = ResourceLoader.load(NORMAL_ZOMBIE_TEX_PATH)
+					if norm_res is Texture2D:
+						_main_sprite.texture = norm_res as Texture2D
+		elif armor_pivot.visible:
 			_spawn_pop_off_debris(armor_pivot, Vector2(24.0, -48.0), 4.8)
 			armor_pivot.visible = false
 	elif not armor_broken:
@@ -190,6 +248,13 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 
 func set_limb_stage(stage: int) -> void:
 	var clamped: int = clampi(stage, 0, 2)
+	if _using_painted_sprite:
+		if clamped >= 1 and _limb_stage < 1:
+			_spawn_painted_limb_debris(false)
+		if clamped >= 2 and _limb_stage < 2:
+			_spawn_painted_limb_debris(true)
+		_limb_stage = clamped
+		return
 	if clamped >= 1 and _limb_stage < 1 and front_arm.visible:
 		_spawn_pop_off_debris(front_arm, Vector2(18.0, -24.0), 3.6)
 		front_arm.visible = false
@@ -232,8 +297,35 @@ func _process(delta: float) -> void:
 	if _flash_timer > 0.0:
 		_flash_timer = maxf(_flash_timer - delta, 0.0)
 		_update_shader_uniforms()
+	elif _has_plant_food_glow and not _is_dead:
+		_update_shader_uniforms()
+
+	if _has_plant_food_glow and not _is_dead and _pf_sparkle_overlay != null:
+		_pf_sparkle_overlay.elapsed = _anim_time
+		_pf_sparkle_overlay.queue_redraw()
 
 	if _is_dead or _is_vaulting:
+		return
+
+	if _using_painted_sprite:
+		if _is_eating:
+			var chomp_s: float = sin(_anim_time * 11.0 + _anim_phase)
+			body_pivot.position.y = 46.0 - absf(chomp_s) * 2.4
+			if _action_tween == null or not _action_tween.is_valid():
+				torso_pivot.rotation = -0.10 + chomp_s * 0.075
+				torso_pivot.scale = Vector2(1.0 + chomp_s * 0.035, 1.0 - chomp_s * 0.035)
+		elif _is_walking:
+			var s_freq: float = (5.4 if _zombie_id != "polevaulter_zombie" else 8.8) * _walk_speed_scale
+			var step: float = sin(_anim_time * s_freq + _anim_phase)
+			var lift_s: float = absf(cos(_anim_time * s_freq + _anim_phase))
+			body_pivot.position.y = 46.0 - lift_s * 5.2
+			torso_pivot.rotation = -0.05 + step * 0.065 + (0.08 if _limb_stage >= 1 else 0.0)
+			torso_pivot.scale = Vector2(1.0 + lift_s * 0.028, 1.0 - lift_s * 0.028)
+		else:
+			var idle_s: float = sin(_anim_time * 2.2 + _anim_phase)
+			body_pivot.position.y = 46.0
+			torso_pivot.rotation = idle_s * 0.035
+			torso_pivot.scale = Vector2(1.0 + idle_s * 0.018, 1.0 - idle_s * 0.018)
 		return
 
 	if _flag_cloth != null:
@@ -292,6 +384,29 @@ func _ensure_skeleton_nodes() -> void:
 	shadow_node = _make_ellipse_poly(Vector2(0.0, 46.0), 34.0, 12.0, Color(0.05, 0.14, 0.04, 0.36), 18)
 	shadow_node.name = "Shadow"
 	rig_root.add_child(shadow_node)
+
+	_pf_aura_material = ShaderMaterial.new()
+	_pf_aura_material.shader = FUSION_AURA_SHADER
+	_pf_aura_material.set_shader_parameter(&"_Mode", 1)
+	_pf_aura_material.set_shader_parameter(&"_AuraColor", Color(0.18, 1.0, 0.36, 0.94))
+	_pf_aura_material.set_shader_parameter(&"_CoreColor", Color(0.76, 1.0, 0.80, 1.0))
+	_pf_aura_material.set_shader_parameter(&"_PulseSpeed", 4.6)
+	_pf_aura_material.set_shader_parameter(&"_Intensity", 1.32)
+
+	plant_food_aura = ColorRect.new()
+	plant_food_aura.name = "PlantFoodAura"
+	plant_food_aura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plant_food_aura.position = Vector2(-68.0, -96.0)
+	plant_food_aura.size = Vector2(136.0, 152.0)
+	plant_food_aura.material = _pf_aura_material
+	plant_food_aura.visible = false
+	rig_root.add_child(plant_food_aura)
+
+	_pf_sparkle_overlay = _PlantFoodSparkleOverlay.new()
+	_pf_sparkle_overlay.name = "PlantFoodSparkles"
+	_pf_sparkle_overlay.z_index = 6
+	_pf_sparkle_overlay.visible = false
+	rig_root.add_child(_pf_sparkle_overlay)
 
 	_hit_material = ShaderMaterial.new()
 	_hit_material.shader = HIT_FLASH_SHADER
@@ -388,6 +503,14 @@ func _update_shader_uniforms() -> void:
 		flash_mix = clampf((_flash_timer / HIT_FLASH_DURATION) * 0.45, 0.0, 0.48)
 	_hit_material.set_shader_parameter(&"_Brightness", brightness)
 	_hit_material.set_shader_parameter(&"_FlashMix", flash_mix)
+	if _has_plant_food_glow and not _is_dead:
+		var glow_pulse: float = 0.5 + 0.5 * sin(_anim_time * 5.8)
+		var pf_tint: Color = Color(0.72, 1.0, 0.76, 1.0).lerp(Color(0.46, 1.0, 0.56, 1.0), glow_pulse)
+		_hit_material.set_shader_parameter(&"_TintColor", pf_tint)
+		if _flash_timer <= 0.0:
+			_hit_material.set_shader_parameter(&"_Brightness", 1.12 + glow_pulse * 0.22)
+	else:
+		_hit_material.set_shader_parameter(&"_TintColor", Color.WHITE)
 	if not _is_dead:
 		_hit_material.set_shader_parameter(&"_AshAmount", 0.0)
 
@@ -421,6 +544,100 @@ func _apply_parent_material_recursive(node: Node) -> void:
 		if child is CanvasItem:
 			(child as CanvasItem).use_parent_material = true
 		_apply_parent_material_recursive(child)
+
+
+# ------------------------------------------------------------------------------
+# Studio-Painted PvZ2 Zombie Sprite Builder (with Armor Dents & Pop-off Debris)
+# ------------------------------------------------------------------------------
+
+func _try_build_painted_zombie(zombie_id: String, armor_type: String) -> bool:
+	var tex_path: String = "res://assets/art/zombies/%s.png" % zombie_id
+	if not ResourceLoader.exists(tex_path):
+		return false
+	var loaded: Resource = ResourceLoader.load(tex_path)
+	if not (loaded is Texture2D):
+		return false
+	var tex: Texture2D = loaded as Texture2D
+	if tex.get_width() <= 0 or tex.get_height() <= 0:
+		return false
+
+	_using_painted_sprite = true
+
+	var target_h: float = 166.0
+	if zombie_id == "flag_zombie":
+		target_h = 184.0
+	elif zombie_id == "cone_zombie" or zombie_id == "bucket_zombie":
+		target_h = 178.0
+	elif zombie_id == "polevaulter_zombie":
+		target_h = 174.0
+	elif zombie_id == "peashooter_zombie":
+		muzzle_marker.position = Vector2(-50.0, -56.0)
+
+	var scale_f: float = target_h / float(maxi(tex.get_width(), tex.get_height()))
+	_main_sprite = Sprite2D.new()
+	_main_sprite.name = "MainSprite"
+	_main_sprite.texture = tex
+	_main_sprite.centered = true
+	_main_sprite.scale = Vector2(scale_f, scale_f)
+	# TorsoPivot sits at y = -34 inside BodyPivot (feet at y = 0); place bottom-aligned sprite feet cleanly on grass!
+	_main_sprite.position = Vector2(0.0, 34.0 - target_h * 0.45)
+	torso_pivot.add_child(_main_sprite)
+
+	# Build crisp armor crack/dent overlays over headgear for armored & nut zombies.
+	if armor_type != "none" or zombie_id == "cone_zombie" or zombie_id == "bucket_zombie" or zombie_id == "wall_nut_zombie" or zombie_id == "cherry_nut_zombie":
+		armor_pivot.position = Vector2(-2.0, -48.0 if (zombie_id == "cone_zombie" or zombie_id == "bucket_zombie") else -20.0)
+		_build_armor_dents(Vector2(0.0, -6.0), 18.0)
+
+	return true
+
+
+func _spawn_painted_armor_pop_off() -> void:
+	if not is_inside_tree():
+		return
+	var debris: Node2D = Node2D.new()
+	debris.name = "ArmorPopDebris"
+	debris.position = Vector2(0.0, -82.0)
+	rig_root.add_child(debris)
+	if _armor_type == "cone" or _zombie_id == "cone_zombie":
+		_add_outlined_poly(debris, PackedVector2Array([
+			Vector2(-20.0, 8.0), Vector2(0.0, -34.0), Vector2(20.0, 8.0),
+		]), Color(0.98, 0.46, 0.10), OUTLINE_DARK, 2.8)
+	elif _armor_type == "bucket" or _zombie_id == "bucket_zombie":
+		_add_outlined_poly(debris, PackedVector2Array([
+			Vector2(-20.0, 12.0), Vector2(-18.0, -24.0), Vector2(18.0, -24.0), Vector2(20.0, 12.0),
+		]), Color(0.66, 0.72, 0.78), OUTLINE_DARK, 2.8)
+	else:
+		var shell_col: Color = Color(0.86, 0.18, 0.26) if _zombie_id == "cherry_nut_zombie" else Color(0.76, 0.52, 0.27)
+		_add_outlined_ellipse(debris, Vector2.ZERO, 20.0, 22.0, shell_col, OUTLINE_DARK, 2.8, 14)
+	_animate_pop_off_node(debris, Vector2(32.0, -56.0), 5.4)
+
+
+func _spawn_painted_limb_debris(is_head: bool) -> void:
+	if not is_inside_tree():
+		return
+	var debris: Node2D = Node2D.new()
+	debris.name = "HeadPopDebris" if is_head else "ArmPopDebris"
+	debris.position = Vector2(-4.0, -68.0 if is_head else -24.0)
+	rig_root.add_child(debris)
+	if is_head and ResourceLoader.exists(ZOMBIE_HEAD_TEX_PATH):
+		var hres: Resource = ResourceLoader.load(ZOMBIE_HEAD_TEX_PATH)
+		if hres is Texture2D:
+			var sp: Sprite2D = Sprite2D.new()
+			sp.texture = hres as Texture2D
+			sp.scale = Vector2(0.28, 0.28)
+			debris.add_child(sp)
+	if debris.get_child_count() == 0:
+		_add_outlined_ellipse(debris, Vector2.ZERO, 16.0 if is_head else 11.0, 16.0 if is_head else 7.0, SKIN_ZOMBIE, OUTLINE_DARK, 2.4, 12)
+	_animate_pop_off_node(debris, Vector2(36.0, -58.0) if is_head else Vector2(22.0, -26.0), 6.2 if is_head else 3.8)
+
+
+func _animate_pop_off_node(debris: Node2D, launch_offset: Vector2, spin: float) -> void:
+	_debris_nodes.append(debris)
+	var tw: Tween = create_tween()
+	tw.tween_property(debris, "position", debris.position + launch_offset, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(debris, "rotation", spin, 0.45)
+	tw.parallel().tween_property(debris, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(_cleanup_debris_node.bind(debris))
 
 
 # ------------------------------------------------------------------------------

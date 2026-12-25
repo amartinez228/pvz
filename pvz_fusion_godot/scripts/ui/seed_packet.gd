@@ -1,12 +1,12 @@
 class_name SeedPacket
 extends PanelContainer
 
-## PvZ2-styled mobile-first Seed Packet card (>= 122x132 logical px touch target).
-## Supports BOTH tap-to-select (< 10 px slop) AND continuous drag-and-drop (>= 10 px slop)
-## via EventBus.seed_drag_started / seed_drag_moved / seed_drag_ended, working seamlessly
-## on both iOS touch and Windows desktop mouse.
+## Authentic PvZ2 horizontal left-rail Seed Packet card (180x136 >= 122x132 logical px HIG target).
+## Features glossy teal/parchment bezel, large painted plant portrait, bold bottom-right sun pill,
+## vertical recharge curtain + countdown timer, and dual Tap (< 10 px slop) + Continuous Drag (>= 10 px)
+## via EventBus.seed_drag_started / seed_drag_moved / seed_drag_ended on both iOS touch and Windows mouse.
 
-const MIN_CARD_SIZE: Vector2 = Vector2(124.0, 136.0)
+const MIN_CARD_SIZE: Vector2 = Vector2(172.0, 134.0)
 const DRAG_SLOP_PX: float = 10.0
 
 var _plant_id: String = ""
@@ -17,6 +17,7 @@ var _cooldown_remaining: float = 0.0
 var _cooldown_total: float = 0.0
 var _is_selected: bool = false
 var _is_hybrid: bool = false
+var _input_blocked: bool = false
 
 # Active pointer tracking for tap vs continuous drag
 var _press_active: bool = false
@@ -25,9 +26,8 @@ var _is_touch_pointer: bool = false
 var _active_pointer_index: int = -1
 var _press_local_pos: Vector2 = Vector2.ZERO
 var _last_viewport_pos: Vector2 = Vector2.ZERO
-var _last_native_touch_msec: int = -10000
 
-# Cached styleboxes
+# Cached PvZ2 glossy styleboxes
 var _style_normal: StyleBoxFlat = null
 var _style_selected: StyleBoxFlat = null
 var _style_disabled: StyleBoxFlat = null
@@ -56,11 +56,22 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_EXIT_TREE:
+		NOTIFICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_EXIT_TREE:
 			cancel_active_drag()
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if not is_visible_in_tree():
 				cancel_active_drag()
+
+
+func set_input_blocked(blocked: bool) -> void:
+	_input_blocked = blocked
+	if blocked:
+		cancel_active_drag()
+		set_selected(false)
+
+
+func is_press_active() -> bool:
+	return _press_active
 
 
 func setup(plant_data: PlantData, current_sun: int = 0) -> void:
@@ -115,7 +126,7 @@ func is_dragging() -> bool:
 
 
 func can_activate() -> bool:
-	return not _plant_id.is_empty() and is_affordable() and not is_on_cooldown()
+	return not _plant_id.is_empty() and is_affordable() and not is_on_cooldown() and not _input_blocked and not _is_paused()
 
 
 func update_sun(current_sun: int) -> void:
@@ -136,7 +147,7 @@ func set_selected(selected: bool) -> void:
 	_is_selected = selected
 	_refresh_visuals()
 	if is_inside_tree():
-		var target_scale: Vector2 = Vector2(1.06, 1.06) if _is_selected else Vector2.ONE
+		var target_scale: Vector2 = Vector2(1.05, 1.05) if _is_selected else Vector2.ONE
 		var tw: Tween = create_tween()
 		tw.set_trans(Tween.TRANS_BACK)
 		tw.set_ease(Tween.EASE_OUT)
@@ -154,10 +165,42 @@ func cancel_active_drag() -> void:
 		_reset_pointer_state()
 
 
+func _input(event: InputEvent) -> void:
+	# Handle native touch directly so iOS never relies on DEVICE_ID_EMULATION mouse synthesis
+	if not is_visible_in_tree() or _is_paused() or _input_blocked:
+		return
+	if event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		if st.device == InputEvent.DEVICE_ID_EMULATION:
+			return
+		var local_pos: Vector2 = _viewport_to_local(st.position)
+		if st.pressed and not st.canceled:
+			if not _press_active and _is_local_point_inside(local_pos):
+				_handle_pointer_press(true, st.index, local_pos)
+				get_viewport().set_input_as_handled()
+		elif _press_active and _is_touch_pointer and st.index == _active_pointer_index:
+			var st_cancelled: bool = st.canceled or _is_ios_cancelled_position(st.position, local_pos)
+			_handle_pointer_release(true, st.index, local_pos, st_cancelled)
+			get_viewport().set_input_as_handled()
+		return
+
+	if event is InputEventScreenDrag:
+		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		if sd.device == InputEvent.DEVICE_ID_EMULATION:
+			return
+		if _press_active and _is_touch_pointer and sd.index == _active_pointer_index:
+			var local_drag: Vector2 = _viewport_to_local(sd.position)
+			_handle_pointer_move(true, sd.index, local_drag)
+			get_viewport().set_input_as_handled()
+
+
 func _gui_input(event: InputEvent) -> void:
+	if _is_paused() or _input_blocked:
+		return
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
-		if mb.device == InputEvent.DEVICE_ID_EMULATION and _is_native_touch_suppressing_emulation():
+		# Always ignore touch-emulated mouse events so iOS native touch never locks _press_active
+		if mb.device == InputEvent.DEVICE_ID_EMULATION:
 			return
 		if mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
 			accept_event()
@@ -171,18 +214,17 @@ func _gui_input(event: InputEvent) -> void:
 			return
 		if mb.button_index != MOUSE_BUTTON_LEFT:
 			return
-		var ptr_index: int = 0 if mb.device == InputEvent.DEVICE_ID_EMULATION else -1
 		if mb.pressed and not mb.canceled:
-			_handle_pointer_press(false, ptr_index, mb.position)
+			_handle_pointer_press(false, -1, mb.position)
 		else:
 			var vp_release: Vector2 = _local_to_viewport(mb.position)
 			var ios_touches_cancelled: bool = mb.canceled or _is_ios_cancelled_position(vp_release, mb.position)
-			_handle_pointer_release(false, ptr_index, mb.position, ios_touches_cancelled)
+			_handle_pointer_release(false, -1, mb.position, ios_touches_cancelled)
 		return
 
 	if event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
-		if mm.device == InputEvent.DEVICE_ID_EMULATION and _is_native_touch_suppressing_emulation():
+		if mm.device == InputEvent.DEVICE_ID_EMULATION:
 			return
 		if not _press_active or _is_touch_pointer:
 			return
@@ -193,7 +235,6 @@ func _gui_input(event: InputEvent) -> void:
 		var st: InputEventScreenTouch = event as InputEventScreenTouch
 		if st.device == InputEvent.DEVICE_ID_EMULATION:
 			return
-		_last_native_touch_msec = Time.get_ticks_msec()
 		if st.pressed and not st.canceled:
 			_handle_pointer_press(true, st.index, st.position)
 		else:
@@ -206,17 +247,32 @@ func _gui_input(event: InputEvent) -> void:
 		var sd: InputEventScreenDrag = event as InputEventScreenDrag
 		if sd.device == InputEvent.DEVICE_ID_EMULATION:
 			return
-		_last_native_touch_msec = Time.get_ticks_msec()
 		if not _press_active or not _is_touch_pointer or sd.index != _active_pointer_index:
 			return
 		_handle_pointer_move(true, sd.index, sd.position)
 
 
-func _is_native_touch_suppressing_emulation() -> bool:
-	if _is_touch_pointer and _press_active:
-		return true
-	var now_msec: int = Time.get_ticks_msec()
-	return (now_msec - _last_native_touch_msec) >= 0 and (now_msec - _last_native_touch_msec) < 250
+func _is_paused() -> bool:
+	if not is_inside_tree():
+		return false
+	var tree: SceneTree = get_tree()
+	return tree != null and tree.paused
+
+
+func _viewport_to_local(vp_pos: Vector2) -> Vector2:
+	var xform: Transform2D = get_global_transform_with_canvas()
+	if is_zero_approx(xform.determinant()):
+		return Vector2(-9999.0, -9999.0)
+	return xform.affine_inverse() * vp_pos
+
+
+func _is_local_point_inside(local_pos: Vector2) -> bool:
+	if not local_pos.is_finite():
+		return false
+	var rect_size: Vector2 = size
+	if rect_size.x <= 0.0 or rect_size.y <= 0.0:
+		rect_size = custom_minimum_size
+	return Rect2(Vector2.ZERO, rect_size).has_point(local_pos)
 
 
 func _is_ios_cancelled_position(vp_pos: Vector2, local_pos: Vector2) -> bool:
@@ -282,7 +338,6 @@ func _handle_pointer_release(is_touch: bool, pointer_index: int, local_pos: Vect
 	if canceled:
 		return
 
-	# Recheck >= 10 px drag slop on release in case a fast swipe skipped motion events.
 	if release_dist >= DRAG_SLOP_PX:
 		if can_activate():
 			UiTheme.emit_bus3(self, &"seed_drag_started", _plant_id, pointer_index, vp_pos)
@@ -324,18 +379,18 @@ func _ensure_ui_built() -> void:
 		return
 	_nodes_built = true
 
-	var border_col: Color = UiTheme.HYBRID_GOLD if _is_hybrid else UiTheme.GOLD_TRIM
-	_style_normal = UiTheme.make_panel_style(UiTheme.PARCHMENT_CARD, border_col, 3, 12, 3, 4, 4)
-	_style_selected = UiTheme.make_panel_style(Color(1.0, 0.99, 0.85, 1.0), Color(0.32, 0.94, 0.34, 1.0), 4, 12, 6, 4, 4)
-	_style_disabled = UiTheme.make_panel_style(Color(0.76, 0.72, 0.62, 1.0), Color(0.45, 0.38, 0.28, 1.0), 2, 12, 1, 4, 4)
-	_cost_pill_ready = UiTheme.make_panel_style(UiTheme.WOOD_DARK, UiTheme.GOLD_TRIM, 2, 7, 0, 4, 1)
-	_cost_pill_poor = UiTheme.make_panel_style(Color(0.45, 0.11, 0.10, 0.96), Color(0.95, 0.40, 0.36, 1.0), 2, 7, 0, 4, 1)
+	# Glossy PvZ2 dark-teal bezel framing sunlit parchment interior
+	var border_col: Color = UiTheme.HYBRID_GOLD if _is_hybrid else Color(0.18, 0.56, 0.44, 1.0)
+	_style_normal = UiTheme.make_panel_style(Color(0.95, 0.96, 0.88, 1.0), border_col, 4, 14, 4, 5, 4)
+	_style_selected = UiTheme.make_panel_style(Color(0.98, 1.0, 0.84, 1.0), Color(0.36, 0.98, 0.36, 1.0), 4, 14, 7, 5, 4)
+	_style_disabled = UiTheme.make_panel_style(Color(0.72, 0.74, 0.68, 1.0), Color(0.28, 0.38, 0.34, 1.0), 3, 14, 1, 5, 4)
+	_cost_pill_ready = UiTheme.make_panel_style(Color(0.11, 0.30, 0.24, 0.98), UiTheme.GOLD_BRIGHT, 2, 9, 2, 8, 2)
+	_cost_pill_poor = UiTheme.make_panel_style(Color(0.46, 0.11, 0.10, 0.98), Color(0.98, 0.44, 0.38, 1.0), 2, 9, 1, 8, 2)
 
-	# Re-use scene-defined children if present in seed_packet.tscn, else build programmatically.
-	_name_label = get_node_or_null("CardLayout/NameLabel") as Label
-	_icon_rect = get_node_or_null("CardLayout/IconFrame/IconTexture") as TextureRect
-	_cost_panel = get_node_or_null("CardLayout/CostPanel") as PanelContainer
-	_cost_label = get_node_or_null("CardLayout/CostPanel/CostLabel") as Label
+	_name_label = get_node_or_null("CardLayout/TopBar/NameLabel") as Label
+	_icon_rect = get_node_or_null("CardLayout/BodyRow/IconTexture") as TextureRect
+	_cost_panel = get_node_or_null("CardLayout/BodyRow/CostAnchor/CostPanel") as PanelContainer
+	_cost_label = get_node_or_null("CardLayout/BodyRow/CostAnchor/CostPanel/CostLabel") as Label
 	_dim_overlay = get_node_or_null("OverlayLayer/DimOverlay") as ColorRect
 	_cooldown_curtain = get_node_or_null("OverlayLayer/CooldownCurtain") as ColorRect
 	_cooldown_label = get_node_or_null("OverlayLayer/CooldownLabel") as Label
@@ -348,23 +403,29 @@ func _ensure_ui_built() -> void:
 		vbox.add_theme_constant_override(&"separation", 2)
 		add_child(vbox)
 
+		var name_ribbon: PanelContainer = PanelContainer.new()
+		name_ribbon.name = "TopBar"
+		name_ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		name_ribbon.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.13, 0.33, 0.26, 0.94), Color(0.32, 0.70, 0.54, 0.8), 1, 7, 0, 6, 1)
+		)
+		vbox.add_child(name_ribbon)
+
 		_name_label = Label.new()
 		_name_label.name = "NameLabel"
 		_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_name_label.clip_text = true
 		_name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		vbox.add_child(_name_label)
+		name_ribbon.add_child(_name_label)
 
-		var icon_frame: MarginContainer = MarginContainer.new()
-		icon_frame.name = "IconFrame"
-		icon_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		icon_frame.add_theme_constant_override(&"margin_left", 6)
-		icon_frame.add_theme_constant_override(&"margin_right", 6)
-		icon_frame.add_theme_constant_override(&"margin_top", 2)
-		icon_frame.add_theme_constant_override(&"margin_bottom", 2)
-		vbox.add_child(icon_frame)
+		var body_row: HBoxContainer = HBoxContainer.new()
+		body_row.name = "BodyRow"
+		body_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		body_row.add_theme_constant_override(&"separation", 4)
+		vbox.add_child(body_row)
 
 		_icon_rect = TextureRect.new()
 		_icon_rect.name = "IconTexture"
@@ -373,18 +434,33 @@ func _ensure_ui_built() -> void:
 		_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		_icon_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_icon_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		icon_frame.add_child(_icon_rect)
+		body_row.add_child(_icon_rect)
+
+		var cost_anchor: VBoxContainer = VBoxContainer.new()
+		cost_anchor.name = "CostAnchor"
+		cost_anchor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cost_anchor.alignment = BoxContainer.ALIGNMENT_END
+		body_row.add_child(cost_anchor)
 
 		_cost_panel = PanelContainer.new()
 		_cost_panel.name = "CostPanel"
 		_cost_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vbox.add_child(_cost_panel)
+		_cost_panel.custom_minimum_size = Vector2(58.0, 34.0)
+		cost_anchor.add_child(_cost_panel)
 
 		_cost_label = Label.new()
 		_cost_label.name = "CostLabel"
 		_cost_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_cost_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_cost_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_cost_panel.add_child(_cost_label)
+
+	var top_bar_panel: PanelContainer = get_node_or_null("CardLayout/TopBar") as PanelContainer
+	if top_bar_panel != null:
+		top_bar_panel.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.13, 0.33, 0.26, 0.94), Color(0.32, 0.70, 0.54, 0.8), 1, 7, 0, 6, 1)
+		)
 
 	if _dim_overlay == null or _cooldown_curtain == null or _cooldown_label == null or _selection_glow == null:
 		var overlay: Control = Control.new()
@@ -397,7 +473,7 @@ func _ensure_ui_built() -> void:
 		_dim_overlay.name = "DimOverlay"
 		_dim_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_dim_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-		_dim_overlay.color = Color(0.06, 0.05, 0.04, 0.45)
+		_dim_overlay.color = Color(0.05, 0.08, 0.08, 0.46)
 		_dim_overlay.visible = false
 		overlay.add_child(_dim_overlay)
 
@@ -412,7 +488,7 @@ func _ensure_ui_built() -> void:
 		_cooldown_curtain.offset_top = 0.0
 		_cooldown_curtain.offset_right = 0.0
 		_cooldown_curtain.offset_bottom = 0.0
-		_cooldown_curtain.color = Color(0.04, 0.06, 0.09, 0.72)
+		_cooldown_curtain.color = Color(0.04, 0.09, 0.11, 0.72)
 		_cooldown_curtain.visible = false
 		overlay.add_child(_cooldown_curtain)
 
@@ -444,16 +520,16 @@ func _ensure_ui_built() -> void:
 			hairline.anchor_bottom = 1.0
 			hairline.offset_top = -2.0
 			hairline.offset_bottom = 0.0
-			hairline.color = Color(0.82, 0.96, 1.0, 0.92)
+			hairline.color = Color(0.74, 0.98, 1.0, 0.94)
 			_cooldown_curtain.add_child(hairline)
 
 	if _selection_glow != null:
-		var glow_style: StyleBoxFlat = UiTheme.make_panel_style(Color(0.55, 1.0, 0.35, 0.14), Color(1.0, 0.94, 0.35, 1.0), 4, 10, 0, 0, 0)
+		var glow_style: StyleBoxFlat = UiTheme.make_panel_style(Color(0.45, 1.0, 0.35, 0.14), Color(1.0, 0.95, 0.35, 1.0), 4, 12, 0, 0, 0)
 		_selection_glow.add_theme_stylebox_override(&"panel", glow_style)
 
-	UiTheme.style_label(_name_label, 14, UiTheme.INK_DARK, 0)
-	UiTheme.style_label(_cost_label, 20, UiTheme.GOLD_BRIGHT, 2)
-	UiTheme.style_label(_cooldown_label, 22, Color.WHITE, 3)
+	UiTheme.style_label(_name_label, 14, Color(0.96, 0.98, 0.92, 1.0), 2)
+	UiTheme.style_label(_cost_label, 21, UiTheme.GOLD_BRIGHT, 2)
+	UiTheme.style_label(_cooldown_label, 24, Color.WHITE, 3)
 
 
 func _apply_plant_content() -> void:
