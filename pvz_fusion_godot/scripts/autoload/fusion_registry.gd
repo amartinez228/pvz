@@ -502,15 +502,19 @@ func _commit_validation_result(result: DataValidationResult) -> DataValidationRe
 	_fusion_pair_index = next_pair_index
 	_recipes_by_plant = next_by_plant
 
-	# Reconcile Almanac invariant after catalog load/reload: every discovered fusion
-	# still present in the committed catalog guarantees its result_plant_id is marked discovered.
-	var disc_fusion_keys: Array = _discovered_fusions.keys()
-	for i: int in range(disc_fusion_keys.size()):
-		var fk_raw: Variant = disc_fusion_keys[i]
-		if fk_raw is String:
-			var rec: FusionRecipe = get_recipe_by_id(fk_raw as String)
-			if rec != null:
-				_discovered_plants[rec.result_plant_id] = true
+	# Apply the same retired-ID and result-plant rules as a restore after load.
+	for plant_id: String in _discovered_plants.keys():
+		if not _plants_by_id.has(plant_id):
+			_discovered_plants.erase(plant_id)
+	for zombie_id: String in _discovered_zombies.keys():
+		if not _zombies_by_id.has(zombie_id):
+			_discovered_zombies.erase(zombie_id)
+	for recipe_id: String in _discovered_fusions.keys():
+		var discovered: FusionRecipe = get_recipe_by_id(recipe_id)
+		if discovered == null:
+			_discovered_fusions.erase(recipe_id)
+		else:
+			_discovered_plants[discovered.result_plant_id] = true
 
 	_emit_bus_signal(&"catalog_reloaded", [true, 0])
 	return result

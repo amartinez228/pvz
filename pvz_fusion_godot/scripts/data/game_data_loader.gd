@@ -255,7 +255,7 @@ static func load_from_json_string(json_text: String, source_label: String = "<me
 
 	var root: Dictionary = root_raw
 	var catalog: GameCatalog = GameCatalog.new()
-	catalog.schema_version = _read_int(root, "schema_version", "schema_version", result, true, 0, 1, 9999)
+	catalog.schema_version = _read_int(root, "schema_version", "schema_version", result, true, 0)
 
 	if root.has("metadata"):
 		catalog.metadata = _read_dict(root, "metadata", "metadata", result, false)
@@ -331,11 +331,11 @@ static func _parse_projectiles(root: Dictionary, catalog: GameCatalog, result: D
 		var proj: ProjectileData = ProjectileData.new()
 		proj.id = _read_string(d, "id", item_path + ".id", result, true, false, true)
 		proj.display_name = _read_string(d, "display_name", item_path + ".display_name", result, true, false, false)
-		proj.damage = _read_float(d, "damage", item_path + ".damage", result, true, 0.0, 0.0, 1000000.0)
-		proj.speed_cells_per_sec = _read_float(d, "speed_cells_per_sec", item_path + ".speed_cells_per_sec", result, true, 0.0, 0.001, 1000.0)
-		proj.splash_radius_cells = _read_float(d, "splash_radius_cells", item_path + ".splash_radius_cells", result, false, 0.0, 0.0, 20.0)
-		proj.splash_damage_ratio = _read_float(d, "splash_damage_ratio", item_path + ".splash_damage_ratio", result, false, 0.0, 0.0, 10.0)
-		proj.max_hits = _read_int(d, "max_hits", item_path + ".max_hits", result, false, 1, -1, 1000)
+		proj.damage = _read_float(d, "damage", item_path + ".damage", result, true, 0.0)
+		proj.speed_cells_per_sec = _read_float(d, "speed_cells_per_sec", item_path + ".speed_cells_per_sec", result, true, 0.0)
+		proj.splash_radius_cells = _read_float(d, "splash_radius_cells", item_path + ".splash_radius_cells", result, false, 0.0)
+		proj.splash_damage_ratio = _read_float(d, "splash_damage_ratio", item_path + ".splash_damage_ratio", result, false, 0.0)
+		proj.max_hits = _read_int(d, "max_hits", item_path + ".max_hits", result, false, 1)
 		proj.behaviors = _read_string_array(d, "behaviors", item_path + ".behaviors", result, false, true)
 		proj.behavior_params = _read_dict(d, "behavior_params", item_path + ".behavior_params", result, false)
 		proj.vfx_scene = _read_string(d, "vfx_scene", item_path + ".vfx_scene", result, false, true, false)
@@ -361,14 +361,14 @@ static func _parse_plants(root: Dictionary, catalog: GameCatalog, result: DataVa
 		var plant: PlantData = PlantData.new()
 		plant.id = _read_string(d, "id", item_path + ".id", result, true, false, true)
 		plant.display_name = _read_string(d, "display_name", item_path + ".display_name", result, true, false, false)
-		plant.sun_cost = _read_int(d, "sun_cost", item_path + ".sun_cost", result, true, 0, 0, 100000)
-		plant.cooldown = _read_float(d, "cooldown", item_path + ".cooldown", result, true, 0.0, 0.0, 10000.0)
-		plant.max_hp = _read_float(d, "max_hp", item_path + ".max_hp", result, true, 0.0, 1.0, 10000000.0)
-		plant.attack_rate = _read_float(d, "attack_rate", item_path + ".attack_rate", result, true, 0.0, 0.0, 10000.0)
+		plant.sun_cost = _read_int(d, "sun_cost", item_path + ".sun_cost", result, true, 0)
+		plant.cooldown = _read_float(d, "cooldown", item_path + ".cooldown", result, true, 0.0)
+		plant.max_hp = _read_float(d, "max_hp", item_path + ".max_hp", result, true, 0.0)
+		plant.attack_rate = _read_float(d, "attack_rate", item_path + ".attack_rate", result, true, 0.0)
 		plant.projectile_id = _read_string(d, "projectile_id", item_path + ".projectile_id", result, true, true, true)
-		plant.tier = _read_int(d, "tier", item_path + ".tier", result, true, 0, 0, 10)
+		plant.tier = _read_int(d, "tier", item_path + ".tier", result, true, 0)
 		plant.behaviors = _read_string_array(d, "behaviors", item_path + ".behaviors", result, true, true)
-		plant.damage = _read_float(d, "damage", item_path + ".damage", result, false, 0.0, 0.0, 10000000.0)
+		plant.damage = _read_float(d, "damage", item_path + ".damage", result, false, 0.0)
 		plant.is_hybrid = _read_bool(d, "is_hybrid", item_path + ".is_hybrid", result, false, plant.tier > 0)
 		plant.description = _read_string(d, "description", item_path + ".description", result, false, true, false)
 		plant.scene_rig_path = _read_string(d, "scene_rig_path", item_path + ".scene_rig_path", result, false, true, false)
@@ -409,9 +409,9 @@ static func _parse_recipes(root: Dictionary, catalog: GameCatalog, result: DataV
 			recipe.hp_inheritance_mode = FusionRecipe.mode_from_string(mode_str)
 		recipe.vfx_scene = _read_string(d, "vfx_scene", item_path + ".vfx_scene", result, true, true, false)
 		recipe.is_symmetric = _read_bool(d, "is_symmetric", item_path + ".is_symmetric", result, false, true)
-		recipe.unlock_level = _read_int(d, "unlock_level", item_path + ".unlock_level", result, false, 1, 1, 999)
+		recipe.unlock_level = _read_int(d, "unlock_level", item_path + ".unlock_level", result, false, 1)
 		recipe.almanac_hint = _read_string(d, "almanac_hint", item_path + ".almanac_hint", result, false, true, false)
-		recipe.fusion_bonus_hp = _read_float(d, "fusion_bonus_hp", item_path + ".fusion_bonus_hp", result, false, 0.0, 0.0, 1000000.0)
+		recipe.fusion_bonus_hp = _read_float(d, "fusion_bonus_hp", item_path + ".fusion_bonus_hp", result, false, 0.0)
 		recipe.on_fuse_event = _read_string(d, "on_fuse_event", item_path + ".on_fuse_event", result, false, true, false)
 		catalog.recipes.append(recipe)
 
@@ -435,24 +435,24 @@ static func _parse_zombies(root: Dictionary, catalog: GameCatalog, result: DataV
 		var zombie: ZombieData = ZombieData.new()
 		zombie.id = _read_string(d, "id", item_path + ".id", result, true, false, true)
 		zombie.display_name = _read_string(d, "display_name", item_path + ".display_name", result, true, false, false)
-		zombie.max_hp = _read_float(d, "max_hp", item_path + ".max_hp", result, true, 0.0, 1.0, 10000000.0)
-		zombie.armor_hp = _read_float(d, "armor_hp", item_path + ".armor_hp", result, true, 0.0, 0.0, 10000000.0)
-		zombie.move_speed = _read_float(d, "move_speed", item_path + ".move_speed", result, true, 0.0, 0.0, 100.0)
-		zombie.dps = _read_float(d, "dps", item_path + ".dps", result, true, 0.0, 0.0, 1000000.0)
+		zombie.max_hp = _read_float(d, "max_hp", item_path + ".max_hp", result, true, 0.0)
+		zombie.armor_hp = _read_float(d, "armor_hp", item_path + ".armor_hp", result, true, 0.0)
+		zombie.move_speed = _read_float(d, "move_speed", item_path + ".move_speed", result, true, 0.0)
+		zombie.dps = _read_float(d, "dps", item_path + ".dps", result, true, 0.0)
 		zombie.abilities = _read_string_array(d, "abilities", item_path + ".abilities", result, true, true)
 		zombie.is_hybrid = _read_bool(d, "is_hybrid", item_path + ".is_hybrid", result, true, false)
 		zombie.armor_type = _read_string(d, "armor_type", item_path + ".armor_type", result, false, false, false)
 		if zombie.armor_type.is_empty():
 			zombie.armor_type = "none"
-		zombie.second_armor_hp = _read_float(d, "second_armor_hp", item_path + ".second_armor_hp", result, false, 0.0, 0.0, 10000000.0)
+		zombie.second_armor_hp = _read_float(d, "second_armor_hp", item_path + ".second_armor_hp", result, false, 0.0)
 		zombie.second_armor_type = _read_string(d, "second_armor_type", item_path + ".second_armor_type", result, false, false, false)
 		if zombie.second_armor_type.is_empty():
 			zombie.second_armor_type = "none"
 		zombie.limb_drop_thresholds = _read_float_array(d, "limb_drop_thresholds", item_path + ".limb_drop_thresholds", result, false, 0.0, 1.0)
 		zombie.ability_params = _read_dict(d, "ability_params", item_path + ".ability_params", result, false)
-		zombie.spawn_weight = _read_int(d, "spawn_weight", item_path + ".spawn_weight", result, false, 100, 0, 100000)
-		zombie.min_wave = _read_int(d, "min_wave", item_path + ".min_wave", result, false, 1, 1, 999)
-		zombie.threat_cost = _read_int(d, "threat_cost", item_path + ".threat_cost", result, false, 1, 1, 1000)
+		zombie.spawn_weight = _read_int(d, "spawn_weight", item_path + ".spawn_weight", result, false, 100)
+		zombie.min_wave = _read_int(d, "min_wave", item_path + ".min_wave", result, false, 1)
+		zombie.threat_cost = _read_int(d, "threat_cost", item_path + ".threat_cost", result, false, 1)
 		zombie.scene_rig_path = _read_string(d, "scene_rig_path", item_path + ".scene_rig_path", result, false, true, false)
 		zombie.description = _read_string(d, "description", item_path + ".description", result, false, true, false)
 		catalog.zombies.append(zombie)
@@ -475,10 +475,10 @@ static func _parse_levels(root: Dictionary, catalog: GameCatalog, result: DataVa
 			continue
 		var d: Dictionary = raw_item
 		var level: LevelData = LevelData.new()
-		level.level_number = _read_int(d, "level_number", item_path + ".level_number", result, true, 1, 1, 9999)
-		level.starting_sun = _read_int(d, "starting_sun", item_path + ".starting_sun", result, true, 50, 0, 100000)
-		level.wave_count = _read_int(d, "wave_count", item_path + ".wave_count", result, true, 0, 1, 999)
-		level.difficulty_multiplier = _read_float(d, "difficulty_multiplier", item_path + ".difficulty_multiplier", result, true, 1.0, 0.01, 100.0)
+		level.level_number = _read_int(d, "level_number", item_path + ".level_number", result, true, 1)
+		level.starting_sun = _read_int(d, "starting_sun", item_path + ".starting_sun", result, true, 50)
+		level.wave_count = _read_int(d, "wave_count", item_path + ".wave_count", result, true, 0)
+		level.difficulty_multiplier = _read_float(d, "difficulty_multiplier", item_path + ".difficulty_multiplier", result, true, 1.0)
 		level.unlocked_plants = _read_string_array(d, "unlocked_plants", item_path + ".unlocked_plants", result, true, true)
 		level.level_id = _read_string(d, "level_id", item_path + ".level_id", result, false, true, true)
 		if level.level_id.is_empty():
@@ -487,17 +487,17 @@ static func _parse_levels(root: Dictionary, catalog: GameCatalog, result: DataVa
 		level.biome = _read_string(d, "biome", item_path + ".biome", result, false, true, false)
 		if level.biome.is_empty():
 			level.biome = "day_lawn"
-		level.lane_count = _read_int(d, "lane_count", item_path + ".lane_count", result, false, 5, 1, 12)
-		level.col_count = _read_int(d, "col_count", item_path + ".col_count", result, false, 9, 1, 20)
-		level.first_wave_delay = _read_float(d, "first_wave_delay", item_path + ".first_wave_delay", result, false, 15.0, 0.0, 600.0)
-		level.wave_advance_hp_ratio = _read_float(d, "wave_advance_hp_ratio", item_path + ".wave_advance_hp_ratio", result, false, 0.40, 0.0, 1.0)
-		level.wave_advance_hp_ratio_max = _read_float(d, "wave_advance_hp_ratio_max", item_path + ".wave_advance_hp_ratio_max", result, false, level.wave_advance_hp_ratio, 0.0, 1.0)
-		level.wave_min_interval = _read_float(d, "wave_min_interval", item_path + ".wave_min_interval", result, false, 4.2, 0.0, 600.0)
-		level.wave_early_advance_delay = _read_float(d, "wave_early_advance_delay", item_path + ".wave_early_advance_delay", result, false, 1.8, 0.0, 600.0)
-		level.wave_max_interval = _read_float(d, "wave_max_interval", item_path + ".wave_max_interval", result, false, 30.0, 0.0, 600.0)
-		level.flag_wave_delay = _read_float(d, "flag_wave_delay", item_path + ".flag_wave_delay", result, false, 5.0, 0.0, 120.0)
-		level.sun_drop_interval = _read_float(d, "sun_drop_interval", item_path + ".sun_drop_interval", result, false, 7.5, 0.0, 600.0)
-		level.second_armor_hp_weight = _read_float(d, "second_armor_hp_weight", item_path + ".second_armor_hp_weight", result, false, 0.2, 0.0, 1.0)
+		level.lane_count = _read_int(d, "lane_count", item_path + ".lane_count", result, false, 5)
+		level.col_count = _read_int(d, "col_count", item_path + ".col_count", result, false, 9)
+		level.first_wave_delay = _read_float(d, "first_wave_delay", item_path + ".first_wave_delay", result, false, 15.0)
+		level.wave_advance_hp_ratio = _read_float(d, "wave_advance_hp_ratio", item_path + ".wave_advance_hp_ratio", result, false, 0.40)
+		level.wave_advance_hp_ratio_max = _read_float(d, "wave_advance_hp_ratio_max", item_path + ".wave_advance_hp_ratio_max", result, false, level.wave_advance_hp_ratio)
+		level.wave_min_interval = _read_float(d, "wave_min_interval", item_path + ".wave_min_interval", result, false, 4.2)
+		level.wave_early_advance_delay = _read_float(d, "wave_early_advance_delay", item_path + ".wave_early_advance_delay", result, false, 1.8)
+		level.wave_max_interval = _read_float(d, "wave_max_interval", item_path + ".wave_max_interval", result, false, 30.0)
+		level.flag_wave_delay = _read_float(d, "flag_wave_delay", item_path + ".flag_wave_delay", result, false, 5.0)
+		level.sun_drop_interval = _read_float(d, "sun_drop_interval", item_path + ".sun_drop_interval", result, false, 7.5)
+		level.second_armor_hp_weight = _read_float(d, "second_armor_hp_weight", item_path + ".second_armor_hp_weight", result, false, 0.2)
 		level.allowed_zombies = _read_string_array(d, "allowed_zombies", item_path + ".allowed_zombies", result, false, true)
 		_parse_waves(d, level, item_path, result)
 		catalog.levels.append(level)
@@ -520,11 +520,11 @@ static func _parse_waves(level_dict: Dictionary, level: LevelData, level_path: S
 			continue
 		var wd: Dictionary = raw_wave
 		var wave: WaveData = WaveData.new()
-		wave.wave_index = _read_int(wd, "wave_index", wave_path + ".wave_index", result, true, w + 1, 1, 999)
+		wave.wave_index = _read_int(wd, "wave_index", wave_path + ".wave_index", result, true, w + 1)
 		wave.is_flag_wave = _read_bool(wd, "is_flag_wave", wave_path + ".is_flag_wave", result, false, false)
-		wave.delay_seconds = _read_float(wd, "delay_seconds", wave_path + ".delay_seconds", result, false, 0.0, 0.0, 600.0)
-		wave.hp_advance_threshold = _read_float(wd, "hp_advance_threshold", wave_path + ".hp_advance_threshold", result, false, -1.0, -1.0, 1.0)
-		wave.points_budget = _read_int(wd, "points_budget", wave_path + ".points_budget", result, false, 0, 0, 100000)
+		wave.delay_seconds = _read_float(wd, "delay_seconds", wave_path + ".delay_seconds", result, false, 0.0)
+		wave.hp_advance_threshold = _read_float(wd, "hp_advance_threshold", wave_path + ".hp_advance_threshold", result, false, -1.0)
+		wave.points_budget = _read_int(wd, "points_budget", wave_path + ".points_budget", result, false, 0)
 
 		var raw_spawns: Variant = wd.get("spawns", null)
 		if raw_spawns == null:
@@ -542,10 +542,10 @@ static func _parse_waves(level_dict: Dictionary, level: LevelData, level_path: S
 				var sd: Dictionary = raw_spawn
 				var entry: SpawnEntry = SpawnEntry.new()
 				entry.zombie_id = _read_string(sd, "zombie_id", spawn_path + ".zombie_id", result, true, false, true)
-				entry.count = _read_int(sd, "count", spawn_path + ".count", result, true, 1, 1, 1000)
-				entry.lane = _read_int(sd, "lane", spawn_path + ".lane", result, false, -1, -1, 100)
-				entry.delay_offset = _read_float(sd, "delay_offset", spawn_path + ".delay_offset", result, false, 0.0, 0.0, 600.0)
-				entry.spawn_interval = _read_float(sd, "spawn_interval", spawn_path + ".spawn_interval", result, false, 0.0, 0.0, 600.0)
+				entry.count = _read_int(sd, "count", spawn_path + ".count", result, true, 1)
+				entry.lane = _read_int(sd, "lane", spawn_path + ".lane", result, false, -1)
+				entry.delay_offset = _read_float(sd, "delay_offset", spawn_path + ".delay_offset", result, false, 0.0)
+				entry.spawn_interval = _read_float(sd, "spawn_interval", spawn_path + ".spawn_interval", result, false, 0.0)
 				wave.spawns.append(entry)
 		level.spawn_timeline.append(wave)
 
@@ -577,16 +577,18 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 			result.add_error(p_path, "Null ProjectileData element.")
 			continue
 		_validate_id_field(proj.id, p_path + ".id", projectile_ids, result)
-		if proj.damage < 0.0 or not is_finite(proj.damage):
-			result.add_error(p_path + ".damage", "Must be finite and >= 0.0.")
-		if proj.speed_cells_per_sec <= 0.0 or not is_finite(proj.speed_cells_per_sec):
-			result.add_error(p_path + ".speed_cells_per_sec", "Must be finite and > 0.0.")
-		if proj.splash_radius_cells < 0.0 or not is_finite(proj.splash_radius_cells):
-			result.add_error(p_path + ".splash_radius_cells", "Must be finite and >= 0.0.")
-		if proj.splash_damage_ratio < 0.0 or not is_finite(proj.splash_damage_ratio):
-			result.add_error(p_path + ".splash_damage_ratio", "Must be finite and >= 0.0.")
-		if proj.max_hits == 0 or proj.max_hits < -1:
-			result.add_error(p_path + ".max_hits", "Must be >= 1 or -1 (infinite pierce).")
+		if proj.display_name.strip_edges().is_empty():
+			result.add_error(p_path + ".display_name", "Must be non-empty.")
+		if proj.damage < 0.0 or proj.damage > 1000000.0 or not is_finite(proj.damage):
+			result.add_error(p_path + ".damage", "Must be finite and in [0.0, 1000000.0].")
+		if proj.speed_cells_per_sec < 0.001 or proj.speed_cells_per_sec > 1000.0 or not is_finite(proj.speed_cells_per_sec):
+			result.add_error(p_path + ".speed_cells_per_sec", "Must be finite and in [0.001, 1000.0].")
+		if proj.splash_radius_cells < 0.0 or proj.splash_radius_cells > 20.0 or not is_finite(proj.splash_radius_cells):
+			result.add_error(p_path + ".splash_radius_cells", "Must be finite and in [0.0, 20.0].")
+		if proj.splash_damage_ratio < 0.0 or proj.splash_damage_ratio > 10.0 or not is_finite(proj.splash_damage_ratio):
+			result.add_error(p_path + ".splash_damage_ratio", "Must be finite and in [0.0, 10.0].")
+		if proj.max_hits < -1 or proj.max_hits > 1000 or proj.max_hits == 0:
+			result.add_error(p_path + ".max_hits", "Must be in [1, 1000] or -1 (infinite pierce).")
 		_validate_behaviors_and_params(
 			proj.behaviors,
 			proj.behavior_params,
@@ -606,20 +608,23 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 			result.add_error(pl_path, "Null PlantData element.")
 			continue
 		_validate_id_field(plant.id, pl_path + ".id", plant_ids, result)
+		for tag_index: int in range(plant.tags.size()):
+			if plant.tags[tag_index].strip_edges().is_empty():
+				result.add_error("%s.tags[%d]" % [pl_path, tag_index], "String element must not be empty.")
 		if plant.display_name.strip_edges().is_empty():
 			result.add_error(pl_path + ".display_name", "Must be non-empty.")
-		if plant.sun_cost < 0:
-			result.add_error(pl_path + ".sun_cost", "Must be >= 0.")
-		if plant.cooldown < 0.0 or not is_finite(plant.cooldown):
-			result.add_error(pl_path + ".cooldown", "Must be finite and >= 0.0.")
-		if plant.max_hp < 1.0 or not is_finite(plant.max_hp):
-			result.add_error(pl_path + ".max_hp", "Must be finite and >= 1.0.")
-		if plant.attack_rate < 0.0 or not is_finite(plant.attack_rate):
-			result.add_error(pl_path + ".attack_rate", "Must be finite and >= 0.0.")
-		if plant.tier < 0:
-			result.add_error(pl_path + ".tier", "Must be >= 0.")
-		if plant.damage < 0.0 or not is_finite(plant.damage):
-			result.add_error(pl_path + ".damage", "Must be finite and >= 0.0.")
+		if plant.sun_cost < 0 or plant.sun_cost > 100000:
+			result.add_error(pl_path + ".sun_cost", "Must be in [0, 100000].")
+		if plant.cooldown < 0.0 or plant.cooldown > 10000.0 or not is_finite(plant.cooldown):
+			result.add_error(pl_path + ".cooldown", "Must be finite and in [0.0, 10000.0].")
+		if plant.max_hp < 1.0 or plant.max_hp > 10000000.0 or not is_finite(plant.max_hp):
+			result.add_error(pl_path + ".max_hp", "Must be finite and in [1.0, 10000000.0].")
+		if plant.attack_rate < 0.0 or plant.attack_rate > 10000.0 or not is_finite(plant.attack_rate):
+			result.add_error(pl_path + ".attack_rate", "Must be finite and in [0.0, 10000.0].")
+		if plant.tier < 0 or plant.tier > 10:
+			result.add_error(pl_path + ".tier", "Must be in [0, 10].")
+		if plant.damage < 0.0 or plant.damage > 10000000.0 or not is_finite(plant.damage):
+			result.add_error(pl_path + ".damage", "Must be finite and in [0.0, 10000000.0].")
 		if not plant.projectile_id.is_empty() and not projectile_ids.has(plant.projectile_id):
 			result.add_error(pl_path + ".projectile_id", "References unknown projectile_id '%s'." % plant.projectile_id)
 		_validate_behaviors_and_params(
@@ -681,10 +686,10 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 			result.add_error(r_path + ".result_plant_id", "References unknown plant '%s'." % recipe.result_plant_id)
 		if FusionRecipe.mode_to_string(recipe.hp_inheritance_mode) == "UNKNOWN":
 			result.add_error(r_path + ".hp_inheritance_mode", "Invalid HpInheritanceMode enum value %d." % int(recipe.hp_inheritance_mode))
-		if recipe.unlock_level < 1:
-			result.add_error(r_path + ".unlock_level", "Must be >= 1.")
-		if recipe.fusion_bonus_hp < 0.0 or not is_finite(recipe.fusion_bonus_hp):
-			result.add_error(r_path + ".fusion_bonus_hp", "Must be finite and >= 0.0.")
+		if recipe.unlock_level < 1 or recipe.unlock_level > 999:
+			result.add_error(r_path + ".unlock_level", "Must be in [1, 999].")
+		if recipe.fusion_bonus_hp < 0.0 or recipe.fusion_bonus_hp > 1000000.0 or not is_finite(recipe.fusion_bonus_hp):
+			result.add_error(r_path + ".fusion_bonus_hp", "Must be finite and in [0.0, 1000000.0].")
 		if not ALLOWED_ON_FUSE_EVENTS.has(recipe.on_fuse_event):
 			result.add_error(r_path + ".on_fuse_event", "Unknown on_fuse_event '%s'." % recipe.on_fuse_event)
 		_validate_optional_asset_path(recipe.vfx_scene, SCENE_ASSET_EXTS, r_path + ".vfx_scene", result)
@@ -724,26 +729,26 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 		_validate_id_field(zombie.id, z_path + ".id", zombie_ids, result)
 		if zombie.display_name.strip_edges().is_empty():
 			result.add_error(z_path + ".display_name", "Must be non-empty.")
-		if zombie.max_hp < 1.0 or not is_finite(zombie.max_hp):
-			result.add_error(z_path + ".max_hp", "Must be finite and >= 1.0.")
-		if zombie.armor_hp < 0.0 or not is_finite(zombie.armor_hp):
-			result.add_error(z_path + ".armor_hp", "Must be finite and >= 0.0.")
-		if zombie.second_armor_hp < 0.0 or not is_finite(zombie.second_armor_hp):
-			result.add_error(z_path + ".second_armor_hp", "Must be finite and >= 0.0.")
-		if zombie.move_speed < 0.0 or not is_finite(zombie.move_speed):
-			result.add_error(z_path + ".move_speed", "Must be finite and >= 0.0.")
-		if zombie.dps < 0.0 or not is_finite(zombie.dps):
-			result.add_error(z_path + ".dps", "Must be finite and >= 0.0.")
+		if zombie.max_hp < 1.0 or zombie.max_hp > 10000000.0 or not is_finite(zombie.max_hp):
+			result.add_error(z_path + ".max_hp", "Must be finite and in [1.0, 10000000.0].")
+		if zombie.armor_hp < 0.0 or zombie.armor_hp > 10000000.0 or not is_finite(zombie.armor_hp):
+			result.add_error(z_path + ".armor_hp", "Must be finite and in [0.0, 10000000.0].")
+		if zombie.second_armor_hp < 0.0 or zombie.second_armor_hp > 10000000.0 or not is_finite(zombie.second_armor_hp):
+			result.add_error(z_path + ".second_armor_hp", "Must be finite and in [0.0, 10000000.0].")
+		if zombie.move_speed < 0.0 or zombie.move_speed > 100.0 or not is_finite(zombie.move_speed):
+			result.add_error(z_path + ".move_speed", "Must be finite and in [0.0, 100.0].")
+		if zombie.dps < 0.0 or zombie.dps > 1000000.0 or not is_finite(zombie.dps):
+			result.add_error(z_path + ".dps", "Must be finite and in [0.0, 1000000.0].")
 		if not ALLOWED_ARMOR_TYPES.has(zombie.armor_type):
 			result.add_error(z_path + ".armor_type", "Unknown armor_type '%s'." % zombie.armor_type)
 		if not ALLOWED_ARMOR_TYPES.has(zombie.second_armor_type):
 			result.add_error(z_path + ".second_armor_type", "Unknown second_armor_type '%s'." % zombie.second_armor_type)
-		if zombie.spawn_weight < 0:
-			result.add_error(z_path + ".spawn_weight", "Must be >= 0.")
-		if zombie.min_wave < 1:
-			result.add_error(z_path + ".min_wave", "Must be >= 1.")
-		if zombie.threat_cost < 1:
-			result.add_error(z_path + ".threat_cost", "Must be >= 1.")
+		if zombie.spawn_weight < 0 or zombie.spawn_weight > 100000:
+			result.add_error(z_path + ".spawn_weight", "Must be in [0, 100000].")
+		if zombie.min_wave < 1 or zombie.min_wave > 999:
+			result.add_error(z_path + ".min_wave", "Must be in [1, 999].")
+		if zombie.threat_cost < 1 or zombie.threat_cost > 1000:
+			result.add_error(z_path + ".threat_cost", "Must be in [1, 1000].")
 		_validate_descending_thresholds(zombie.limb_drop_thresholds, z_path + ".limb_drop_thresholds", result)
 		_validate_behaviors_and_params(
 			zombie.abilities,
@@ -786,8 +791,8 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 		if level == null:
 			result.add_error(l_path, "Null LevelData element.")
 			continue
-		if level.level_number < 1:
-			result.add_error(l_path + ".level_number", "Must be >= 1.")
+		if level.level_number < 1 or level.level_number > 9999:
+			result.add_error(l_path + ".level_number", "Must be in [1, 9999].")
 		elif level_numbers.has(level.level_number):
 			result.add_error(l_path + ".level_number", "Duplicate level_number %d." % level.level_number)
 		else:
@@ -796,26 +801,26 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 		_validate_id_field(level.level_id, l_path + ".level_id", level_ids, result)
 		if not ALLOWED_BIOMES.has(level.biome):
 			result.add_error(l_path + ".biome", "Unknown biome '%s'." % level.biome)
-		if level.difficulty_multiplier <= 0.0 or not is_finite(level.difficulty_multiplier):
-			result.add_error(l_path + ".difficulty_multiplier", "Must be finite and > 0.0.")
-		if level.starting_sun < 0:
-			result.add_error(l_path + ".starting_sun", "Must be >= 0.")
-		if level.lane_count < 1:
-			result.add_error(l_path + ".lane_count", "Must be >= 1.")
-		if level.col_count < 1:
-			result.add_error(l_path + ".col_count", "Must be >= 1.")
-		if level.first_wave_delay < 0.0 or not is_finite(level.first_wave_delay):
-			result.add_error(l_path + ".first_wave_delay", "Must be finite and >= 0.0.")
-		if level.wave_min_interval < 0.0 or not is_finite(level.wave_min_interval):
-			result.add_error(l_path + ".wave_min_interval", "Must be finite and >= 0.0.")
-		if level.wave_max_interval < 0.0 or not is_finite(level.wave_max_interval):
-			result.add_error(l_path + ".wave_max_interval", "Must be finite and >= 0.0.")
-		if level.wave_early_advance_delay < 0.0 or not is_finite(level.wave_early_advance_delay):
-			result.add_error(l_path + ".wave_early_advance_delay", "Must be finite and >= 0.0.")
-		if level.flag_wave_delay < 0.0 or not is_finite(level.flag_wave_delay):
-			result.add_error(l_path + ".flag_wave_delay", "Must be finite and >= 0.0.")
-		if level.sun_drop_interval < 0.0 or not is_finite(level.sun_drop_interval):
-			result.add_error(l_path + ".sun_drop_interval", "Must be finite and >= 0.0.")
+		if level.difficulty_multiplier < 0.01 or level.difficulty_multiplier > 100.0 or not is_finite(level.difficulty_multiplier):
+			result.add_error(l_path + ".difficulty_multiplier", "Must be finite and in [0.01, 100.0].")
+		if level.starting_sun < 0 or level.starting_sun > 100000:
+			result.add_error(l_path + ".starting_sun", "Must be in [0, 100000].")
+		if level.lane_count < 1 or level.lane_count > 12:
+			result.add_error(l_path + ".lane_count", "Must be in [1, 12].")
+		if level.col_count < 1 or level.col_count > 20:
+			result.add_error(l_path + ".col_count", "Must be in [1, 20].")
+		if level.first_wave_delay < 0.0 or level.first_wave_delay > 600.0 or not is_finite(level.first_wave_delay):
+			result.add_error(l_path + ".first_wave_delay", "Must be finite and in [0.0, 600.0].")
+		if level.wave_min_interval < 0.0 or level.wave_min_interval > 600.0 or not is_finite(level.wave_min_interval):
+			result.add_error(l_path + ".wave_min_interval", "Must be finite and in [0.0, 600.0].")
+		if level.wave_max_interval < 0.0 or level.wave_max_interval > 600.0 or not is_finite(level.wave_max_interval):
+			result.add_error(l_path + ".wave_max_interval", "Must be finite and in [0.0, 600.0].")
+		if level.wave_early_advance_delay < 0.0 or level.wave_early_advance_delay > 600.0 or not is_finite(level.wave_early_advance_delay):
+			result.add_error(l_path + ".wave_early_advance_delay", "Must be finite and in [0.0, 600.0].")
+		if level.flag_wave_delay < 0.0 or level.flag_wave_delay > 120.0 or not is_finite(level.flag_wave_delay):
+			result.add_error(l_path + ".flag_wave_delay", "Must be finite and in [0.0, 120.0].")
+		if level.sun_drop_interval < 0.0 or level.sun_drop_interval > 600.0 or not is_finite(level.sun_drop_interval):
+			result.add_error(l_path + ".sun_drop_interval", "Must be finite and in [0.0, 600.0].")
 		if level.second_armor_hp_weight < 0.0 or level.second_armor_hp_weight > 1.0 or not is_finite(level.second_armor_hp_weight):
 			result.add_error(l_path + ".second_armor_hp_weight", "Must be finite and in [0.0, 1.0].")
 		if level.wave_advance_hp_ratio < 0.0 or level.wave_advance_hp_ratio > 1.0 or not is_finite(level.wave_advance_hp_ratio):
@@ -838,8 +843,8 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 					level.wave_advance_hp_ratio_max,
 				]
 			)
-		if level.wave_count < 1:
-			result.add_error(l_path + ".wave_count", "Must be >= 1.")
+		if level.wave_count < 1 or level.wave_count > 999:
+			result.add_error(l_path + ".wave_count", "Must be in [1, 999].")
 		if level.wave_count != level.spawn_timeline.size():
 			result.add_error(
 				l_path + ".wave_count",
@@ -879,10 +884,10 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 					w_path + ".wave_index",
 					"Expected sequential 1-based wave_index %d, got %d." % [w + 1, wave.wave_index]
 				)
-			if wave.delay_seconds < 0.0 or not is_finite(wave.delay_seconds):
-				result.add_error(w_path + ".delay_seconds", "Must be finite and >= 0.0.")
-			if wave.points_budget < 0:
-				result.add_error(w_path + ".points_budget", "Must be >= 0.")
+			if wave.delay_seconds < 0.0 or wave.delay_seconds > 600.0 or not is_finite(wave.delay_seconds):
+				result.add_error(w_path + ".delay_seconds", "Must be finite and in [0.0, 600.0].")
+			if wave.points_budget < 0 or wave.points_budget > 100000:
+				result.add_error(w_path + ".points_budget", "Must be in [0, 100000].")
 			if not is_finite(wave.hp_advance_threshold) or (wave.hp_advance_threshold != -1.0 and (wave.hp_advance_threshold < 0.0 or wave.hp_advance_threshold > 1.0)):
 				result.add_error(
 					w_path + ".hp_advance_threshold",
@@ -903,17 +908,17 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 						s_path + ".zombie_id",
 						"Zombie '%s' is not listed in level.allowed_zombies." % entry.zombie_id
 					)
-				if entry.count < 1:
-					result.add_error(s_path + ".count", "Must be >= 1.")
+				if entry.count < 1 or entry.count > 1000:
+					result.add_error(s_path + ".count", "Must be in [1, 1000].")
 				if entry.lane != -1 and (entry.lane < 0 or entry.lane >= level.lane_count):
 					result.add_error(
 						s_path + ".lane",
 						"Lane %d out of range (-1 or 0..%d)." % [entry.lane, level.lane_count - 1]
 					)
-				if entry.delay_offset < 0.0 or not is_finite(entry.delay_offset):
-					result.add_error(s_path + ".delay_offset", "Must be finite and >= 0.0.")
-				if entry.spawn_interval < 0.0 or not is_finite(entry.spawn_interval):
-					result.add_error(s_path + ".spawn_interval", "Must be finite and >= 0.0.")
+				if entry.delay_offset < 0.0 or entry.delay_offset > 600.0 or not is_finite(entry.delay_offset):
+					result.add_error(s_path + ".delay_offset", "Must be finite and in [0.0, 600.0].")
+				if entry.spawn_interval < 0.0 or entry.spawn_interval > 600.0 or not is_finite(entry.spawn_interval):
+					result.add_error(s_path + ".spawn_interval", "Must be finite and in [0.0, 600.0].")
 
 
 static func _validate_id_field(id_value: String, path: String, seen_ids: Dictionary, result: DataValidationResult) -> void:
@@ -1102,9 +1107,7 @@ static func _read_int(
 	path: String,
 	result: DataValidationResult,
 	required: bool,
-	default_val: int,
-	min_val: int,
-	max_val: int
+	default_val: int
 ) -> int:
 	if not dict.has(key):
 		if required:
@@ -1123,8 +1126,6 @@ static func _read_int(
 	else:
 		result.add_error(path, "Expected integer.")
 		return default_val
-	if parsed < min_val or parsed > max_val:
-		result.add_error(path, "Integer %d out of range [%d, %d]." % [parsed, min_val, max_val])
 	return parsed
 
 
@@ -1134,9 +1135,7 @@ static func _read_float(
 	path: String,
 	result: DataValidationResult,
 	required: bool,
-	default_val: float,
-	min_val: float,
-	max_val: float
+	default_val: float
 ) -> float:
 	if not dict.has(key):
 		if required:
@@ -1156,8 +1155,6 @@ static func _read_float(
 	else:
 		result.add_error(path, "Expected number.")
 		return default_val
-	if parsed < min_val or parsed > max_val:
-		result.add_error(path, "Value %.4f out of range [%.4f, %.4f]." % [parsed, min_val, max_val])
 	return parsed
 
 

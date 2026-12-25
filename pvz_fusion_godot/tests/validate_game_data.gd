@@ -93,6 +93,7 @@ func _initialize() -> void:
 
 	# 3. Directed (is_symmetric = false) fusion lookup test on isolated registry instance
 	_test_directed_recipe(failures)
+	_test_resource_validation(failures)
 
 	registry.free()
 	bus.free()
@@ -107,7 +108,13 @@ func _initialize() -> void:
 
 
 func _verify_deep_tres_parity(original: GameCatalog, reloaded: GameCatalog, failures: Array[String]) -> void:
-	if reloaded.plants.size() != original.plants.size() or reloaded.recipes.size() != original.recipes.size():
+	if (
+		reloaded.plants.is_empty()
+		or reloaded.plants.size() != original.plants.size()
+		or reloaded.recipes.size() != original.recipes.size()
+		or reloaded.projectiles.size() != original.projectiles.size()
+		or reloaded.zombies.size() != original.zombies.size()
+	):
 		failures.append(".tres reload entity counts mismatched JSON catalog.")
 		return
 	if reloaded.levels.size() != original.levels.size() or reloaded.levels.is_empty():
@@ -123,10 +130,10 @@ func _verify_deep_tres_parity(original: GameCatalog, reloaded: GameCatalog, fail
 		return
 	var orig_pea: PlantData = original.plants[0]
 	var reload_pea: PlantData = reloaded.plants[0]
-	if reload_pea.behavior_params.is_empty() != orig_pea.behavior_params.is_empty():
+	if reload_pea.behavior_params != orig_pea.behavior_params:
 		failures.append(".tres reload corrupted PlantData.behavior_params.")
 		return
-	if reloaded.zombies.is_empty() or reloaded.zombies[0].limb_drop_thresholds.size() != original.zombies[0].limb_drop_thresholds.size():
+	if reloaded.zombies.is_empty() or reloaded.zombies[0].limb_drop_thresholds != original.zombies[0].limb_drop_thresholds:
 		failures.append(".tres reload corrupted ZombieData.limb_drop_thresholds.")
 		return
 	print("[PASS] Deep .tres catalog round-trip verified (plants, params, zombies, waves, spawns).")
@@ -147,6 +154,8 @@ func _test_almanac_roundtrip(registry: Node, sample_recipe: FusionRecipe, failur
 		failures.append("JSON.parse_string failed on serialized Almanac state.")
 		return
 
+	# Require restore to infer the result from the recipe alone.
+	reparsed_raw["discovered_plants"] = []
 	registry.call(&"reset_almanac_state")
 	var issues_raw: Variant = registry.call(&"deserialize_almanac_state", reparsed_raw as Dictionary)
 	if not (issues_raw is Array) or not (issues_raw as Array).is_empty():
@@ -208,7 +217,74 @@ func _test_directed_recipe(failures: Array[String]) -> void:
 			failures.append("Directed can_fuse forward returned false.")
 		else:
 			print("[PASS] Directed (is_symmetric=false) recipe lookup verified.")
+		_test_reload_state(isolated, directed_json, failures)
 	isolated.free()
+
+
+func _test_reload_state(registry: Node, fixture: String, failures: Array[String]) -> void:
+	registry.call(&"mark_fusion_discovered", "recipe_wall_to_tall")
+	var before: Dictionary = registry.call(&"serialize_almanac_state")
+	var catalog: GameCatalog = registry.call(&"get_catalog")
+	var malformed: Dictionary = before.duplicate(true)
+	malformed["discovered_fusions"] = []
+	malformed["discovered_zombies"] = [null]
+	var issues: Array = registry.call(&"deserialize_almanac_state", malformed)
+	if issues.is_empty() or registry.call(&"serialize_almanac_state") != before:
+		failures.append("Invalid late Almanac entry caused a partial restore.")
+	for bad: String in [
+		"{", "[]",
+		fixture.replace('"sun_cost":50', '"sun_cost":50.5'),
+		fixture.replace('"sun_cost":50', '"sun_cost":100001'),
+		fixture.replace('"cooldown":30.0', '"cooldown":10001'),
+		fixture.replace('"defensive_wall"', 'null'),
+	]:
+		var rejected: DataValidationResult = registry.call(&"load_from_json_string", bad)
+		if rejected.is_valid() or registry.call(&"get_last_validation") != rejected:
+			failures.append("Malformed reload did not return and retain a validation failure.")
+		if (
+			registry.call(&"get_catalog") != catalog
+			or registry.call(&"find_fusion", "wall_nut", "tall_nut") != catalog.recipes[0]
+			or registry.call(&"serialize_almanac_state") != before
+		):
+			failures.append("Failed reload changed the catalog, fusion index or Almanac.")
+
+	var pending: Node = REGISTRY_SCRIPT.new()
+	before["discovered_zombies"] = ["retired"]
+	pending.call(&"deserialize_almanac_state", before)
+	var replacement: String = fixture.replace("tall_nut", "replacement")
+	for target: Node in [registry, pending]:
+		var loaded: DataValidationResult = target.call(&"load_from_json_string", replacement)
+		var state: Dictionary = target.call(&"serialize_almanac_state")
+		if (
+			not loaded.is_valid()
+			or state["discovered_fusions"] != ["recipe_wall_to_tall"]
+			or state["discovered_plants"] != ["replacement"]
+			or state["discovered_zombies"] != []
+		):
+			failures.append("Catalog commit failed to reconcile retired IDs and the updated result plant.")
+		loaded = target.call(&"load_from_json_string", replacement.replace("recipe_wall_to_tall", "new_recipe"))
+		if not loaded.is_valid() or target.call(&"get_discovered_fusion_ids") != []:
+			failures.append("Catalog reload retained a retired fusion ID.")
+	pending.free()
+
+
+func _test_resource_validation(failures: Array[String]) -> void:
+	var catalog: GameCatalog = GameCatalog.new()
+	var projectile: ProjectileData = ProjectileData.new()
+	projectile.id = "test"
+	projectile.display_name = " "
+	projectile.speed_cells_per_sec = 0.0005
+	projectile.max_hits = 1001
+	catalog.projectiles.append(projectile)
+	var result: DataValidationResult = GameDataLoader.validate_catalog(catalog)
+	for field: String in ["display_name", "speed_cells_per_sec", "max_hits"]:
+		if not "\n".join(result.errors).contains("projectiles[0]." + field + ":"):
+			failures.append("Resource validation missed invalid projectile " + field)
+	projectile.display_name = "Test"
+	projectile.speed_cells_per_sec = 0.001
+	projectile.max_hits = 1000
+	if not GameDataLoader.validate_catalog(catalog).is_valid():
+		failures.append("Resource validation rejected inclusive projectile bounds.")
 
 
 func _test_hp_inheritance(registry: Node, failures: Array[String]) -> void:
