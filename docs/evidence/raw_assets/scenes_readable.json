@@ -1,0 +1,492 @@
+{
+  "level0": [
+    {
+      "root_pid": 2,
+      "scripts": [
+        {
+          "node": "EventSystem",
+          "pid": 33,
+          "script": "UnityEngine.UI::UnityEngine.EventSystems.EventSystem"
+        },
+        {
+          "node": "EventSystem",
+          "pid": 35,
+          "script": "UnityEngine.UI::UnityEngine.EventSystems.StandaloneInputModule"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": -18.5988826751709,
+          "y": -12.14417552947998,
+          "z": 23.94500732421875
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 4,
+      "scripts": [
+        {
+          "node": "Prelude",
+          "pid": 38,
+          "script": "Assembly-CSharp::.PreludeMusic"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 5,
+      "scripts": [
+        {
+          "node": "Main Camera",
+          "pid": 39,
+          "script": "Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData"
+        },
+        {
+          "node": "Main Camera",
+          "pid": 40,
+          "script": "Assembly-CSharp::.ScreenShake"
+        },
+        {
+          "node": "Main Camera",
+          "pid": 41,
+          "script": "Assembly-CSharp::.CamaraFollowMouse"
+        },
+        {
+          "node": "Main Camera/ScreenShine",
+          "pid": 34,
+          "script": "Assembly-CSharp::.ScreenShine"
+        },
+        {
+          "node": "Main Camera/BlackMask",
+          "pid": 45,
+          "script": "Assembly-CSharp::.BlackMask"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {
+        "256.0": 1
+      },
+      "materials": [
+        "PS:Sprite-Lit-Default (pid=2)",
+        "Sprite-Lit-Default (pid=2)"
+      ],
+      "particles": [
+        {
+          "node": "Main Camera/ScreenShine",
+          "pid": 24,
+          "length_sec": 2.0,
+          "sim_speed": 1.0,
+          "looping": true,
+          "start_lifetime": {
+            "minMaxState": 3,
+            "scalar": 4.0,
+            "minScalar": 2.0,
+            "maxCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "start_speed": {
+            "minMaxState": 0,
+            "scalar": 0.0,
+            "minScalar": 5.0,
+            "maxCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "start_size": {
+            "minMaxState": 0,
+            "scalar": 1.0,
+            "minScalar": 1.0,
+            "maxCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "max_particles": 2000,
+          "rate_over_time": {
+            "minMaxState": 0,
+            "scalar": 10000.0,
+            "minScalar": 10.0,
+            "maxCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "bursts": []
+        }
+      ],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -200.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 6,
+      "scripts": [
+        {
+          "node": "GameAPP",
+          "pid": 42,
+          "script": "Assembly-CSharp::.GameAPP"
+        },
+        {
+          "node": "GameAPP",
+          "pid": 43,
+          "script": "Assembly-CSharp::.CheatKey"
+        },
+        {
+          "node": "GameAPP",
+          "pid": 44,
+          "script": "Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 3,
+      "scripts": [
+        {
+          "node": "Canvas",
+          "pid": 37,
+          "script": "UnityEngine.UI::UnityEngine.UI.CanvasScaler"
+        },
+        {
+          "node": "Canvas",
+          "pid": 36,
+          "script": "UnityEngine.UI::UnityEngine.UI.GraphicRaycaster"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "root_pid": 8,
+      "scripts": [
+        {
+          "node": "CanvasUp",
+          "pid": 47,
+          "script": "UnityEngine.UI::UnityEngine.UI.CanvasScaler"
+        },
+        {
+          "node": "CanvasUp",
+          "pid": 46,
+          "script": "UnityEngine.UI::UnityEngine.UI.GraphicRaycaster"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    }
+  ],
+  "level1": [
+    {
+      "root_pid": 1,
+      "scripts": [
+        {
+          "node": "Camera/Main Camera",
+          "pid": 20,
+          "script": "Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData"
+        },
+        {
+          "node": "Camera/Main Camera",
+          "pid": 21,
+          "script": "NewPVZ::NewPVZ.CameraControl"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [
+        {
+          "node": "Camera/Main Camera",
+          "animator_pid": 12,
+          "controller": {
+            "type": "AnimatorController",
+            "name": "Camera",
+            "path_id": 6,
+            "states": [],
+            "all_clips": [
+              {
+                "name": "idle",
+                "path_id": 2,
+                "sample_rate": 60.0,
+                "start_time": 0.0,
+                "stop_time": 0.5,
+                "duration_sec": 0.5,
+                "loop_time": true,
+                "events": []
+              },
+              {
+                "name": "selecting",
+                "path_id": 4,
+                "sample_rate": 60.0,
+                "start_time": 0.0,
+                "stop_time": 0.5,
+                "duration_sec": 0.5,
+                "loop_time": true,
+                "events": []
+              },
+              {
+                "name": "idleToSelecting",
+                "path_id": 3,
+                "sample_rate": 60.0,
+                "start_time": 0.0,
+                "stop_time": 1.0,
+                "duration_sec": 1.0,
+                "loop_time": false,
+                "events": []
+              },
+              {
+                "name": "selectingToIdle",
+                "path_id": 5,
+                "sample_rate": 60.0,
+                "start_time": 0.0,
+                "stop_time": 1.0,
+                "duration_sec": 1.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          }
+        }
+      ],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 2,
+      "scripts": [
+        {
+          "node": "EventSystem",
+          "pid": 18,
+          "script": "UnityEngine.UI::UnityEngine.EventSystems.EventSystem"
+        },
+        {
+          "node": "EventSystem",
+          "pid": 19,
+          "script": "UnityEngine.UI::UnityEngine.EventSystems.StandaloneInputModule"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 4,
+      "scripts": [
+        {
+          "node": "GameAPP",
+          "pid": 24,
+          "script": "NewPVZ::NewPVZ.GridManager"
+        },
+        {
+          "node": "GameAPP",
+          "pid": 23,
+          "script": "NewPVZ::NewPVZ.InputManager"
+        },
+        {
+          "node": "GameAPP",
+          "pid": 22,
+          "script": "NewPVZ::NewPVZ.GameAPP"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "root_pid": 5,
+      "scripts": [
+        {
+          "node": "Canvas",
+          "pid": 26,
+          "script": "UnityEngine.UI::UnityEngine.UI.CanvasScaler"
+        },
+        {
+          "node": "Canvas",
+          "pid": 25,
+          "script": "UnityEngine.UI::UnityEngine.UI.GraphicRaycaster"
+        }
+      ],
+      "colliders": [],
+      "shoot_or_marker_transforms": [],
+      "animators": [],
+      "sprite_ppus": {},
+      "materials": [],
+      "particles": [],
+      "root_transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    }
+  ]
+}

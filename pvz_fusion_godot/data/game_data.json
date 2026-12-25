@@ -1,0 +1,1202 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "reference_game": "Plants vs. Zombies Fusion 4.2 (PC_PVZ-Fusion-4.2)",
+    "evidence_sources": [
+      "docs/evidence/code_analysis.md",
+      "docs/evidence/asset_analysis.md"
+    ],
+    "verified_grid_constants": {
+      "rows": 5,
+      "cols": 9,
+      "cell_width_unity": 1.35,
+      "cell_height_unity": 1.67,
+      "cell_aspect_ratio": 0.8084,
+      "reference_viewport": "1920x1080",
+      "hit_flash_shader_uniform": "_Brightness",
+      "hit_flash_duration_sec": 0.2,
+      "hit_flash_formula": "15.0 * t + 1.0 (clamped [1.0, 4.0])"
+    },
+    "unverified_gaps": [
+      "FlagZombie runtime animator.speed scaling: Base StreamedClip root-motion velocity (0.4122 u/s = 0.3053 cells/s @ spd 1.0) is verified in asset_analysis.md §4.1.1, while any additional C# runtime animator.speed scalar for FlagZombie was not separately disassembled.",
+      "FusionRecipe.vfx_scene paths: GameAssembly.dll CreatePlant.CreatePlantParticle spawns terrain Dirt(1) on land while data.unity3d includes WhiteBombCloud/BombCloud_white; planned Phase 2 Godot .tscn paths are referenced as optional VFX hooks."
+    ]
+  },
+  "projectiles": [
+    {
+      "id": "pea",
+      "display_name": "Pea",
+      "damage": 20.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel"],
+      "behavior_params": {},
+      "vfx_scene": "res://scenes/vfx/pea_splat_vfx.tscn"
+    },
+    {
+      "id": "small_sun_pea",
+      "display_name": "Sun Pea",
+      "damage": 30.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel", "drop_sun_on_hit"],
+      "behavior_params": {
+        "drop_sun_on_hit": {
+          "sun_amount": 5,
+          "hits_required": 3,
+          "chance": 1.0
+        }
+      },
+      "vfx_scene": "res://scenes/vfx/sun_splat_vfx.tscn"
+    },
+    {
+      "id": "cherry_pea",
+      "display_name": "Cherry Pea",
+      "damage": 40.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel"],
+      "behavior_params": {},
+      "vfx_scene": "res://scenes/vfx/cherry_splat_vfx.tscn"
+    },
+    {
+      "id": "rolling_nut",
+      "display_name": "Rolling Pea-Nut",
+      "damage": 20.0,
+      "speed_cells_per_sec": 1.7778,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": -1,
+      "behaviors": ["linear_travel", "pierce_lane"],
+      "behavior_params": {
+        "pierce_lane": {
+          "max_hits": -1
+        }
+      },
+      "vfx_scene": "res://scenes/vfx/nut_splat_vfx.tscn"
+    },
+    {
+      "id": "potato_pea",
+      "display_name": "Potato Pea",
+      "damage": 30.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel"],
+      "behavior_params": {},
+      "vfx_scene": "res://scenes/vfx/potato_splat_vfx.tscn"
+    },
+    {
+      "id": "super_cherry_bomb",
+      "display_name": "Explosive Cherry",
+      "damage": 300.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 1.0,
+      "splash_damage_ratio": 1.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel", "explode_on_hit"],
+      "behavior_params": {
+        "explode_on_hit": {
+          "radius_cells": 1.0,
+          "explosion_damage": 300.0,
+          "lane_span": 1
+        }
+      },
+      "vfx_scene": "res://scenes/vfx/cherry_explosion_vfx.tscn"
+    },
+    {
+      "id": "zombie_pea",
+      "display_name": "Zombie Pea",
+      "damage": 20.0,
+      "speed_cells_per_sec": 4.4444,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "max_hits": 1,
+      "behaviors": ["linear_travel"],
+      "behavior_params": {},
+      "vfx_scene": "res://scenes/vfx/pea_splat_vfx.tscn"
+    }
+  ],
+  "plants": [
+    {
+      "id": "peashooter",
+      "display_name": "Peashooter",
+      "sun_cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "pea",
+      "tier": 0,
+      "behaviors": ["shoot_projectile"],
+      "damage": 20.0,
+      "is_hybrid": false,
+      "description": "Base Plant [ID 0]. Fires peas down its lane (20 dmg every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      },
+      "tags": ["classic", "shooter"]
+    },
+    {
+      "id": "sunflower",
+      "display_name": "Sunflower",
+      "sun_cost": 50,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 0,
+      "behaviors": ["produce_sun"],
+      "damage": 0.0,
+      "is_hybrid": false,
+      "description": "Base Plant [ID 1]. Produces 25 sun every 25s (initial drop 4-7s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 25.0,
+          "initial_delay": 5.5,
+          "burst_count": 1
+        }
+      },
+      "tags": ["classic", "producer"]
+    },
+    {
+      "id": "cherry_bomb",
+      "display_name": "Cherry Bomb",
+      "sun_cost": 150,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 0,
+      "behaviors": ["instant_explode"],
+      "damage": 1800.0,
+      "is_hybrid": false,
+      "description": "Base Plant [ID 2]. Explodes after 1.0s fuse for 1800 ash damage in a 3x3 area (radius 1.5 cells).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "instant_explode": {
+          "fuse_delay": 1.0,
+          "explosion_radius_cells": 1.5,
+          "explosion_damage": 1800.0,
+          "lane_span": 1
+        }
+      },
+      "tags": ["classic", "explosive", "instant"]
+    },
+    {
+      "id": "wall_nut",
+      "display_name": "Wall-nut",
+      "sun_cost": 50,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 0,
+      "behaviors": ["defensive_wall"],
+      "damage": 0.0,
+      "is_hybrid": false,
+      "description": "Base Plant [ID 3]. High-toughness 4000 HP defensive barrier with damage crack stages at 2/3 and 1/3 HP.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [0.6667, 0.3333]
+        }
+      },
+      "tags": ["classic", "defensive", "nut"]
+    },
+    {
+      "id": "potato_mine",
+      "display_name": "Potato Mine",
+      "sun_cost": 25,
+      "cooldown": 30.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 0,
+      "behaviors": ["armed_landmine"],
+      "damage": 1800.0,
+      "is_hybrid": false,
+      "description": "Base Plant [ID 4]. Low plant that arms in 14-16s (+0.83s rise) and blasts zombies for 1800 dmg (radius 0.74 cells).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "armed_landmine": {
+          "arm_time": 15.0,
+          "explosion_radius_cells": 0.74,
+          "explosion_damage": 1800.0,
+          "trigger_radius_cells": 0.5
+        }
+      },
+      "tags": ["classic", "explosive", "potato", "low"]
+    },
+    {
+      "id": "pea_sunflower",
+      "display_name": "Sun-Pea",
+      "sun_cost": 150,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "small_sun_pea",
+      "tier": 1,
+      "behaviors": ["shoot_projectile", "produce_sun"],
+      "damage": 30.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1000] (Peashooter + Sunflower). Produces 25 sun every 25s and shoots 30 dmg Sun Peas that drop 5 sun on every 3rd hit.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 25.0,
+          "initial_delay": 5.5,
+          "burst_count": 1
+        }
+      },
+      "tags": ["hybrid", "shooter", "producer"]
+    },
+    {
+      "id": "pea_nut",
+      "display_name": "Pea-Nut",
+      "sun_cost": 150,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 1.5,
+      "projectile_id": "rolling_nut",
+      "tier": 1,
+      "behaviors": ["defensive_wall", "shoot_projectile"],
+      "damage": 20.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1004] (Peashooter + Wall-nut). 4000 HP armored shooter launching infinitely piercing rolling nuts (20 dmg every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [0.6667, 0.3333]
+        },
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      },
+      "tags": ["hybrid", "defensive", "shooter", "nut"]
+    },
+    {
+      "id": "cherry_shooter",
+      "display_name": "Cherry-Pea",
+      "sun_cost": 250,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "cherry_pea",
+      "tier": 1,
+      "behaviors": ["shoot_projectile"],
+      "damage": 40.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1001] (Peashooter + Cherry Bomb). Fires high-damage pink cherry peas (40 dmg every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      },
+      "tags": ["hybrid", "shooter", "cherry"]
+    },
+    {
+      "id": "cherry_nut",
+      "display_name": "Cherry-Nut (Explosive-Nut)",
+      "sun_cost": 200,
+      "cooldown": 50.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["defensive_wall", "cherry_heal", "explode_on_death"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1003] (Wall-nut + Cherry Bomb). 4000 HP wall immune to cherry blasts (heals +200 HP from blasts) and detonates for 1800 dmg (3x3) on death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [0.6667, 0.3333]
+        },
+        "cherry_heal": {
+          "heal_amount": 200.0,
+          "immune_to_cherry": true
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.5,
+          "explosion_damage": 1800.0,
+          "lane_span": 1
+        }
+      },
+      "tags": ["hybrid", "defensive", "explosive", "nut", "cherry"]
+    },
+    {
+      "id": "potato_nut",
+      "display_name": "Potato-Nut",
+      "sun_cost": 75,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["defensive_wall", "spawn_potato_on_damage", "explode_on_death"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1010] (Wall-nut + Potato Mine). 4000 HP low wall triggering a 500 dmg potato blast at 2/3 & 1/3 HP and a 1800 dmg blast on death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [0.6667, 0.3333]
+        },
+        "spawn_potato_on_damage": {
+          "stage_ratios": [0.6667, 0.3333],
+          "explosion_damage": 500.0,
+          "explosion_radius_cells": 1.0
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.0,
+          "explosion_damage": 1800.0,
+          "lane_span": 0
+        }
+      },
+      "tags": ["hybrid", "defensive", "explosive", "nut", "potato", "low"]
+    },
+    {
+      "id": "sun_nut",
+      "display_name": "Sun-Nut",
+      "sun_cost": 100,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["defensive_wall", "produce_sun", "sun_on_damage", "sun_on_death"],
+      "damage": 0.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1006] (Sunflower + Wall-nut). 4000 HP wall generating 25 sun every 15s, +25 sun at 2/3 & 1/3 HP, and +50 sun on death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [0.6667, 0.3333]
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 15.0,
+          "initial_delay": 5.5,
+          "burst_count": 1
+        },
+        "sun_on_damage": {
+          "sun_amount": 25,
+          "stage_ratios": [0.6667, 0.3333]
+        },
+        "sun_on_death": {
+          "sun_amount": 50
+        }
+      },
+      "tags": ["hybrid", "defensive", "producer", "nut"]
+    },
+    {
+      "id": "sun_bomb",
+      "display_name": "Sun-Bomb",
+      "sun_cost": 200,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["instant_explode", "sun_on_explode"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1002] (Sunflower + Cherry Bomb). 1800 dmg 3x3 ash explosion granting +25 sun per zombie hit.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "instant_explode": {
+          "fuse_delay": 1.0,
+          "explosion_radius_cells": 1.5,
+          "explosion_damage": 1800.0,
+          "lane_span": 1
+        },
+        "sun_on_explode": {
+          "sun_amount": 25,
+          "bonus_per_kill": 0
+        }
+      },
+      "tags": ["hybrid", "explosive", "producer", "instant"]
+    },
+    {
+      "id": "pea_mine",
+      "display_name": "Pea-Mine",
+      "sun_cost": 125,
+      "cooldown": 30.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "potato_pea",
+      "tier": 1,
+      "behaviors": ["shoot_projectile", "dynamic_attack_rate", "sun_on_spawn", "explode_on_death", "radial_burst_on_death"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1007] (Peashooter + Potato Mine). Shoots 30 dmg potato peas accelerating from 1.5s to 0.5s as zombies near; refunds 50 sun on spawn and fires a 36-pea burst + 1800 blast on death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "dynamic_attack_rate": {
+          "min_attack_rate": 0.5,
+          "trigger_range_cells": 4.0
+        },
+        "sun_on_spawn": {
+          "sun_amount": 50
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.0,
+          "explosion_damage": 1800.0,
+          "lane_span": 0
+        },
+        "radial_burst_on_death": {
+          "projectile_id": "potato_pea",
+          "projectile_count": 36
+        }
+      },
+      "tags": ["hybrid", "shooter", "explosive", "potato", "low"]
+    },
+    {
+      "id": "sun_mine",
+      "display_name": "Sun-Mine",
+      "sun_cost": 75,
+      "cooldown": 30.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["armed_landmine", "produce_sun", "sun_on_spawn", "sun_on_death"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1009] (Sunflower + Potato Mine). Produces 25 sun every 15s, refunds 25 sun on spawn, arms for 1800 dmg blast, and drops +50 sun on death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "armed_landmine": {
+          "arm_time": 15.0,
+          "explosion_radius_cells": 0.74,
+          "explosion_damage": 1800.0,
+          "trigger_radius_cells": 0.5
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 15.0,
+          "initial_delay": 5.5,
+          "burst_count": 1
+        },
+        "sun_on_spawn": {
+          "sun_amount": 25
+        },
+        "sun_on_death": {
+          "sun_amount": 50
+        }
+      },
+      "tags": ["hybrid", "producer", "explosive", "potato", "low"]
+    },
+    {
+      "id": "cherry_mine",
+      "display_name": "Cherry-Mine",
+      "sun_cost": 175,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": ["armed_landmine", "spawn_mines_on_explode"],
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1162] (Cherry Bomb + Potato Mine). Immediately armed; deals 1800 dmg on detonation and plants fast-arming (5.0s) Potato Mines across 3x3 tiles.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "armed_landmine": {
+          "arm_time": 0.0,
+          "explosion_radius_cells": 1.0,
+          "explosion_damage": 1800.0,
+          "trigger_radius_cells": 0.6
+        },
+        "spawn_mines_on_explode": {
+          "mine_plant_id": "potato_mine",
+          "arm_time": 5.0,
+          "lane_span": 1
+        }
+      },
+      "tags": ["hybrid", "explosive", "potato", "cherry", "low"]
+    },
+    {
+      "id": "super_cherry_shooter",
+      "display_name": "Super Cherry Shooter",
+      "sun_cost": 400,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 3.0,
+      "projectile_id": "super_cherry_bomb",
+      "tier": 2,
+      "behaviors": ["shoot_projectile", "cherry_heal"],
+      "damage": 300.0,
+      "is_hybrid": true,
+      "description": "Tier-2 Fusion [ID 1005] (Cherry-Pea + Cherry Bomb). Immune to cherry explosions; fires explosive cherries every 3.0s dealing 300 splash damage (radius 1.0 cell).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "cherry_heal": {
+          "heal_amount": 0.0,
+          "immune_to_cherry": true
+        }
+      },
+      "tags": ["hybrid", "tier2", "shooter", "explosive", "cherry"]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe_pea_sunflower",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "sunflower",
+      "result_plant_id": "pea_sunflower",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Combine Peashooter and Sunflower for dual offense and sun income.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_pea_nut",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "pea_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Fuse Peashooter with Wall-nut to fire piercing rolling nuts behind a 4000 HP shield.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_shooter",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_shooter",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Infuse Peashooter with Cherry Bomb for doubled projectile damage and an instant fusion blast.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_cherry_nut",
+      "base_plant_id": "wall_nut",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Fuse Wall-nut and Cherry Bomb into an Explosive-Nut that heals from blasts and explodes on death.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_potato_nut",
+      "base_plant_id": "wall_nut",
+      "catalyst_plant_id": "potato_mine",
+      "result_plant_id": "potato_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Arm a Wall-nut with Potato Mine to blast zombies at every damage stage.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_sun_nut",
+      "base_plant_id": "sunflower",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "sun_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Combine Sunflower and Wall-nut for a high-HP wall that generates sun even while bitten.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_sun_bomb",
+      "base_plant_id": "sunflower",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "sun_bomb",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_sun_bomb_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Fuse Sunflower with Cherry Bomb to convert a 3x3 blast into bonus sun.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_pea_mine",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "potato_mine",
+      "result_plant_id": "pea_mine",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Combine Peashooter and Potato Mine for rapid close-range fire and a 36-pea explosion.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_sun_mine",
+      "base_plant_id": "sunflower",
+      "catalyst_plant_id": "potato_mine",
+      "result_plant_id": "sun_mine",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Fuse Sunflower and Potato Mine for a solar landmine that refunds 25 sun on fusion.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "preserve_arm_timer"
+    },
+    {
+      "id": "recipe_cherry_mine",
+      "base_plant_id": "cherry_bomb",
+      "catalyst_plant_id": "potato_mine",
+      "result_plant_id": "cherry_mine",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Combine Cherry Bomb and Potato Mine for an instant-armed mine that seeds a 3x3 minefield.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_super_cherry_shooter",
+      "base_plant_id": "cherry_shooter",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "super_cherry_shooter",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Upgrade Cherry-Pea with a second Cherry Bomb to launch explosive 300 dmg cherries.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    }
+  ],
+  "zombies": [
+    {
+      "id": "normal_zombie",
+      "display_name": "Basic Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 0.0,
+      "move_speed": 0.1256,
+      "dps": 74.07,
+      "abilities": ["eat_plant"],
+      "is_hybrid": false,
+      "armor_type": "none",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        }
+      },
+      "spawn_weight": 4000,
+      "min_wave": 1,
+      "threat_cost": 1,
+      "scene_rig_path": "",
+      "description": "Zombie [ID 0]. 270 body HP; arm drops <2/3 HP, head drops <1/3 HP. Root-motion walk 0.1256 cells/s (walk2 0.1527 cells/s; x[1.0, 1.4] runtime rand -> 0.126-0.214 cells/s). Bite: 50 dmg x2 per 1.35s clip (74.07 DPS @ 1.0x speed)."
+    },
+    {
+      "id": "flag_zombie",
+      "display_name": "Flag Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 0.0,
+      "move_speed": 0.3053,
+      "dps": 74.07,
+      "abilities": ["eat_plant"],
+      "is_hybrid": false,
+      "armor_type": "none",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        }
+      },
+      "spawn_weight": 1000,
+      "min_wave": 10,
+      "threat_cost": 1,
+      "scene_rig_path": "",
+      "description": "Zombie [ID 1]. Guaranteed vanguard on every Flag/Huge wave (wave % 10 == 0). Decoded walk root-motion 0.3053 cells/s @ spd 1.0 (prior to any C# animator.speed scaling)."
+    },
+    {
+      "id": "cone_zombie",
+      "display_name": "Conehead Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 370.0,
+      "move_speed": 0.1256,
+      "dps": 74.07,
+      "abilities": ["eat_plant", "armor_absorb"],
+      "is_hybrid": false,
+      "armor_type": "cone",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        },
+        "armor_absorb": {
+          "armor_stage_ratios": [0.6667, 0.3333],
+          "blocks_chill": false,
+          "blocks_splash": false
+        }
+      },
+      "spawn_weight": 4000,
+      "min_wave": 2,
+      "threat_cost": 2,
+      "scene_rig_path": "",
+      "description": "Zombie [ID 2]. Class-1 Cone armor (370 HP, total 640 HP); cracks at <2/3 and <1/3 armor HP. Root-motion walk 0.1256 cells/s (walk2 0.1527). First appears in Adventure Lv 2."
+    },
+    {
+      "id": "bucket_zombie",
+      "display_name": "Buckethead Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 1100.0,
+      "move_speed": 0.1215,
+      "dps": 74.07,
+      "abilities": ["eat_plant", "armor_absorb"],
+      "is_hybrid": false,
+      "armor_type": "bucket",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        },
+        "armor_absorb": {
+          "armor_stage_ratios": [0.6667, 0.3333],
+          "blocks_chill": false,
+          "blocks_splash": false
+        }
+      },
+      "spawn_weight": 3000,
+      "min_wave": 3,
+      "threat_cost": 4,
+      "scene_rig_path": "",
+      "description": "Zombie [ID 4]. Heavy Class-1 Bucket armor (1100 HP, total 1370 HP). Root-motion walk 0.1215 cells/s (scale 0.30; walk2 0.1477). First appears in Adventure Lv 3."
+    },
+    {
+      "id": "polevaulter_zombie",
+      "display_name": "Pole Vaulting Zombie",
+      "max_hp": 720.0,
+      "armor_hp": 0.0,
+      "move_speed": 0.3037,
+      "dps": 74.07,
+      "abilities": ["eat_plant", "vault_first_plant"],
+      "is_hybrid": false,
+      "armor_type": "none",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        },
+        "vault_first_plant": {
+          "vault_speed_mult": 0.2612,
+          "can_vault_tall": false
+        }
+      },
+      "spawn_weight": 2000,
+      "min_wave": 2,
+      "threat_cost": 2,
+      "scene_rig_path": "",
+      "description": "Zombie [ID 3]. 720 body HP; root-motion sprint 0.3037 cells/s, vaults 1.691 cells over 1.75s, then slows to 0.0793 cells/s (x0.2612). First appears in Adventure Lv 4."
+    },
+    {
+      "id": "peashooter_zombie",
+      "display_name": "Peashooter Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 0.0,
+      "move_speed": 0.1527,
+      "dps": 74.07,
+      "abilities": ["eat_plant", "shoot_projectile"],
+      "is_hybrid": true,
+      "armor_type": "none",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "limb_drop_thresholds": [0.6667, 0.3333],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.675,
+          "bite_damage": 50.0,
+          "bite_cycle_duration": 1.35,
+          "bite_event_offsets": [0.3333, 1.1]
+        },
+        "shoot_projectile": {
+          "projectile_id": "zombie_pea",
+          "attack_rate": 1.5,
+          "damage": 20.0,
+          "range_cells": 9.0
+        }
+      },
+      "spawn_weight": 4000,
+      "min_wave": 4,
+      "threat_cost": 4,
+      "scene_rig_path": "",
+      "description": "Hybrid Plant-Zombie [ID 100, ZombieKind.Plant]. Root-motion walk2 0.1527 cells/s; fires peas leftward every 1.5s for 20 dmg while advancing. First appears in Adventure Lv 5."
+    }
+  ],
+  "levels": [
+    {
+      "level_number": 1,
+      "level_id": "adventure_1_1",
+      "display_name": "Adventure 1-1: Day Lawn",
+      "biome": "day_lawn",
+      "starting_sun": 500,
+      "wave_count": 10,
+      "difficulty_multiplier": 1.0,
+      "lane_count": 5,
+      "col_count": 9,
+      "first_wave_delay": 15.0,
+      "wave_advance_hp_ratio": 0.40,
+      "wave_advance_hp_ratio_max": 0.65,
+      "wave_min_interval": 4.2,
+      "wave_early_advance_delay": 1.8,
+      "wave_max_interval": 30.0,
+      "flag_wave_delay": 5.0,
+      "sun_drop_interval": 7.5,
+      "second_armor_hp_weight": 0.2,
+      "unlocked_plants": [
+        "peashooter",
+        "sunflower",
+        "wall_nut",
+        "potato_mine",
+        "cherry_bomb"
+      ],
+      "allowed_zombies": [
+        "normal_zombie",
+        "flag_zombie"
+      ],
+      "spawn_timeline": [
+        {
+          "wave_index": 1,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 1,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 1, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.0 }
+          ]
+        },
+        {
+          "wave_index": 2,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 3,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 3, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.6 }
+          ]
+        },
+        {
+          "wave_index": 3,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 5,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 5, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.5 }
+          ]
+        },
+        {
+          "wave_index": 4,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 6, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.45 }
+          ]
+        },
+        {
+          "wave_index": 5,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 8, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.4 }
+          ]
+        },
+        {
+          "wave_index": 6,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 10, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.35 }
+          ]
+        },
+        {
+          "wave_index": 7,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 11,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 11, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.35 }
+          ]
+        },
+        {
+          "wave_index": 8,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 13,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 13, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.3 }
+          ]
+        },
+        {
+          "wave_index": 9,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 15,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 15, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.3 }
+          ]
+        },
+        {
+          "wave_index": 10,
+          "is_flag_wave": true,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 32,
+          "spawns": [
+            { "zombie_id": "flag_zombie", "count": 1, "lane": 2, "delay_offset": 0.0, "spawn_interval": 0.0 },
+            { "zombie_id": "normal_zombie", "count": 32, "lane": -1, "delay_offset": 0.5, "spawn_interval": 0.25 }
+          ]
+        }
+      ]
+    },
+    {
+      "level_number": 2,
+      "level_id": "adventure_1_2",
+      "display_name": "Adventure 1-2: Conehead Vanguard",
+      "biome": "day_lawn",
+      "starting_sun": 500,
+      "wave_count": 10,
+      "difficulty_multiplier": 1.0,
+      "lane_count": 5,
+      "col_count": 9,
+      "first_wave_delay": 15.0,
+      "wave_advance_hp_ratio": 0.40,
+      "wave_advance_hp_ratio_max": 0.65,
+      "wave_min_interval": 4.2,
+      "wave_early_advance_delay": 1.8,
+      "wave_max_interval": 30.0,
+      "flag_wave_delay": 5.0,
+      "sun_drop_interval": 7.5,
+      "second_armor_hp_weight": 0.2,
+      "unlocked_plants": [
+        "peashooter",
+        "sunflower",
+        "wall_nut",
+        "potato_mine",
+        "cherry_bomb"
+      ],
+      "allowed_zombies": [
+        "normal_zombie",
+        "flag_zombie",
+        "cone_zombie"
+      ],
+      "spawn_timeline": [
+        {
+          "wave_index": 1,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 1,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 1, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.0 }
+          ]
+        },
+        {
+          "wave_index": 2,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 3,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 1, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.0 },
+            { "zombie_id": "cone_zombie", "count": 1, "lane": -1, "delay_offset": 0.8, "spawn_interval": 0.0 }
+          ]
+        },
+        {
+          "wave_index": 3,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 5,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 3, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.5 },
+            { "zombie_id": "cone_zombie", "count": 1, "lane": -1, "delay_offset": 1.0, "spawn_interval": 0.0 }
+          ]
+        },
+        {
+          "wave_index": 4,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 2, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.5 },
+            { "zombie_id": "cone_zombie", "count": 2, "lane": -1, "delay_offset": 0.8, "spawn_interval": 0.7 }
+          ]
+        },
+        {
+          "wave_index": 5,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 4, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.4 },
+            { "zombie_id": "cone_zombie", "count": 2, "lane": -1, "delay_offset": 0.9, "spawn_interval": 0.7 }
+          ]
+        },
+        {
+          "wave_index": 6,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 4, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.4 },
+            { "zombie_id": "cone_zombie", "count": 3, "lane": -1, "delay_offset": 0.8, "spawn_interval": 0.6 }
+          ]
+        },
+        {
+          "wave_index": 7,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 11,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 5, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.4 },
+            { "zombie_id": "cone_zombie", "count": 3, "lane": -1, "delay_offset": 0.7, "spawn_interval": 0.6 }
+          ]
+        },
+        {
+          "wave_index": 8,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 13,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 5, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.35 },
+            { "zombie_id": "cone_zombie", "count": 4, "lane": -1, "delay_offset": 0.6, "spawn_interval": 0.55 }
+          ]
+        },
+        {
+          "wave_index": 9,
+          "is_flag_wave": false,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 15,
+          "spawns": [
+            { "zombie_id": "normal_zombie", "count": 7, "lane": -1, "delay_offset": 0.0, "spawn_interval": 0.35 },
+            { "zombie_id": "cone_zombie", "count": 4, "lane": -1, "delay_offset": 0.5, "spawn_interval": 0.55 }
+          ]
+        },
+        {
+          "wave_index": 10,
+          "is_flag_wave": true,
+          "delay_seconds": 30.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 32,
+          "spawns": [
+            { "zombie_id": "flag_zombie", "count": 1, "lane": 2, "delay_offset": 0.0, "spawn_interval": 0.0 },
+            { "zombie_id": "normal_zombie", "count": 16, "lane": -1, "delay_offset": 0.4, "spawn_interval": 0.3 },
+            { "zombie_id": "cone_zombie", "count": 8, "lane": -1, "delay_offset": 0.8, "spawn_interval": 0.5 }
+          ]
+        }
+      ]
+    }
+  ]
+}

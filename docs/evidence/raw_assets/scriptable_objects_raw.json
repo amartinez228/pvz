@@ -1,0 +1,2078 @@
+{
+  "plant_so_scripts": [
+    "Assembly-CSharp::.PlantDataAsset"
+  ],
+  "zombie_so_scripts": [
+    "Assembly-CSharp::.ZombieDataAsset"
+  ],
+  "sample_plants": [
+    {
+      "rm_path": "data/plants/acientsunnut",
+      "path_id": 211318,
+      "name": "AcientSunNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000c000000416369656e7453756e4e7574000000000000000000000000a00f0000000048429600000012000000e58e9fe5a78be998b3e58589e5b89de69e9c00000700000044656661756c7400020000000d00000057616c6c4e7574506c616e747300000008000000526564506c616e74"
+    },
+    {
+      "rm_path": "data/plants/airthreepeater",
+      "path_id": 211319,
+      "name": "AirThreePeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000e000000416972546872656550656174657200000000c03f00000000140000002c0100000000f040770100000c000000e9a39ee5a4a9e4b889e7babf03000000466c7900010000000c000000466c79696e67506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/allpeater",
+      "path_id": 211320,
+      "name": "AllPeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "0100000009000000416c6c5065617465720000000000c03f00000000140000002c0100000000f0407701000012000000e789b9e7a78de4b889e7babfe5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/ashthreepeater",
+      "path_id": 211322,
+      "name": "AshThreePeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000e000000417368546872656550656174657200000000000000000000000000002c010000000048420d02000012000000e781b0e783ace4b889e7babfe5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/bedrocktallnut",
+      "path_id": 211327,
+      "name": "BedRockTallNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 148,
+      "payload_hex": "010000000e000000426564526f636b54616c6c4e7574000000000000000000000000000000c409000000b4428403000015000000e7a9b6e69e81e59fbae5b2a9e9ab98e59d9ae69e9c0000000700000044656661756c7400030000000d00000054616c6c4e7574506c616e747300000011000000556e637261736861626c65506c616e747300000008000000526564506c616e74"
+    },
+    {
+      "rm_path": "data/plants/bigdoomnut",
+      "path_id": 211330,
+      "name": "BigDoomNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000a000000426967446f6f6d4e7574000000000000000000000807000000fa0000000048425e01000012000000e5b7a8e59e8be6af81e781ade59d9ae69e9c00000700000044656661756c7400020000000d00000057616c6c4e7574506c616e747300000011000000556e637261736861626c65506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/bigsunnut",
+      "path_id": 211336,
+      "name": "BigSunNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 120,
+      "payload_hex": "010000000900000042696753756e4e7574000000000000000000000058020000a00f00000000f0416400000012000000e5b7a8e59e8be998b3e58589e59d9ae69e9c00000700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000c0000004269674e7574506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/bigsunshroom",
+      "path_id": 211337,
+      "name": "BigSunShroom",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000c00000042696753756e5368726f6f6d000000000000a041000000002c0100000000f0407d0000000f000000e998b3e58589e5a4a7e89891e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/bigwallnut",
+      "path_id": 211338,
+      "name": "BigWallNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000a00000042696757616c6c4e75740000000000000000000058020000a00f00000000f041640000000c000000e5b7a8e59e8be59d9ae69e9c0700000044656661756c7400030000000d00000057616c6c4e7574506c616e74730000000c0000004269674e7574506c616e74730c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/cabbagenut",
+      "path_id": 211352,
+      "name": "CabbageNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000a000000436162626167654e75740000000000000000000000000000a00f00000000f041960000000f000000e58db7e5bf83e88f9ce59d9ae69e9c000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/cactusnut",
+      "path_id": 211363,
+      "name": "CactusNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "01000000090000004361637475734e7574000000000000000000000000000000a00f00000000f041af0000000f000000e4bb99e4babae68e8ce59d9ae69e9c000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/caltropnut",
+      "path_id": 211372,
+      "name": "CaltropNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a00000043616c74726f704e75740000000000000000000000000000a00f00000000f041960000000c000000e59cb0e588bae59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/cherryblover",
+      "path_id": 211379,
+      "name": "CherryBlover",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000c000000436865727279426c6f76657200000000000000002c0100002c0100000000f041fa0000000f000000e4b889e58fb6e5b08fe6a8b1e6a1830003000000466c7900010000000c000000466c79696e67506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/cherrybomb",
+      "path_id": 211380,
+      "name": "CherryBomb",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a000000436865727279426f6d6200000000000000000000080700002c01000000004842960000000c000000e6a8b1e6a183e782b8e5bcb90700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/cherrychomper",
+      "path_id": 211381,
+      "name": "CherryChomper",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000d00000043686572727943686f6d7065720000000000000000000000080700002c010000000048422c0100000f000000e6a8b1e6a183e5a4a7e598b4e88ab1000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherryfume",
+      "path_id": 211382,
+      "name": "CherryFume",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000a00000043686572727946756d6500000000c03f00000000280000002c0100000000f040e10000000f000000e6a8b1e6a183e5a4a7e596b7e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherrygatling",
+      "path_id": 211383,
+      "name": "CherryGatling",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000d0000004368657272794761746c696e670000000000c03f00000000280000002c010000000048422602000012000000e6a8b1e6a183e69cbae69eaae5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherryhypno",
+      "path_id": 211384,
+      "name": "CherryHypno",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000b0000004368657272794879706e6f000000000000000000000000002c0100000000f041e10000000f000000e6a8b1e6a183e9ad85e68391e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherryjalapeno",
+      "path_id": 211385,
+      "name": "CherryJalapeno",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000e0000004368657272794a616c6170656e6f000000000000000000002c0100002c0100000000f041130100000c000000e6a8b1e6a183e8bea3e6a4920700000044656661756c7400010000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/cherrymagnet",
+      "path_id": 211386,
+      "name": "CherryMagnet",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000c0000004368657272794d61676e657400000000000000002c0100002c0100000000f040fa0000000f000000e6a8b1e6a183e7a381e58a9be88f87000700000044656661756c7400010000000c0000004d61676e6574506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/cherrymine",
+      "path_id": 211387,
+      "name": "CherryMine",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a0000004368657272794d696e6500000000000000000000000000002c01000000004842af0000000f000000e6a8b1e6a183e59c9fe8b186e99bb7000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/cherrynut",
+      "path_id": 211388,
+      "name": "CherryNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "01000000090000004368657272794e7574000000000000000000000000000000a00f000000004842c80000000c000000e6a8b1e6a183e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/cherrypot",
+      "path_id": 211389,
+      "name": "CherryPot",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "0100000009000000436865727279506f7400000000000000000000002c0100002c0100000000f041960000000c000000e6a8b1e6a183e88ab1e79b8603000000506f74000100000009000000506f74506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/cherrypuff",
+      "path_id": 211390,
+      "name": "CherryPuff",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a0000004368657272795075666600000000000000000000840300002c0100000000f0413200000009000000e5b08fe6a8b1e6a1830000000700000044656661756c7400010000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/cherrypumpkin",
+      "path_id": 211391,
+      "name": "CherryPumpkin",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000d00000043686572727950756d706b696e000000000000000000000000000000a00f00000000f041130100000c000000e6a8b1e6a183e58d97e7939c0700000050756d706b696e00010000000d00000050756d706b696e506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/cherryscaredy",
+      "path_id": 211392,
+      "name": "CherryScaredy",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000d000000436865727279536361726564790000000000c03f00000000280000002c0100000000f040af0000000f000000e6a8b1e6a183e88386e5b08fe88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherryshooter",
+      "path_id": 211399,
+      "name": "Cherryshooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000d00000043686572727973686f6f7465720000000000c03f00000000280000002c01000000004842fa0000000c000000e6a8b1e6a183e5b084e6898b0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherrysplit",
+      "path_id": 211393,
+      "name": "CherrySplit",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000b00000043686572727953706c6974000000c03f00000000280000002c01000000004842c201000012000000e6a8b1e6a183e8a382e88d9ae5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherrysquash",
+      "path_id": 211394,
+      "name": "CherrySquash",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000c0000004368657272795371756173680000000000000000080700002c01000000004842c80000000c000000e6a8b1e6a183e7aa9de7939c0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/cherrytorch",
+      "path_id": 211396,
+      "name": "CherryTorch",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000b000000436865727279546f726368000000000000000000000000002c01000000004842450100000c000000e6a8b1e6a183e6a091e6a1a90700000044656661756c7400010000000b000000546f726368506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/cherryumbrella",
+      "path_id": 211398,
+      "name": "CherryUmbrella",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000e000000436865727279556d6272656c6c61000000000000000000002c010000580200000000f040fa0000000f000000e6a8b1e6a183e4bf9de68aa4e4bc9e000700000044656661756c7400010000000e000000556d6272656c6c61506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/cornnut",
+      "path_id": 211414,
+      "name": "CornNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000007000000436f726e4e757400000000000000000000000000a00f00000000f041960000000c000000e9bb84e6b2b9e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/doomcherry",
+      "path_id": 211431,
+      "name": "DoomCherry",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000a000000446f6f6d43686572727900000000000000000000080700002c01000000004842130100000c000000e6af81e781ade6a8b1e6a1830700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/doomnut",
+      "path_id": 211440,
+      "name": "DoomNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000007000000446f6f6d4e757400000000000000000008070000a00f000000004842af0000000c000000e6af81e781ade59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/doompeashooter",
+      "path_id": 211441,
+      "name": "DoomPeashooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000e000000446f6f6d50656173686f6f74657200000000c03f00000000280000002c0100000000f041e100000012000000e6af81e781ade8b18ce8b186e5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/doomsunflower",
+      "path_id": 211451,
+      "name": "DoomSunflower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000d000000446f6f6d53756e666c6f7765720000000000000000004842000000002c01000000004842af0000000f000000e6af81e781ade59091e697a5e891b5000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/doublecherry",
+      "path_id": 211455,
+      "name": "DoubleCherry",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000c000000446f75626c654368657272790000c03f00000000280000002c010000000048425e01000012000000e6a8b1e6a183e58f8ce58f91e5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/firenut",
+      "path_id": 211477,
+      "name": "FireNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "0100000007000000466972654e757400000000000000000000000000a00f00000000f041af0000000c000000e781abe784b0e59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/frozenpear",
+      "path_id": 211490,
+      "name": "FrozenPear",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000a00000046726f7a656e506561720000000000000000000014000000a00f00000000f0419600000006000000e586bbe6a2a800000700000044656661756c740002000000110000005370656369616c43617264506c616e74730000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/garlicnut",
+      "path_id": 211503,
+      "name": "GarlicNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "01000000090000004761726c69634e7574000000000000000000000000000000a00f00000000f041640000000c000000e5a4a7e8929ce59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/garlicpea",
+      "path_id": 211504,
+      "name": "GarlicPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "01000000090000004761726c69635065610000000000c03f000000001e0000002c0100000000f0409600000009000000e8929ce8b18ce8b1860000000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/garlicrepeater",
+      "path_id": 211507,
+      "name": "GarlicRepeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000e0000004761726c6963526570656174657200000000c03f000000001e0000002c0100000000f040fa00000009000000e8929ce58f8ce58f910000000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/gatlingpea",
+      "path_id": 211517,
+      "name": "GatlingPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a0000004761746c696e6750656100000000c03f00000000140000002c0100000000f040900100000c000000e69cbae69eaae5b084e6898b0700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/goldnut",
+      "path_id": 211531,
+      "name": "GoldNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000007000000476f6c644e757400000000000000000000000000401f00000000f0417d00000009000000e98791e59d9ae69e9c0000000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/goldsunflower",
+      "path_id": 211535,
+      "name": "GoldSunflower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000d000000476f6c6453756e666c6f7765720000000000000000000000000000002c0100000000f0400f2700000c000000e98791e59091e697a5e891b50700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/hugewallnut",
+      "path_id": 211546,
+      "name": "HugeWallNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 140,
+      "payload_hex": "010000000b0000004875676557616c6c4e757400000000000000000000000000007d000000004842450100000c000000e5a0a1e59e92e59d9ae69e9c0700000044656661756c7400030000000d00000054616c6c4e7574506c616e74730000000f000000446f75626c65426f78506c616e74730011000000556e637261736861626c65506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/hypnonut",
+      "path_id": 211562,
+      "name": "HypnoNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000080000004879706e6f4e7574000000000000000000000000a00f00000000f0417d0000000c000000e9ad85e68391e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/hypnorepeater",
+      "path_id": 211568,
+      "name": "HypnoRepeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000d0000004879706e6f52657065617465720000000000c03f000000001e0000002c0100000000f0401301000012000000e9ad85e68391e58f8ce58f91e5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/icecherry",
+      "path_id": 211584,
+      "name": "IceCherry",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000090000004963654368657272790000000000000000000000080700002c01000000004842e10000000c000000e5af92e586b0e6a8b1e6a1830700000044656661756c74000100000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/icenut",
+      "path_id": 211595,
+      "name": "IceNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "01000000060000004963654e75740000000000000000000000000000a00f00000000f0417d0000000c000000e5af92e586b0e59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e747300000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/icepeach",
+      "path_id": 211596,
+      "name": "IcePeach",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000800000049636550656163680000c03f00000000140000002c0100000000f040450100000c000000e586b0e58883e99baae88eb20700000044656661756c740001000000110000005370656369616c43617264506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/icethreepeater",
+      "path_id": 211607,
+      "name": "IceThreePeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000e000000496365546872656550656174657200000000803f00000000140000002c0100000000f0405e01000012000000e5af92e586b0e4b889e7babfe5b084e6898b00000700000044656661756c74000100000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/ironnut",
+      "path_id": 211615,
+      "name": "IronNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000700000049726f6e4e757400000000000000000000000000401f000000004842640000000c000000e99381e6a1b6e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/ironpea",
+      "path_id": 211616,
+      "name": "IronPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000700000049726f6e506561000000c03f0000000050000000d00700000000f0409600000012000000e99381e6a1b6e8b18ce8b186e5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/jalapeashooter",
+      "path_id": 211630,
+      "name": "JalaPeashooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000e0000004a616c6150656173686f6f74657200000000c03f000000001e0000002c0100000000f040e100000012000000e781abe8bea3e8b18ce8b186e5b084e6898b00000700000044656661756c7400010000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/kelpnut",
+      "path_id": 211642,
+      "name": "KelpNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "01000000070000004b656c704e757400000000000000000000000000a00f00000000f0414b0000000c000000e6b0b4e88d89e59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000b0000005761746572506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/lanternnut",
+      "path_id": 211651,
+      "name": "LanternNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000a0000004c616e7465726e4e75740000000000000000000000000000a00f00000000f0414b0000000c000000e6b581e6988ee59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000e000000506c616e7465726e506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/lanternpea",
+      "path_id": 211652,
+      "name": "LanternPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000a0000004c616e7465726e50656100000000c03f000000000a0000002c0100000000f0407d00000012000000e6b581e58589e8b18ce8b186e5b084e6898b00000700000044656661756c74000100000013000000536d616c6c506c616e7465726e506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/machinenut",
+      "path_id": 211669,
+      "name": "MachineNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a0000004d616368696e654e75740000000000000000000000000000a00f000000004842960000000c000000e69cbae6a2b0e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/magicsnowpea",
+      "path_id": 211671,
+      "name": "MagicSnowPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000c0000004d61676963536e6f775065610000c03f00000000280000002c0100000000f0401301000012000000e9ad94e6b395e5af92e586b0e5b084e6898b00000700000044656661756c74000100000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/magicsnowpea2",
+      "path_id": 211672,
+      "name": "MagicSnowPea2",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000d0000004d61676963536e6f77506561320000000000c03f00000000280000002c010000000048421301000013000000e9ad94e6b395e5af92e586b0e5b084e6898b32000700000044656661756c74000100000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/magnetnut",
+      "path_id": 211680,
+      "name": "MagnetNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "01000000090000004d61676e65744e7574000000000000000000000000000000a00f00000000f041960000000c000000e7a381e58a9be59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000c0000004d61676e6574506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/melonnut",
+      "path_id": 211691,
+      "name": "MelonNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000080000004d656c6f6e4e7574000000000000000000000000401f00000000f0415e0100000c000000e8a5bfe7939ce59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/nutblover",
+      "path_id": 211703,
+      "name": "NutBlover",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "01000000090000004e7574426c6f766572000000000000000000000000000000a00f00000000f041960000000c000000e4b889e58fb6e59d9ae69e9c03000000466c7900010000000c000000466c79696e67506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/nutchomper",
+      "path_id": 211704,
+      "name": "NutChomper",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a0000004e757443686f6d7065720000000000000000000000000000a00f00000000f041c80000000c000000e5a4a7e598b4e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/nutfume",
+      "path_id": 211705,
+      "name": "NutFume",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "01000000070000004e757446756d6500000040400000000014000000a00f00000000f0417d0000000f000000e59d9ae69e9ce5a4a7e89891e88f87000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/nutpot",
+      "path_id": 211706,
+      "name": "NutPot",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "01000000060000004e7574506f7400000000000000000000000000002c0100000000f041320000000c000000e59d9ae69e9ce88ab1e79b8603000000506f7400020000000d00000057616c6c4e7574506c616e747300000009000000506f74506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/nutpumpkin",
+      "path_id": 211707,
+      "name": "NutPumpkin",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a0000004e757450756d706b696e0000000000000000000000000000401f00000000f041af0000000c000000e59d9ae69e9ce58d97e7939c0700000050756d706b696e00010000000d00000050756d706b696e506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/nuttorch",
+      "path_id": 211708,
+      "name": "NutTorch",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "01000000080000004e7574546f7263680000000000000000000000002c0100000000f040e100000012000000e59d9ae69e9ce781abe782ace6a091e6a1a900000700000044656661756c7400010000000b000000546f726368506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/nutumbrella",
+      "path_id": 211709,
+      "name": "NutUmbrella",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 120,
+      "payload_hex": "010000000b0000004e7574556d6272656c6c6100000000000000000000000000a00f00000000f041960000000f000000e59d9ae69e9ce4bf9de68aa4e4bc9e000700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000e000000556d6272656c6c61506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/peablover",
+      "path_id": 211716,
+      "name": "PeaBlover",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "0100000009000000506561426c6f7665720000000000c03f00000000140000002c0100000000f040c800000012000000e6b5aee7a9bae8b18ce8b186e5b084e6898b000003000000466c7900010000000c000000466c79696e67506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/peacabbage",
+      "path_id": 211717,
+      "name": "PeaCabbage",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000a0000005065614361626261676500000000c03f00000000280000002c0100000000f040c80000000c000000e58db7e5bf83e8b18ce8b1860700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peachomper",
+      "path_id": 211718,
+      "name": "PeaChomper",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000a00000050656143686f6d70657200000000404000000000500000002c0100000000f040fa0000000f000000e8b18ce8b186e5a4a7e598b4e88ab1000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peafume",
+      "path_id": 211719,
+      "name": "PeaFume",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000700000050656146756d65000000c03f00000000140000002c0100000000f040af0000000f000000e8b18ce8b186e5a4a7e596b7e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peamelon",
+      "path_id": 211720,
+      "name": "PeaMelon",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 72,
+      "payload_hex": "01000000080000005065614d656c6f6e0000c03f000000003c0000002c0100000000f040900100000c000000e8b18ce8b186e8a5bfe7939c0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peamine",
+      "path_id": 211721,
+      "name": "PeaMine",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000070000005065614d696e65000000c03f000000001e0000002c0100000000f0417d0000000f000000e8b18ce8b186e59c9fe8b186e99bb7000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/peanut",
+      "path_id": 211722,
+      "name": "PeaNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000060000005065614e757400000000c03f0000000014000000a00f00000000f041960000000c000000e59d9ae69e9ce5b084e6898b0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/peapot",
+      "path_id": 211723,
+      "name": "PeaPot",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "0100000006000000506561506f7400000000000000000000000000002c0100000000f040640000000c000000e8b18ce8b186e88ab1e79b8603000000506f74000100000009000000506f74506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/peapuff",
+      "path_id": 211724,
+      "name": "PeaPuff",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000700000050656150756666000000c03f00000000140000002c0100000000f040320000000f000000e8b18ce8b186e5b08fe596b7e88f87000700000044656661756c7400010000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/peapumpkin",
+      "path_id": 211725,
+      "name": "PeaPumpkin",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a00000050656150756d706b696e0000000000000000000000000000a00f00000000f041e10000000c000000e8b18ce8b186e58d97e7939c0700000050756d706b696e00010000000d00000050756d706b696e506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/peascaredy",
+      "path_id": 211726,
+      "name": "PeaScaredy",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000a0000005065615363617265647900000000c03f00000000140000002c0100000000f0407d0000000f000000e8b18ce8b186e88386e5b08fe88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peashooter",
+      "path_id": 211729,
+      "name": "Peashooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a00000050656173686f6f74657200000000c03f00000000140000002c0100000000f040640000000c000000e8b18ce8b186e5b084e6898b0700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/peasquash",
+      "path_id": 211727,
+      "name": "PeaSquash",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "01000000090000005065615371756173680000000000000000000000080700002c0100000000f041960000000c000000e8b18ce8b186e7aa9de7939c0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/peasunflower",
+      "path_id": 211728,
+      "name": "PeaSunFlower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000c00000050656153756e466c6f7765720000c03f0000c8411e0000002c0100000000f040960000000f000000e8b18ce8b186e59091e697a5e891b5000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/portalnut",
+      "path_id": 211741,
+      "name": "PortalNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "0100000009000000506f7274616c4e7574000000000000000000000000000000a00f00000000f041960000000f000000e8b685e697b6e7a9bae59d9ae69e9c000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/portalpea",
+      "path_id": 211742,
+      "name": "PortalPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "0100000009000000506f7274616c5065610000000000803f00000000000000002c0100000000f040c800000015000000e8b685e697b6e7a9bae8b18ce8b186e5b084e6898b0000000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/potatochomper",
+      "path_id": 211745,
+      "name": "PotatoChomper",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000d000000506f7461746f43686f6d7065720000000000000000000000000000002c0100000000f041af0000000f000000e59c9fe8b186e5a4a7e598b4e88ab1000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/potatodoom",
+      "path_id": 211746,
+      "name": "PotatoDoom",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a000000506f7461746f446f6f6d00000000000000000000080700002c01000000004842960000000f000000e6af81e781ade59c9fe8b186e99bb7000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/potatofume",
+      "path_id": 211747,
+      "name": "PotatoFume",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000a000000506f7461746f46756d6500000000c03f000000001e0000002c0100000000f040640000000f000000e59c9fe8b186e5a4a7e596b7e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/potatomine",
+      "path_id": 211748,
+      "name": "PotatoMine",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000a000000506f7461746f4d696e6500000000000000000000080700002c0100000000f0411900000009000000e59c9fe8b186e99bb70000000700000044656661756c7400020000000c000000506f7461746f506c616e74730c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/potatonut",
+      "path_id": 211749,
+      "name": "PotatoNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "0100000009000000506f7461746f4e7574000000000000000000000000000000a00f00000000f0414b0000000c000000e59c9fe8b186e59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/potatopuff",
+      "path_id": 211750,
+      "name": "PotatoPuff",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a000000506f7461746f5075666600000000c03f00000000140000002c0100000000f040190000000f000000e59c9fe8b186e5b08fe596b7e88f87000700000044656661756c7400010000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/potatopumpkin",
+      "path_id": 211751,
+      "name": "PotatoPumpkin",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000d000000506f7461746f50756d706b696e000000000000000000000000000000a00f00000000f041960000000c000000e59c9fe8b186e58d97e7939c0700000050756d706b696e00020000000d00000050756d706b696e506c616e74730000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/potatosquash",
+      "path_id": 211752,
+      "name": "PotatoSquash",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000c000000506f7461746f5371756173680000000000000000080700002c0100000000f041320000000c000000e59c9fe8b186e7aa9de7939c0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/puffnut",
+      "path_id": 211760,
+      "name": "PuffNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "0100000007000000507566664e757400000000000000000000000000d00700000000f041190000000f000000e59d9ae69e9ce5b08fe89891e88f87000700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/scaredsun",
+      "path_id": 211769,
+      "name": "ScaredSun",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000900000053636172656453756e000000000000000000c841000000002c0100000000f0404b0000000f000000e998b3e58589e88386e5b08fe88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/scaredynut",
+      "path_id": 211773,
+      "name": "ScaredyNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a000000536361726564794e75740000000000000000000000000000a00f00000000f0414b0000000c000000e88386e5b08fe59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/scaredypotato",
+      "path_id": 211775,
+      "name": "ScaredyPotato",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000d00000053636172656479506f7461746f0000000000404000000000580200002c0100000000f041320000000f000000e59c9fe8b186e88386e5b08fe88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/seanut",
+      "path_id": 211788,
+      "name": "SeaNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "01000000060000005365614e75740000000000000000000058020000d00700000000f041000000000f000000e6b5b7e89891e88f87e59d9ae69e9c000700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000b0000005761746572506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/seasunshroom",
+      "path_id": 211795,
+      "name": "SeaSunShroom",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000c00000053656153756e5368726f6f6d0000000000007041000000002c0100000000f040000000000f000000e998b3e58589e6b5b7e89891e88f87000700000044656661756c7400010000000b0000005761746572506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/silvernut",
+      "path_id": 211811,
+      "name": "SilverNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000900000053696c7665724e7574000000000000000000000000000000701700000000f0414b00000009000000e993b6e59d9ae69e9c0000000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sniperpea",
+      "path_id": 211823,
+      "name": "SniperPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "0100000009000000536e697065725065610000000000404000000000f40100002c0100000000f040580200000c000000e78b99e587bbe5b084e6898b0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/snowpeashooter",
+      "path_id": 211830,
+      "name": "SnowPeaShooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000e000000536e6f7750656153686f6f74657200000000c03f00000000140000002c0100000000f040af0000000c000000e5af92e586b0e5b084e6898b0700000044656661756c74000200000009000000496365506c616e74730000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/solarsunflower",
+      "path_id": 211835,
+      "name": "SolarSunflower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000e000000536f6c617253756e666c6f77657200000000000000004040080700002c0100000000b4422003000015000000e7a9b6e69e81e782bde998b3e59091e697a5e891b50000000700000044656661756c74000100000008000000526564506c616e74"
+    },
+    {
+      "rm_path": "data/plants/splitpea",
+      "path_id": 211837,
+      "name": "SplitPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000800000053706c69745065610000c03f00000000140000002c0100000000f0402c0100000c000000e8a382e88d9ae5b084e6898b0700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/squashnut",
+      "path_id": 211850,
+      "name": "SquashNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "01000000090000005371756173684e75740000000000000000000000a0000000a00f00000000f041640000000c000000e7aa9de7939ce59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/starnut",
+      "path_id": 211860,
+      "name": "StarNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000007000000537461724e757400000000000000000014000000a00f00000000f041af0000000c000000e69da8e6a183e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/starpea",
+      "path_id": 211861,
+      "name": "StarPea",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 72,
+      "payload_hex": "010000000700000053746172506561000000c03f00000000140000002c0100000000f040e10000000c000000e6989fe6989fe8b18ce8b1860700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/sunblover",
+      "path_id": 211868,
+      "name": "SunBlover",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000900000053756e426c6f76657200000000000000000000000a0000002c01000000007041960000000f000000e998b3e58589e4b889e58fb6e88d89000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/sunbomb",
+      "path_id": 211869,
+      "name": "SunBomb",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 72,
+      "payload_hex": "010000000700000053756e426f6d62000000000000000000080700002c01000000004842c80000000c000000e998b3e58589e782b8e5bcb90700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/suncabbage",
+      "path_id": 211870,
+      "name": "SunCabbage",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000a00000053756e4361626261676500000000a04000000000320000002c0100000000f0403200000015000000e998b3e58589e58db7e5bf83e88f9ce68a95e6898b0000000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/suncaltrop",
+      "path_id": 211871,
+      "name": "SunCaltrop",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a00000053756e43616c74726f7000000000803f00000000140000002c0100000000f040960000000c000000e998b3e58589e59cb0e588ba0700000044656661756c7400010000000d00000043616c74726f70506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sunchomper",
+      "path_id": 211872,
+      "name": "SunChomper",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 80,
+      "payload_hex": "010000000a00000053756e43686f6d70657200000000000000000000000000002c0100000000f040c80000000f000000e998b3e58589e5a4a7e598b4e88ab1000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/sunflower",
+      "path_id": 211873,
+      "name": "SunFlower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000900000053756e466c6f776572000000000000000000c841000000002c0100000000f0403200000009000000e59091e697a5e891b50000000700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/sungatlingpuff",
+      "path_id": 211874,
+      "name": "SunGatlingPuff",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000e00000053756e4761746c696e675075666600000000c03f00000000140000002c010000000048429600000015000000e998b3e58589e69cbae69eaae5b08fe596b7e88f870000000700000044656661756c7400010000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/sunhypno",
+      "path_id": 211875,
+      "name": "SunHypno",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000800000053756e4879706e6f000000000000c841c80000002c0100000000f0417d0000000f000000e998b3e58589e9ad85e68391e88f87000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/suniceshroom",
+      "path_id": 211876,
+      "name": "SunIceShroom",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000c00000053756e4963655368726f6f6d000000000000c841000000002c010000000048427d0000000f000000e998b3e58589e5af92e586b0e88f87000700000044656661756c74000100000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sunjalapeno",
+      "path_id": 211877,
+      "name": "SunJalapeno",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000b00000053756e4a616c6170656e6f000000000000000000080700002c01000000004842af0000000c000000e998b3e58589e8bea3e6a4920700000044656661756c7400010000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/sunmagnet",
+      "path_id": 211878,
+      "name": "SunMagnet",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000900000053756e4d61676e6574000000000000000000c841000000002c0100000000f040960000000f000000e998b3e58589e7a381e58a9be88f87000700000044656661756c7400010000000c0000004d61676e6574506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/sunmine",
+      "path_id": 211879,
+      "name": "SunMine",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000700000053756e4d696e65000000000000007041080700002c0100000000f0414b0000000f000000e998b3e58589e59c9fe8b186e99bb7000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/sunnut",
+      "path_id": 211880,
+      "name": "SunNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000600000053756e4e75740000000000000000704100000000a00f00000000f041640000000c000000e998b3e58589e59d9ae69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sunpot",
+      "path_id": 211881,
+      "name": "SunPot",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000600000053756e506f740000000000000000c841000000002c0100000000f040320000000c000000e998b3e58589e88ab1e79b8603000000506f74000100000009000000506f74506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sunpumpkin",
+      "path_id": 211882,
+      "name": "SunPumpkin",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a00000053756e50756d706b696e0000000000000000704100000000a00f00000000f041af0000000c000000e998b3e58589e58d97e7939c0700000050756d706b696e00010000000d00000050756d706b696e506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/sunshroom",
+      "path_id": 211883,
+      "name": "SunShroom",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000900000053756e5368726f6f6d000000000000000000c841000000002c0100000000f0401900000009000000e998b3e58589e88f870000000700000044656661756c7400020000000a00000050756666506c616e747300000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/sunsquash",
+      "path_id": 211884,
+      "name": "SunSquash",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 76,
+      "payload_hex": "010000000900000053756e5371756173680000000000000000000000080700002c0100000000f041640000000c000000e998b3e58589e7aa9de7939c0700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/sunstar",
+      "path_id": 211885,
+      "name": "SunStar",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 72,
+      "payload_hex": "010000000700000053756e53746172000000000000000000640000002c0100000000f040af0000000c000000e998b3e58589e69da8e6a1830700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/sunthreepeater",
+      "path_id": 211886,
+      "name": "SunThreePeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000e00000053756e546872656550656174657200000000803f000000000a0000002c0100000000f0404501000012000000e998b3e58589e4b889e7babfe5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/supercherryshooter",
+      "path_id": 211890,
+      "name": "SuperCherryShooter",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000012000000537570657243686572727953686f6f746572000000004040000000002c0100002c010000000048429001000012000000e8b685e7baa7e6a8b1e6a183e5b084e6898b00000700000044656661756c740000000000"
+    },
+    {
+      "rm_path": "data/plants/superjalanut",
+      "path_id": 211905,
+      "name": "SuperJalaNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000c00000053757065724a616c614e7574000000000000000000000000a00f000000004842e10000000c000000e781abe784b0e5b89de69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/supersunnut",
+      "path_id": 211915,
+      "name": "SuperSunNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000b000000537570657253756e4e757400000000000000000000000000a00f000000004842960000000c000000e998b3e58589e5b89de69e9c0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/tallfirenut",
+      "path_id": 211941,
+      "name": "TallFireNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000b00000054616c6c466972654e757400000000000000000000000000401f0000000048422c0100000f000000e781abe784b0e9ab98e59d9ae69e9c000700000044656661756c7400020000000d00000054616c6c4e7574506c616e74730000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/tallicenut",
+      "path_id": 211942,
+      "name": "TallIceNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000a00000054616c6c4963654e75740000000000000000000000000000401f000000004842fa0000000f000000e5af92e586b0e9ab98e59d9ae69e9c000700000044656661756c7400020000000d00000054616c6c4e7574506c616e747300000009000000496365506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/tallnut",
+      "path_id": 211943,
+      "name": "TallNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 124,
+      "payload_hex": "010000000700000054616c6c4e757400000000000000000000000000401f0000000048427d00000009000000e9ab98e59d9ae69e9c0000000700000044656661756c7400030000000d00000054616c6c4e7574506c616e74730000000c000000436c6173736963506c616e740c000000507572706c65506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/threenut",
+      "path_id": 211960,
+      "name": "ThreeNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000800000054687265654e75740000c03f0000000014000000e02e00000000f0414501000015000000e2809ce9ab98e2809de59d9ae69e9ce5b084e6898b0000000700000044656661756c7400010000000d00000054616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/threepeater",
+      "path_id": 211961,
+      "name": "ThreePeater",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000b0000005468726565506561746572000000c03f00000000140000002c0100000000f040130100000c000000e4b889e7babfe5b084e6898b0700000044656661756c7400010000000c000000436c6173736963506c616e74"
+    },
+    {
+      "rm_path": "data/plants/torchfirenut",
+      "path_id": 211973,
+      "name": "TorchFireNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000c000000546f726368466972654e7574000000000000000000000000a00f00000000f041320000000c000000e784b0e58589e59d9ae69e9c0700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000a00000046697265506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/torchsunflower",
+      "path_id": 211980,
+      "name": "TorchSunflower",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000e000000546f72636853756e666c6f7765720000000000000000c841000000002c0100000000f040e10000000f000000e781abe782ace59091e697a5e891b5000700000044656661756c7400010000000b000000546f726368506c616e747300"
+    },
+    {
+      "rm_path": "data/plants/tower_peapuff",
+      "path_id": 211992,
+      "name": "Tower_peaPuff",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000d000000546f7765725f706561507566660000000000c03f000000000a0000002c0100000000f0403200000017000000e8b18ce8b186e5b08fe596b7e88f875be5a194e998b25d000700000044656661756c7400010000000a00000050756666506c616e74730000"
+    },
+    {
+      "rm_path": "data/plants/tower_starnut",
+      "path_id": 211996,
+      "name": "Tower_starNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000d000000546f7765725f737461724e757400000000000000000000000a000000a00f00000000f041c800000014000000e69da8e6a183e59d9ae69e9c5be5a194e998b25d0700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/tower_sunmine",
+      "path_id": 211998,
+      "name": "Tower_sunmine",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000d000000546f7765725f73756e6d696e650000000000000000000000e80300002c010000000048421900000017000000e998b3e58589e59c9fe8b186e99bb75be5a194e998b25d000700000044656661756c7400010000000c000000506f7461746f506c616e7473"
+    },
+    {
+      "rm_path": "data/plants/ultimatesunnut",
+      "path_id": 212075,
+      "name": "UltimateSunNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000e000000556c74696d61746553756e4e75740000000000000000000000000000a00f000000004842c800000012000000e7a9b6e69e81e998b3e58589e5b89de69e9c00000700000044656661756c7400010000000d00000057616c6c4e7574506c616e7473000000"
+    },
+    {
+      "rm_path": "data/plants/wallnut",
+      "path_id": 212085,
+      "name": "WallNut",
+      "script": "Assembly-CSharp::.PlantDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000700000057616c6c4e757400000000000000000000000000a00f00000000f0413200000006000000e59d9ae69e9c00000700000044656661756c7400020000000d00000057616c6c4e7574506c616e74730000000c000000436c6173736963506c616e74"
+    }
+  ],
+  "sample_zombies": [
+    {
+      "rm_path": "data/zombies/armoredimpzombie",
+      "path_id": 212101,
+      "name": "ArmoredImpZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000001000000041726d6f726564496d705a6f6d626965c8000000dc05000000000000000000000000000005000000e803000000000000000000000c000000e993a0e794b2e5b08fe9acbc010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/balloonzombie",
+      "path_id": 212102,
+      "name": "BalloonZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000d00000042616c6c6f6f6e5a6f6d626965000000320000000e01000014000000000000007d00000002000000d0070000000000000000000006000000e6b094e790830000010000000b00000049734169725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/bedrocksnowzombie",
+      "path_id": 212103,
+      "name": "BedRockSnowZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "0100000011000000426564526f636b536e6f775a6f6d626965000000320000000071020000000000000000000000000004000000e8030000000000000000000012000000e59fbae5b2a9e99baae4babae583b5e5b0b8000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/blackflagfootball",
+      "path_id": 212105,
+      "name": "BlackFlagFootball",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 120,
+      "payload_hex": "0100000011000000426c61636b466c6167466f6f7462616c6c00000064000000b80b000070170000000000000000000005000000e803000000000000000000000f000000e69797e5b89ce9bb91e6a984e6a68400010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/blackjackboxzombie",
+      "path_id": 212112,
+      "name": "BlackJackboxZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "0100000012000000426c61636b4a61636b626f785a6f6d626965000032000000d002000030110000000000000000000005000000e8030000000000000000000009000000e9bb91e4b891e78e8b000000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/blacktrainzombie",
+      "path_id": 212113,
+      "name": "BlackTrainZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 120,
+      "payload_hex": "0100000010000000426c61636b547261696e5a6f6d626965f4010000b80b000000000000000000000000000005000000e8030000000000000000000012000000e9bb91e99baae6a987e8bda6e5b08fe9989f0000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/bucketnutzombie",
+      "path_id": 212116,
+      "name": "BucketNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000f0000004275636b65744e75745a6f6d62696500320000000e01000098080000000000009600000004000000d0070000000000000000000012000000e99381e6a1b6e59d9ae69e9ce583b5e5b0b80000010000000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/bucketpaper",
+      "path_id": 212117,
+      "name": "BucketPaper",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000b0000004275636b6574506170657200320000000e0100004c0400004c040000e100000005000000e803000000000000000000000c000000e99381e6a1b6e4ba8ce788b700000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/bucketzombie",
+      "path_id": 212119,
+      "name": "BucketZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000c0000004275636b65745a6f6d626965320000000e0100004c040000000000007d00000004000000b80b0000000000000000000006000000e99381e6a1b6000000000000100000004275636b65745a6f6d6269654475636b"
+    },
+    {
+      "rm_path": "data/zombies/bucketzombieduck",
+      "path_id": 212120,
+      "name": "BucketZombieDuck",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "01000000100000004275636b65745a6f6d6269654475636b320000000e0100004c040000000000007d00000004000000b80b000000000000000000000c000000e99381e6a1b6e9b8ade5ad90010000000b00000057617465725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/bungizombie",
+      "path_id": 212121,
+      "name": "BungiZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000b00000042756e67695a6f6d6269650000000000d002000000000000000000007d00000003000000e803000000000000000000000c000000e8b9a6e69e81e583b5e5b0b801000000140000004e6f7452616e646f6d42756e67695a6f6d626965070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/catapultzombie",
+      "path_id": 212122,
+      "name": "CatapultZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000e0000004361746170756c745a6f6d6269650000f4010000520300000000000000000000c800000005000000dc050000000000000000000006000000e7afaee790830000010000000e00000049734472697665725a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/cherrynutzombie",
+      "path_id": 212124,
+      "name": "CherryNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 100,
+      "payload_hex": "010000000f0000004368657272794e75745a6f6d62696500320000000e0100004c040000000000007d00000004000000e8030000000000000000000012000000e6a8b1e6a183e59d9ae69e9ce583b5e5b0b8000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/cherrypaperz95",
+      "path_id": 212125,
+      "name": "CherryPaperZ95",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000e00000043686572727950617065725a3935000090010000dc05000000000000dc0500000000000005000000e803000000000000000000000c000000e69cbae69eaae4ba8ce788b7010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/cherrypaperzombie",
+      "path_id": 212126,
+      "name": "CherryPaperZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000001100000043686572727950617065725a6f6d62696500000032000000dc05000000000000c8000000e803000007000000e803000000000000000000000c000000e6a8b1e6a183e8afbbe68aa5010000000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/coachpaper",
+      "path_id": 212130,
+      "name": "CoachPaper",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000a000000436f6163685061706572000032000000d002000000000000d00200009600000005000000dc050000000000000000000012000000e69291e69d86e69599e7bb83e4ba8ce788b7000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/conezombie",
+      "path_id": 212131,
+      "name": "ConeZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a000000436f6e655a6f6d6269650000320000000e01000072010000000000004b00000002000000a00f0000000000000000000006000000e8b7afe99a9c0000000000000e000000436f6e655a6f6d6269654475636b0000"
+    },
+    {
+      "rm_path": "data/zombies/conezombieduck",
+      "path_id": 212132,
+      "name": "ConeZombieDuck",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000e000000436f6e655a6f6d6269654475636b0000320000000e01000072010000000000004b00000002000000a00f000000000000000000000c000000e8b7afe99a9ce9b8ade5ad90010000000b00000057617465725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/dancepolzombie",
+      "path_id": 212133,
+      "name": "DancePolZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 156,
+      "payload_hex": "010000000e00000044616e6365506f6c5a6f6d626965000032000000d002000000000000000000009001000005000000dc05000000000000000000000c000000e8889ee78e8be69291e69d8603000000140000004e6f7452616e646f6d42756e67695a6f6d626965120000005573656c6573734879706e6f5a6f6d62696500000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/dancepolzombie2",
+      "path_id": 212134,
+      "name": "DancePolZombie2",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 140,
+      "payload_hex": "010000000f00000044616e6365506f6c5a6f6d6269653200320000000e01000000000000000000004b00000001000000d007000000000000000000000c000000e4bcb4e8889ee69291e69d8602000000140000004e6f7452616e646f6d42756e67695a6f6d626965120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/dolphinpaper",
+      "path_id": 212141,
+      "name": "DolphinPaper",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000c000000446f6c7068696e506170657232000000d002000000000000d00200007d00000003000000e803000000000000000000000c000000e6b5b7e8b19ae8afbbe68aa500000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/dolphinpeazombie",
+      "path_id": 212142,
+      "name": "DolphinPeaZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 140,
+      "payload_hex": "0100000010000000446f6c7068696e5065615a6f6d62696532000000d002000000000000000000007d00000007000000e8030000000000000000000012000000e8b18ce8b186e99baae4babae6b5b7e8b19a000002000000120000005573656c6573734879706e6f5a6f6d62696500000b00000057617465725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/doompaper",
+      "path_id": 212144,
+      "name": "DoomPaper",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "0100000009000000446f6f6d506170657200000090010000dc05000000000000dc0500000000000005000000f4010000000000000000000012000000e6af81e781ade69cbae69eaae4ba8ce788b70000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/doomzombie",
+      "path_id": 212145,
+      "name": "DoomZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000a000000446f6f6d5a6f6d626965000032000000dc05000000000000000000007d00000004000000d007000000000000000000000f000000e6af81e781ade88f87e583b5e5b0b80000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/doorzombie",
+      "path_id": 212146,
+      "name": "DoorZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000a000000446f6f725a6f6d6269650000320000000e010000000000004c0400006400000004000000ac0d0000000000000000000006000000e99381e997a8000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/driverzombie",
+      "path_id": 212147,
+      "name": "DriverZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000c0000004472697665725a6f6d626965f4010000460500000000000000000000c800000007000000d0070000000000000000000006000000e586b0e8bda60000010000000e00000049734472697665725a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/drownpultzombie",
+      "path_id": 212156,
+      "name": "DrownpultZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000f00000044726f776e70756c745a6f6d62696500320000004605000030110000000000000000000005000000e8030000000000000000000006000000e58f89e8bda60000020000000e00000049734472697665725a6f6d62696500000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/drownzombie",
+      "path_id": 212152,
+      "name": "DrownZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000b00000044726f776e5a6f6d6269650032000000d002000000000000000000006400000002000000d0070000000000000000000009000000e4b889e58f89e6889f00000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/elephantzombie",
+      "path_id": 212160,
+      "name": "ElephantZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000e000000456c657068616e745a6f6d626965000008070000701700000000000000000000000000000a000000e8030000000000000000000006000000e68898e8b1a10000010000000c000000497347617267616e74756172070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/elephantzombie_a",
+      "path_id": 212161,
+      "name": "ElephantZombie_a",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "0100000010000000456c657068616e745a6f6d6269655f61080700005046000000000000000000000000000004000000e803000000000000000000000700000031e7baa7e8b1a1000300000012000000556c74695a6f6d6269655f6c6576656c5f6100000c000000497347617267616e747561720e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/elephantzombie_b",
+      "path_id": 212162,
+      "name": "ElephantZombie_b",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "0100000010000000456c657068616e745a6f6d6269655f62100e0000a08c0000000000000000000000000000050000005802000000000000000000000700000032e7baa7e8b1a1000300000012000000556c74695a6f6d6269655f6c6576656c5f6200000c000000497347617267616e747561720e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/elephantzombie_c",
+      "path_id": 212163,
+      "name": "ElephantZombie_c",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "0100000010000000456c657068616e745a6f6d6269655f63201c000040190100000000000000000000000000060000002c01000000000000000000000700000033e7baa7e8b1a1000300000012000000556c74695a6f6d6269655f6c6576656c5f6300000c000000497347617267616e747561720e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/elitepaperzombie",
+      "path_id": 212164,
+      "name": "ElitePaperZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "0100000010000000456c69746550617065725a6f6d62696590010000d0020000000000004c040000c800000007000000e8030000000000000000000006000000e5ada6e880850000010000000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/endoflamezombie",
+      "path_id": 212165,
+      "name": "EndoFlameZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "010000000f000000456e646f466c616d655a6f6d6269650032000000010000000000000000000000c800000005000000e803000000000000000000000f000000e583b5e5b0b8e781abe7baa2e88eb200020000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/eternalzombie_a",
+      "path_id": 212166,
+      "name": "EternalZombie_a",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000f000000457465726e616c5a6f6d6269655f6100fa000000b80b000000000000000000000000000004000000e803000000000000000000000a00000031e7baa7e5b0b8e78e8b00000200000012000000556c74695a6f6d6269655f6c6576656c5f6100000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/eternalzombie_b",
+      "path_id": 212167,
+      "name": "EternalZombie_b",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000f000000457465726e616c5a6f6d6269655f6200f401000070170000000000000000000000000000050000005802000000000000000000000a00000032e7baa7e5b0b8e78e8b00000200000012000000556c74695a6f6d6269655f6c6576656c5f6200000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/eternalzombie_c",
+      "path_id": 212168,
+      "name": "EternalZombie_c",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000f000000457465726e616c5a6f6d6269655f6300e8030000e02e0000000000000000000000000000060000002c01000000000000000000000a00000033e7baa7e5b0b8e78e8b00000200000012000000556c74695a6f6d6269655f6c6576656c5f6300000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/flagfootball",
+      "path_id": 212169,
+      "name": "FlagFootball",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000c000000466c6167466f6f7462616c6c32000000d00200007805000000000000e100000007000000e803000000000000000000000f000000e69797e5b89ce6a984e6a684e790830000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/flagzombie",
+      "path_id": 212170,
+      "name": "FlagZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000a000000466c61675a6f6d6269650000320000000e01000000000000000000004b00000001000000e803000000000000000000000c000000e69797e5b89ce583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/footballzombie",
+      "path_id": 212174,
+      "name": "FootballZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000e000000466f6f7462616c6c5a6f6d6269650000320000000e0100007805000000000000af00000007000000d0070000000000000000000009000000e6a984e6a684e7908300000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/gatlingpaper_a",
+      "path_id": 212179,
+      "name": "GatlingPaper_a",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000e0000004761746c696e6750617065725f61000090010000dc05000000000000dc0500000000000004000000e803000000000000000000000a00000031e7baa7e4ba8ce788b700000200000012000000556c74695a6f6d6269655f6c6576656c5f6100000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/gatlingpaper_b",
+      "path_id": 212180,
+      "name": "GatlingPaper_b",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000e0000004761746c696e6750617065725f62000090010000b80b000000000000b80b000000000000050000005802000000000000000000000a00000032e7baa7e4ba8ce788b700000200000012000000556c74695a6f6d6269655f6c6576656c5f6200000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/gatlingpaper_c",
+      "path_id": 212181,
+      "name": "GatlingPaper_c",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000e0000004761746c696e6750617065725f6300009001000070170000000000007017000000000000060000002c01000000000000000000000a00000033e7baa7e4ba8ce788b700000200000012000000556c74695a6f6d6269655f6c6576656c5f6300000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/gatlingpeazombie",
+      "path_id": 212182,
+      "name": "GatlingPeaZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "01000000100000004761746c696e675065615a6f6d62696532000000f401000000000000000000009600000004000000a00f000000000000000000000c000000e69cbae69eaae583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/goldbungizombie",
+      "path_id": 212183,
+      "name": "GoldBungiZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000f000000476f6c6442756e67695a6f6d62696500320000004605000000000000000000002c0100000100000000000000000000000000000009000000e98791e8b9a6e69e8100000001000000140000004e6f7452616e646f6d42756e67695a6f6d626965070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/goldzombie",
+      "path_id": 212184,
+      "name": "GoldZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000a000000476f6c645a6f6d6269650000000000002c01000000000000000000003200000001000000e8030000000000000000000009000000e98791e583b5e5b0b8000000010000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/horsezombie",
+      "path_id": 212187,
+      "name": "HorseZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000b000000486f7273655a6f6d6269650032000000d00200000000000000000000c800000007000000e8030000000000000000000006000000e9aa91e585b5000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/iceclawzombie",
+      "path_id": 212190,
+      "name": "IceClawZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000d000000496365436c61775a6f6d6269650000002c0100000e0100004c040000000000000000000005000000e8030000000000000000000006000000e99baae788aa0000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/impzombie",
+      "path_id": 212192,
+      "name": "ImpZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 84,
+      "payload_hex": "0100000009000000496d705a6f6d626965000000320000000e0100000000000000000000320000000a000000e8030000000000000000000006000000e5b08fe9acbc000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ironballoonzombie",
+      "path_id": 212193,
+      "name": "IronBalloonZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000001100000049726f6e42616c6c6f6f6e5a6f6d626965000000320000000e010000f401000000000000c800000007000000e803000000000000000000000c000000e99381e6a1b6e6b094e79083010000000b00000049734169725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ironballoonzombie2",
+      "path_id": 212194,
+      "name": "IronBalloonZombie2",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 120,
+      "payload_hex": "010000001200000049726f6e42616c6c6f6f6e5a6f6d6269653200003200000046050000f401000000000000e100000004000000e8030000000000000000000012000000e99381e6a1b6e8b18ce8b186e6b094e790830000010000000b00000049734169725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ironconezombie",
+      "path_id": 212195,
+      "name": "IronConeZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000e00000049726f6e436f6e655a6f6d6269650000320000000e010000be050000000000009600000004000000c409000000000000000000000f000000e99381e8b7afe99a9ce583b5e5b0b80000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ironpeadoorzombie",
+      "path_id": 212197,
+      "name": "IronPeaDoorZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000001100000049726f6e506561446f6f725a6f6d62696500000032000000460500004c0400004c040000e100000005000000dc050000000000000000000006000000e4b889e788b7000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ironpeazombie",
+      "path_id": 212198,
+      "name": "IronPeaZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000d00000049726f6e5065615a6f6d62696500000032000000460500000000000000000000af00000004000000e8030000000000000000000012000000e99381e6a1b6e8b18ce8b186e583b5e5b0b80000010000000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/jackboxjumpzombie",
+      "path_id": 212200,
+      "name": "JackboxJumpZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "01000000110000004a61636b626f784a756d705a6f6d62696500000032000000d002000030110000000000000000000005000000e8030000000000000000000006000000e4b891e8b7b30000010000000e000000556c74696d6174655a6f6d62696500001600000057617465724a61636b626f784a756d705a6f6d6269650000"
+    },
+    {
+      "rm_path": "data/zombies/jackboxzombie",
+      "path_id": 212201,
+      "name": "JackboxZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000d0000004a61636b626f785a6f6d62696500000032000000d002000000000000000000009600000003000000e8030000000000000000000006000000e5b08fe4b891000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/jacksonzombie",
+      "path_id": 212208,
+      "name": "JacksonZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000d0000004a61636b736f6e5a6f6d62696500000032000000d002000000000000000000005802000007000000e8030000000000000000000006000000e8889ee78e8b000002000000140000004e6f7452616e646f6d42756e67695a6f6d6269650b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/jalapenozombie",
+      "path_id": 212213,
+      "name": "JalapenoZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000e0000004a616c6170656e6f5a6f6d626965000032000000f401000000000000000000006400000004000000e803000000000000000000000c000000e8bea3e6a492e583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/jalasquashzombie",
+      "path_id": 212212,
+      "name": "JalaSquashZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "01000000100000004a616c615371756173685a6f6d62696532000000dc0500000000000000000000fa00000004000000e8030000000000000000000012000000e781abe78886e7aa9de7939ce583b5e5b0b80000010000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/kirovzombie",
+      "path_id": 212214,
+      "name": "KirovZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "010000000b0000004b69726f765a6f6d62696500f4010000460500000000000000000000f401000005000000e8030000000000000000000006000000e9a39ee889870000030000000b00000049734169725a6f6d626965000f0000004973416972536869705a6f6d626965000b000000456c6974655a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ladderzombie",
+      "path_id": 212218,
+      "name": "LadderZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000c0000004c61646465725a6f6d62696532000000d002000000000000d00200009600000004000000e8030000000000000000000006000000e689b6e6a2af000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/legionsniperzombie",
+      "path_id": 212220,
+      "name": "LegionSniperZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 124,
+      "payload_hex": "01000000120000004c6567696f6e536e697065725a6f6d6269650000f4010000b80b0000b80b0000000000000000000005000000e8030000000000000000000012000000e998bfe5b094e6b395e78b99e587bbe585b50000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/legionzombie",
+      "path_id": 212221,
+      "name": "LegionZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 132,
+      "payload_hex": "010000000c0000004c6567696f6e5a6f6d626965f40100007017000000000000701700000000000005000000e8030000000000000000000009000000e998bfe5b094e6b39500000002000000120000005573656c6573734879706e6f5a6f6d62696500000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/levatationzombie",
+      "path_id": 212222,
+      "name": "LevatationZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "01000000100000004c657661746174696f6e5a6f6d62696532000000d002000000000000000000002c01000004000000e803000000000000000000000c000000e99baae4babae9a39ee7a29f020000000b00000049734169725a6f6d626965000f0000004973416972536869705a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/machinenutzombie",
+      "path_id": 212230,
+      "name": "MachineNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 136,
+      "payload_hex": "01000000100000004d616368696e654e75745a6f6d626965e80300004605000000000000000000002c01000007000000e803000000000000000000000f000000e69cbae6a2b0e4bf9de9be84e790830002000000140000004e6f7452616e646f6d42756e67695a6f6d626965090000004269675a6f6d626965000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/minerzombie",
+      "path_id": 212231,
+      "name": "MinerZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 132,
+      "payload_hex": "010000000b0000004d696e65725a6f6d6269650032000000d002000000000000000000007d00000004000000e8030000000000000000000006000000e79fbfe5b7a5000002000000140000004e6f7452616e646f6d42756e67695a6f6d626965120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/newyearzombie",
+      "path_id": 212234,
+      "name": "NewYearZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000d0000004e6577596561725a6f6d62696500000032000000b8220000b8220000000000002c0100000a000000e8030000000000000000000006000000e5b9b4e585bd000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/normalzombie",
+      "path_id": 212235,
+      "name": "NormalZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000c0000004e6f726d616c5a6f6d626965320000000e01000000000000000000003200000001000000a00f0000000000000000000006000000e699aee583b50000000000000a0000005a6f6d6269654475636b0000"
+    },
+    {
+      "rm_path": "data/zombies/obsidianclawzombie",
+      "path_id": 212237,
+      "name": "ObsidianClawZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "01000000120000004f6273696469616e436c61775a6f6d6269650000e8030000d002000030110000000000000000000005000000e803000000000000000000000c000000e7a9b6e69e81e99baae788aa010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/obsidianimpzombie",
+      "path_id": 212238,
+      "name": "ObsidianImpZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 120,
+      "payload_hex": "01000000110000004f6273696469616e496d705a6f6d626965000000c8000000dc05000000000000000000000000000005000000e803000000000000000000000f000000e9bb91e69b9ce79fb3e5b08fe9acbc00010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/paperzombie",
+      "path_id": 212240,
+      "name": "PaperZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 84,
+      "payload_hex": "010000000b00000050617065725a6f6d62696500320000000e01000000000000c80000004b00000002000000e8030000000000000000000006000000e8afbbe68aa5000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/peashooterzombie",
+      "path_id": 212241,
+      "name": "PeaShooterZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000001000000050656153686f6f7465725a6f6d626965320000000e01000000000000000000004b00000004000000a00f000000000000000000000c000000e8b18ce8b186e583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/penguinzombie",
+      "path_id": 212242,
+      "name": "PenguinZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000d00000050656e6775696e5a6f6d62696500000064000000460500000000000000000000c800000005000000dc05000000000000000000000c000000e4bc81e9b985e583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/pickaxezombie",
+      "path_id": 212243,
+      "name": "PickaxeZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000d0000005069636b6178655a6f6d62696500000032000000d002000078050000000000007d00000002000000d0070000000000000000000006000000e99590e5ad90000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/pogozombie",
+      "path_id": 212247,
+      "name": "PogoZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000a000000506f676f5a6f6d626965000032000000d002000000000000000000006400000004000000e8030000000000000000000006000000e8b7b3e8b7b3000001000000120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/polevaulterzombie",
+      "path_id": 212249,
+      "name": "PolevaulterZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 140,
+      "payload_hex": "0100000011000000506f6c657661756c7465725a6f6d62696500000032000000d002000000000000000000006400000002000000d0070000000000000000000006000000e69291e69d86000002000000140000004e6f7452616e646f6d42756e67695a6f6d626965120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/polfootballzombie",
+      "path_id": 212248,
+      "name": "PolFootballZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 100,
+      "payload_hex": "0100000011000000506f6c466f6f7462616c6c5a6f6d62696500000032000000d002000078050000000000001301000007000000d007000000000000000000000f000000e69291e69d86e6a984e6a684e790830000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/portalpolevaulter",
+      "path_id": 212251,
+      "name": "PortalPolevaulter",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 100,
+      "payload_hex": "0100000011000000506f7274616c506f6c657661756c74657200000032000000d00200004c04000000000000e100000005000000dc05000000000000000000000f000000e8b685e697b6e7a9bae69291e69d860000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/projectilezombie",
+      "path_id": 212252,
+      "name": "ProjectileZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 120,
+      "payload_hex": "010000001000000050726f6a656374696c655a6f6d62696500000000e80300000000000000000000f401000001000000e803000000000000000000000c000000e583b5e5b0b8e782aee5bcb9010000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/protalzombie",
+      "path_id": 212253,
+      "name": "ProtalZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000c00000050726f74616c5a6f6d626965320000000e01000000000000c8000000c800000004000000d007000000000000000000000f000000e8b685e697b6e7a9bae583b5e5b0b80000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/qingzombie",
+      "path_id": 212254,
+      "name": "QingZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000a00000051696e675a6f6d6269650000f4010000b80b000000000000000000000000000005000000e8030000000000000000000006000000e5b0b8e78e8b0000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/quickjacksonzombie",
+      "path_id": 212255,
+      "name": "QuickJacksonZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "0100000012000000517569636b4a61636b736f6e5a6f6d626965000032000000b80b000000000000000000000000000005000000e8030000000000000000000009000000e799bde8889ee78e8b000000010000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/randompluszombie",
+      "path_id": 212257,
+      "name": "RandomPlusZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 132,
+      "payload_hex": "010000001000000052616e646f6d506c75735a6f6d626965320000000e010000d0020000000000002c01000004000000b80b0000000000000000000012000000e9bb84e98791e79bb2e79b92e583b5e5b0b8000001000000140000004e6f7452616e646f6d42756e67695a6f6d6269651000000052616e646f6d506c75735a6f6d626965"
+    },
+    {
+      "rm_path": "data/zombies/randomzombie",
+      "path_id": 212258,
+      "name": "RandomZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000c00000052616e646f6d5a6f6d626965320000000e0100007201000000000000c800000004000000a00f000000000000000000000c000000e79bb2e79b92e583b5e5b0b801000000140000004e6f7452616e646f6d42756e67695a6f6d6269650c00000052616e646f6d5a6f6d626965"
+    },
+    {
+      "rm_path": "data/zombies/redzombieloonnut",
+      "path_id": 212260,
+      "name": "RedZombieLoonNut",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "01000000100000005265645a6f6d6269654c6f6f6e4e7574c80000008c0a000000000000000000000000000007000000e8030000000000000000000015000000e7baa2e79cbce583b5e5b0b8e4bf9de9be84e7908300000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/silverzombie",
+      "path_id": 212262,
+      "name": "SilverZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 116,
+      "payload_hex": "010000000c00000053696c7665725a6f6d62696500000000c800000000000000000000001900000001000000e8030000000000000000000009000000e993b6e583b5e5b0b8000000010000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snorklezombie",
+      "path_id": 212263,
+      "name": "SnorkleZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000d000000536e6f726b6c655a6f6d626965000000320000000e01000000000000000000006400000003000000d0070000000000000000000006000000e6bd9ce6b0b4000002000000120000005573656c6573734879706e6f5a6f6d62696500000b00000057617465725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowbirdzombie",
+      "path_id": 212264,
+      "name": "SnowBirdZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000e000000536e6f77426972645a6f6d6269650000c8000000b80b000000000000000000000000000001000000e803000000000000000000000f000000e583b5e5b0b8e99baae8a18ce9b89f0000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowbucketzombie",
+      "path_id": 212265,
+      "name": "SnowBucketZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000010000000536e6f774275636b65745a6f6d626965320000000e0100004c040000000000007d00000004000000b80b000000000000000000000c000000e99baae58e9fe99381e6a1b600000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowconezombie",
+      "path_id": 212266,
+      "name": "SnowConeZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000e000000536e6f77436f6e655a6f6d6269650000320000000e01000072010000000000004b00000002000000b80b000000000000000000000c000000e586b0e59d97e583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowdrownzombie",
+      "path_id": 212269,
+      "name": "SnowDrownZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000f000000536e6f7744726f776e5a6f6d6269650032000000d00200000000000000000000c800000002000000d0070000000000000000000006000000e99baae58f890000010000000b000000536e6f774d61704f6e6c7900070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowgunzombie",
+      "path_id": 212272,
+      "name": "SnowGunZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000d000000536e6f7747756e5a6f6d62696500000032000000d00200000000000000000000f401000003000000e8030000000000000000000006000000e99baae69eaa0000020000000b000000536e6f774d61704f6e6c7900140000004e6f7452616e646f6d42756e67695a6f6d626965070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowmonsterzombie",
+      "path_id": 212274,
+      "name": "SnowMonsterZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000011000000536e6f774d6f6e737465725a6f6d626965000000f4010000460500000000000000000000c800000005000000dc050000000000000000000006000000e99baae585bd000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snownormalzombie",
+      "path_id": 212275,
+      "name": "SnowNormalZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "0100000010000000536e6f774e6f726d616c5a6f6d626965320000000e01000000000000000000003200000001000000a00f000000000000000000000c000000e99baae58e9fe699aee583b500000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowshieldzombie",
+      "path_id": 212276,
+      "name": "SnowShieldZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "0100000010000000536e6f77536869656c645a6f6d62696532000000d00200000000000098080000c800000004000000dc050000000000000000000006000000e99baae79bbe0000010000000b000000536e6f774d61704f6e6c7900070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/snowzombie",
+      "path_id": 212277,
+      "name": "SnowZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000000a000000536e6f775a6f6d626965000032000000460500000000000000000000c800000004000000e8030000000000000000000006000000e99baae4baba000001000000140000004e6f7452616e646f6d42756e67695a6f6d626965070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/squalourzombie",
+      "path_id": 212278,
+      "name": "SqualourZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000e000000537175616c6f75725a6f6d626965000032000000dc0500000000000000000000fa00000004000000e803000000000000000000000c000000e78cabe7939ce583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/squashzombie",
+      "path_id": 212279,
+      "name": "SquashZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000c0000005371756173685a6f6d62696532000000f401000000000000000000006400000004000000d007000000000000000000000c000000e7aa9de7939ce583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/submarinezombie",
+      "path_id": 212281,
+      "name": "SubmarineZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 128,
+      "payload_hex": "010000000f0000005375626d6172696e655a6f6d62696500f40100004605000000000000000000001301000007000000e803000000000000000000000c000000e69cbae6a2b0e6b5b7e8b19a020000000b00000057617465725a6f6d626965000e00000049734472697665725a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/sunnutzombie",
+      "path_id": 212288,
+      "name": "SunNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000c00000053756e4e75745a6f6d626965320000000e0100004c040000000000004b00000004000000d0070000000000000000000012000000e998b3e58589e59d9ae69e9ce583b5e5b0b8000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/superjackboxzombie",
+      "path_id": 212297,
+      "name": "SuperJackboxZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000001200000053757065724a61636b626f785a6f6d626965000032000000d00200007201000000000000c800000007000000e8030000000000000000000009000000e5b08fe4b891e78e8b00000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/superladderzombie",
+      "path_id": 212299,
+      "name": "SuperLadderZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000001100000053757065724c61646465725a6f6d62696500000032000000d00200000000000046050000af00000005000000e803000000000000000000000c000000e59292e6a2afe583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/superpenguinzombie",
+      "path_id": 212302,
+      "name": "SuperPenguinZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "0100000012000000537570657250656e6775696e5a6f6d6269650000f4010000a005000000000000000000002c0100000a000000e803000000000000000000000c000000e5b89de78e8be4bc81e9b98500000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/superpogozombie",
+      "path_id": 212303,
+      "name": "SuperPogoZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 112,
+      "payload_hex": "010000000f0000005375706572506f676f5a6f6d6269650032000000d00200004c040000000000009600000007000000e8030000000000000000000006000000e7939ce8b7b3000001000000120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/superpolevaulter",
+      "path_id": 212304,
+      "name": "SuperPolevaulter",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 140,
+      "payload_hex": "01000000100000005375706572506f6c657661756c74657232000000460500000000000000000000e100000007000000e803000000000000000000000c000000e586a0e5869be69291e69d8602000000140000004e6f7452616e646f6d42756e67695a6f6d626965120000005573656c6573734879706e6f5a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/supersunnutzombie",
+      "path_id": 212307,
+      "name": "SuperSunNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 132,
+      "payload_hex": "0100000011000000537570657253756e4e75745a6f6d626965000000320000000e0100004c040000000000001900000004000000d0070000000000000000000012000000e998b3e58589e5b89de69e9ce583b5e5b0b80000010000001500000042616e6e6564496e52616e646f6d5a6f6d62696573000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/tallfirenutzombie",
+      "path_id": 212308,
+      "name": "TallFireNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 108,
+      "payload_hex": "010000001100000054616c6c466972654e75745a6f6d626965000000640000000e0100009808000000000000e100000004000000dc050000000000000000000015000000e781abe784b0e9ab98e59d9ae69e9ce583b5e5b0b800000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/tallicenutzombie",
+      "path_id": 212309,
+      "name": "TallIceNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000001000000054616c6c4963654e75745a6f6d626965320000000e0100009808000000000000af00000004000000d0070000000000000000000015000000e5af92e586b0e9ab98e59d9ae69e9ce583b5e5b0b800000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/ultimatesnowzombie",
+      "path_id": 212331,
+      "name": "UltimateSnowZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "0100000012000000556c74696d617465536e6f775a6f6d6269650000e803000000fa000000000000000000000000000005000000000000000000c8420000000006000000e99baae79a870000030000000b000000426f73735a6f6d62696573000d0000004c65616465725a6f6d626965730000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/voodoodollzombie",
+      "path_id": 212333,
+      "name": "VoodooDollZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 148,
+      "payload_hex": "0100000010000000566f6f646f6f446f6c6c5a6f6d62696532000000102700000000000000000000000000000000000000000000000000000000000012000000e5b7abe6af92e5a883e5a883e583b5e5b0b80000020000001500000042616e6e6564496e52616e646f6d5a6f6d626965730000000e000000556c74696d6174655a6f6d6269650000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/wallnutzombie",
+      "path_id": 212334,
+      "name": "WallNutZombie",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 92,
+      "payload_hex": "010000000d00000057616c6c4e75745a6f6d626965000000320000000e0100004c040000000000007d00000004000000b80b000000000000000000000c000000e59d9ae69e9ce583b5e5b0b800000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/zombie9527",
+      "path_id": 212339,
+      "name": "Zombie9527",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 88,
+      "payload_hex": "010000000a0000005a6f6d626965393532370000320000003725000000000000000000005802000007000000e8030000000000000000000009000000e7ac91e7ac91e88b8f00000000000000070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/zombieboss",
+      "path_id": 212340,
+      "name": "ZombieBoss",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000a0000005a6f6d626965426f7373000000000000c8af000000000000000000000f2700000a000000e803000000000000000000000c000000e583b5e78e8be58d9ae5a3ab010000000b000000426f73735a6f6d6269657300070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/zombieboss2",
+      "path_id": 212341,
+      "name": "ZombieBoss2",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000b0000005a6f6d626965426f7373320000000000c8af000000000000000000000f2700000a000000e803000000000000000000000c000000e5a596e69dafe583b5e78e8b010000000b000000426f73735a6f6d6269657300070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/zombieduck",
+      "path_id": 212342,
+      "name": "ZombieDuck",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 104,
+      "payload_hex": "010000000a0000005a6f6d6269654475636b0000320000000e01000000000000000000003200000001000000a00f000000000000000000000c000000e699aee583b5e9b8ade5ad90010000000b00000057617465725a6f6d62696500070000004e6f7468696e6700"
+    },
+    {
+      "rm_path": "data/zombies/zombieloonnut",
+      "path_id": 212343,
+      "name": "ZombieLoonNut",
+      "script": "Assembly-CSharp::.ZombieDataAsset",
+      "payload_len": 96,
+      "payload_hex": "010000000d0000005a6f6d6269654c6f6f6e4e7574000000640000004605000000000000000000000000000005000000dc05000000000000000000000f000000e583b5e5b0b8e4bf9de9be84e790830000000000070000004e6f7468696e6700"
+    }
+  ],
+  "all_plant_data_count": 782,
+  "all_zombie_data_count": 244
+}

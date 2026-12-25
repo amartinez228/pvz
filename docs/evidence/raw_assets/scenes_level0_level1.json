@@ -1,0 +1,1470 @@
+{
+  "level0": [
+    {
+      "path_id": 1,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 9
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 24
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 25
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 34
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "ScreenShine",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 2,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 10
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 33
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 35
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "EventSystem",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 3,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 29
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 27
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 37
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 36
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 31
+            }
+          }
+        ],
+        "m_Layer": 5,
+        "m_Name": "Canvas",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 4,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 11
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 18
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 38
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "Prelude",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 5,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 12
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 15
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 17
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 39
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 19
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 40
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 41
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "Main Camera",
+        "m_Tag": 5,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 6,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 13
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 20
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 16
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 42
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 43
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 44
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "GameAPP",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 7,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 14
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 26
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 45
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "BlackMask",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 8,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 30
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 28
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 47
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 46
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 32
+            }
+          }
+        ],
+        "m_Layer": 5,
+        "m_Name": "CanvasUp",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 9,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1
+        },
+        "m_LocalRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 199.99481201171875
+        },
+        "m_LocalScale": {
+          "x": 1.149999976158142,
+          "y": 1.149999976158142,
+          "z": 1.149999976158142
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 12
+        }
+      }
+    },
+    {
+      "path_id": 10,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": -18.5988826751709,
+          "y": -12.14417552947998,
+          "z": 23.94500732421875
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 11,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 12,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -200.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 9
+          },
+          {
+            "m_FileID": 0,
+            "m_PathID": 14
+          }
+        ],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 13,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 6
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 14,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7
+        },
+        "m_LocalRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 200.0
+        },
+        "m_LocalScale": {
+          "x": 100.0,
+          "y": 100.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 12
+        }
+      }
+    },
+    {
+      "path_id": 15,
+      "type": "Camera",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5
+        },
+        "m_Enabled": 1,
+        "m_ClearFlags": 2,
+        "m_BackGroundColor": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        },
+        "m_projectionMatrixMode": 1,
+        "m_GateFitMode": 2,
+        "m_Iso": 200,
+        "m_ShutterSpeed": 0.004999999888241291,
+        "m_Aperture": 16.0,
+        "m_FocusDistance": 10.0,
+        "m_FocalLength": 50.0,
+        "m_BladeCount": 5,
+        "m_Curvature": {
+          "x": 2.0,
+          "y": 11.0
+        },
+        "m_BarrelClipping": 0.25,
+        "m_Anamorphism": 0.0,
+        "m_SensorSize": {
+          "x": 36.0,
+          "y": 24.0
+        },
+        "m_LensShift": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_NormalizedViewPortRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        },
+        "near clip plane": 0.30000001192092896,
+        "far clip plane": 1000.0,
+        "field of view": 2.5,
+        "orthographic": true,
+        "orthographic size": 5.0,
+        "m_Depth": -1.0,
+        "m_CullingMask": {
+          "m_Bits": 4294967295
+        },
+        "m_RenderingPath": -1,
+        "m_TargetTexture": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TargetDisplay": 0,
+        "m_TargetEye": 3,
+        "m_HDR": true,
+        "m_AllowMSAA": true,
+        "m_AllowDynamicResolution": false,
+        "m_ForceIntoRT": false,
+        "m_OcclusionCulling": true,
+        "m_StereoConvergence": 10.0,
+        "m_StereoSeparation": 0.02199999988079071
+      }
+    },
+    {
+      "path_id": 16,
+      "type": "Rigidbody2D"
+    },
+    {
+      "path_id": 17,
+      "type": "AudioListener"
+    },
+    {
+      "path_id": 18,
+      "type": "AudioSource"
+    },
+    {
+      "path_id": 19,
+      "type": "AudioSource"
+    },
+    {
+      "path_id": 20,
+      "type": "AudioSource"
+    },
+    {
+      "path_id": 21,
+      "type": "RenderSettings"
+    },
+    {
+      "path_id": 22,
+      "type": "LightmapSettings"
+    },
+    {
+      "path_id": 23,
+      "type": "NavMeshSettings"
+    },
+    {
+      "path_id": 24,
+      "type": "ParticleSystem"
+    },
+    {
+      "path_id": 25,
+      "type": "ParticleSystemRenderer"
+    },
+    {
+      "path_id": 26,
+      "type": "SpriteRenderer",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 7
+        },
+        "m_Enabled": true,
+        "m_CastShadows": 0,
+        "m_ReceiveShadows": 0,
+        "m_DynamicOccludee": 1,
+        "m_StaticShadowCaster": 0,
+        "m_MotionVectors": 1,
+        "m_LightProbeUsage": 1,
+        "m_ReflectionProbeUsage": 1,
+        "m_RayTracingMode": 0,
+        "m_RayTraceProcedural": 0,
+        "m_RenderingLayerMask": 1,
+        "m_RendererPriority": 0,
+        "m_LightmapIndex": 65535,
+        "m_LightmapIndexDynamic": 65535,
+        "m_LightmapTilingOffset": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_LightmapTilingOffsetDynamic": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "m_Materials": [
+          {
+            "m_FileID": 3,
+            "m_PathID": 2
+          }
+        ],
+        "m_StaticBatchInfo": {
+          "firstSubMesh": 0,
+          "subMeshCount": 0
+        },
+        "m_StaticBatchRoot": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_ProbeAnchor": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_LightProbeVolumeOverride": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_SortingLayerID": -1823021693,
+        "m_SortingLayer": 104,
+        "m_SortingOrder": 32767,
+        "m_Sprite": {
+          "m_FileID": 3,
+          "m_PathID": 7
+        },
+        "m_Color": {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        },
+        "m_FlipX": false,
+        "m_FlipY": false,
+        "m_DrawMode": 0,
+        "m_Size": {
+          "x": 1.0,
+          "y": 1.0
+        },
+        "m_AdaptiveModeThreshold": 0.5,
+        "m_SpriteTileMode": 0,
+        "m_WasSpriteAssigned": true,
+        "m_MaskInteraction": 0,
+        "m_SpriteSortPoint": 0
+      }
+    },
+    {
+      "path_id": 27,
+      "type": "Canvas",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_Enabled": 1,
+        "m_RenderMode": 1,
+        "m_Camera": {
+          "m_FileID": 0,
+          "m_PathID": 15
+        },
+        "m_PlaneDistance": 100.0,
+        "m_PixelPerfect": false,
+        "m_ReceivesEvents": true,
+        "m_OverrideSorting": false,
+        "m_OverridePixelPerfect": false,
+        "m_SortingBucketNormalizedSize": 0.0,
+        "m_VertexColorAlwaysGammaSpace": false,
+        "m_AdditionalShaderChannelsFlag": 25,
+        "m_UpdateRectTransformForStandalone": 0,
+        "m_SortingLayerID": 0,
+        "m_SortingOrder": 0,
+        "m_TargetDisplay": 0
+      }
+    },
+    {
+      "path_id": 28,
+      "type": "Canvas",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8
+        },
+        "m_Enabled": 1,
+        "m_RenderMode": 1,
+        "m_Camera": {
+          "m_FileID": 0,
+          "m_PathID": 15
+        },
+        "m_PlaneDistance": 100.0,
+        "m_PixelPerfect": false,
+        "m_ReceivesEvents": true,
+        "m_OverrideSorting": false,
+        "m_OverridePixelPerfect": false,
+        "m_SortingBucketNormalizedSize": 0.0,
+        "m_VertexColorAlwaysGammaSpace": false,
+        "m_AdditionalShaderChannelsFlag": 25,
+        "m_UpdateRectTransformForStandalone": 0,
+        "m_SortingLayerID": -865901671,
+        "m_SortingOrder": 20000,
+        "m_TargetDisplay": 0
+      }
+    },
+    {
+      "path_id": 29,
+      "type": "RectTransform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_AnchorMin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchorMax": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchoredPosition": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_SizeDelta": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_Pivot": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      }
+    },
+    {
+      "path_id": 30,
+      "type": "RectTransform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 8
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_AnchorMin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchorMax": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchoredPosition": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_SizeDelta": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_Pivot": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      }
+    },
+    {
+      "path_id": 31,
+      "type": "CanvasGroup"
+    },
+    {
+      "path_id": 32,
+      "type": "CanvasGroup"
+    },
+    {
+      "path_id": 33,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 52 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 34,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "Assembly-CSharp::.ScreenShine",
+      "go_pid": 1
+    },
+    {
+      "path_id": 35,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 100 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 36,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 37,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 80 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 38,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 39,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 180 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 40,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "Assembly-CSharp::.ScreenShake",
+      "go_pid": 5
+    },
+    {
+      "path_id": 41,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 56 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 42,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "Assembly-CSharp::.GameAPP",
+      "go_pid": 6
+    },
+    {
+      "path_id": 43,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 36 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 44,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 60 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 45,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "Assembly-CSharp::.BlackMask",
+      "go_pid": 7
+    },
+    {
+      "path_id": 46,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 47,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 80 bytes, but only read 32 bytes"
+    }
+  ],
+  "level1": [
+    {
+      "path_id": 1,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 6
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "Camera",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 2,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 7
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 18
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 19
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "EventSystem",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 3,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 8
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 10
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 11
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 20
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 12
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 21
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "Main Camera",
+        "m_Tag": 5,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 4,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 9
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 24
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 23
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 22
+            }
+          }
+        ],
+        "m_Layer": 0,
+        "m_Name": "GameAPP",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 5,
+      "type": "GameObject",
+      "tree": {
+        "m_Component": [
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 17
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 16
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 26
+            }
+          },
+          {
+            "component": {
+              "m_FileID": 0,
+              "m_PathID": 25
+            }
+          }
+        ],
+        "m_Layer": 5,
+        "m_Name": "Canvas",
+        "m_Tag": 0,
+        "m_IsActive": true
+      }
+    },
+    {
+      "path_id": 6,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [
+          {
+            "m_FileID": 0,
+            "m_PathID": 8
+          }
+        ],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 7,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 8,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_LocalRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 5.0,
+          "y": -2.5,
+          "z": -10.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 6
+        }
+      }
+    },
+    {
+      "path_id": 9,
+      "type": "Transform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    },
+    {
+      "path_id": 10,
+      "type": "Camera",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 3
+        },
+        "m_Enabled": 1,
+        "m_ClearFlags": 1,
+        "m_BackGroundColor": {
+          "r": 0.1921568661928177,
+          "g": 0.3019607961177826,
+          "b": 0.4745098054409027,
+          "a": 0.0
+        },
+        "m_projectionMatrixMode": 1,
+        "m_GateFitMode": 2,
+        "m_Iso": 200,
+        "m_ShutterSpeed": 0.004999999888241291,
+        "m_Aperture": 16.0,
+        "m_FocusDistance": 10.0,
+        "m_FocalLength": 50.0,
+        "m_BladeCount": 5,
+        "m_Curvature": {
+          "x": 2.0,
+          "y": 11.0
+        },
+        "m_BarrelClipping": 0.25,
+        "m_Anamorphism": 0.0,
+        "m_SensorSize": {
+          "x": 36.0,
+          "y": 24.0
+        },
+        "m_LensShift": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_NormalizedViewPortRect": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 1.0,
+          "height": 1.0
+        },
+        "near clip plane": 0.30000001192092896,
+        "far clip plane": 1000.0,
+        "field of view": 60.0,
+        "orthographic": true,
+        "orthographic size": 4.5,
+        "m_Depth": -1.0,
+        "m_CullingMask": {
+          "m_Bits": 4294967295
+        },
+        "m_RenderingPath": -1,
+        "m_TargetTexture": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_TargetDisplay": 0,
+        "m_TargetEye": 3,
+        "m_HDR": true,
+        "m_AllowMSAA": true,
+        "m_AllowDynamicResolution": false,
+        "m_ForceIntoRT": false,
+        "m_OcclusionCulling": true,
+        "m_StereoConvergence": 10.0,
+        "m_StereoSeparation": 0.02199999988079071
+      }
+    },
+    {
+      "path_id": 11,
+      "type": "AudioListener"
+    },
+    {
+      "path_id": 12,
+      "type": "Animator"
+    },
+    {
+      "path_id": 13,
+      "type": "RenderSettings"
+    },
+    {
+      "path_id": 14,
+      "type": "LightmapSettings"
+    },
+    {
+      "path_id": 15,
+      "type": "NavMeshSettings"
+    },
+    {
+      "path_id": 16,
+      "type": "Canvas",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5
+        },
+        "m_Enabled": 1,
+        "m_RenderMode": 1,
+        "m_Camera": {
+          "m_FileID": 0,
+          "m_PathID": 10
+        },
+        "m_PlaneDistance": 100.0,
+        "m_PixelPerfect": false,
+        "m_ReceivesEvents": true,
+        "m_OverrideSorting": false,
+        "m_OverridePixelPerfect": false,
+        "m_SortingBucketNormalizedSize": 0.0,
+        "m_VertexColorAlwaysGammaSpace": false,
+        "m_AdditionalShaderChannelsFlag": 25,
+        "m_UpdateRectTransformForStandalone": 0,
+        "m_SortingLayerID": -1823021693,
+        "m_SortingOrder": 0,
+        "m_TargetDisplay": 0
+      }
+    },
+    {
+      "path_id": 17,
+      "type": "RectTransform",
+      "tree": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 5
+        },
+        "m_LocalRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "m_LocalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_LocalScale": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "m_Children": [],
+        "m_Father": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_AnchorMin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchorMax": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_AnchoredPosition": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_SizeDelta": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_Pivot": {
+          "x": 0.0,
+          "y": 0.0
+        }
+      }
+    },
+    {
+      "path_id": 18,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 52 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 19,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 100 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 20,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 180 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 21,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "NewPVZ::NewPVZ.CameraControl",
+      "go_pid": 3
+    },
+    {
+      "path_id": 22,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "NewPVZ::NewPVZ.GameAPP",
+      "go_pid": 4
+    },
+    {
+      "path_id": 23,
+      "type": "MonoBehaviour",
+      "name": "",
+      "script": "NewPVZ::NewPVZ.InputManager",
+      "go_pid": 4
+    },
+    {
+      "path_id": 24,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 196 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 25,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 44 bytes, but only read 32 bytes"
+    },
+    {
+      "path_id": 26,
+      "type": "MonoBehaviour",
+      "err": "Expected to read 80 bytes, but only read 32 bytes"
+    }
+  ]
+}

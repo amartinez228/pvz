@@ -1,0 +1,5 @@
+{
+	"Wave":10,
+	"SceneType":Day,
+	"allowZombies":[0,2,3,4]
+}

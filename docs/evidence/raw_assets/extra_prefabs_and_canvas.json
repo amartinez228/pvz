@@ -1,0 +1,139 @@
+{
+  "extra_prefabs": {
+    "items/sun/sun": {
+      "pid": 63028,
+      "transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "colliders": []
+    },
+    "mower/lawn/lawnmowerprefab": {
+      "pid": 79695,
+      "transform": {
+        "pos": {
+          "x": -10.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        }
+      },
+      "colliders": [
+        {
+          "type": "BoxCollider2D",
+          "pid": 140096,
+          "offset": {
+            "x": -0.9802325367927551,
+            "y": 4.848997116088867
+          },
+          "size": {
+            "x": 3.4395174980163574,
+            "y": 9.468839645385742
+          },
+          "radius": null,
+          "trig": true
+        }
+      ]
+    },
+    "gameentity/plant/_prefabs/peanut": {
+      "pid": 82176,
+      "transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "colliders": [
+        {
+          "type": "BoxCollider2D",
+          "pid": 138573,
+          "offset": {
+            "x": 0.0,
+            "y": 0.5
+          },
+          "size": {
+            "x": 0.6000000238418579,
+            "y": 1.0
+          },
+          "radius": null,
+          "trig": true
+        }
+      ]
+    },
+    "plants/_mixer/nutshooter/nutshooter": {
+      "pid": 28054,
+      "transform": {
+        "pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "colliders": []
+    }
+  },
+  "canvas_scalers": {
+    "level0_pid37": {
+      "scene": "level0",
+      "pid": 37,
+      "uiScaleMode": 1,
+      "referencePixelsPerUnit": 100.0,
+      "scaleFactor": 1.0,
+      "referenceResolution": [
+        1920.0,
+        1080.0
+      ],
+      "screenMatchMode": 1,
+      "matchWidthOrHeight": 1.0
+    },
+    "level0_pid47": {
+      "scene": "level0",
+      "pid": 47,
+      "uiScaleMode": 1,
+      "referencePixelsPerUnit": 100.0,
+      "scaleFactor": 1.0,
+      "referenceResolution": [
+        1920.0,
+        1080.0
+      ],
+      "screenMatchMode": 1,
+      "matchWidthOrHeight": 1.0
+    },
+    "level1_pid26": {
+      "scene": "level1",
+      "pid": 26,
+      "uiScaleMode": 1,
+      "referencePixelsPerUnit": 100.0,
+      "scaleFactor": 1.0,
+      "referenceResolution": [
+        1920.0,
+        1080.0
+      ],
+      "screenMatchMode": 1,
+      "matchWidthOrHeight": 0.0
+    }
+  }
+}

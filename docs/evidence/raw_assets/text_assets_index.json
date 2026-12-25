@@ -1,0 +1,2586 @@
+[
+  {
+    "file": "resources.assets",
+    "path_id": 4489,
+    "name": "level1278-大蒜坚果",
+    "container": null,
+    "size_bytes": 1994,
+    "preview": "{\n    \"level\": 1278,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        9,\n        106,\n        109,\n        8,\n        108,\n        114\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 29,\n            \"theColu"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4490,
+    "name": "level1421-火炬土豆雷4.1",
+    "container": null,
+    "size_bytes": 1568,
+    "preview": "{\n    \"level\": 1421,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        3,\n        2,\n        4,\n        28,\n        61,\n        7,\n        115,\n        75\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1287,\n            \"theColumn\": 4,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4491,
+    "name": "LevelCreatorHelp",
+    "container": null,
+    "size_bytes": 120974,
+    "preview": "{\r\n  \"topics\": [\r\n    {\r\n      \"title\": \"第一次做关卡\",\r\n      \"body\": \"<b>先做一关能正常游玩的普通关，再加特殊规则。</b>\\n\\n1. 在基础设置填写关卡名称、编号，选择地图，设置初始阳光和总波数。当前波数输入范围是10～100；先用10波试做。\\n2. 在“设置出怪”中选择可出现的僵尸，再到逐波出怪页面安排想固定生成的敌人。\\n3. 在卡牌页面配置玩家能使用的植物和卡槽，修改价格、冷却后使用该页的保存修改功能。\\n4. 设置胜利方式。第一次制作先使用普通胜利，暂时少开特殊模式。\\n5. 点击底部“保存并生成关卡”，再开始游戏检"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4492,
+    "name": "408CustomIZ4-4",
+    "container": null,
+    "size_bytes": 7967,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":4,\"thePlantType\":1195,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":4,\"thePlantType\":1241,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4493,
+    "name": "302CustomIZ3-1",
+    "container": null,
+    "size_bytes": 6593,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":3,\"thePlantType\":1313,\"thePlantHealth\":4000,\"theLilyType\":-1,\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4494,
+    "name": "level1324-阳光南瓜4.2",
+    "container": null,
+    "size_bytes": 1750,
+    "preview": "{\n    \"level\": 1324,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        3,\n        6,\n        10,\n        20,\n        62,\n        31,\n        124,\n        113,\n        101,\n        100,\n        27,\n        61,\n        2,\n        4,\n        9\n    ],\n    \"prePlant\": [\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4495,
+    "name": "level1345-毁灭窝瓜",
+    "container": null,
+    "size_bytes": 3421,
+    "preview": "{\n    \"level\": 1345,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        17,\n        64,\n        26,\n        38,\n        76,\n        21\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n            \"theColumn\": 4,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4496,
+    "name": "level1364-毁灭土豆雷",
+    "container": null,
+    "size_bytes": 1028,
+    "preview": "{\n    \"level\": 1364,\n    \"sceneType\": 0,\n    \"maxWave\": 18,\n    \"zombiesToAppear\": [\n        66,\n        108,\n        114,\n        118,\n        21,\n        64,\n        52,\n        38,\n        61,\n        68\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1364,\n            \"theColumn\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4497,
+    "name": "402CustomIZ4-1教程",
+    "container": null,
+    "size_bytes": 5461,
+    "preview": "{\"plants\":[{\"thePlantColumn\":9,\"thePlantRow\":0,\"thePlantType\":1338,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4498,
+    "name": "306CustomIZ3-3",
+    "container": null,
+    "size_bytes": 8081,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4499,
+    "name": "107CustomIZ1-5-1",
+    "container": null,
+    "size_bytes": 6469,
+    "preview": "{\"plants\":[{\"thePlantColumn\":8,\"thePlantRow\":0,\"thePlantType\":925,\"thePlantHealth\":32000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":8,\"thePlantRow\":1,\"thePlantType\":925,\"thePlantHealth\":32000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4500,
+    "name": "level1401-寒冰土豆雷",
+    "container": null,
+    "size_bytes": 960,
+    "preview": "{\n    \"level\": 1401,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        64,\n        52,\n        61,\n        108,\n        106\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1162,\n            \"theColumn\": 3,\n            \"theRow\": 1\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4501,
+    "name": "level1229-魅惑窝瓜",
+    "container": null,
+    "size_bytes": 2492,
+    "preview": "{\n    \"level\": 1229,\n    \"sceneType\": 3,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        15,\n        21,\n        36,\n        18,\n        16,\n        122,\n        48,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1091,\n            \"theColumn\": 0,\n          "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4502,
+    "name": "level1433-三线西瓜炮手4.1",
+    "container": null,
+    "size_bytes": 750,
+    "preview": "{\n    \"level\": 1433,\n    \"sceneType\": 4,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        39,\n        38,\n        64,\n        82,\n        5,\n        8\n    ],\n    \"prePlant\": [],\n    \"usePlant\": [\n        14,\n\t14,\n        32,\n        32,\n        32,\n\t1352,\n\t1352,\n\t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4503,
+    "name": "README",
+    "container": null,
+    "size_bytes": 5704,
+    "preview": "# UI Shader 使用说明\n\n## 创建的Shader文件\n\n本目录包含3个支持Unity UI Mask遮罩的自定义Shader：\n\n### 1. **UIHighlightWithMaskSupport.shader** - 高亮Shader\n**用途：** 为UI元素添加高亮效果，同时支持Mask遮罩\n\n**Properties：**\n- `Highlight Color` - 高亮颜色（默认黄色）\n- `Highlight Intensity` - 高亮强度（0-2）\n\n**使用示例：**\n```csharp\n// 运行时创建材质\nMaterial highlightMateri"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4504,
+    "name": "602CustomIZ3-10提示",
+    "container": null,
+    "size_bytes": 9068,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4505,
+    "name": "111CustomIZ1-6",
+    "container": null,
+    "size_bytes": 4479,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":4,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4506,
+    "name": "506CustomIZ5-3",
+    "container": null,
+    "size_bytes": 15699,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":1136,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"starUp\":false,\"towards\":0,\"upgradeType\":0,\"objects\":[]},{\"thePlantColumn\":1,\"thePl"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4507,
+    "name": "411CustomIZ4-5-3",
+    "container": null,
+    "size_bytes": 9869,
+    "preview": "{\"plants\":[{\"thePlantColumn\":6,\"thePlantRow\":1,\"thePlantType\":1273,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":8,\"thePlantRow\":1,\"thePlantType\":1273,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4508,
+    "name": "503CustomIZ5-2教程",
+    "container": null,
+    "size_bytes": 6343,
+    "preview": "{\"plants\":[{\"thePlantColumn\":6,\"thePlantRow\":0,\"thePlantType\":1127,\"thePlantHealth\":1000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":6,\"thePlantRow\":0,\"thePlantType\":27"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4509,
+    "name": "level1116-冰瓜",
+    "container": null,
+    "size_bytes": 7065,
+    "preview": "{\n    \"level\": 1116,\n    \"sceneType\": 2,\n    \"maxWave\": 39,\n    \"zombiesToAppear\": [\n        0,2,3,4,5,8,9,16,17,19,24,25,28,31,32,33,35,36\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n            \"theColumn\": 0,\n            \"theRow\": 2\n        },\n        {\n            \"thePlan"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4510,
+    "name": "level1435-三线南瓜",
+    "container": null,
+    "size_bytes": 4046,
+    "preview": "{\n    \"level\": 1435,\n    \"sceneType\": 2,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        3,\n        5,\n        7,\n        8,\n        17,\n        19,\n        21,\n        86,\n        88\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 24,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4511,
+    "name": "level1323-大蒜南瓜4.1",
+    "container": null,
+    "size_bytes": 2489,
+    "preview": "{\n    \"level\": 1323,\n    \"sceneType\": 24,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        29,\n        32,\n        34,\n        68,\n        28,\n        109,\n        15\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 3,\n            \"theColumn\": 1,\n            \"theRow\": 0\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4512,
+    "name": "level1184-阳光花盆",
+    "container": null,
+    "size_bytes": 5465,
+    "preview": "{\n    \"level\": 1184,\n    \"sceneType\": 0,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        16,\n        20,\n        101\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 11,\n            \"theColumn\": 2,\n            \"theRow\": 0\n        },\n        {\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4513,
+    "name": "level1341-毁灭路灯花",
+    "container": null,
+    "size_bytes": 1759,
+    "preview": "{\n    \"level\": 1341,\n    \"sceneType\": 3,\n    \"maxWave\": 24,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        8,\n        22,\n        52,\n        76,\n        14,\n        4,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1087,\n            \"theColumn\": 5,\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4514,
+    "name": "level1400-火爆玉米投手",
+    "container": null,
+    "size_bytes": 1509,
+    "preview": "{\n    \"level\": 1400,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        16,\n        18,\n        33,\n        56,\n        111,\n        127,\n        131,\n        130,\n        52,\n        108,\n        118,\n        83\n    ],\n    \"prePlant\": [\n        {\n         "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4515,
+    "name": "level1261-西瓜坚果",
+    "container": null,
+    "size_bytes": 2444,
+    "preview": "{\n    \"level\": 1261,\n    \"sceneType\": 4,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        15,\n        62,\n        64,\n        102,\n        108,\n        61,\n        104,\n        40,\n        120,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4516,
+    "name": "104CustomIZ1-3教程",
+    "container": null,
+    "size_bytes": 4301,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePl"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4517,
+    "name": "level1338-寒冰路灯花",
+    "container": null,
+    "size_bytes": 1972,
+    "preview": "{\n    \"level\": 1338,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        3,\n        4,\n        5,\n        9,\n        25,\n        29,\n        8,\n        59,\n        106,\n        109,\n        12,\n        13\n    ],\n    \"prePlant\": [\n        {\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4518,
+    "name": "level1241-灯笼大嘴花",
+    "container": null,
+    "size_bytes": 1441,
+    "preview": "{\n    \"level\": 1241,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        48,\n        0,\n        2,\n        4,\n        109,\n        111,\n        114,\n        21,\n        9\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1087,\n            \"theColumn\": 5,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4519,
+    "name": "level1333-樱桃魅惑菇",
+    "container": null,
+    "size_bytes": 1598,
+    "preview": "{\n    \"level\": 1333,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        15,\n        111,\n        5,\n        8,\n        103\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1205,\n            \"theColumn\": 0,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4520,
+    "name": "level1245-阳光大蘑菇",
+    "container": null,
+    "size_bytes": 1451,
+    "preview": "{\n    \"level\": 1245,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        106\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1307,\n            \"theColumn\": 1,\n            \"theRow\": 1\n        },\n        {\n            \"thePlantType\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4521,
+    "name": "level1365-杨桃魅惑菇",
+    "container": null,
+    "size_bytes": 3291,
+    "preview": "{\n    \"level\": 1365,\n    \"sceneType\": 3,\n    \"maxWave\": 15,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        5,\n        28\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1365,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n            \"thePl"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4522,
+    "name": "level1244-三叶小樱桃",
+    "container": null,
+    "size_bytes": 1717,
+    "preview": "{\n    \"level\": 1244,\n    \"sceneType\": 3,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        17,\n        25,\n        26,\n        27,\n        29,\n        52,\n        124\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n         "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4523,
+    "name": "level1299-坚果南瓜",
+    "container": null,
+    "size_bytes": 2555,
+    "preview": "﻿{\n    \"level\": 1299,\n    \"sceneType\": 1,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        100,\n        59,\n        28,\n        101,\n        32,\n        8,\n        3\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1099,\n            \"theColumn\": 4,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4524,
+    "name": "level1257-杨桃坚果",
+    "container": null,
+    "size_bytes": 1228,
+    "preview": "{\n    \"level\": 1257,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        28,\n        49,\n        53,\n        108,\n        101,\n        118,\n        100\n    ],\n    \"prePlant\": [\n    \n      {\n                 \"thePlantType\":1257,\n                 \"theColumn\":4"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4525,
+    "name": "DrawCards",
+    "container": null,
+    "size_bytes": 63,
+    "preview": "{\r\n\t\"Wave\":10,\r\n\t\"SceneType\":Day,\r\n\t\"allowZombies\":[0,2,3,4]\r\n}"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4526,
+    "name": "level1288-火炬南瓜",
+    "container": null,
+    "size_bytes": 3120,
+    "preview": "{\n    \"level\": 1288,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        35,\n        36,\n        69,\n        72,\n        21\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 28,\n            \"theColumn\": 1,\n            \"theRow\": 2\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4527,
+    "name": "level1267-魅惑豌豆射手",
+    "container": null,
+    "size_bytes": 2052,
+    "preview": "{\n    \"level\": 1267,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n\t3,\n\t5,\n\t7,\n\t28,\n        64,\n\t77,\n\t82\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1268,\n            \"theColumn\": 2,\n            \"theRow\": 0\n        },\n        {\n            \"thePlantTyp"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4528,
+    "name": "level1171-土豆胆小菇",
+    "container": null,
+    "size_bytes": 2160,
+    "preview": "{\n    \"level\": 1171,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        5,\n        9,\n        38,\n        106,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 9,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4529,
+    "name": "level1359-卷心菜浮艇",
+    "container": null,
+    "size_bytes": 10559,
+    "preview": "{\n    \"level\": 1359,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        5,\n        8,\n        64,\n        37,\n        100,\n        1,\n        2,\n        4\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1140,\n            \"theColumn\": 0,\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4530,
+    "name": "level1343-西瓜窝窝投手",
+    "container": null,
+    "size_bytes": 2857,
+    "preview": "{\n    \"level\": 1343,\n    \"sceneType\": 4,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        8,\n        35,\n        38,\n        59,\n        4,\n        103,\n        52,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"theColumn"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4531,
+    "name": "level1263-黄油坚果",
+    "container": null,
+    "size_bytes": 1301,
+    "preview": "{\n    \"level\": 1263,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        1,\n        2,\n        4,\n        8,\n        9,\n        68,\n        55,\n        84,\n        103,\n        126\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"theColumn\": 0,\n     "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4532,
+    "name": "level1458-大嘴喷菇",
+    "container": null,
+    "size_bytes": 960,
+    "preview": "{\n    \"level\": 1458,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        5,\n        8,\n        9,\n        79,\n        61,\n        38,\n        80,\n        91,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1458,\n            \"theCol"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4533,
+    "name": "level1243-樱桃花盆",
+    "container": null,
+    "size_bytes": 4293,
+    "preview": "{\n    \"level\": 1243,\n    \"sceneType\": 13,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        2,\n        9,\n        59,\n        103,\n        106,\n        1,\n        8,\n        23,\n        22,\n        5,\n        61\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 2"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4534,
+    "name": "level1419-阳光地刺",
+    "container": null,
+    "size_bytes": 1779,
+    "preview": "{\n    \"level\": 1419,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        52,\n        64,\n        106,\n        103,\n        87,\n        9\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1420,\n            \"theColumn\": 0,\n            \""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4535,
+    "name": "level1398-火爆卷心菜投手",
+    "container": null,
+    "size_bytes": 921,
+    "preview": "{\n    \"level\": 1398,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        4,\n        8,\n        5,\n        65,\n        64,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1398,\n            \"theColumn\": 2,\n            \"theRow\": 1\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4536,
+    "name": "level1262-卷心菜坚果4.2",
+    "container": null,
+    "size_bytes": 1218,
+    "preview": "{\n    \"level\": 1262,\n    \"sceneType\": 1,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        15,\n        52,\n        62,\n        101,\n        102,\n        108,\n        126,\n        118\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1369,\n            \"theColumn\": 0,\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4537,
+    "name": "level1391-蒜毒树桩",
+    "container": null,
+    "size_bytes": 1377,
+    "preview": "{\n    \"level\": 1391,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        9,\n        82,\n        5,\n        15,\n        59,\n        126,\n        109,\n        78,\n        35,\n        36\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 0,\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4538,
+    "name": "413CustomIZ4-6",
+    "container": null,
+    "size_bytes": 8468,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4539,
+    "name": "level1441-杨桃窝瓜",
+    "container": null,
+    "size_bytes": 7274,
+    "preview": "{\n    \"level\": 1441,\n    \"sceneType\": 1,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        64,\n        130,\n        106,\n        108,\n        2,\n        18,\n        8,\n        56,\n        57,\n        83\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 6,\n            \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4540,
+    "name": "level1147-魅惑坚果",
+    "container": null,
+    "size_bytes": 1138,
+    "preview": "{\n    \"level\": 1147,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        8,\n        8,\n        9,\n        20,\n        59,\n        62,\n        72,\n        100,\n        101,\n        108,\n        126,\n        66\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1024,\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4541,
+    "name": "405CustomIZ4-2",
+    "container": null,
+    "size_bytes": 7951,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1312,\"thePlantHealth\":4000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4542,
+    "name": "level1412-杨桃豌豆射手",
+    "container": null,
+    "size_bytes": 990,
+    "preview": "{\n    \"level\": 1412,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        23,\n        22,\n        38,\n        87,\n        9,\n        79\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1279,\n            \"theColumn\": 4,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4543,
+    "name": "101CustomIZ1：光茵荏苒",
+    "container": null,
+    "size_bytes": 1718,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":3,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4544,
+    "name": "level1230-魅惑大蒜",
+    "container": null,
+    "size_bytes": 10829,
+    "preview": "{\n    \"level\": 1230,\n    \"sceneType\": 10,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        8,\n        9,\n        82,\n        106,\n        108\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4545,
+    "name": "level1312-坚果大蘑菇",
+    "container": null,
+    "size_bytes": 596,
+    "preview": "{\n    \"level\": 1312,\n    \"sceneType\": 1,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        5,\n        8,\n        62,\n        68,\n        101,\n\t130\n    ],\n    \"prePlant\": [\n      {\n        \"thePlantType\":1312,\n        \"theColumn\":0,\n        \"theRow\":2\n       }\n    ],\n    \"usePlant\": [\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4546,
+    "name": "level1502-银窝瓜4.2",
+    "container": null,
+    "size_bytes": 1432,
+    "preview": "{\n    \"level\": 1502,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        3,\n        8,\n        9,\n        35,\n        52,\n        80,\n        21,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1136,\n            \"theColu"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4547,
+    "name": "level1291-海鲨大喷菇",
+    "container": null,
+    "size_bytes": 1058,
+    "preview": "{\n    \"level\": 1291,\n    \"sceneType\": 22,\n    \"maxWave\": 15,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        11,\n        12,\n        13,\n        14,\n        19\n    ],\n    \"prePlant\": [\n        {\n                 \"thePlantType\":1291,\n                 \"theColumn\":3,\n                 "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4548,
+    "name": "level1150-吸金磁",
+    "container": null,
+    "size_bytes": 2044,
+    "preview": "{\n    \"level\": 1150,\n    \"sceneType\": 2,\n    \"maxWave\": 40,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n\t14,\n\t17,\n\t122,\n\t36,\n\t39,\n\t40,\n\t10,\n\t21,\n\t109,\n\t34\n    ],\n    \"prePlant\": [\n\t{\n\t\t\"thePlantType\": 12,\n\t\t\"theColumn\": 2,\n\t\t\"theRow\":2\n\t},\n\t{\n\t\t\"thePlantType\": 12,\n\t\t\"theColumn\": 3,\n\t\t\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4549,
+    "name": "507CustomIZ5-4",
+    "container": null,
+    "size_bytes": 16627,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":27,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4550,
+    "name": "level1236-毁灭坚果",
+    "container": null,
+    "size_bytes": 1843,
+    "preview": "{\n    \"level\": 1236,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        23,\n        24,\n        30,\n        102,\n        104,\n        120,\n        64,\n        52,\n        26\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1371,\n            \"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4551,
+    "name": "level1307-阳光杨桃",
+    "container": null,
+    "size_bytes": 3828,
+    "preview": "{\n    \"level\": 1307,\n    \"sceneType\": 29,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        6,\n        9,\n        10,\n        64,\n        59,\n        35,\n        36,\n        124\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1307,\n            \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4552,
+    "name": "level1442-三线花盆4.1",
+    "container": null,
+    "size_bytes": 2827,
+    "preview": "{\n    \"level\": 1442,\n    \"sceneType\": 13,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        89,\n        90,\n        68,\n        77,\n        79,\n        115,\n        80,\n        9,\n        52,\n        59,\n        39,\n        57\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4553,
+    "name": "level1346-黄油黏黏菇",
+    "container": null,
+    "size_bytes": 5224,
+    "preview": "{\n    \"level\": 1346,\n    \"sceneType\": 7,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        50,\n        28,\n        0,\n        1,\n        2,\n        111,\n        49,\n        51,\n        5,\n        6,\n        64,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1075,\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4554,
+    "name": "level1179-樱桃辣椒",
+    "container": null,
+    "size_bytes": 2084,
+    "preview": "{\n    \"level\": 1179,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        9,\n        21,\n        35,\n        48,\n        106,\n        76\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"theColumn\": 0,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4555,
+    "name": "level1462-寒冰大嘴花4.1",
+    "container": null,
+    "size_bytes": 944,
+    "preview": "{\n    \"level\": 1462,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        23,\n        21,\n        22,\n        88,\n        48,\n        64,\n        126,\n        79,\n        61,\n        66,\n        127\n    ],\n    \"prePlant\": [],\n    \"usePla"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4556,
+    "name": "level1304-火炬向日葵",
+    "container": null,
+    "size_bytes": 1957,
+    "preview": "{\n    \"level\": 1304,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        8,\n        50,\n        59,\n        25,\n        127,\n        109,\n        38,\n        106,\n        16,\n        128,\n        17,\n        5,\n        103\n    ],\n    \"prePlant\": [\n        {\n          "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4557,
+    "name": "level1418-西瓜地刺",
+    "container": null,
+    "size_bytes": 1197,
+    "preview": "{\n    \"level\": 1418,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        37,\n        78,\n        40,\n        55,\n        84,\n        85,\n        56,\n        57\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1420,\n            \"theColumn\": 0,\n            \"theRow\": 0"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4558,
+    "name": "level1375-寒冰卷心菜投手",
+    "container": null,
+    "size_bytes": 2891,
+    "preview": "{\n    \"level\": 1375,\n    \"sceneType\": 13,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        59,\n        9,\n        5,\n        4,\n        88,\n        82,\n        8,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4559,
+    "name": "level1326-阳光魅惑菇",
+    "container": null,
+    "size_bytes": 2399,
+    "preview": "{\n    \"level\": 1326,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        8,\n        11,\n        25,\n        129\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1326,\n            \"theColumn\": 4,\n            \"theRow\": 0\n        },\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4560,
+    "name": "level1455-毁灭保护伞4.2",
+    "container": null,
+    "size_bytes": 1620,
+    "preview": "{\n    \"level\": 1455,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        5,\n        6,\n        8,\n        31,\n        45,\n        61,\n        64,\n        79\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1455,\n            \"theColum"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4561,
+    "name": "level1111-阳光卷心菜投手",
+    "container": null,
+    "size_bytes": 579,
+    "preview": "{\n    \"level\": 1111,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        6,\n        8,\n        59,\n        64\n       \n    ],\n    \"prePlant\": [\n        \n    ],\n    \"usePlant\": [\n      1,\n      26,\n      27,\n      1112,\n      30,\n      1128,\n      1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4562,
+    "name": "level1195-流光花盆",
+    "container": null,
+    "size_bytes": 3036,
+    "preview": "{\n    \"level\": 1195,\n    \"sceneType\": 13,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        8,\n        21,\n        25,\n        26,\n        109,\n        114,\n        118,\n        48\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4563,
+    "name": "level1453-保护伞大喷菇4.1",
+    "container": null,
+    "size_bytes": 1699,
+    "preview": "{\n    \"level\": 1453,\n    \"sceneType\": 4,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        32,\n        59,\n        64,\n        100,\n        101,\n        102,\n        130,\n        31,\n        112\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 30,\n            \"theColumn\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4564,
+    "name": "level1457-寒冰杨桃",
+    "container": null,
+    "size_bytes": 1405,
+    "preview": "{\n    \"level\": 1457,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        3,\n        2,\n        4,\n        9,\n        91,\n        61,\n        82,\n        35,\n        19,\n        17,\n        27,\n        68,\n        124,\n        10,\n        34\n    ],\n    \"prePlant\": [\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4565,
+    "name": "level1018-豌豆小喷菇",
+    "container": null,
+    "size_bytes": 1330,
+    "preview": "{\n    \"level\": 1018,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        108,\n        16,\n        25,\n        1,\n        2,\n        5,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1082,\n            \"theColumn\": 0,\n            \"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4566,
+    "name": "level1389-火炬大喷菇",
+    "container": null,
+    "size_bytes": 1705,
+    "preview": "{\n    \"level\": 1389,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        1,\n        5,\n        6,\n        50,\n        64,\n        52,\n        9,\n        8\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1347,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4567,
+    "name": "level1353-土豆窝瓜块茎",
+    "container": null,
+    "size_bytes": 1192,
+    "preview": "{\n    \"level\": 1353,\n    \"sceneType\": 0,\n    \"maxWave\": 15,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        8,\n        55,\n        30,\n        5,\n        100,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1353,\n            \"theColumn\": 7,\n            \"theRow\": 1\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4568,
+    "name": "MaLiangService",
+    "container": null,
+    "size_bytes": 131,
+    "preview": "{\n  \"endpoint\": \"http://121.196.227.142:17861\",\n  \"apiToken\": \"bdebb54628e0aa68d10b6ad73451bf11f246f554cd02cb8184c2be98e46bd6b2\"\n}\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4569,
+    "name": "level1196-西瓜弹弹菇",
+    "container": null,
+    "size_bytes": 3559,
+    "preview": "{\n    \"level\": 1196,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        33,\n        5,\n        59,\n        0,\n        2,\n        68,\n        69,\n        8\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1031,\n            \"theColumn\": 0,\n            \"theRow\": 0\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4570,
+    "name": "level1178-樱桃火炬树桩",
+    "container": null,
+    "size_bytes": 2461,
+    "preview": "{\n    \"level\": 1178,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        17,\n        22,\n        113,\n        27,\n        59\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":1187,\n            \"theColumn\":0,\n            \"theRow\":2\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4571,
+    "name": "level1189-寒冰坚果",
+    "container": null,
+    "size_bytes": 1213,
+    "preview": "{\n    \"level\": 1189,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        5,\n        15,\n        62,\n        68\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1189,\n            \"theColumn\": 3,\n            \"theRow\": 2\n        },\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4572,
+    "name": "level1374-三叶窝瓜",
+    "container": null,
+    "size_bytes": 2061,
+    "preview": "{\n    \"level\": 1374,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        8,\n        24,\n        52,\n        106,\n        59,\n        61,\n        40,\n        15,\n        31,\n        16\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4573,
+    "name": "level1373-流光豌豆射手",
+    "container": null,
+    "size_bytes": 2617,
+    "preview": "{\n    \"level\": 1373,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        38,\n        76,\n        109,\n        106,\n        0,\n        2,\n        4\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1373,\n            \"theColumn\": 0,\n            \"theRow\": 1\n        },\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4574,
+    "name": "level1436-寒冰南瓜4.1",
+    "container": null,
+    "size_bytes": 2954,
+    "preview": "{\n    \"level\": 1436,\n    \"sceneType\": 1,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        64,\n        68,\n        15,\n        10,\n        69,\n        126,\n        127\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1436,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        }"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4575,
+    "name": "level1308-阳光辣椒4.1",
+    "container": null,
+    "size_bytes": 2871,
+    "preview": "{\n    \"level\": 1308,\n    \"sceneType\": 7,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        5,\n        8,\n        9,\n        10,\n        21,\n        52,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1122,\n            \"theColumn"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4576,
+    "name": "419CustomIZ4-10",
+    "container": null,
+    "size_bytes": 11728,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":3,\"thePlantType\":960,\"thePlantHealth\":8000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":3,\"thePlantType\":935,\"thePlantHealth\":8000,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4577,
+    "name": "level1209-磁性玉米投手4.1",
+    "container": null,
+    "size_bytes": 2292,
+    "preview": "{\n    \"level\": 1209,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n\t9,\n\t52,\n\t111,\n\t106,\n\t21,\n\t109,\n\t34\n    ],\n    \"prePlant\": [\n\t{\n\t\t\"thePlantType\": 1154,\n\t\t\"theColumn\": 0,\n\t\t\"theRow\":0\n\t},\n\t{\n\t\t\"thePlantType\": 1154,\n\t\t\"theColumn\": 0,\n\t\t\"theRow\":1\n\t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4578,
+    "name": "level1287-寒冰花盆",
+    "container": null,
+    "size_bytes": 1462,
+    "preview": "{\n    \"level\": 1287,\n    \"sceneType\": 0,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        1,\n        2,\n        3,\n        4,\n        5,\n        6,\n        16,\n        21,\n        38,\n        59,\n        52,\n        106,\n        108\n\n    ],\n    \"prePlant\": [\n        {\n        \"thePlantType\":1287,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4579,
+    "name": "level1206-坚果保护伞",
+    "container": null,
+    "size_bytes": 1903,
+    "preview": "{\n    \"level\": 1206,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        9,\n        32,\n        34,\n        40,\n        100,\n        8,\n        101,\n        33,\n        114,\n        58\n    ],\n    \"prePlant\": [\n        {\n     "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4580,
+    "name": "508CustomIZ5-5-1",
+    "container": null,
+    "size_bytes": 9156,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":0,\"thePlantType\":235,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":235,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4581,
+    "name": "level1456-海大嘴花4.1",
+    "container": null,
+    "size_bytes": 3180,
+    "preview": "{\n    \"level\": 1456,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        19,\n        76,\n        0,\n        4,\n        2,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1077,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4582,
+    "name": "512CustomIZ5-7",
+    "container": null,
+    "size_bytes": 13387,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1130,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":3,\"thePlantType\":108"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4583,
+    "name": "level1318-豌豆南瓜",
+    "container": null,
+    "size_bytes": 4097,
+    "preview": "{\n    \"level\": 1318,\n    \"sceneType\": 0,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        9,\n        15,\n        22,\n        66,\n        103,\n        107\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1184,\n            \"theColumn\": 0,\n            \"theRow\": 0\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4584,
+    "name": "level1207-樱桃保护伞",
+    "container": null,
+    "size_bytes": 3962,
+    "preview": "{\n    \"level\": 1207,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        33,\n        28,\n        61,\n        102,\n        104,\n        112\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1130,\n            \"theColumn\": 5,\n            \"theRow\": 0\n        },\n        {"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4585,
+    "name": "level1413-火爆南瓜",
+    "container": null,
+    "size_bytes": 7740,
+    "preview": "{\n    \"level\": 1413,\n    \"sceneType\": 4,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        68,\n        4,\n        64,\n        82,\n        8,\n        21,\n        38,\n        16,\n        18,\n        5,\n        109,\n        10,\n        57\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4586,
+    "name": "level1176-魅惑三叶草",
+    "container": null,
+    "size_bytes": 4592,
+    "preview": "{\n    \"level\": 1176,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        103,\n        128,\n        114,\n        129\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1205,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n            \"thePlantT"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4587,
+    "name": "level1344-樱桃窝瓜",
+    "container": null,
+    "size_bytes": 4294,
+    "preview": "{\n    \"level\": 1344,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        38,\n        39,\n        52,\n        35,\n        21\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1003,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n            \"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4588,
+    "name": "level1461-大蒜杨桃4.1",
+    "container": null,
+    "size_bytes": 1207,
+    "preview": "{\n    \"level\": 1461,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        3,\n        4,\n        17,\n        27,\n        28,\n        34,\n\t35,\n        72,\n        80,\n        81,\n        126\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1461,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4589,
+    "name": "208CustomIZ2-5-2",
+    "container": null,
+    "size_bytes": 8655,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":1017,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1037,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4590,
+    "name": "level1183-杨桃小蘑菇",
+    "container": null,
+    "size_bytes": 1525,
+    "preview": "{\n    \"level\": 1183,\n    \"sceneType\": 1,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        35,\n        59,\n        28\n    ],\n    \"prePlant\": [\n        {\n                 \"thePlantType\":1183,\n                 \"theColumn\":2,\n                 \"theRow\":1\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4591,
+    "name": "level1489-磁性卷心菜投手4.2",
+    "container": null,
+    "size_bytes": 2485,
+    "preview": "{\n    \"level\": 1489,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        23,\n        3,\n        8,\n        82,\n        87,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0,\n            \"theRow\": 0\n     "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4592,
+    "name": "level1434-三线玉米炮手4.1",
+    "container": null,
+    "size_bytes": 1035,
+    "preview": "{\n    \"level\": 1434,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        33,\n        35,\n        50,\n        79,\n        85,\n        21,\n        122,\n        6\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1434,\n            \"theColumn\": 2,\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4593,
+    "name": "level1399-毁灭卷心菜投手",
+    "container": null,
+    "size_bytes": 4334,
+    "preview": "{\n    \"level\": 1399,\n    \"sceneType\": 13,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        106,\n        21,\n        22,\n        23,\n        82,\n        48\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0,\n            \"theRow\": 0\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4594,
+    "name": "103CustomIZ1-2",
+    "container": null,
+    "size_bytes": 4652,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1015,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1162,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4595,
+    "name": "level1296-寻宝土豆雷",
+    "container": null,
+    "size_bytes": 1107,
+    "preview": "{\n    \"level\": 1296,\n    \"sceneType\": 28,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        61,\n        59,\n        23,\n        37,\n        33,\n        106,\n        38\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1251,\n            \"theC"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4596,
+    "name": "102CustomIZ1-1",
+    "container": null,
+    "size_bytes": 4271,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4597,
+    "name": "level1427-寒冰仙人掌4.1",
+    "container": null,
+    "size_bytes": 864,
+    "preview": "{\n    \"level\": 1427,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        26,\n        53\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1427,\n            \"theColumn\": 2,\n            \"theRow\": 1\n        },\n        {\n            \"thePlantType\": 1427,\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4598,
+    "name": "310CustomIZ3-5-3",
+    "container": null,
+    "size_bytes": 19573,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":1,\"thePlantType\":232,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":12,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":1128,\"thePlantHealth\":1000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4599,
+    "name": "316CustomIZ3-9",
+    "container": null,
+    "size_bytes": 8856,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4600,
+    "name": "level1301-保护伞小蘑菇",
+    "container": null,
+    "size_bytes": 1289,
+    "preview": "{\n    \"level\": 1301,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        8,\n        101,\n        0,\n        104,\n        102,\n        108,\n        114,\n        1,\n        2,\n        5,\n        118\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 30,\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4601,
+    "name": "level1203-玉米小投手",
+    "container": null,
+    "size_bytes": 4977,
+    "preview": "{\n    \"level\": 1203,\n    \"sceneType\": 34,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        3,\n        8,\n        35,\n        4,\n        16\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0,\n            \"theRow\": 0\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4602,
+    "name": "704CustomIZ3-6B",
+    "container": null,
+    "size_bytes": 8506,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1105,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1238,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4603,
+    "name": "412CustomIZ4-6教程",
+    "container": null,
+    "size_bytes": 5218,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1154,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":5,\"thePlantRow\":1,\"thePlantType\":1092,\"thePlantHealth\":4000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4604,
+    "name": "205CustomIZ2-3",
+    "container": null,
+    "size_bytes": 6524,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":1312,\"thePlantHealth\":4000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":1021,\"thePlantHealth\":2000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4605,
+    "name": "level1149-火瓜",
+    "container": null,
+    "size_bytes": 3156,
+    "preview": "{\n    \"level\": 1149,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        106,\n        111,\n        59,\n        22,\n        4,\n        66,\n        2,\n        114,\n        34\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1033,\n            \"theColumn\": 0,\n          "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4606,
+    "name": "level1275-毁灭三叶草4.1",
+    "container": null,
+    "size_bytes": 1297,
+    "preview": "{\n    \"level\": 1275,\n    \"sceneType\": 3,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        6,\n        10,\n        25,\n        26,\n        28,\n        35,\n        27,\n        24,\n        30,\n        33,\n        64,\n        29,\n        52,\n        124,\n        76,\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4607,
+    "name": "level1447-金盏大蘑菇",
+    "container": null,
+    "size_bytes": 1407,
+    "preview": "{\n    \"level\": 1447,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        2,\n        5,\n        8,\n        7,\n        82,\n        59,\n        61,\n        88,\n        38\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1137,\n            \"theColum"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4608,
+    "name": "level1317-毁灭辣椒",
+    "container": null,
+    "size_bytes": 5366,
+    "preview": "{\n    \"level\": 1317,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        21,\n        35,\n        38,\n        64,\n        73,\n\t82,\n        109,\n\t111,\n        124\n        ],\n    \"prePlant\": [\n        {\n        \"thePlantType\":233,\n        \"theColumn\":0,\n        \"theRow\":0\n        },"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4609,
+    "name": "level1314-磁性西瓜投手4.1",
+    "container": null,
+    "size_bytes": 2470,
+    "preview": "{\n    \"level\": 1314,\n    \"sceneType\": 31,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        9,\n        22,\n        52,\n        55,\n        80,\n        85,\n        106,\n        108,\n        111,\n        91\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1125,\n            \"theColumn\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4610,
+    "name": "level1293-海蘑菇坚果",
+    "container": null,
+    "size_bytes": 2901,
+    "preview": "{\n    \"level\": 1293,\n    \"sceneType\": 22,\n    \"maxWave\": 12,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        17,\n        19,\n        27,\n        113\n    ],\n    \"prePlant\": [\n        {\n        \"thePlantType\":12,\n        \"theColumn\":0,\n        \"theRow\":0\n        },\n        {\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4611,
+    "name": "601CustomIZ特别感谢",
+    "container": null,
+    "size_bytes": 9815,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":2,\"thePlantType\":1122,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":5,\"thePlantRow\":2,\"thePlantType\":1123,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4612,
+    "name": "level1330-樱桃三线射手",
+    "container": null,
+    "size_bytes": 2342,
+    "preview": "{\n    \"level\": 1330,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        9,\n        107,\n        14,\n        104,\n        103,\n        38,\n        39\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1330,\n            \"theColumn\": 0,\n            \"theRow\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4613,
+    "name": "level1394-魅惑火炬树桩",
+    "container": null,
+    "size_bytes": 2009,
+    "preview": "{\n    \"level\": 1394,\n    \"sceneType\": 1,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        2,\n        3,\n        4,\n        5,\n        7,\n        28,\n        123\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1380,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4614,
+    "name": "level1193-火焰大喷菇",
+    "container": null,
+    "size_bytes": 1685,
+    "preview": "{\n    \"level\": 1193,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        10,\n        47,\n        36,\n        35,\n        52,\n        8\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n            \"theColumn\": 0,\n            \"theRow\": 0\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4615,
+    "name": "112CustomIZ1-7教程",
+    "container": null,
+    "size_bytes": 3110,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":4,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4616,
+    "name": "level1190-土豆南瓜",
+    "container": null,
+    "size_bytes": 1997,
+    "preview": "{\n    \"level\": 1190,\n    \"sceneType\": 6,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        3,\n        33,\n        102,\n        104,\n        106,\n        114,\n        118,\n        15,\n        5,\n        58,\n        59,\n        66\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantTy"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4617,
+    "name": "114CustomIZ1-8",
+    "container": null,
+    "size_bytes": 6341,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":0,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4618,
+    "name": "409CustomIZ4-5-1",
+    "container": null,
+    "size_bytes": 6201,
+    "preview": "{\"plants\":[{\"thePlantColumn\":9,\"thePlantRow\":0,\"thePlantType\":1312,\"thePlantHealth\":4000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":7,\"thePlantRow\":0,\"thePlantType\":1310,\"thePlantHealth\":4000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4619,
+    "name": "level1336-魅惑辣椒",
+    "container": null,
+    "size_bytes": 2669,
+    "preview": "{\n    \"level\": 1336,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        15,\n        52,\n        59,\n        29,\n        105,\n        80\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1122,\n            \"theColumn\": 0,\n            \""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4620,
+    "name": "304CustomIZ3-2",
+    "container": null,
+    "size_bytes": 6998,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1,\"thePlantHealth\":300,\"theLilyType\":-1,\"theP"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4621,
+    "name": "level1192-毁灭大嘴花",
+    "container": null,
+    "size_bytes": 1719,
+    "preview": "{\n    \"level\": 1192,\n    \"sceneType\": 31,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        10,\n        21,\n        72,\n        33,\n        34,\n        52,\n        64,\n        67,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1192,\n            \"theColumn\": 5"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4622,
+    "name": "702CustomIZ1-10B",
+    "container": null,
+    "size_bytes": 7546,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":1,\"thePlantType\":224,\"thePlantHealth\":2000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":9,\"thePlantRow\":1,\"thePlantType\":225,\"thePlantHealth\":4000,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4623,
+    "name": "level1295-“高”坚果射手4.1",
+    "container": null,
+    "size_bytes": 3513,
+    "preview": "{\n    \"level\": 1295,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        19,\n        10,\n        17,\n        34,\n        20,\n        31,\n        114,\n        111\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1062,\n            \"theColumn\": 8,\n          "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4624,
+    "name": "level1302-海蘑菇群",
+    "container": null,
+    "size_bytes": 2163,
+    "preview": "{\n    \"level\": 1302,\n    \"sceneType\": 22,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        17,\n        71\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1302,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4625,
+    "name": "level1351-阳光窝瓜4.1",
+    "container": null,
+    "size_bytes": 2669,
+    "preview": "{\n    \"level\": 1351,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        16,\n        120,\n        108,\n        101,\n        100,\n        45\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1184,\n            \"theColumn\": 0,\n          "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4626,
+    "name": "level1166-樱桃磁力菇",
+    "container": null,
+    "size_bytes": 1315,
+    "preview": "{\n    \"level\": 1166,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        4,\n        8,\n        9,\n        24,\n        38,\n        28,\n        30,\n        106,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1154,\n            \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4627,
+    "name": "level1157-魅惑磁力菇",
+    "container": null,
+    "size_bytes": 986,
+    "preview": "{\n    \"level\": 1157,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        8,\n        9,\n        24,\n        33,\n        38,\n        66,\n        106,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1154,\n            \"theColumn\": 0,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4628,
+    "name": "level1395-水草大蘑菇",
+    "container": null,
+    "size_bytes": 1606,
+    "preview": "{\n    \"level\": 1395,\n    \"sceneType\": 22,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        14,\n        76,\n        17,\n        27\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1237,\n            \"theColumn\": 8,\n            \"theRow\": 0\n        },\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4629,
+    "name": "113CustomIZ1-7",
+    "container": null,
+    "size_bytes": 4592,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1184,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4630,
+    "name": "level1202-窝瓜南瓜",
+    "container": null,
+    "size_bytes": 1296,
+    "preview": "{\n    \"level\": 1202,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        7,\n        8,\n        9,\n        37,\n        59,\n        61,\n        103,\n        52,\n        3\n    ],\n    \"prePlant\": [\n        {\n            \"thePlant"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4631,
+    "name": "level1021-坚果小蘑菇",
+    "container": null,
+    "size_bytes": 3287,
+    "preview": "{\n    \"level\": 1021,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        5,\n        62,\n        100,\n        104,\n        108,\n        118,\n        2,\n        67\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 6,\n            \"theColumn\": 4,\n            \""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4632,
+    "name": "105CustomIZ1-3",
+    "container": null,
+    "size_bytes": 4468,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":1007,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":1231,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4633,
+    "name": "501CustomIZ5：殊途同归",
+    "container": null,
+    "size_bytes": 6516,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":29,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4634,
+    "name": "level1325-阳光寒冰菇",
+    "container": null,
+    "size_bytes": 1582,
+    "preview": "{\n    \"level\": 1325,\n    \"sceneType\": 1,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n\t0,\n\t2,\n\t4,\n\t8,\n        10,\n        22,\n\t23,\n        52,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 3,\n            \"theColumn\": 4,\n            \"theRow\": 0\n        },\n        {\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4635,
+    "name": "level1282-坚果火炬树桩",
+    "container": null,
+    "size_bytes": 3168,
+    "preview": "{\n    \"level\": 1282,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        3,\n        2,\n        4,\n        5,\n        9,\n        15,\n        17,\n        19,\n        21,\n        100,\n        101,\n        104,\n        108,\n        114\n    ],\n    \"prePlant\": [\n        {\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4636,
+    "name": "202CustomIZ2-1",
+    "container": null,
+    "size_bytes": 7583,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1245,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":1022,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4637,
+    "name": "211CustomIZ2-6",
+    "container": null,
+    "size_bytes": 4884,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1192,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":0,\"thePlantType\":1245,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4638,
+    "name": "level1385-蒜毒豌豆射手",
+    "container": null,
+    "size_bytes": 1245,
+    "preview": "{\n    \"level\": 1385,\n    \"sceneType\": 0,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        9,\n        21,\n        81,\n        82,\n        106,\n        107\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1033,\n            \"theColumn\": 0,\n            \"theRow\": 1\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4639,
+    "name": "level1356-杨桃大蘑菇",
+    "container": null,
+    "size_bytes": 1826,
+    "preview": "{\n    \"level\": 1356,\n    \"sceneType\": 7,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        5,\n        8,\n        59,\n        64,\n        23\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1356,\n            \"theColumn\": 2,\n            \"theR"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4640,
+    "name": "level1459-小嘴菇",
+    "container": null,
+    "size_bytes": 3055,
+    "preview": "{\n    \"level\": 1459,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        8,\n        37,\n        5,\n        33,\n        40,\n        3,\n        81,\n        106,\n        80,\n        64,\n        52,\n        77,\n        16,\n        18\n    ],\n    \"prePlant\": [\n        {\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4641,
+    "name": "level1305-水母魅惑菇",
+    "container": null,
+    "size_bytes": 1274,
+    "preview": "{\n    \"level\": 1305,\n    \"sceneType\": 22,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        17,\n        71\n    ],\n    \"prePlant\": [\n        {\n           \"thePlantType\":1026,\n           \"theColumn\":0,\n           \"theRow\":5\n        },\n        {\n           \"thePlantType\":24,\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4642,
+    "name": "level1355-毁灭大蒜",
+    "container": null,
+    "size_bytes": 1261,
+    "preview": "{\n    \"level\": 1355,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        103,\n        106,\n        126,\n        5,\n        8,\n        22,\n        23\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 29,\n            \"theColu"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4643,
+    "name": "level1348-阳光三叶草",
+    "container": null,
+    "size_bytes": 1905,
+    "preview": "{\n    \"level\": 1348,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        9,\n        12,\n        13,\n        14,\n        19,\n        21,\n        59,\n        61,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4644,
+    "name": "703CustomIZ2-8B",
+    "container": null,
+    "size_bytes": 12379,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1335,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":104"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4645,
+    "name": "level1417-卷心菜地刺",
+    "container": null,
+    "size_bytes": 1287,
+    "preview": "{\n    \"level\": 1417,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        87,\n        59,\n        61\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1111,\n            \"theColumn\": 0,\n            \"theRow\": 1\n        },\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4646,
+    "name": "level1371-毁灭南瓜",
+    "container": null,
+    "size_bytes": 2843,
+    "preview": "{\n    \"level\": 1371,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        25,\n        64,\n        106,\n        103,\n        26,\n        52,\n        29,\n        35\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4647,
+    "name": "level1360-玉米浮艇",
+    "container": null,
+    "size_bytes": 2707,
+    "preview": "{\n    \"level\": 1360,\n    \"sceneType\": 4,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        3,\n        5,\n        24,\n        25,\n        8,\n        100,\n        2\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1369,\n            \"theColumn\": 0,\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4648,
+    "name": "level1452-大嘴胆小菇4.1",
+    "container": null,
+    "size_bytes": 1124,
+    "preview": "{\n    \"level\": 1452,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        21,\n        5,\n        64,\n        1,\n        61,\n        7\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1452,\n            \"theColumn\": 3,\n            \"theRow\": 1\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4649,
+    "name": "215CustomIZ2-8",
+    "container": null,
+    "size_bytes": 7186,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1073,\"thePlantHealth\":8000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1205,\"thePlantHealth\":4000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4650,
+    "name": "410CustomIZ4-5-2",
+    "container": null,
+    "size_bytes": 11458,
+    "preview": "{\"plants\":[{\"thePlantColumn\":6,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":6,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4651,
+    "name": "311CustomIZ3-6教程",
+    "container": null,
+    "size_bytes": 5048,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":1,\"thePlantType\":1122,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":7,\"thePlantRow\":3,\"thePlantType\":1123,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4652,
+    "name": "116CustomIZ1-10",
+    "container": null,
+    "size_bytes": 7670,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":4,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4653,
+    "name": "level1313-水草坚果",
+    "container": null,
+    "size_bytes": 1283,
+    "preview": "{\n    \"level\": 1313,\n    \"sceneType\": 22,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        14,\n        17,\n        71,\n        76\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1313,\n            \"theColumn\": 8,\n            \"theRow\": 0\n        },\n        {\n            \"thePlantType"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4654,
+    "name": "level1164-樱桃南瓜",
+    "container": null,
+    "size_bytes": 6329,
+    "preview": "{\n    \"level\": 1164,\n    \"sceneType\": 13,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        33,\n        9,\n        5,\n        21,\n        100,\n        101,\n        102,\n        104,\n        112\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 0"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4655,
+    "name": "513CustomIZ5-8",
+    "container": null,
+    "size_bytes": 16183,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":27,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4656,
+    "name": "210CustomIZ2-6教程",
+    "container": null,
+    "size_bytes": 2860,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1192,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1073,\"thePlantHealth\":8000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4657,
+    "name": "level1277-毁灭杨桃",
+    "container": null,
+    "size_bytes": 1074,
+    "preview": "{\n    \"level\": 1277,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        4,\n        26,\n        29,\n        106,\n        24,\n        39\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1371,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4658,
+    "name": "level1426-三叶土豆4.1",
+    "container": null,
+    "size_bytes": 2072,
+    "preview": "{\n    \"level\": 1426,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        52,\n        5,\n        8,\n        64,\n        87,\n        85,\n        111\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1426,\n            \"theColumn\": 2,\n            \"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4659,
+    "name": "317CustomIZ3-10",
+    "container": null,
+    "size_bytes": 12342,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4660,
+    "name": "level1358-流光大灯菇",
+    "container": null,
+    "size_bytes": 3359,
+    "preview": "{\n    \"level\": 1358,\n    \"sceneType\": 7,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        5,\n        8,\n        64,\n        31,\n        103,\n        65,\n        78\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1204,\n            \"theColumn\": 0,\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4661,
+    "name": "level1187-银向日葵",
+    "container": null,
+    "size_bytes": 4048,
+    "preview": "﻿{\n    \"level\": 1187,\n    \"sceneType\": 12,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [0,2,4,16,18,21,39,69,70,109,114],\n    \"prePlant\": [\n    {\n        \"thePlantType\": 1184,\n        \"theColumn\": 0,\n        \"theRow\": 0\n    },\n    {\n        \"thePlantType\": 1184,\n        \"theColumn\": 0,\n        \"theRow"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4662,
+    "name": "level1414-毁灭水草",
+    "container": null,
+    "size_bytes": 796,
+    "preview": "{\n    \"level\": 1414,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        14,\n        17,\n        25,\n        19,\n        27,\n        28,\n        26,\n        56\n    ],\n    \"prePlant\": [],\n    \"usePlant\": [\n        1414,\n        1414,\n        15,\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4663,
+    "name": "417CustomIZ4-9",
+    "container": null,
+    "size_bytes": 10007,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":0,\"thePlantType\":1344,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4664,
+    "name": "level1185-光叶保护伞",
+    "container": null,
+    "size_bytes": 2362,
+    "preview": "{\n    \"level\": 1185,\n    \"sceneType\": 4,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        52,\n        101,\n        34,\n        31,\n        120,\n        40,\n        108,\n        45,\n        8\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1195,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4665,
+    "name": "level1439-三线卷心菜炮手",
+    "container": null,
+    "size_bytes": 1224,
+    "preview": "{\n    \"level\": 1439,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        59,\n        38,\n        87\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 2,\n            \"theRow\": 1\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4666,
+    "name": "level1276-寒冰三叶草",
+    "container": null,
+    "size_bytes": 1222,
+    "preview": "{\n    \"level\": 1276,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        25,\n        79,\n        126,\n        61,\n        107,\n        21,\n        15\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1105,\n            \"theC"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4667,
+    "name": "705CustomIZ4-7B",
+    "container": null,
+    "size_bytes": 10012,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4668,
+    "name": "109CustomIZ1-5-3",
+    "container": null,
+    "size_bytes": 9392,
+    "preview": "{\"plants\":[{\"thePlantColumn\":9,\"thePlantRow\":1,\"thePlantType\":1151,\"thePlantHealth\":640000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":9,\"thePlantRow\":3,\"thePlantType\":1151,\"thePlantHealth\":640000,\"theLilyTyp"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4669,
+    "name": "213CustomIZ2-7",
+    "container": null,
+    "size_bytes": 6141,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1184,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4670,
+    "name": "309CustomIZ3-5-2",
+    "container": null,
+    "size_bytes": 17659,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":0,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":7,\"thePlantRow\":0,\"thePlantType\":29,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4671,
+    "name": "level1273-三叶胆小菇",
+    "container": null,
+    "size_bytes": 2615,
+    "preview": "{\n    \"level\": 1273,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        1,\n        61,\n        27,\n        28,\n        9,\n        19,\n        107,\n        6\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 19,\n            \"theColumn\": 0,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4672,
+    "name": "LawnStrings",
+    "container": null,
+    "size_bytes": 777642,
+    "preview": "{\r\n    \"plants\": [\r\n        {\r\n            \"seedType\": 0,\r\n            \"name\": \"豌豆射手\",\r\n            \"introduce\": \"<color=#3D1400>一株植物，怎么能这么高效的产出如此多的豌豆并发射呢？豌豆射手说：“全靠努力工作，奉献自我，以及阳光和高纤维二氧化碳均衡搭配的健康早餐。”</color>\",\r\n            \"info\": \"豌豆射手发射豌豆来攻击僵尸，是你的第一道防线。\\n\\n<color=#3D1400>伤害：</color><color=red>20/1.5"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4673,
+    "name": "level1369-卷心菜乒乓菇4.1",
+    "container": null,
+    "size_bytes": 2889,
+    "preview": "{\n    \"level\": 1369,\n    \"sceneType\": 4,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        21,\n        4,\n        2,\n        103,\n        106,\n        52,\n        59,\n        38,\n        15,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4674,
+    "name": "PlantEvolutionData",
+    "container": null,
+    "size_bytes": 19055,
+    "preview": "{\n  \"plants\": [\n    {\n      \"key\": \"Peashooter\",\n      \"value\": {\n        \"basePlant\": \"Peashooter\",\n        \"routes\": [\n          {\n            \"routeName\": \"机枪路线\",\n            \"stages\": [\n              { \"plantType\": \"Peashooter\", \"attackDamage\": 200, \"attackInterval\": 1.0, \"maxHealth\": 500, \"atta"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4675,
+    "name": "217CustomIZ2-10",
+    "container": null,
+    "size_bytes": 10645,
+    "preview": "{\"plants\":[{\"thePlantColumn\":8,\"thePlantRow\":1,\"thePlantType\":1195,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":9,\"thePlantRow\":3,\"thePlantType\":1195,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4676,
+    "name": "305CustomIZ3-3教程",
+    "container": null,
+    "size_bytes": 2956,
+    "preview": "{\"plants\":[{\"thePlantColumn\":6,\"thePlantRow\":2,\"thePlantType\":248,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":4,\"thePlantType\":1229,\"thePlantHealth\":300,\"theLilyType\":-1,\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4677,
+    "name": "level1362-土豆大喷菇",
+    "container": null,
+    "size_bytes": 1328,
+    "preview": "{\n    \"level\": 1362,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        5,\n        2,\n        50,\n        8,\n        64,\n        52,\n        10\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 3,\n            \"theColumn\": 4,\n            \"theRow\": 0\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4678,
+    "name": "level1170-土豆小喷菇",
+    "container": null,
+    "size_bytes": 1392,
+    "preview": "{\n    \"level\": 1170,\n    \"sceneType\": 7,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        0,\n        3,\n        5,\n        8,\n        33,\n        50\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1170,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4679,
+    "name": "level1297-寒冰刺豚菇",
+    "container": null,
+    "size_bytes": 751,
+    "preview": "{\n    \"level\": 1297,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        9,\n        10,      \n        20,\n        22,\n        33,\n        40,\n        59,\n        122\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n            \"theColumn\": 0,\n            \"theRo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4680,
+    "name": "216CustomIZ2-9",
+    "container": null,
+    "size_bytes": 6540,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":0,\"thePlantType\":1345,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4681,
+    "name": "level1186-仙人掌保护伞",
+    "container": null,
+    "size_bytes": 1940,
+    "preview": "{\n    \"level\": 1186,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        25,\n        26,\n        29,\n        119\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1113,\n            \"theColumn\": 2,\n            \"theRow\": 0\n        },\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4682,
+    "name": "level1370-小窝瓜",
+    "container": null,
+    "size_bytes": 859,
+    "preview": "{\n    \"level\": 1370,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        3,\n        5,\n        45,\n        52,\n        28,\n        61,\n        66,\n        77,\n        118\n    ],\n    \"prePlant\": [],\n    \"usePlant\": [\n        6,\n        6,\n        1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4683,
+    "name": "level1340-海蘑菇水雷",
+    "container": null,
+    "size_bytes": 3994,
+    "preview": "{\n    \"level\": 1340,\n    \"sceneType\": 21,\n    \"maxWave\": 11,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        5,\n        8,\n        17,\n        52,\n        100,\n        103,\n        14,\n        27,\n        59,\n        104,\n        28,\n        4,\n        3,\n        101,\n        22\n    ],\n    \"p"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4684,
+    "name": "level1233-缠绕水雷",
+    "container": null,
+    "size_bytes": 3258,
+    "preview": "﻿        {\r\n            \"level\": 1233,\r\n            \"sceneType\": 21,\r\n            \"maxWave\": 10,\r\n            \"zombiesToAppear\": [0,14,17,39,52],\r\n            \"prePlant\": [\r\n                {\r\n                    \"thePlantType\": 1077,\r\n                    \"theColumn\": 0,\r\n                    \"theRow"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4685,
+    "name": "level1366-豌豆窝瓜",
+    "container": null,
+    "size_bytes": 3017,
+    "preview": "{\n    \"level\": 1366,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        3,\n        7,\n        28,\n        75\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1182,\n            \"theColumn\": 1,\n            \"theRow\": 0\n        },\n        {\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4686,
+    "name": "ShootingAlmanacIndex",
+    "container": null,
+    "size_bytes": 173578,
+    "preview": "{\n    \"schemaVersion\": 4,\n    \"sourceHash\": \"1BCFBF3EB4F7E2FB86DDFED76C93E710D2C3D60CE2B549EFCACD0685DA62FBE5\",\n    \"roots\": [\n        \"Peashooter\",\n        \"WallNut\",\n        \"PotatoMine\",\n        \"Chomper\",\n        \"SmallPuff\",\n        \"FumeShroom\",\n        \"ScaredyShroom\",\n        \"Squash\",\n     "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4687,
+    "name": "level1337-黄油地刺",
+    "container": null,
+    "size_bytes": 2135,
+    "preview": "{\n    \"level\": 1337,\n    \"sceneType\": 0,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        16,\n        18,\n        31,\n        112,\n        56,\n        57\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 28,\n            \"theColumn\": 1,\n            \"theRow\": 0\n        },\n        {\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4688,
+    "name": "level1200-壮胆南瓜",
+    "container": null,
+    "size_bytes": 5233,
+    "preview": "﻿{\n    \"level\": 1200,\n    \"sceneType\": 21,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        23,\n        10,\n        20,\n        52,\n        61,\n        101,\n        102,\n        118,\n\n       69        \n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4689,
+    "name": "514CustomIZ5-9",
+    "container": null,
+    "size_bytes": 13204,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":1195,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4690,
+    "name": "DetailStrings",
+    "container": null,
+    "size_bytes": 29194,
+    "preview": "{\r\n    \"details\": [\r\n        {\r\n            \"type\": \"玩法\",\r\n            \"title\": \"玩法-融合\",\r\n            \"text\": \"<color=#FF7400>融合</color>是《植物大战僵尸：融合版》的核心玩法。按照<color=#FF7400>配方</color>将两株植物叠加在一起，即可融合出一株新的植物。\\n\\n一般的融合配方会在解锁对应的基础植物立即解锁。更高层次、更多形式的融合配方则等待你去探索！\"\r\n        },\r\n        {\r\n            \"type\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4691,
+    "name": "510CustomIZ5-5-3",
+    "container": null,
+    "size_bytes": 14777,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":2,\"thePlantType\":103"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4692,
+    "name": "level1034-寒冰射手",
+    "container": null,
+    "size_bytes": 1278,
+    "preview": "{\n    \"level\": 1034,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        106,\n        8,\n        7\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 224,\n            \"theColumn\": 5,\n            \"theRow\": 0\n        },\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4693,
+    "name": "level1303-毁灭海鲸菇",
+    "container": null,
+    "size_bytes": 1679,
+    "preview": "{\n    \"level\": 1303,\n    \"sceneType\": 22,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        14,\n        17,\n        19\n    ],\n    \"prePlant\": [\n         {\n           \"thePlantType\":19,\n           \"theColumn\":6,\n           \"theRow\":1\n        },\n        {\n           "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4694,
+    "name": "108CustomIZ1-5-2",
+    "container": null,
+    "size_bytes": 8515,
+    "preview": "{\"plants\":[{\"thePlantColumn\":9,\"thePlantRow\":1,\"thePlantType\":1151,\"thePlantHealth\":640000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":9,\"thePlantRow\":3,\"thePlantType\":1151,\"thePlantHealth\":640000,\"theLilyTyp"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4695,
+    "name": "209CustomIZ2-5-3",
+    "container": null,
+    "size_bytes": 10129,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":4,\"thePlantType\":1184,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":4,\"thePlantType\":1184,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4696,
+    "name": "level1335-魅惑大嘴花4.1",
+    "container": null,
+    "size_bytes": 1025,
+    "preview": "{\n    \"level\": 1335,\n    \"sceneType\": 3,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        15,\n        21\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 20,\n            \"theColumn\": 5,\n            \"theRow\": 1\n        },\n        {\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4697,
+    "name": "level1327-大嘴南瓜",
+    "container": null,
+    "size_bytes": 1729,
+    "preview": "{\n    \"level\": 1327,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        21,\n        52,\n        66,\n        61,\n        2,\n        4,\n        39,\n        3\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1013,\n            \"theColumn\": 1,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4698,
+    "name": "level1205-魅惑南瓜",
+    "container": null,
+    "size_bytes": 1148,
+    "preview": "{\n    \"level\": 1205,\n    \"sceneType\": 1,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        15,\n        16,\n        18,\n        21,\n        35,\n        38,\n        39,\n        40,\n        52,\n        106,\n        109,\n        118\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1157,\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4699,
+    "name": "206CustomIZ2-4",
+    "container": null,
+    "size_bytes": 8019,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1021,\"thePlantHealth\":2000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1021,\"thePlantHealth\":2000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4700,
+    "name": "404CustomIZ4-2教程",
+    "container": null,
+    "size_bytes": 2339,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1079,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":21,\"thePlantHealth\":300,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4701,
+    "name": "level1172-大蒜喷菇",
+    "container": null,
+    "size_bytes": 1452,
+    "preview": "{\n    \"level\": 1172,\n    \"sceneType\": 7,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        6,\n        10,\n        8,\n        9,\n        52,\n        64,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1112,\n            \"theColum"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4702,
+    "name": "level1279-磁力坚果",
+    "container": null,
+    "size_bytes": 2241,
+    "preview": "{\n    \"level\": 1279,\n    \"sceneType\": 7,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        4,\n        33,\n        111,\n        61,\n        2,\n        9,\n        21,\n        38,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1279,\n            \"theColumn\": 7,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4703,
+    "name": "level1494-磁力窝瓜4.2",
+    "container": null,
+    "size_bytes": 917,
+    "preview": "{\n    \"level\": 1494,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        8,\n        9,\n        24,\n        38,\n        39,\n        106,\n        109,\n        30,\n        32,\n        33,\n        79,\n        82,\n        91\n    ],\n    \"prePlant\": [],\n    \"usePlant\": [\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4704,
+    "name": "level1428-樱桃大喷菇",
+    "container": null,
+    "size_bytes": 1198,
+    "preview": "{\n    \"level\": 1428,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        22,\n        64,\n        109,\n        9,\n        58,\n        52,\n        126\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1428,\n            \"theColumn\": 0,\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4705,
+    "name": "level1298-豌豆大喷菇",
+    "container": null,
+    "size_bytes": 828,
+    "preview": "{\n    \"level\": 1298,\n    \"sceneType\": 6,\n    \"maxWave\": 26,\n    \"zombiesToAppear\": [\n        1,\n        3,\n        4,\n        5,\n        15,\n        21,\n        38,\n        39,\n        48,\n        50,\n        101,\n        104,\n        116,\n        121,\n        100,\n        102,\n        108,\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4706,
+    "name": "level1181-蒜三叶草",
+    "container": null,
+    "size_bytes": 4831,
+    "preview": "{\n    \"level\": 1181,\n    \"sceneType\": 3,\n    \"maxWave\": 15,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        8,\n        5,\n        26,\n        59,\n        33,\n        17,\n        25,\n        32,\n        58\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 254,\n         "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4707,
+    "name": "level1163-辣椒土豆雷",
+    "container": null,
+    "size_bytes": 3985,
+    "preview": "{\n    \"level\": 1163,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        5,\n        8,\n        33,\n        100,\n        101,\n        104,\n        108\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1163,\n            \"theC"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4708,
+    "name": "level1212-寒冰樱桃",
+    "container": null,
+    "size_bytes": 1260,
+    "preview": "{\n    \"level\": 1212,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n\t35,\n\t38,\n\t59,\n\t61,\n\t64,\n\t104,\n\t102,\n        103\n    ],\n    \"prePlant\": [\n        {\n\t\t\"thePlantType\": 1017,\n\t\t\"theColumn\": 3,\n\t\t\"theRow\":1\n\t},\n        {\n\t\t\"thePlantType\": 1017,\n\t\t\"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4709,
+    "name": "level1198-火爆杨桃4.1",
+    "container": null,
+    "size_bytes": 3317,
+    "preview": "{\n    \"level\": 1198,\n    \"sceneType\": 12,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        18,\n        38,\n        2,\n        32,\n        33,\n        16\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1184,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4710,
+    "name": "level1204-浮空保护伞",
+    "container": null,
+    "size_bytes": 6960,
+    "preview": "﻿        {\r\n            \"level\": 1204,\r\n            \"sceneType\": 13,\r\n            \"maxWave\": 21,\r\n            \"zombiesToAppear\": [0,2,9,15,21,31,45,58,63,106],\r\n            \"prePlant\": [\r\n                {\r\n                    \"thePlantType\": 1184,\r\n                    \"theColumn\": 0,\r\n             "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4711,
+    "name": "level1379-三线路灯花",
+    "container": null,
+    "size_bytes": 3396,
+    "preview": "{\n    \"level\": 1379,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        8,\n        5,\n        25,\n        26,\n        50,\n        64,\n        100,\n        101,\n        52\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4712,
+    "name": "level1255-三叶坚果",
+    "container": null,
+    "size_bytes": 3003,
+    "preview": "{\n    \"level\": 1255,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        18,\n        16,\n        20,\n        35,\n        14,\n        2,\n        12,\n        11,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 12,\n            \"theColumn\": 0,\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4713,
+    "name": "level1486-浮空大嘴花4.2",
+    "container": null,
+    "size_bytes": 2962,
+    "preview": "{\n    \"level\": 1486,\n    \"sceneType\": 34,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        12,\n        13,\n        14,\n        19,\n        21,\n        26,\n        27,\n        32,\n        34,\n        53,\n        91,\n        119\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4714,
+    "name": "level1404-豌豆花盆",
+    "container": null,
+    "size_bytes": 1101,
+    "preview": "{\n    \"level\": 1404,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        81,\n        82,\n        87,\n        88,\n        38,\n        7,\n        24\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 241,\n            \"theColum"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4715,
+    "name": "level1199-余烬树桩",
+    "container": null,
+    "size_bytes": 1635,
+    "preview": "﻿{\n    \"level\": 1199,\n    \"sceneType\": 6,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        8,\n        21,\n        24,\n        30,\n        33,\n        50,\n        52,\n        72,\n        114,\n        109\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":1199,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4716,
+    "name": "level1332-毁灭樱桃",
+    "container": null,
+    "size_bytes": 693,
+    "preview": "{\n    \"level\": 1332,\n    \"sceneType\": 7,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        64,\n        124,\n        61,\n        38,\n        10,\n        52\n    ],\n    \"prePlant\": [],\n    \"usePlant\": [\n        1276,\n        1276,\n        11,\n        11,\n        11,\n        1332,\n        1332,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4717,
+    "name": "level1472-三线大喷菇4.1",
+    "container": null,
+    "size_bytes": 1612,
+    "preview": "{\n    \"level\": 1472,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        10,\n        64,\n        87\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1472,\n            \"theColumn\": 0,\n            \"theRow\": 1\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4718,
+    "name": "214CustomIZ2-8教程",
+    "container": null,
+    "size_bytes": 3188,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1045,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1235,\"thePlantHealth\":4000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4719,
+    "name": "level1372-地刺花盆",
+    "container": null,
+    "size_bytes": 2439,
+    "preview": "{\n    \"level\": 1372,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        31,\n        112,\n        0,\n        5,\n        8,\n        68,\n        62,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 3,\n            \"theRow\": 0\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4720,
+    "name": "ZombieStrings",
+    "container": null,
+    "size_bytes": 210220,
+    "preview": "{\r\n    \"zombies\": [\r\n        {\r\n            \"theZombieType\": 0,\r\n            \"name\": \"僵尸\",\r\n            \"introduce\": \"<color=#3D1400>普通僵尸讨厌他名字里的“普通”这个字眼。他不认为自己是什么不配拥有姓名的敌人抑或是随处可见的普通尸体。他是一个独立的个体，该死的，他打算做出点不普通的事，即使这会杀了你。\\n</color>\",\r\n            \"info\": \"平平无奇的僵尸。\\n\\n<color=#3D1400>啃咬伤害：</color><color="
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4721,
+    "name": "307CustomIZ3-4",
+    "container": null,
+    "size_bytes": 9999,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":1312,\"thePlantHealth\":4000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4722,
+    "name": "level1250-窝瓜坚果4.2",
+    "container": null,
+    "size_bytes": 2417,
+    "preview": "{\n    \"level\": 1250,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        59,\n        64,\n        68,\n        28,\n        58,\n        79,\n        91\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1264,\n            \"theColumn\": 4,\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4723,
+    "name": "203CustomIZ2-2教程",
+    "container": null,
+    "size_bytes": 2250,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1042,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":0,\"thePlantType\":3,\"thePlantHealth\":4000,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4724,
+    "name": "level1240-三线土豆雷",
+    "container": null,
+    "size_bytes": 1172,
+    "preview": "{\n    \"level\": 1240,\n    \"sceneType\": 2,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        6,\n        9,\n        11,\n        22,\n        35,\n        36,\n        116,\n        124\n    ],\n    \"prePlant\": [\n        {\n        \"thePlantType\":12,\n        \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4725,
+    "name": "level1194-毁灭豌豆射手",
+    "container": null,
+    "size_bytes": 3672,
+    "preview": "{\n    \"level\": 1194,\n    \"sceneType\": 7,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        5,\n        8,\n        9,\n        21,\n        33,\n        35,\n        38\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1194,\n            \"theColumn\": 1,\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4726,
+    "name": "Loon",
+    "container": null,
+    "size_bytes": 29337,
+    "preview": "﻿{\n    \"levelId\": \"MySong\",\n    \"levelName\": \"MySong\",\n    \"bpm\": 160.0,\n    \"audioOffset\": -0.1,\n    \"duration\": 107.0120620727539,\n    \"notes\": [\n        {\n            \"time\": 1.40625,\n            \"track\": 2,\n            \"type\": 0\n        },\n        {\n            \"time\": 1.78125,\n            \"trac"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4727,
+    "name": "level1367-银寒冰菇",
+    "container": null,
+    "size_bytes": 2430,
+    "preview": "{\n    \"level\": 1367,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        21,\n        35,\n        52,\n        126\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1116,\n            \"theColumn\": 0,\n            \"theRow\": 0\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4728,
+    "name": "312CustomIZ3-6",
+    "container": null,
+    "size_bytes": 8802,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4729,
+    "name": "315CustomIZ3-8",
+    "container": null,
+    "size_bytes": 10717,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4730,
+    "name": "level1274-樱桃胆小菇",
+    "container": null,
+    "size_bytes": 1424,
+    "preview": "{\n    \"level\": 1274,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n\t25,\n\t28,\n\t29,\n        35,\n        124\n    ],\n    \"prePlant\": [\n        {\n\t\t\"thePlantType\": 1274,\n\t\t\"theColumn\": 3,\n\t\t\"theRow\":1\n\t},\n        {\n\t\t\"thePlantType\": 1200,\n\t\t\"theColumn\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4731,
+    "name": "level1294-海螺胆小菇4.1",
+    "container": null,
+    "size_bytes": 1835,
+    "preview": "{\n    \"level\": 1294,\n    \"sceneType\": 22,\n    \"maxWave\": 12,\n    \"zombiesToAppear\": [\n        0,\n        11,\n        27,\n        113\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1302,\n            \"theColumn\": 0,\n            \"theRow\": 1\n        },\n        {\n            \"thePlantType"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4732,
+    "name": "212CustomIZ2-7教程",
+    "container": null,
+    "size_bytes": 3199,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":3,\"thePlantType\":1184,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":2,\"thePlantType\":1073,\"thePlantHealth\":8000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4733,
+    "name": "level1191-毁灭仙人掌4.1",
+    "container": null,
+    "size_bytes": 1235,
+    "preview": "{\n    \"level\": 1191,\n    \"sceneType\": 3,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        9,\n        25,\n        26,\n        82,\n        87,\n        88,\n        61,\n        53,\n        14,\n        36\n    ],\n    \"prePlant\": [\n        {\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4734,
+    "name": "418CustomIZ4-10教程",
+    "container": null,
+    "size_bytes": 5464,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":1157,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":6,\"thePlantRow\":0,\"thePlantType\":133"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4735,
+    "name": "110CustomIZ1-6教程",
+    "container": null,
+    "size_bytes": 4397,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":1,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":250,\"thePlantHealth\":300,\"theLilyType\":-1,\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4736,
+    "name": "313CustomIZ3-7教程",
+    "container": null,
+    "size_bytes": 4445,
+    "preview": "{\"plants\":[{\"thePlantColumn\":7,\"thePlantRow\":4,\"thePlantType\":1122,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":1250,\"thePlantHealth\":4000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4737,
+    "name": "level1251-银毁灭菇4.2",
+    "container": null,
+    "size_bytes": 1904,
+    "preview": "{\n    \"level\": 1251,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        2,\n        4,\n        9,\n        10,\n        64,\n        28,\n        106,\n        47,\n        72\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1140,\n            \"theColumn\": 3,\n "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4738,
+    "name": "level1031-阳光菇",
+    "container": null,
+    "size_bytes": 5202,
+    "preview": "{\n    \"level\": 1031,\n    \"sceneType\": 7,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        9,\n        64,\n        115,\n        124\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1031,\n            \"theColumn\": 1,\n            \"theRow\": 0\n        },\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4739,
+    "name": "README",
+    "container": null,
+    "size_bytes": 1784,
+    "preview": "究极加特林娘 · Unity 原生骨骼动画\n\n将 UltimateGatlingGirlPrefab 拖入场景即可播放。预制体使用 Animator、Transform 骨骼、SkinnedMeshRenderer 和 Unity 2D Animation 的四组 IK。根骨位于脚底，角色默认向右。使用 Resources.Load<GameObject>(\"UltimateGatlingGirl/UltimateGatlingGirlPrefab\") 读取资源。\n\n动画文件位于 Animation 子目录。Animator 默认进入 idle，walk、run 和 run_shoot 为原地"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4740,
+    "name": "level1231-魅惑土豆雷",
+    "container": null,
+    "size_bytes": 4590,
+    "preview": "{\n    \"level\": 1231,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        18,\n        21,\n        48,\n        102,\n        104,\n        57,\n        56,\n        15,\n        118,\n        35\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4741,
+    "name": "level1485-寒冰三线射手4.2",
+    "container": null,
+    "size_bytes": 1578,
+    "preview": "{\n    \"level\": 1485,\n    \"sceneType\": 34,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        1,\n        24,\n        68,\n        9,\n        32,\n        3,\n        11,\n        19,\n        89\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1184,\n            \"theColumn\": 0,\n            \""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4742,
+    "name": "308CustomIZ3-5-1",
+    "container": null,
+    "size_bytes": 6513,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1241,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1241,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4743,
+    "name": "level1173-黑曜石辣椒菇",
+    "container": null,
+    "size_bytes": 4705,
+    "preview": "{\n    \"level\": 1173,\n    \"sceneType\": 7,\n    \"maxWave\": 15,\n    \"zombiesToAppear\": [\n        0,\n        24,\n        30,\n        40,\n        67,\n        62,\n        116,\n        126,\n        111,\n        127,\n        102,\n        104\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1031"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4744,
+    "name": "level1216-浮空豌豆射手",
+    "container": null,
+    "size_bytes": 3480,
+    "preview": "{\n    \"level\": 1216,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        11,\n        12,\n        13,\n        16,\n        19\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1216,\n            \"theColumn\": 1,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4745,
+    "name": "401CustomIZ4：磁荧流转",
+    "container": null,
+    "size_bytes": 3218,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":2,\"thePlantType\":19,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4746,
+    "name": "level1384-辣椒小蘑菇",
+    "container": null,
+    "size_bytes": 1006,
+    "preview": "{\n    \"level\": 1384,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        16,\n        18,\n        111,\n        127,\n        5,\n        52,\n        8,\n        4,\n        131,\n        50,\n        53\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1122,\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4747,
+    "name": "level1350-大喷南瓜",
+    "container": null,
+    "size_bytes": 4119,
+    "preview": "{\n    \"level\": 1350,\n    \"sceneType\": 7,\n    \"maxWave\": 10,\n    \"zombiesToAppear\": [\n        3,\n        6,\n        10,\n        28,\n        61\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 11,\n            \"theColumn\": 0,\n            \"theRow\": 0\n        },\n        {\n            \"thePl"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4748,
+    "name": "314CustomIZ3-7",
+    "container": null,
+    "size_bytes": 6967,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":4,\"thePlantType\":1351,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":3,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4749,
+    "name": "416CustomIZ4-8",
+    "container": null,
+    "size_bytes": 9433,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":1256,\"thePlantHealth\":4000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":5,\"thePlantType\":1042,\"thePlantHealth\":300,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4750,
+    "name": "level1393-仙人掌大喷菇",
+    "container": null,
+    "size_bytes": 1260,
+    "preview": "{\n    \"level\": 1393,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        25,\n        26,\n        29,\n        5,\n        84,\n        106,\n        13\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1393,\n            \"theColumn\": 2,\n            \"theRow\": 0\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4751,
+    "name": "level1182-极寒树桩",
+    "container": null,
+    "size_bytes": 2407,
+    "preview": "{\n    \"level\": 1182,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        9,\n        1,\n        59,\n        2,\n        55,\n        47,\n        85,\n        68\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1182,\n            \"theColumn\": 4,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4752,
+    "name": "414CustomIZ4-7教程",
+    "container": null,
+    "size_bytes": 4349,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1213,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1244,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4753,
+    "name": "201CustomIZ2：菇泛远影",
+    "container": null,
+    "size_bytes": 2825,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":4,\"thePlantType\":7,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":4,\"thePlantType\":7,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePl"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4754,
+    "name": "LineBreaking Leading Characters",
+    "container": null,
+    "size_bytes": 95,
+    "preview": "﻿([｛〔〈《「『【〘〖〝‘“｟«$—…‥〳〴〵\\［（{£¥\"々〇＄￥￦ #"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4755,
+    "name": "level1246-阳光胆小菇",
+    "container": null,
+    "size_bytes": 589,
+    "preview": "{\n    \"level\": 1246,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        7,\n        9\n    ],\n    \"prePlant\": [\n    ],\n    \"usePlant\": [\n        1274,\n        1310,\n        1171,\n        1024,\n        1038,\n        1042,\n        1273,\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4756,
+    "name": "level1180-寒冰地刺",
+    "container": null,
+    "size_bytes": 1021,
+    "preview": "{\n    \"level\": 1180,\n    \"sceneType\": 0,\n    \"maxWave\": 21,\n    \"zombiesToAppear\": [\n        24,\n        28,\n        52,\n        100,\n        102,\n        104,\n        108,\n        114,\n        118\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1063,\n            \"theColumn\": 2,\n     "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4757,
+    "name": "301CustomIZ3：推波助澜",
+    "container": null,
+    "size_bytes": 3340,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":4,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4758,
+    "name": "level1158-磁性大喷菇4.1",
+    "container": null,
+    "size_bytes": 2008,
+    "preview": "{\n    \"level\": 1158,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        9,\n        21,\n        106,\n        108,\n        109,\n        101,\n        50,\n        126,\n        91\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1154,\n            \""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4759,
+    "name": "level1438-地刺大喷菇",
+    "container": null,
+    "size_bytes": 1528,
+    "preview": "{\n    \"level\": 1438,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        5,\n        16,\n        18,\n        8,\n        31,\n        100,\n        101,\n        112\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1204,\n            \"theColumn\": 0,\n            \"theRow\": "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4760,
+    "name": "level1309-流明坚果",
+    "container": null,
+    "size_bytes": 1187,
+    "preview": "{\n    \"level\": 1309,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        52,\n        108,\n        62,\n        130,\n        83,\n        4,\n        101,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1379,\n            \"theColumn\": 5"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4761,
+    "name": "level1213-磁性毁灭菇4.1",
+    "container": null,
+    "size_bytes": 4241,
+    "preview": "{\n    \"level\": 1213,\n    \"sceneType\": 2,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        15,\n        24,\n        30,\n        34,\n        38,\n        39,\n        48,\n        52,\n        64,\n        106\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 10,\n            \"theColumn\": 0,\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4762,
+    "name": "407CustomIZ4-3",
+    "container": null,
+    "size_bytes": 9108,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4763,
+    "name": "502CustomIZ5-1",
+    "container": null,
+    "size_bytes": 10983,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":27,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4764,
+    "name": "505CustomIZ5-3教程",
+    "container": null,
+    "size_bytes": 7592,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":5,\"thePlantType\":936,\""
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4765,
+    "name": "level1390-大嘴窝瓜",
+    "container": null,
+    "size_bytes": 2697,
+    "preview": "{\n    \"level\": 1390,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        1,\n        3,\n        5,\n        9,\n        21,\n        48,\n        30,\n        24,\n        69,\n        2,\n        4\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1033,\n            \"theColum"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4766,
+    "name": "504CustomIZ5-2",
+    "container": null,
+    "size_bytes": 12942,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1130,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4767,
+    "name": "level1352-西瓜南瓜",
+    "container": null,
+    "size_bytes": 2681,
+    "preview": "{\n    \"level\": 1352,\n    \"sceneType\": 13,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        9,\n        124,\n        50,\n        59,\n        37,\n        35,\n        103,\n        106\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4768,
+    "name": "207CustomIZ2-5-1",
+    "container": null,
+    "size_bytes": 4962,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":1,\"thePlantType\":250,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":250,\"thePlantHealth\":300,\"theLilyType\":-1,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4769,
+    "name": "level1349-小蘑菇南瓜",
+    "container": null,
+    "size_bytes": 1101,
+    "preview": "{\n    \"level\": 1349,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        3,\n        103,\n        4,\n        23,\n        32,\n        55,\n        62,\n        128,\n        49\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1349,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4770,
+    "name": "level1256-仙人掌坚果",
+    "container": null,
+    "size_bytes": 1088,
+    "preview": "{\n    \"level\": 1256,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        29,\n        4,\n        106,\n        8,\n        5,\n        108\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 20,\n            \"theColumn\": 6,\n            \"theRow\": 1\n        },\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4771,
+    "name": "701CustomIZ1-9B",
+    "container": null,
+    "size_bytes": 5743,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1245,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1033,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4772,
+    "name": "level1286-魅惑西瓜投手",
+    "container": null,
+    "size_bytes": 1450,
+    "preview": "{\n    \"level\": 1286,\n    \"sceneType\": 4,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        4,\n        5,\n        8,\n        21,\n        59,\n        50,\n        1,\n        111,\n        106,\n        109,\n        2\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n        "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4773,
+    "name": "level1449-银魅惑菇4.2",
+    "container": null,
+    "size_bytes": 1567,
+    "preview": "{\n    \"level\": 1449,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        15,\n        21,\n        48,\n        52,\n        82,\n        129,\n        126,\n        88\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1145,\n            \"theColumn\": 4,\n            \"theRow\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4774,
+    "name": "level1077-阳光海蘑菇",
+    "container": null,
+    "size_bytes": 951,
+    "preview": "{\n    \"level\": 1077,\n    \"sceneType\": 3,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        21,\n        36,\n        39,\n        6,\n        10,\n        15,\n        111,\n        109,\n        114\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\":"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4775,
+    "name": "level1451-樱桃小蘑菇4.1",
+    "container": null,
+    "size_bytes": 2318,
+    "preview": "{\n    \"level\": 1451,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        4,\n        107,\n        87,\n        38,\n        39,\n        106,\n        111\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1451,\n            \"theColumn\": 6,\n            \"theRow\": 0\n        }"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4776,
+    "name": "level1201-杨桃胆小菇",
+    "container": null,
+    "size_bytes": 887,
+    "preview": "{\n    \"level\": 1201,\n    \"sceneType\": 7,\n    \"maxWave\": 25,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        8,\n        21,\n        22,\n        23,\n        35,\n        38,\n        45\n    ],\n    \"prePlant\": [\n        {\n        \"thePlantType\":1201,\n        \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4777,
+    "name": "level1319-火辣豌豆射手",
+    "container": null,
+    "size_bytes": 1814,
+    "preview": "{\n    \"level\": 1319,\n    \"sceneType\": 0,\n    \"maxWave\": 30,\n    \"zombiesToAppear\": [\n        2,\n        4,\n        5,\n        8,\n        21,\n        23,\n        55,\n        56,\n        61,\n        85,\n        107\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1000,\n            \"theCo"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4778,
+    "name": "406CustomIZ4-3教程",
+    "container": null,
+    "size_bytes": 5546,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":1195,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":5,\"thePlantRow\":4,\"thePlantType\":1195,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4779,
+    "name": "level1378-卷心菜窝窝投手",
+    "container": null,
+    "size_bytes": 1569,
+    "preview": "{\n    \"level\": 1378,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        52,\n        8,\n        5,\n        4,\n        37,\n        38,\n        100,\n        31,\n        64\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1112,\n            \"theCol"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4780,
+    "name": "level1048-地刺坚果",
+    "container": null,
+    "size_bytes": 1175,
+    "preview": "{\n    \"level\": 1048,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        16,\n        18,\n        8,\n        61,\n        31,\n        2\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1033,\n            \"theColumn\": 0,\n            \"theRow\": 1\n        },\n        {\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4781,
+    "name": "level1347-特种三线射手4.1",
+    "container": null,
+    "size_bytes": 2584,
+    "preview": "{\n    \"level\": 1347,\n    \"sceneType\": 2,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        5,\n        4,\n        24,\n        59,\n        55,\n        84,\n        23\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1,\n            \"theColumn\": 0,\n       "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4782,
+    "name": "303CustomIZ3-2教程",
+    "container": null,
+    "size_bytes": 2743,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":0,\"thePlantType\":1037,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":1006,\"thePlantHealth\":4000,\"theLilyType\":-1"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4783,
+    "name": "403CustomIZ4-1",
+    "container": null,
+    "size_bytes": 7201,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":4,\"thePlantType\":1100,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":2,\"thePlantRow\":4,\"thePlantType\":1079,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4784,
+    "name": "level1228-寒冰窝瓜",
+    "container": null,
+    "size_bytes": 4813,
+    "preview": "{\n    \"level\": 1228,\n    \"sceneType\": 21,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        3,\n        4,\n        6,\n        10,\n        11,\n        12,\n        13,\n        17,\n        19,\n        32,\n        52,\n        59,\n        64,\n        53\n    ],\n    \"prePlant\": [\n   "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4785,
+    "name": "509CustomIZ5-5-2",
+    "container": null,
+    "size_bytes": 12267,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":235,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":4,\"thePlantRow\":1,\"thePlantType\":235,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4786,
+    "name": "cattail.atlas",
+    "container": null,
+    "size_bytes": 7790,
+    "preview": "cattail.png\nsize:2048,2048\nfilter:Linear,Linear\npma:true\nscale:0.35\n1\nbounds:253,114,37,22\n10\nbounds:703,1582,18,5\nrotate:90\n101\nbounds:1565,765,42,55\n102\nbounds:1539,1097,64,49\nrotate:90\n103\nbounds:1416,1191,59,157\n104\nbounds:1310,518,138,137\n105\nbounds:1477,1163,105,91\n106\nbounds:1841,1781,265,201"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4787,
+    "name": "level1361-西瓜浮艇",
+    "container": null,
+    "size_bytes": 3872,
+    "preview": "{\n    \"level\": 1361,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        2,\n        8,\n        23,\n        31,\n        33,\n        52,\n        100,\n        101\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1188,\n            \"theColumn\": 0,\n            \"theRow\": 0"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4788,
+    "name": "level1280-西瓜小投手4.1",
+    "container": null,
+    "size_bytes": 4393,
+    "preview": "{\n    \"level\": 1280,\n    \"sceneType\": 34,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        17,\n        38,\n        39,\n        126,\n        5,\n        8,\n        76,\n        9\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1114,\n            \"theCol"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4789,
+    "name": "515CustomIZ5-10",
+    "container": null,
+    "size_bytes": 21234,
+    "preview": "{\"plants\":[{\"thePlantColumn\":0,\"thePlantRow\":5,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":0,\"thePlantType\":27,\"t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4790,
+    "name": "level1380-魅惑花盆",
+    "container": null,
+    "size_bytes": 1238,
+    "preview": "{\n    \"level\": 1380,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        15,\n        126,\n        5,\n        59,\n        8,\n        62,\n        100\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1205,\n            \"theColumn\": 2,\n            \"theRow\": 1\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4791,
+    "name": "level1496-西瓜投射手4.2",
+    "container": null,
+    "size_bytes": 1004,
+    "preview": "{\n    \"level\": 1496,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        35,\n        87,\n        82,\n        58,\n        38\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 27,\n            \"theColumn\": 2,\n            \"theRow\": 2\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4792,
+    "name": "204CustomIZ2-2",
+    "container": null,
+    "size_bytes": 5338,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":2,\"thePlantType\":1245,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":1042,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4793,
+    "name": "106CustomIZ1-4",
+    "container": null,
+    "size_bytes": 5563,
+    "preview": "{\"plants\":[{\"thePlantColumn\":4,\"thePlantRow\":0,\"thePlantType\":1005,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":0,\"thePlantRow\":3,\"thePlantType\":1016,\"thePlantHealth\":300,\"theLilyType\":-1,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4794,
+    "name": "level1310-胆小坚果",
+    "container": null,
+    "size_bytes": 3542,
+    "preview": "{\n    \"level\": 1310,\n    \"sceneType\": 13,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        1,\n        2,\n        4,\n        5,\n        8,\n        9,\n        21,\n        35,\n        40,\n        66,\n        106,\n        108,\n        109\n    ],\n    \"prePlant\": [\n        {\n        \"thePlan"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4795,
+    "name": "level1281-卷心菜小投手",
+    "container": null,
+    "size_bytes": 3662,
+    "preview": "﻿{\n    \"level\": 1281,\n    \"sceneType\": 34,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [0,2,4,17,22,32,38,58,103],\n   \"prePlant\": [\n    {\n        \"thePlantType\": 27,\n        \"theColumn\": 0,\n        \"theRow\": 0\n    },\n    {\n        \"thePlantType\": 27,\n        \"theColumn\": 0,\n        \"theRow\": 1\n    },\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4796,
+    "name": "level1284-银坚果",
+    "container": null,
+    "size_bytes": 2578,
+    "preview": "{\n    \"level\": 1284,\n    \"sceneType\": 0,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        9,\n        102,\n        107,\n        109,\n        110,\n        111,\n        120,\n\t126\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1140,\n            \"theColumn\": 4,\n  "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4797,
+    "name": "level1",
+    "container": null,
+    "size_bytes": 128,
+    "preview": "{\n    \"levelType\": 11,\n    \"levelNumber\": 1,\n    \"sceneType\": 1,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n    ],\n}"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4798,
+    "name": "706CustomIZ4-8B",
+    "container": null,
+    "size_bytes": 9654,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4799,
+    "name": "level1197-杨桃树桩",
+    "container": null,
+    "size_bytes": 7370,
+    "preview": "{\n    \"level\": 1197,\n    \"sceneType\": 7,\n    \"maxWave\": 31,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        21,\n        28,\n        36,\n        39,\n        61,\n        66,\n        106,\n        108,\n        109,\n        111\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantTyp"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4800,
+    "name": "level1311-坚果花盆4.2",
+    "container": null,
+    "size_bytes": 2714,
+    "preview": "{\n    \"level\": 1311,\n    \"sceneType\": 30,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        3,\n        4,\n        6,\n        9,\n        15,\n        52,\n        61,\n        62,\n        67,\n        68,\n        81,\n        82,\n        91,\n        106,\n        108,\n        109,\n        114\n    ],\n    "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4801,
+    "name": "LineBreaking Following Characters",
+    "container": null,
+    "size_bytes": 269,
+    "preview": "﻿)]｝〕〉》」』】〙〗〟’”｠»ヽヾーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々〻‐゠–〜?!‼⁇⁈⁉・、%,.:;。！？］）：；＝}¢°\"†‡℃〆％，．"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4802,
+    "name": "511CustomIZ5-6",
+    "container": null,
+    "size_bytes": 12382,
+    "preview": "{\"plants\":[{\"thePlantColumn\":2,\"thePlantRow\":1,\"thePlantType\":27,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"diemeanlose\":false,\"uncrashable\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":1,\"thePlantType\":1114,"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4803,
+    "name": "level1377-水草苗",
+    "container": null,
+    "size_bytes": 2115,
+    "preview": "{\n    \"level\": 1377,\n    \"sceneType\": 22,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        14,\n        17,\n        19,\n        76,\n        113,\n        0,\n        2,\n        4,\n        71\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1377,\n            \"theColumn\": 5,\n            "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4804,
+    "name": "Goods",
+    "container": null,
+    "size_bytes": 435,
+    "preview": "﻿{\r\n\t\"datas\":[\r\n\t\t{\r\n\t\t\t\"itemType\": 0,\r\n\t\t\t\"cost\": 1,\r\n\t\t\t\"countPerBuy\": 10,\r\n\t\t\t\"description\": \"高级肥料\"\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"itemType\": 1,\r\n\t\t\t\"cost\": 1,\r\n\t\t\t\"countPerBuy\": 20,\r\n\t\t\t\"description\": \"高级除草剂\"\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"itemType\": 2,\r\n\t\t\t\"cost\": 1,\r\n\t\t\t\"countPerBuy\": 20,\r\n\t\t\t\"description\": \"高级唱片机\"\r\n\t\t},\r\n"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4805,
+    "name": "115CustomIZ1-9",
+    "container": null,
+    "size_bytes": 4582,
+    "preview": "{\"plants\":[{\"thePlantColumn\":3,\"thePlantRow\":1,\"thePlantType\":1003,\"thePlantHealth\":4000,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":3,\"thePlantRow\":3,\"thePlantType\":1003,\"thePlantHealth\":4000,\"theLilyType\":-"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4806,
+    "name": "level1363-玉米窝窝投手",
+    "container": null,
+    "size_bytes": 1525,
+    "preview": "{\n    \"level\": 1363,\n    \"sceneType\": 4,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        4,\n        5,\n        8,\n        22,\n        35,\n        58,\n        103\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1363,\n            \"theColumn\": 2,\n            \"th"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4807,
+    "name": "level1488-小仙人球4.2",
+    "container": null,
+    "size_bytes": 1345,
+    "preview": "{\n    \"level\": 1488,\n    \"sceneType\": 3,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        25,\n        26,\n        29,\n        119\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 1488,\n            \"theColumn\": 1,\n            \"theRow\": 1\n        },\n        {\n            \"thePlantType"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4808,
+    "name": "TalentData",
+    "container": null,
+    "size_bytes": 7902,
+    "preview": "{\r\n\t\"talentDatas\":[\r\n\t\t{\r\n\t\t\t\"id\": 0,\r\n\t\t\t\"cost\": 0,\r\n\t\t\t\"name\": \"梦的开始\",\r\n\t\t\t\"description\":\"在这里可以选择不同的技能点进行升级\",\r\n\t\t\t\"icon\": 254,\r\n\t\t\t\"needLevel\": 0\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"id\": 1,\r\n\t\t\t\"cost\": 1,\r\n\t\t\t\"name\": \"更多阳光\",\r\n\t\t\t\"description\":\"增加25点初始阳光\",\r\n\t\t\t\"icon\": 1,\r\n\t\t\t\"needLevel\": 0\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"id\": 2,\r\n\t\t\t"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4809,
+    "name": "level1493-大喷菇花盆4.2",
+    "container": null,
+    "size_bytes": 1309,
+    "preview": "{\n    \"level\": 1493,\n    \"sceneType\": 7,\n    \"maxWave\": 20,\n    \"zombiesToAppear\": [\n        0,\n        2,\n        8,\n        32,\n        61,\n        66,\n        81,\n        82,\n        34,\n        1\n    ],\n    \"prePlant\": [\n        {\n            \"thePlantType\": 6,\n            \"theColumn\": 2,\n      "
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4810,
+    "name": "cattail",
+    "container": null,
+    "size_bytes": 612819,
+    "preview": "{\"skeleton\":{\"hash\":\"uvXrMxQkvkA\",\"spine\":\"4.2.40\",\"x\":-614.47,\"y\":-14.68,\"width\":1495.4,\"height\":425.41,\"images\":\"./images/\",\"audio\":\"./audio\"},\"bones\":[{\"name\":\"root\"},{\"name\":\"anim\",\"parent\":\"root\",\"scaleX\":0.3,\"scaleY\":0.3},{\"name\":\"all\",\"parent\":\"anim\",\"color\":\"ff0000ff\"},{\"name\":\"bone3\",\"paren"
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4811,
+    "name": "415CustomIZ4-7",
+    "container": null,
+    "size_bytes": 10195,
+    "preview": "{\"plants\":[{\"thePlantColumn\":1,\"thePlantRow\":2,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"thePlantStage\":0,\"theAttributeCount\":0,\"theLevel\":0,\"imitatless\":false,\"towards\":0,\"upgradeType\":0},{\"thePlantColumn\":1,\"thePlantRow\":3,\"thePlantType\":12,\"thePlantHealth\":300,\"theLilyType\":-1,\"the"
+  }
+]

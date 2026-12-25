@@ -1,0 +1,4432 @@
+{
+  "plants/peashooter/peashooterprefab": {
+    "root_pid": 41944,
+    "scripts": [
+      {
+        "node": "PeashooterPrefab",
+        "pid": 217770,
+        "script": "Assembly-CSharp::.PeaShooter"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "PeashooterPrefab",
+        "pid": 138527,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.1101769208908081,
+          "y": 2.4383814334869385
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 4.471432685852051,
+          "y": 4.367215633392334
+        }
+      },
+      {
+        "node": "PeashooterPrefab",
+        "pid": 139698,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.9419578313827515,
+          "y": 3.1078450679779053
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 2.509716272354126,
+          "y": 5.798096179962158
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "PeashooterPrefab",
+        "pid": 41944,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        }
+      },
+      {
+        "node": "PeashooterPrefab/Shoot",
+        "pid": 53442,
+        "local_pos": {
+          "x": 1.5999999046325684,
+          "y": 3.684999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_Head",
+        "pid": 57869,
+        "local_pos": {
+          "x": -0.12999987602233887,
+          "y": 3.315000057220459,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_Head/PeaShooter_blink1",
+        "pid": 64894,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_Head/PeaShooter_blink2",
+        "pid": 64739,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_sprout",
+        "pid": 80440,
+        "local_pos": {
+          "x": -1.8649998903274536,
+          "y": 3.5450000762939453,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_frontleaf_lefttip",
+        "pid": 79114,
+        "local_pos": {
+          "x": -1.1899999380111694,
+          "y": 0.7149999737739563,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_frontleaf_righttip",
+        "pid": 52113,
+        "local_pos": {
+          "x": 1.4200000762939453,
+          "y": 1.1449999809265137,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_frontleaf",
+        "pid": 52269,
+        "local_pos": {
+          "x": -0.009999990463256836,
+          "y": 1.0049999952316284,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_stalk_top",
+        "pid": 44903,
+        "local_pos": {
+          "x": -0.23000001907348633,
+          "y": 2.015000104904175,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_stalk_bottom",
+        "pid": 60132,
+        "local_pos": {
+          "x": -0.08999991416931152,
+          "y": 1.59499990940094,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_backleaf_righttip",
+        "pid": 53375,
+        "local_pos": {
+          "x": 0.7000000476837158,
+          "y": 1.725000023841858,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_backleaf_lefttip",
+        "pid": 58831,
+        "local_pos": {
+          "x": -0.9199999570846558,
+          "y": 1.559999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/PeaShooter_backleaf",
+        "pid": 70226,
+        "local_pos": {
+          "x": -0.16000008583068848,
+          "y": 1.4450000524520874,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeashooterPrefab/Shadow",
+        "pid": 77882,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.800000011920929,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 7.161299705505371,
+          "y": 7.161299705505371,
+          "z": 7.161299705505371
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "PeashooterPrefab",
+        "animator_pid": 143248,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "PeaShooter",
+          "path_id": 8139,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 5834,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 5835,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 14
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23000000417232513,
+        "y": 0.23000000417232513,
+        "z": 0.23000000417232513
+      }
+    }
+  },
+  "plants/sunflower/sunflowerprefab": {
+    "root_pid": 52176,
+    "scripts": [
+      {
+        "node": "SunflowerPrefab",
+        "pid": 230715,
+        "script": "Assembly-CSharp::.SunFlower"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SunflowerPrefab",
+        "pid": 139831,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.030745267868041992,
+          "y": 1.882358431816101
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 3.1164183616638184,
+          "y": 3.2551686763763428
+        }
+      },
+      {
+        "node": "SunflowerPrefab",
+        "pid": 138380,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.8760510087013245,
+          "y": 2.095296859741211
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 1.71591317653656,
+          "y": 3.6170272827148438
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SunflowerPrefab/SunFlower_head",
+        "pid": 79146,
+        "local_pos": {
+          "x": 0.052000001072883606,
+          "y": 2.3269999027252197,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9750000238418579,
+          "y": 0.862500011920929,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SunflowerPrefab/Shadow",
+        "pid": 86684,
+        "local_pos": {
+          "x": 0.2330000400543213,
+          "y": 0.6000000238418579,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.0,
+          "y": 5.0,
+          "z": 0.7142857313156128
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SunflowerPrefab",
+        "animator_pid": 142507,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "sunflower",
+          "path_id": 8280,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6218,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 11
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.33000001311302185,
+        "y": 0.33000001311302185,
+        "z": 0.33000001311302185
+      }
+    }
+  },
+  "plants/cherrybomb/cherrybombprefab": {
+    "root_pid": 42548,
+    "scripts": [
+      {
+        "node": "CherryBombPrefab",
+        "pid": 216476,
+        "script": "Assembly-CSharp::.CherryBomb"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "CherryBombPrefab",
+        "pid": 140442,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.008703112602233887,
+          "y": 1.8295371532440186
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": -0.8330000042915344,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 3.901245355606079,
+          "y": 3.1495275497436523
+        }
+      },
+      {
+        "node": "CherryBombPrefab",
+        "pid": 139663,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.7876311540603638,
+          "y": 2.310671806335449
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": -0.8330000042915344,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 2.292767286300659,
+          "y": 4.158062934875488
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "CherryBombPrefab/CherryBomb_right1/CherryBomb_rightmouth1",
+        "pid": 59291,
+        "local_pos": {
+          "x": 0.21000003814697266,
+          "y": -0.34000009298324585,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryBombPrefab/CherryBomb_left1/CherryBomb_leftmouth1",
+        "pid": 43009,
+        "local_pos": {
+          "x": -0.30500006675720215,
+          "y": -0.44999992847442627,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryBombPrefab/Shadow",
+        "pid": 82273,
+        "local_pos": {
+          "x": -0.10000000149011612,
+          "y": 0.33000001311302185,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.180569648742676,
+          "y": 5.180569648742676,
+          "z": 0.7400813698768616
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "CherryBombPrefab",
+        "animator_pid": 143206,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "CherryBomb",
+          "path_id": 8003,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "Bomb",
+              "path_id": 5461,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "PlaySoundStart",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 1.0,
+                  "functionName": "Bomb",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "idle",
+              "path_id": 5476,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.5,
+              "duration_sec": 2.5,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shake",
+              "path_id": 6637,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.25,
+              "duration_sec": 0.25,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 16
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": -0.8330000042915344,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.33000001311302185,
+        "y": 0.33000001311302185,
+        "z": 0.33000001311302185
+      }
+    }
+  },
+  "plants/wallnut/wallnutprefab": {
+    "root_pid": 56176,
+    "scripts": [
+      {
+        "node": "WallNutPrefab",
+        "pid": 224507,
+        "script": "Assembly-CSharp::.WallNut"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "WallNutPrefab",
+        "pid": 141811,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.0020864009857177734,
+          "y": 2.1053757667541504
+        },
+        "node_local_pos": {
+          "x": -2.690000057220459,
+          "y": -1.2300000190734863,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 3.5120959281921387,
+          "y": 4.07388973236084
+        }
+      },
+      {
+        "node": "WallNutPrefab",
+        "pid": 140318,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.6938742399215698,
+          "y": 2.704742193222046
+        },
+        "node_local_pos": {
+          "x": -2.690000057220459,
+          "y": -1.2300000190734863,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 1.8267076015472412,
+          "y": 5.241017818450928
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "WallNutPrefab/Wallnut_body",
+        "pid": 65126,
+        "local_pos": {
+          "x": 0.0,
+          "y": 2.0850000381469727,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "WallNutPrefab/Shadow",
+        "pid": 52388,
+        "local_pos": {
+          "x": 0.019999999552965164,
+          "y": 0.3499999940395355,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.698626518249512,
+          "y": 5.698626518249512,
+          "z": 0.8140894770622253
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "WallNutPrefab",
+        "animator_pid": 142150,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "WallNut",
+          "path_id": 8382,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6504,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "nothing",
+              "path_id": 6506,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.333333,
+              "duration_sec": 0.333333,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 4
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "PS:Sprite-Lit-Default (pid=2)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "WallNutPrefab/Wallnut_cracked1/NutDust",
+        "pid": 143982,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "WallNutPrefab/Wallnut_cracked2/NutDust",
+        "pid": 143708,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -2.690000057220459,
+        "y": -1.2300000190734863,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.30000001192092896,
+        "y": 0.30000001192092896,
+        "z": 0.30000001192092896
+      }
+    }
+  },
+  "plants/potatomine/potatomineprefab": {
+    "root_pid": 50324,
+    "scripts": [
+      {
+        "node": "PotatoMinePrefab",
+        "pid": 228781,
+        "script": "Assembly-CSharp::.PotatoMine"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "PotatoMinePrefab",
+        "pid": 140734,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.0036468505859375,
+          "y": 2.313324451446533
+        },
+        "node_local_pos": {
+          "x": -1.7380000352859497,
+          "y": -0.8059999942779541,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 4.499222755432129,
+          "y": 3.172226905822754
+        }
+      },
+      {
+        "node": "PotatoMinePrefab",
+        "pid": 140270,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.14004302024841309,
+          "y": 1.7730462551116943
+        },
+        "node_local_pos": {
+          "x": -1.7380000352859497,
+          "y": -0.8059999942779541,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 1.9419159889221191,
+          "y": 2.0576062202453613
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "PotatoMinePrefab/PotatoMine_body",
+        "pid": 65092,
+        "local_pos": {
+          "x": 0.10999999940395355,
+          "y": 2.135999917984009,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9581249952316284,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PotatoMinePrefab/Shadow",
+        "pid": 77862,
+        "local_pos": {
+          "x": 0.10000000149011612,
+          "y": 1.0499999523162842,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.838352203369141,
+          "y": 6.838352203369141,
+          "z": 0.9769074320793152
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "PotatoMinePrefab",
+        "animator_pid": 142367,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "PotatoMine",
+          "path_id": 8169,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 5899,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "rise",
+              "path_id": 5901,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.833333,
+              "duration_sec": 0.833333,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimStartRise",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 0.833333,
+                  "functionName": "AnimRiseOver",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "armed",
+              "path_id": 5897,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "mashed",
+              "path_id": 5900,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimMeshed",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "flash",
+              "path_id": 5898,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": false,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 16
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": -1.7380000352859497,
+        "y": -0.8059999942779541,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    }
+  },
+  "plants/_mixer/peasunflower/peasunflowerprefab": {
+    "root_pid": 52259,
+    "scripts": [
+      {
+        "node": "PeaSunFlowerPrefab",
+        "pid": 215696,
+        "script": "Assembly-CSharp::.PeaSunFlower"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "PeaSunFlowerPrefab",
+        "pid": 140920,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.11017704010009766,
+          "y": 3.0022950172424316
+        },
+        "node_local_pos": {
+          "x": -0.07100000232458115,
+          "y": -1.4210000038146973,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 4.471432685852051,
+          "y": 5.49504280090332
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab",
+        "pid": 139482,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.7789185047149658,
+          "y": 3.334826707839966
+        },
+        "node_local_pos": {
+          "x": -0.07100000232458115,
+          "y": -1.4210000038146973,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 2.2241733074188232,
+          "y": 5.919409275054932
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "PeaSunFlowerPrefab/SunFlower_head",
+        "pid": 68026,
+        "local_pos": {
+          "x": -1.4600000381469727,
+          "y": 3.440000057220459,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.955810010433197,
+          "y": 0.8841242790222168,
+          "z": 0.955810010433197
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/Shoot",
+        "pid": 61588,
+        "local_pos": {
+          "x": 2.2649998664855957,
+          "y": 4.989999771118164,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_Head",
+        "pid": 62574,
+        "local_pos": {
+          "x": 0.7899999618530273,
+          "y": 4.675000190734863,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_Head/PeaShooter_blink1",
+        "pid": 43314,
+        "local_pos": {
+          "x": 0.4309999942779541,
+          "y": 0.3720000088214874,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9999999403953552,
+          "y": 1.0472971200942993,
+          "z": 1.1249998807907104
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_Head/PeaShooter_blink2",
+        "pid": 75497,
+        "local_pos": {
+          "x": 0.4230000972747803,
+          "y": 0.3580000102519989,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9999999403953552,
+          "y": 1.0979728698730469,
+          "z": 1.1249998807907104
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_frontleaf_lefttip",
+        "pid": 75899,
+        "local_pos": {
+          "x": -1.5049999952316284,
+          "y": 0.824999988079071,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_frontleaf_righttip",
+        "pid": 79914,
+        "local_pos": {
+          "x": 1.1050000190734863,
+          "y": 1.2549999952316284,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_frontleaf",
+        "pid": 78496,
+        "local_pos": {
+          "x": -0.3250000476837158,
+          "y": 1.1150000095367432,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_backleaf_righttip",
+        "pid": 60859,
+        "local_pos": {
+          "x": 0.38499999046325684,
+          "y": 1.834999918937683,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_backleaf_lefttip",
+        "pid": 87113,
+        "local_pos": {
+          "x": -1.2350001335144043,
+          "y": 1.6699999570846558,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/PeaShooter_backleaf",
+        "pid": 67969,
+        "local_pos": {
+          "x": -0.47500014305114746,
+          "y": 1.5549999475479126,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaSunFlowerPrefab/Shadow",
+        "pid": 86760,
+        "local_pos": {
+          "x": 0.009999999776482582,
+          "y": 0.8399999737739563,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 7.4329915046691895,
+          "y": 7.4329915046691895,
+          "z": 1.0618559122085571
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "PeaSunFlowerPrefab",
+        "animator_pid": 142674,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "PeaSunFlower",
+          "path_id": 8426,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6606,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 6607,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 20
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": -0.07100000232458115,
+        "y": -1.4210000038146973,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23000000417232513,
+        "y": 0.23000000417232513,
+        "z": 0.23000000417232513
+      }
+    }
+  },
+  "plants/_mixer/sunbomb/sunbombprefab": {
+    "root_pid": 56760,
+    "scripts": [
+      {
+        "node": "SunBombPrefab",
+        "pid": 225657,
+        "script": "Assembly-CSharp::.SunBomb"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SunBombPrefab",
+        "pid": 138508,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.03504800796508789,
+          "y": 1.6759486198425293
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": -0.8330000042915344,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 4.8448686599731445,
+          "y": 3.4232516288757324
+        }
+      },
+      {
+        "node": "SunBombPrefab",
+        "pid": 138598,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.938776969909668,
+          "y": 2.0943689346313477
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": -0.8330000042915344,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 2.156446933746338,
+          "y": 3.725459098815918
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SunBombPrefab/Shadow",
+        "pid": 47729,
+        "local_pos": {
+          "x": -0.10000000149011612,
+          "y": 0.33000001311302185,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.180569648742676,
+          "y": 5.180569648742676,
+          "z": 0.7400813698768616
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SunBombPrefab",
+        "animator_pid": 142069,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "SunBomb",
+          "path_id": 8435,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "Bomb",
+              "path_id": 6635,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "PlaySoundStart",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 1.0,
+                  "functionName": "Bomb",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "idle",
+              "path_id": 6636,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.5,
+              "duration_sec": 2.5,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shake",
+              "path_id": 6637,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.25,
+              "duration_sec": 0.25,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 10
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": -0.8330000042915344,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.33000001311302185,
+        "y": 0.33000001311302185,
+        "z": 0.33000001311302185
+      }
+    }
+  },
+  "plants/_mixer/cherrynut/cherrynutprefab": {
+    "root_pid": 40605,
+    "scripts": [
+      {
+        "node": "CherryNutPrefab",
+        "pid": 212780,
+        "script": "Assembly-CSharp::.CherryNut"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "CherryNutPrefab",
+        "pid": 138252,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 1.1920928955078125e-07,
+          "y": 2.1471989154815674
+        },
+        "node_local_pos": {
+          "x": -1.159999966621399,
+          "y": -1.2400000095367432,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 3.2122652530670166,
+          "y": 3.784850597381592
+        }
+      },
+      {
+        "node": "CherryNutPrefab",
+        "pid": 139914,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.3635290265083313,
+          "y": 2.2149949073791504
+        },
+        "node_local_pos": {
+          "x": -1.159999966621399,
+          "y": -1.2400000095367432,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.33000001311302185,
+          "y": 0.33000001311302185,
+          "z": 0.33000001311302185
+        },
+        "size": {
+          "x": 1.8463796377182007,
+          "y": 4.184917449951172
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "CherryNutPrefab/Wallnut_body",
+        "pid": 63204,
+        "local_pos": {
+          "x": 0.014999985694885254,
+          "y": 1.9199999570846558,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryNutPrefab/Shadow",
+        "pid": 48469,
+        "local_pos": {
+          "x": -0.009999999776482582,
+          "y": 0.4699999988079071,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.180569648742676,
+          "y": 5.180569648742676,
+          "z": 0.7400813698768616
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "CherryNutPrefab",
+        "animator_pid": 142850,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "CherryNut",
+          "path_id": 8392,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6529,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "nothing",
+              "path_id": 6530,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.333333,
+              "duration_sec": 0.333333,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 9
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "PS:Sprites-Default (pid=2)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "CherryNutPrefab/Wallnut_cracked1/NutDust",
+        "pid": 144810,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "CherryNutPrefab/Wallnut_cracked2/NutDust",
+        "pid": 144843,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.159999966621399,
+        "y": -1.2400000095367432,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.33000001311302185,
+        "y": 0.33000001311302185,
+        "z": 0.33000001311302185
+      }
+    }
+  },
+  "plants/_mixer/sunnut/sunnutprefab": {
+    "root_pid": 61364,
+    "scripts": [
+      {
+        "node": "SunNutPrefab",
+        "pid": 224819,
+        "script": "Assembly-CSharp::.SunNut"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SunNutPrefab",
+        "pid": 139858,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.13790273666381836,
+          "y": 2.320248603820801
+        },
+        "node_local_pos": {
+          "x": -0.8130000233650208,
+          "y": -0.29600000381469727,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 4.967592239379883,
+          "y": 4.130949974060059
+        }
+      },
+      {
+        "node": "SunNutPrefab",
+        "pid": 141082,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.9242852330207825,
+          "y": 2.6091787815093994
+        },
+        "node_local_pos": {
+          "x": -0.8130000233650208,
+          "y": -0.29600000381469727,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 1.9421404600143433,
+          "y": 4.823001384735107
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SunNutPrefab/Wallnut_body",
+        "pid": 71271,
+        "local_pos": {
+          "x": 0.1249997615814209,
+          "y": 2.2749998569488525,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SunNutPrefab/Shadow",
+        "pid": 59957,
+        "local_pos": {
+          "x": 0.11999999731779099,
+          "y": 0.4000000059604645,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.698626518249512,
+          "y": 5.698626518249512,
+          "z": 0.8140894770622253
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SunNutPrefab",
+        "animator_pid": 142596,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "SunNut",
+          "path_id": 8438,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6647,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "nothing",
+              "path_id": 6648,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.333333,
+              "duration_sec": 0.333333,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 4
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "PS:Sprite-Lit-Default (pid=2)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "SunNutPrefab/Wallnut_cracked1/NutDust",
+        "pid": 144849,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "SunNutPrefab/Wallnut_cracked2/NutDust",
+        "pid": 144821,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.8130000233650208,
+        "y": -0.29600000381469727,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.30000001192092896,
+        "y": 0.30000001192092896,
+        "z": 0.30000001192092896
+      }
+    }
+  },
+  "plants/_mixer/peamine/peamineprefab": {
+    "root_pid": 81659,
+    "scripts": [
+      {
+        "node": "PeaMinePrefab",
+        "pid": 225017,
+        "script": "Assembly-CSharp::.PeaMine"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "PeaMinePrefab",
+        "pid": 139317,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.11225724220275879,
+          "y": 2.8225860595703125
+        },
+        "node_local_pos": {
+          "x": -1.7380000352859497,
+          "y": -0.8059999942779541,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 4.350104808807373,
+          "y": 4.144781112670898
+        }
+      },
+      {
+        "node": "PeaMinePrefab",
+        "pid": 140089,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.14004302024841309,
+          "y": 1.7730462551116943
+        },
+        "node_local_pos": {
+          "x": -1.7380000352859497,
+          "y": -0.8059999942779541,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 1.9419159889221191,
+          "y": 2.0576062202453613
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "PeaMinePrefab/PotatoMine_light1/Shoot",
+        "pid": 65417,
+        "local_pos": {
+          "x": 1.3289999961853027,
+          "y": 0.3089999854564667,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9672828316688538,
+          "y": 0.9672828316688538,
+          "z": 0.9672828316688538
+        }
+      },
+      {
+        "node": "PeaMinePrefab/PotatoMine_body",
+        "pid": 49866,
+        "local_pos": {
+          "x": 0.10999999940395355,
+          "y": 2.135999917984009,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.9581249952316284,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PeaMinePrefab/Shadow",
+        "pid": 57223,
+        "local_pos": {
+          "x": 0.10000000149011612,
+          "y": 1.0499999523162842,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.838352203369141,
+          "y": 6.838352203369141,
+          "z": 0.9769074320793152
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "PeaMinePrefab",
+        "animator_pid": 142615,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "PeaMine",
+          "path_id": 8423,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6600,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": false,
+              "events": []
+            },
+            {
+              "name": "rise",
+              "path_id": 6602,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.833333,
+              "duration_sec": 0.833333,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimStartRise",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 0.833333,
+                  "functionName": "AnimRiseOver",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "armed",
+              "path_id": 6599,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "mashed",
+              "path_id": 6601,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimMeshed",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "shoot",
+              "path_id": 6603,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 18
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": -1.7380000352859497,
+        "y": -0.8059999942779541,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    }
+  },
+  "plants/_mixer/sunmine/sunmineprefab": {
+    "root_pid": 37295,
+    "scripts": [
+      {
+        "node": "SunMinePrefab",
+        "pid": 213778,
+        "script": "Assembly-CSharp::.SunMine"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SunMinePrefab",
+        "pid": 139794,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.023256421089172363,
+          "y": 1.9639509916305542
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 4.738299369812012,
+          "y": 3.4183552265167236
+        }
+      },
+      {
+        "node": "SunMinePrefab",
+        "pid": 138437,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.030763983726501465,
+          "y": 1.1792899370193481
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 2.2100536823272705,
+          "y": 1.9229223728179932
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SunMinePrefab/PotatoMine_body",
+        "pid": 55294,
+        "local_pos": {
+          "x": 0.1099998950958252,
+          "y": 1.584999918937683,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SunMinePrefab/Shadow",
+        "pid": 54141,
+        "local_pos": {
+          "x": 0.07000000029802322,
+          "y": 1.0499999523162842,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.838352203369141,
+          "y": 6.838352203369141,
+          "z": 0.9769074320793152
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SunMinePrefab",
+        "animator_pid": 143115,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "SunMine",
+          "path_id": 8437,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6644,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": false,
+              "events": []
+            },
+            {
+              "name": "rise",
+              "path_id": 6646,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.833333,
+              "duration_sec": 0.833333,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimStartRise",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 0.833333,
+                  "functionName": "AnimRiseOver",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "armed",
+              "path_id": 6642,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "mashed",
+              "path_id": 6645,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.0,
+                  "functionName": "AnimMeshed",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            },
+            {
+              "name": "flash",
+              "path_id": 6643,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": false,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 20
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    }
+  },
+  "plants/_mixer/potatonut/potatonutprefab": {
+    "root_pid": 52441,
+    "scripts": [
+      {
+        "node": "PotatoNutPrefab",
+        "pid": 227502,
+        "script": "Assembly-CSharp::.PotatoNut"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "PotatoNutPrefab",
+        "pid": 140157,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.03478050231933594,
+          "y": 2.496364116668701
+        },
+        "node_local_pos": {
+          "x": -0.45500001311302185,
+          "y": -0.06599999964237213,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 4.691767692565918,
+          "y": 3.1379776000976562
+        }
+      },
+      {
+        "node": "PotatoNutPrefab",
+        "pid": 138637,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.6436110138893127,
+          "y": 2.296123743057251
+        },
+        "node_local_pos": {
+          "x": -0.45500001311302185,
+          "y": -0.06599999964237213,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.25
+        },
+        "size": {
+          "x": 1.6610044240951538,
+          "y": 2.6931018829345703
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "PotatoNutPrefab/PotatoMine_body",
+        "pid": 72303,
+        "local_pos": {
+          "x": 0.02999996952712536,
+          "y": 2.549999952316284,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PotatoNutPrefab/PotatoMine_body2",
+        "pid": 65084,
+        "local_pos": {
+          "x": 0.029999971389770508,
+          "y": 2.544999837875366,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PotatoNutPrefab/PotatoMine_body3",
+        "pid": 40283,
+        "local_pos": {
+          "x": 0.029999971389770508,
+          "y": 2.4700000286102295,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "PotatoNutPrefab/Shadow",
+        "pid": 55344,
+        "local_pos": {
+          "x": 0.10000000149011612,
+          "y": 1.2999999523162842,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.838352203369141,
+          "y": 6.838352203369141,
+          "z": 0.9769074320793152
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "PotatoNutPrefab",
+        "animator_pid": 142237,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "PotatoNut",
+          "path_id": 8428,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "armed",
+              "path_id": 6612,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "flash",
+              "path_id": 6613,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.083333,
+              "duration_sec": 0.083333,
+              "loop_time": false,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 17
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "PS:Sprite-Lit-Default (pid=2)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "PotatoNutPrefab/PotatoMine_body2/NutDust",
+        "pid": 143551,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotatoNutPrefab/PotatoMine_body3/NutDust",
+        "pid": 143629,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.45500001311302185,
+        "y": -0.06599999964237213,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25
+      }
+    }
+  },
+  "plants/_mixer/supercherryshooter/supercherryshooterprefab": {
+    "root_pid": 53772,
+    "scripts": [
+      {
+        "node": "SuperCherryShooterPrefab",
+        "pid": 225185,
+        "script": "Assembly-CSharp::.SuperCherryShooter"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SuperCherryShooterPrefab",
+        "pid": 139860,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.01987600326538086,
+          "y": 2.4383814334869385
+        },
+        "node_local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        },
+        "size": {
+          "x": 5.0410261154174805,
+          "y": 4.367215633392334
+        }
+      },
+      {
+        "node": "SuperCherryShooterPrefab",
+        "pid": 141871,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 1.0941057205200195,
+          "y": 2.8839633464813232
+        },
+        "node_local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        },
+        "size": {
+          "x": 2.850785255432129,
+          "y": 5.218377590179443
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SuperCherryShooterPrefab",
+        "pid": 53772,
+        "local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        }
+      },
+      {
+        "node": "SuperCherryShooterPrefab/Shoot",
+        "pid": 48271,
+        "local_pos": {
+          "x": 1.9049999713897705,
+          "y": 3.634999990463257,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SuperCherryShooterPrefab/PeaShooter_Head",
+        "pid": 59384,
+        "local_pos": {
+          "x": 0.17499995231628418,
+          "y": 3.2649998664855957,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SuperCherryShooterPrefab/Shadow",
+        "pid": 74569,
+        "local_pos": {
+          "x": 0.23000000417232513,
+          "y": 0.5299999713897705,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.708333969116211,
+          "y": 6.708333969116211,
+          "z": 0.958333432674408
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SuperCherryShooterPrefab",
+        "animator_pid": 142757,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "SuperCherryShooter",
+          "path_id": 8439,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6649,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 6650,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 11
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 3.5714917182922363,
+        "y": 1.269295573234558,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23999999463558197,
+        "y": 0.23999999463558197,
+        "z": 0.23999999463558197
+      }
+    }
+  },
+  "plants/_mixer/cherryshooter/cherryshooterprefab": {
+    "root_pid": 41953,
+    "scripts": [
+      {
+        "node": "CherryshooterPrefab",
+        "pid": 230891,
+        "script": "Assembly-CSharp::.CherryShooter"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "CherryshooterPrefab",
+        "pid": 140234,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.13130950927734375,
+          "y": 2.689943790435791
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 4.735452651977539,
+          "y": 4.870340347290039
+        }
+      },
+      {
+        "node": "CherryshooterPrefab",
+        "pid": 139707,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.5041869878768921,
+          "y": 3.0045225620269775
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 2.373055934906006,
+          "y": 5.591451168060303
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "CherryshooterPrefab",
+        "pid": 41953,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/Shoot",
+        "pid": 53450,
+        "local_pos": {
+          "x": 1.5999999046325684,
+          "y": 3.684999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_Head",
+        "pid": 57878,
+        "local_pos": {
+          "x": -0.12999987602233887,
+          "y": 3.315000057220459,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_Head/PeaShooter_blink1",
+        "pid": 64901,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_Head/PeaShooter_blink2",
+        "pid": 64746,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_sprout",
+        "pid": 88400,
+        "local_pos": {
+          "x": -1.89130437374115,
+          "y": 3.4869558811187744,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.6376609802246094,
+          "y": 1.6376608610153198,
+          "z": 1.6376609802246094
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_frontleaf_lefttip",
+        "pid": 79122,
+        "local_pos": {
+          "x": -1.1899999380111694,
+          "y": 0.7149999737739563,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_frontleaf_righttip",
+        "pid": 52121,
+        "local_pos": {
+          "x": 1.4200000762939453,
+          "y": 1.1449999809265137,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_frontleaf",
+        "pid": 52277,
+        "local_pos": {
+          "x": -0.009999990463256836,
+          "y": 1.0049999952316284,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_stalk_top",
+        "pid": 44910,
+        "local_pos": {
+          "x": -0.23000001907348633,
+          "y": 2.015000104904175,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_stalk_bottom",
+        "pid": 60140,
+        "local_pos": {
+          "x": -0.08999991416931152,
+          "y": 1.59499990940094,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_backleaf_righttip",
+        "pid": 53383,
+        "local_pos": {
+          "x": 0.7000000476837158,
+          "y": 1.725000023841858,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_backleaf_lefttip",
+        "pid": 58839,
+        "local_pos": {
+          "x": -0.9199999570846558,
+          "y": 1.559999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/PeaShooter_backleaf",
+        "pid": 70234,
+        "local_pos": {
+          "x": -0.16000008583068848,
+          "y": 1.4450000524520874,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryshooterPrefab/Shadow",
+        "pid": 77891,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.800000011920929,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 7.0,
+          "y": 7.0,
+          "z": 1.0
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "CherryshooterPrefab",
+        "animator_pid": 143257,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "CherryShooter",
+          "path_id": 8393,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6531,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 6532,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 19
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23000000417232513,
+        "y": 0.23000000417232513,
+        "z": 0.23000000417232513
+      }
+    }
+  },
+  "plants/_towerplant/cherryshooter/cherryshooterprefab": {
+    "root_pid": 53773,
+    "scripts": [
+      {
+        "node": "CherryShooterPrefab",
+        "pid": 226896,
+        "script": "Assembly-CSharp::.Tower_cherryShooter"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "CherryShooterPrefab",
+        "pid": 139861,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.01987600326538086,
+          "y": 2.4383814334869385
+        },
+        "node_local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        },
+        "size": {
+          "x": 5.0410261154174805,
+          "y": 4.367215633392334
+        }
+      },
+      {
+        "node": "CherryShooterPrefab",
+        "pid": 141872,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 1.0941057205200195,
+          "y": 2.8839633464813232
+        },
+        "node_local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        },
+        "size": {
+          "x": 2.850785255432129,
+          "y": 5.218377590179443
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "CherryShooterPrefab",
+        "pid": 53773,
+        "local_pos": {
+          "x": 3.5714917182922363,
+          "y": 1.269295573234558,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 0.23999999463558197,
+          "y": 0.23999999463558197,
+          "z": 0.23999999463558197
+        }
+      },
+      {
+        "node": "CherryShooterPrefab/Shoot",
+        "pid": 48272,
+        "local_pos": {
+          "x": 1.9049999713897705,
+          "y": 3.634999990463257,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryShooterPrefab/PeaShooter_Head",
+        "pid": 59385,
+        "local_pos": {
+          "x": 0.17499995231628418,
+          "y": 3.2649998664855957,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "CherryShooterPrefab/Shadow",
+        "pid": 74570,
+        "local_pos": {
+          "x": 0.23000000417232513,
+          "y": 0.5299999713897705,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.708333969116211,
+          "y": 6.708333969116211,
+          "z": 0.958333432674408
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "CherryShooterPrefab",
+        "animator_pid": 142758,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "CherryShooter",
+          "path_id": 8454,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6695,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 6696,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.666667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 11
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 3.5714917182922363,
+        "y": 1.269295573234558,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23999999463558197,
+        "y": 0.23999999463558197,
+        "z": 0.23999999463558197
+      }
+    }
+  },
+  "plants/potatomine/cherrymine/cherrymineprefab": {
+    "root_pid": 64907,
+    "scripts": [
+      {
+        "node": "CherryMinePrefab",
+        "pid": 221463,
+        "script": "Assembly-CSharp::.CherryMine"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "CherryMinePrefab",
+        "pid": 140041,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.034806013107299805,
+          "y": 2.9584951400756836
+        },
+        "node_local_pos": {
+          "x": -0.13199999928474426,
+          "y": -0.7720000147819519,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.28999999165534973,
+          "y": 0.28999999165534973,
+          "z": 0.28999999165534973
+        },
+        "size": {
+          "x": 4.438815593719482,
+          "y": 4.216058731079102
+        }
+      },
+      {
+        "node": "CherryMinePrefab",
+        "pid": 141321,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.13226205110549927,
+          "y": 1.8516697883605957
+        },
+        "node_local_pos": {
+          "x": -0.13199999928474426,
+          "y": -0.7720000147819519,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.28999999165534973,
+          "y": 0.28999999165534973,
+          "z": 0.28999999165534973
+        },
+        "size": {
+          "x": 1.9327961206436157,
+          "y": 1.863184928894043
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "CherryMinePrefab/Shadow",
+        "pid": 81088,
+        "local_pos": {
+          "x": 0.07999999821186066,
+          "y": 1.0399999618530273,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 6.838352203369141,
+          "y": 6.838352203369141,
+          "z": 0.9769074320793152
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "CherryMinePrefab",
+        "animator_pid": 143466,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "CherryMine",
+          "path_id": 8159,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 5855,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.016667,
+              "duration_sec": 2.016667,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 28
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": -0.13199999928474426,
+        "y": -0.7720000147819519,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.28999999165534973,
+        "y": 0.28999999165534973,
+        "z": 0.28999999165534973
+      }
+    }
+  },
+  "plants/_mixer/doublecherry/doublecherryprefab": {
+    "root_pid": 41957,
+    "scripts": [
+      {
+        "node": "DoubleCherryPrefab",
+        "pid": 220687,
+        "script": "Assembly-CSharp::.DoubleCherry"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "DoubleCherryPrefab",
+        "pid": 140012,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": -0.17382395267486572,
+          "y": 2.651287317276001
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 4.811443328857422,
+          "y": 4.793027400970459
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab",
+        "pid": 139711,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 0.7292102575302124,
+          "y": 3.0668861865997314
+        },
+        "node_local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.23000000417232513,
+          "y": 0.23000000417232513,
+          "z": 0.23000000417232513
+        },
+        "size": {
+          "x": 2.564387559890747,
+          "y": 5.7161784172058105
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "DoubleCherryPrefab/Shoot",
+        "pid": 53454,
+        "local_pos": {
+          "x": 1.5999999046325684,
+          "y": 3.684999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_Head",
+        "pid": 57882,
+        "local_pos": {
+          "x": -0.12999987602233887,
+          "y": 3.315000057220459,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_Head/PeaShooter_blink1",
+        "pid": 64903,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_Head/PeaShooter_blink2",
+        "pid": 64748,
+        "local_pos": {
+          "x": 0.4950000047683716,
+          "y": 0.46000000834465027,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_Head/PeaShooter_eyebrow",
+        "pid": 81285,
+        "local_pos": {
+          "x": 0.4000000059604645,
+          "y": 0.8169999718666077,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_sprout",
+        "pid": 88401,
+        "local_pos": {
+          "x": -1.89130437374115,
+          "y": 3.4869558811187744,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.6376609802246094,
+          "y": 1.6376608610153198,
+          "z": 1.6376609802246094
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_frontleaf_lefttip",
+        "pid": 79125,
+        "local_pos": {
+          "x": -1.1899999380111694,
+          "y": 0.7149999737739563,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_frontleaf_righttip",
+        "pid": 52124,
+        "local_pos": {
+          "x": 1.4200000762939453,
+          "y": 1.1449999809265137,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_frontleaf",
+        "pid": 52280,
+        "local_pos": {
+          "x": -0.009999990463256836,
+          "y": 1.0049999952316284,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_stalk_top",
+        "pid": 44913,
+        "local_pos": {
+          "x": -0.23000001907348633,
+          "y": 2.015000104904175,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_stalk_bottom",
+        "pid": 60143,
+        "local_pos": {
+          "x": -0.08999991416931152,
+          "y": 1.59499990940094,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_backleaf_righttip",
+        "pid": 53386,
+        "local_pos": {
+          "x": 0.7000000476837158,
+          "y": 1.725000023841858,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_backleaf_lefttip",
+        "pid": 58842,
+        "local_pos": {
+          "x": -0.9199999570846558,
+          "y": 1.559999942779541,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/PeaShooter_backleaf",
+        "pid": 70237,
+        "local_pos": {
+          "x": -0.16000008583068848,
+          "y": 1.4450000524520874,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "DoubleCherryPrefab/Shadow",
+        "pid": 77895,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.800000011920929,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 7.0,
+          "y": 7.0,
+          "z": 1.0
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "DoubleCherryPrefab",
+        "animator_pid": 143261,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "DoubleCherry",
+          "path_id": 8396,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6537,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 2.0,
+              "duration_sec": 2.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "shoot",
+              "path_id": 6538,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.333333,
+              "duration_sec": 1.333333,
+              "loop_time": false,
+              "events": [
+                {
+                  "time": 0.533333,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                },
+                {
+                  "time": 1.066667,
+                  "functionName": "AnimShoot",
+                  "intParam": 0,
+                  "floatParam": 0.0,
+                  "stringParam": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 20
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.23000000417232513,
+        "y": 0.23000000417232513,
+        "z": 0.23000000417232513
+      }
+    }
+  },
+  "plants/travel/supersunnut/supersunnutprefab": {
+    "root_pid": 48564,
+    "scripts": [
+      {
+        "node": "SuperSunNutPrefab",
+        "pid": 227328,
+        "script": "Assembly-CSharp::.SuperSunNut"
+      }
+    ],
+    "colliders": [
+      {
+        "node": "SuperSunNutPrefab",
+        "pid": 140944,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 1.942770004272461,
+          "y": 3.0577523708343506
+        },
+        "node_local_pos": {
+          "x": -0.23999999463558197,
+          "y": -3.450000047683716,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 5.358562469482422,
+          "y": 5.4261393547058105
+        }
+      },
+      {
+        "node": "SuperSunNutPrefab",
+        "pid": 139966,
+        "type": "BoxCollider2D",
+        "layer": 9,
+        "is_trigger": true,
+        "offset": {
+          "x": 3.142219305038452,
+          "y": 3.3111572265625
+        },
+        "node_local_pos": {
+          "x": -0.23999999463558197,
+          "y": -3.450000047683716,
+          "z": 0.0
+        },
+        "node_local_scale": {
+          "x": 0.30000001192092896,
+          "y": 0.30000001192092896,
+          "z": 0.30000001192092896
+        },
+        "size": {
+          "x": 2.4866414070129395,
+          "y": 5.527500152587891
+        }
+      }
+    ],
+    "shoot_or_marker_transforms": [
+      {
+        "node": "SuperSunNutPrefab/Wallnut_body",
+        "pid": 48879,
+        "local_pos": {
+          "x": 2.0399997234344482,
+          "y": 3.299999713897705,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      {
+        "node": "SuperSunNutPrefab/Shadow",
+        "pid": 37785,
+        "local_pos": {
+          "x": 2.130000114440918,
+          "y": 0.7699999809265137,
+          "z": 0.0
+        },
+        "local_scale": {
+          "x": 5.698626518249512,
+          "y": 5.698626518249512,
+          "z": 0.8140894770622253
+        }
+      }
+    ],
+    "animators": [
+      {
+        "node": "SuperSunNutPrefab",
+        "animator_pid": 143190,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "WallNut",
+          "path_id": 8329,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "idle",
+              "path_id": 6377,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 1.0,
+              "duration_sec": 1.0,
+              "loop_time": true,
+              "events": []
+            },
+            {
+              "name": "nothing",
+              "path_id": 6506,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.333333,
+              "duration_sec": 0.333333,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 4
+    },
+    "materials": [
+      "Brightness (pid=4)",
+      "PS:Sprite-Lit-Default (pid=2)",
+      "Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "SuperSunNutPrefab/Wallnut_cracked1/NutDust",
+        "pid": 143956,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "SuperSunNutPrefab/Wallnut_cracked2/NutDust",
+        "pid": 144146,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.23999999463558197,
+        "y": -3.450000047683716,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.30000001192092896,
+        "y": 0.30000001192092896,
+        "z": 0.30000001192092896
+      }
+    }
+  }
+}

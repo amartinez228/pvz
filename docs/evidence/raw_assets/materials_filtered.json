@@ -1,0 +1,2861 @@
+[
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 2,
+    "name": "Sprites-Default",
+    "shader_ptr": {
+      "m_FileID": 2,
+      "m_PathID": 10753
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "PixelSnap",
+        0.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_AlphaTex",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "sharedassets0.assets",
+    "path_id": 2,
+    "name": "Sprite-Lit-Default",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 5
+    },
+    "keywords": [
+      "ETC1_EXTERNAL_ALPHA"
+    ],
+    "floats": [
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_AlphaTex",
+      "_MainTex",
+      "_MaskTex",
+      "_NormalMap"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 3,
+    "name": "Glow",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4435
+    },
+    "keywords": null,
+    "floats": [],
+    "colors": [],
+    "tex_names": [
+      "_Texture2DAsset_e3cd6f79cf374adba1c002517428a6e7_Out_0_Texture2D",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4,
+    "name": "Brightness",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4436
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_StencilComp",
+        3.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilRef",
+        1.0
+      ],
+      [
+        "_Transparent",
+        1.0
+      ]
+    ],
+    "colors": [],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 7,
+    "name": "MixTex",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4439
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_CrossLength",
+        0.10000000149011612
+      ]
+    ],
+    "colors": [],
+    "tex_names": [
+      "_Lower",
+      "_Upper",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 8,
+    "name": "IceRoad",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4440
+    },
+    "keywords": null,
+    "floats": [],
+    "colors": [],
+    "tex_names": [
+      "_SampleTexture2D_f660c623a22947bcb2bd88dd3080e8fb_Texture_1_Texture2D",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 18,
+    "name": "PortalFliter",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4450
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Float",
+        0.0
+      ]
+    ],
+    "colors": [],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 21,
+    "name": "Shadow",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4453
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Wind_Speed",
+        1.2000000476837158
+      ],
+      [
+        "_Wind_Strength",
+        0.5
+      ]
+    ],
+    "colors": [
+      [
+        "_Wind_Drection",
+        {
+          "r": 1.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 22,
+    "name": "White",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4454
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_Transparent",
+        1.0
+      ]
+    ],
+    "colors": [],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 34,
+    "name": "Default-ParticleSystem",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4466
+    },
+    "keywords": [
+      "_ALPHABLEND_ON"
+    ],
+    "floats": [
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        2.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        10.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_InvFade",
+        1.0
+      ],
+      [
+        "_LightingEnabled",
+        0.0
+      ],
+      [
+        "_Mode",
+        2.0
+      ],
+      [
+        "_Shininess",
+        0.078125
+      ],
+      [
+        "_SoftParticlesEnabled",
+        0.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        1.0
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SrcBlend",
+        5.0
+      ],
+      [
+        "_ZWrite",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_SpecColor",
+        {
+          "r": 0.5,
+          "g": 0.5,
+          "b": 0.5,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_BumpMap",
+      "_EmissionMap",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 35,
+    "name": "Sprites-Mask",
+    "shader_ptr": {
+      "m_FileID": 3,
+      "m_PathID": 10757
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "PixelSnap",
+        0.0
+      ],
+      [
+        "_Cutoff",
+        0.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_MaskingAlphaCutoff",
+        0.0
+      ],
+      [
+        "_Stencil",
+        1.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 0.21568627655506134
+        }
+      ]
+    ],
+    "tex_names": [
+      "_AlphaTex",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 36,
+    "name": "贴图_标准Sprite",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4472
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "PixelSnap",
+        0.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_PreviewTime",
+        -1.0
+      ],
+      [
+        "_RippleStrength",
+        0.01600000075995922
+      ],
+      [
+        "_ShimmerStrength",
+        0.024000000208616257
+      ],
+      [
+        "_WaterScale",
+        0.2800000011920929
+      ],
+      [
+        "_WaterSpeed",
+        1.0
+      ],
+      [
+        "_WaterStrength",
+        0.8799999952316284
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_AlphaTex",
+      "_MainTex",
+      "_WaterMask",
+      "_WaterPattern"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 37,
+    "name": "Fire2",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4466
+    },
+    "keywords": [
+      "_ALPHABLEND_ON",
+      "_FADING_ON"
+    ],
+    "floats": [
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        0.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        10.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_InvFade",
+        1.0
+      ],
+      [
+        "_LightingEnabled",
+        0.0
+      ],
+      [
+        "_Mode",
+        2.0
+      ],
+      [
+        "_SoftParticlesEnabled",
+        1.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        0.25
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SrcBlend",
+        5.0
+      ],
+      [
+        "_ZWrite",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 3.4415907859802246,
+          "g": 3.4415907859802246,
+          "b": 3.4415907859802246,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmisColor",
+        {
+          "r": 0.20000000298023224,
+          "g": 0.20000000298023224,
+          "b": 0.20000000298023224,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 4.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_TintColor",
+        {
+          "r": 0.5,
+          "g": 0.5,
+          "b": 0.5,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_BumpMap",
+      "_EmissionMap",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 38,
+    "name": "Glow",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4466
+    },
+    "keywords": [
+      "_ALPHABLEND_ON",
+      "_FADING_ON"
+    ],
+    "floats": [
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        0.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        1.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_InvFade",
+        1.0
+      ],
+      [
+        "_LightingEnabled",
+        0.0
+      ],
+      [
+        "_Mode",
+        4.0
+      ],
+      [
+        "_SoftParticlesEnabled",
+        1.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        0.30000001192092896
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SrcBlend",
+        5.0
+      ],
+      [
+        "_ZWrite",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 0.7058823704719543,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 3.3333332538604736,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_TintColor",
+        {
+          "r": 0.5,
+          "g": 0.5,
+          "b": 0.5,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_BumpMap",
+      "_EmissionMap",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 40,
+    "name": "Spark_White",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4466
+    },
+    "keywords": [
+      "_ALPHABLEND_ON",
+      "_FADING_ON"
+    ],
+    "floats": [
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        0.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        1.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_InvFade",
+        1.0
+      ],
+      [
+        "_LightingEnabled",
+        0.0
+      ],
+      [
+        "_Mode",
+        4.0
+      ],
+      [
+        "_SoftParticlesEnabled",
+        1.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        0.009999999776482582
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SrcBlend",
+        5.0
+      ],
+      [
+        "_ZWrite",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 2.0,
+          "g": 2.0,
+          "b": 2.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmisColor",
+        {
+          "r": 0.20000000298023224,
+          "g": 0.20000000298023224,
+          "b": 0.20000000298023224,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 100.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_TintColor",
+        {
+          "r": 0.5,
+          "g": 0.5,
+          "b": 0.5,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_BumpMap",
+      "_EmissionMap",
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 80,
+    "name": "PortalFliter",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4450
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_Float",
+        0.2800000011920929
+      ],
+      [
+        "_Light",
+        2.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 0.5094339847564697,
+          "g": 0.5094339847564697,
+          "b": 0.5094339847564697,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 87,
+    "name": "Shield_particle",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4463
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_width",
+        0.8999999761581421
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 2.9960784912109375,
+          "g": 1.2170250415802002,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Density",
+        {
+          "r": 16.0,
+          "g": 16.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 97,
+    "name": "FlashMaterial",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4436
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        3.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilRef",
+        1.0
+      ],
+      [
+        "_Transparent",
+        1.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 100,
+    "name": "Ice",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4474
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_FrostAmount",
+        0.5
+      ],
+      [
+        "_FrostScale",
+        8.0
+      ],
+      [
+        "_FrostSpeed",
+        0.5
+      ],
+      [
+        "_GlossIntensity",
+        0.800000011920929
+      ],
+      [
+        "_GlossPower",
+        6.0
+      ],
+      [
+        "_Layer1Intensity",
+        0.30000001192092896
+      ],
+      [
+        "_Layer2Intensity",
+        0.20000000298023224
+      ],
+      [
+        "_LayerSpeed",
+        0.30000001192092896
+      ],
+      [
+        "_RefractionAmount",
+        0.0
+      ],
+      [
+        "_RimIntensity",
+        1.2000000476837158
+      ],
+      [
+        "_RimPower",
+        3.0
+      ],
+      [
+        "_SparkleIntensity",
+        0.5
+      ],
+      [
+        "_SparkleSpeed",
+        3.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 0.699999988079071,
+          "g": 0.8999999761581421,
+          "b": 1.0,
+          "a": 0.8500000238418579
+        }
+      ],
+      [
+        "_IceColor",
+        {
+          "r": 0.5499999523162842,
+          "g": 0.800000011920929,
+          "b": 1.0,
+          "a": 0.699999988079071
+        }
+      ],
+      [
+        "_RimColor",
+        {
+          "r": 0.25387150049209595,
+          "g": 0.310735285282135,
+          "b": 0.33018869161605835,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 101,
+    "name": "IceDoom",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4479
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_FrostAmount",
+        0.5
+      ],
+      [
+        "_FrostScale",
+        8.0
+      ],
+      [
+        "_FrostSpeed",
+        0.5
+      ],
+      [
+        "_GlossIntensity",
+        0.800000011920929
+      ],
+      [
+        "_GlossPower",
+        6.0
+      ],
+      [
+        "_Layer1Intensity",
+        0.30000001192092896
+      ],
+      [
+        "_Layer2Intensity",
+        0.20000000298023224
+      ],
+      [
+        "_LayerSpeed",
+        0.30000001192092896
+      ],
+      [
+        "_RefractionAmount",
+        0.0
+      ],
+      [
+        "_RimIntensity",
+        1.2000000476837158
+      ],
+      [
+        "_RimPower",
+        3.0
+      ],
+      [
+        "_SparkleIntensity",
+        0.5
+      ],
+      [
+        "_SparkleSpeed",
+        3.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 0.3424261212348938,
+          "g": 0.6284655928611755,
+          "b": 0.7641509771347046,
+          "a": 0.843137264251709
+        }
+      ],
+      [
+        "_IceColor",
+        {
+          "r": 0.16762784123420715,
+          "g": 0.0,
+          "b": 0.45283013582229614,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RimColor",
+        {
+          "r": 0.2823529541492462,
+          "g": 0.7058823108673096,
+          "b": 0.7058823108673096,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 105,
+    "name": "canflash",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4436
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_QueueControl",
+        0.0
+      ],
+      [
+        "_QueueOffset",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        3.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilRef",
+        1.0
+      ],
+      [
+        "_Transparent",
+        1.0
+      ]
+    ],
+    "colors": [],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 107,
+    "name": "white",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4437
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Brightness",
+        1.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex",
+      "unity_Lightmaps",
+      "unity_LightmapsInd",
+      "unity_ShadowMasks"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 110,
+    "name": "SunParticle",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4467
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_BlendOp",
+        0.0
+      ],
+      [
+        "_BumpScale",
+        1.0
+      ],
+      [
+        "_CameraFadingEnabled",
+        0.0
+      ],
+      [
+        "_CameraFarFadeDistance",
+        2.0
+      ],
+      [
+        "_CameraNearFadeDistance",
+        1.0
+      ],
+      [
+        "_ColorMode",
+        0.0
+      ],
+      [
+        "_Cull",
+        2.0
+      ],
+      [
+        "_Cutoff",
+        0.5
+      ],
+      [
+        "_DistortionBlend",
+        0.5
+      ],
+      [
+        "_DistortionEnabled",
+        0.0
+      ],
+      [
+        "_DistortionStrength",
+        1.0
+      ],
+      [
+        "_DistortionStrengthScaled",
+        0.0
+      ],
+      [
+        "_DstBlend",
+        0.0
+      ],
+      [
+        "_EmissionEnabled",
+        0.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ],
+      [
+        "_FlipbookMode",
+        0.0
+      ],
+      [
+        "_LightingEnabled",
+        0.0
+      ],
+      [
+        "_Mode",
+        0.0
+      ],
+      [
+        "_SoftParticlesEnabled",
+        0.0
+      ],
+      [
+        "_SoftParticlesFarFadeDistance",
+        1.0
+      ],
+      [
+        "_SoftParticlesNearFadeDistance",
+        0.0
+      ],
+      [
+        "_SrcBlend",
+        1.0
+      ],
+      [
+        "_ZWrite",
+        1.0
+      ]
+    ],
+    "colors": [
+      [
+        "_CameraFadeParams",
+        {
+          "r": 0.0,
+          "g": Infinity,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ColorAddSubDiff",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_EmissionColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SoftParticleFadeParams",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 116,
+    "name": "fzjz_outLine",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4475
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Ambient",
+        0.5
+      ],
+      [
+        "_Bevel",
+        0.5
+      ],
+      [
+        "_BevelClamp",
+        0.0
+      ],
+      [
+        "_BevelOffset",
+        0.0
+      ],
+      [
+        "_BevelRoundness",
+        0.0
+      ],
+      [
+        "_BevelWidth",
+        0.0
+      ],
+      [
+        "_BumpFace",
+        0.0
+      ],
+      [
+        "_BumpOutline",
+        0.0
+      ],
+      [
+        "_ColorMask",
+        15.0
+      ],
+      [
+        "_CullMode",
+        0.0
+      ],
+      [
+        "_Diffuse",
+        0.5
+      ],
+      [
+        "_FaceDilate",
+        0.0
+      ],
+      [
+        "_FaceUVSpeedX",
+        0.0
+      ],
+      [
+        "_FaceUVSpeedY",
+        0.0
+      ],
+      [
+        "_GlowInner",
+        0.05000000074505806
+      ],
+      [
+        "_GlowOffset",
+        0.0
+      ],
+      [
+        "_GlowOuter",
+        0.05000000074505806
+      ],
+      [
+        "_GlowPower",
+        0.75
+      ],
+      [
+        "_GradientScale",
+        10.0
+      ],
+      [
+        "_LightAngle",
+        3.1415998935699463
+      ],
+      [
+        "_MaskSoftnessX",
+        0.0
+      ],
+      [
+        "_MaskSoftnessY",
+        0.0
+      ],
+      [
+        "_OutlineSoftness",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedX",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedY",
+        0.0
+      ],
+      [
+        "_OutlineWidth",
+        0.20000000298023224
+      ],
+      [
+        "_PerspectiveFilter",
+        0.875
+      ],
+      [
+        "_Reflectivity",
+        10.0
+      ],
+      [
+        "_ScaleRatioA",
+        0.8999999761581421
+      ],
+      [
+        "_ScaleRatioB",
+        0.731249988079071
+      ],
+      [
+        "_ScaleRatioC",
+        0.731249988079071
+      ],
+      [
+        "_ScaleX",
+        1.0
+      ],
+      [
+        "_ScaleY",
+        1.0
+      ],
+      [
+        "_ShaderFlags",
+        0.0
+      ],
+      [
+        "_Sharpness",
+        0.0
+      ],
+      [
+        "_SpecularPower",
+        2.0
+      ],
+      [
+        "_Stencil",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        8.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilReadMask",
+        255.0
+      ],
+      [
+        "_StencilWriteMask",
+        255.0
+      ],
+      [
+        "_TextureHeight",
+        4096.0
+      ],
+      [
+        "_TextureWidth",
+        4096.0
+      ],
+      [
+        "_UnderlayDilate",
+        0.0
+      ],
+      [
+        "_UnderlayOffsetX",
+        0.0
+      ],
+      [
+        "_UnderlayOffsetY",
+        0.0
+      ],
+      [
+        "_UnderlaySoftness",
+        0.0
+      ],
+      [
+        "_VertexOffsetX",
+        0.0
+      ],
+      [
+        "_VertexOffsetY",
+        0.0
+      ],
+      [
+        "_WeightBold",
+        0.75
+      ],
+      [
+        "_WeightNormal",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_ClipRect",
+        {
+          "r": -32767.0,
+          "g": -32767.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_EnvMatrixRotation",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_FaceColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_GlowColor",
+        {
+          "r": 0.0,
+          "g": 1.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ],
+      [
+        "_MaskCoord",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_OutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectFaceColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectOutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SpecularColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_UnderlayColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_BumpMap",
+      "_Cube",
+      "_FaceTex",
+      "_MainTex",
+      "_OutlineTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 119,
+    "name": "LiberationSans SDF - Drop Shadow",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4488
+    },
+    "keywords": [
+      "OUTLINE_ON",
+      "UNDERLAY_ON"
+    ],
+    "floats": [
+      [
+        "_Ambient",
+        0.5
+      ],
+      [
+        "_Bevel",
+        0.5
+      ],
+      [
+        "_BevelClamp",
+        0.0
+      ],
+      [
+        "_BevelOffset",
+        0.0
+      ],
+      [
+        "_BevelRoundness",
+        0.0
+      ],
+      [
+        "_BevelWidth",
+        0.0
+      ],
+      [
+        "_BumpFace",
+        0.0
+      ],
+      [
+        "_BumpOutline",
+        0.0
+      ],
+      [
+        "_ColorMask",
+        15.0
+      ],
+      [
+        "_CullMode",
+        0.0
+      ],
+      [
+        "_Diffuse",
+        0.5
+      ],
+      [
+        "_DiffusePower",
+        1.0
+      ],
+      [
+        "_FaceDilate",
+        0.10000000149011612
+      ],
+      [
+        "_FaceUVSpeedX",
+        0.0
+      ],
+      [
+        "_FaceUVSpeedY",
+        0.0
+      ],
+      [
+        "_GlowInner",
+        0.05000000074505806
+      ],
+      [
+        "_GlowOffset",
+        0.0
+      ],
+      [
+        "_GlowOuter",
+        0.05000000074505806
+      ],
+      [
+        "_GlowPower",
+        0.75
+      ],
+      [
+        "_GradientScale",
+        10.0
+      ],
+      [
+        "_LightAngle",
+        3.1415998935699463
+      ],
+      [
+        "_MaskSoftnessX",
+        0.0
+      ],
+      [
+        "_MaskSoftnessY",
+        0.0
+      ],
+      [
+        "_OutlineSoftness",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedX",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedY",
+        0.0
+      ],
+      [
+        "_OutlineWidth",
+        0.10000000149011612
+      ],
+      [
+        "_PerspectiveFilter",
+        0.875
+      ],
+      [
+        "_Reflectivity",
+        10.0
+      ],
+      [
+        "_ScaleRatioA",
+        0.8999999761581421
+      ],
+      [
+        "_ScaleRatioB",
+        0.731249988079071
+      ],
+      [
+        "_ScaleRatioC",
+        0.6412500143051147
+      ],
+      [
+        "_ScaleX",
+        1.0
+      ],
+      [
+        "_ScaleY",
+        1.0
+      ],
+      [
+        "_ShaderFlags",
+        0.0
+      ],
+      [
+        "_Sharpness",
+        0.0
+      ],
+      [
+        "_SpecularPower",
+        2.0
+      ],
+      [
+        "_Stencil",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        8.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilReadMask",
+        255.0
+      ],
+      [
+        "_StencilWriteMask",
+        255.0
+      ],
+      [
+        "_TextureHeight",
+        1024.0
+      ],
+      [
+        "_TextureWidth",
+        1024.0
+      ],
+      [
+        "_UnderlayDilate",
+        0.0
+      ],
+      [
+        "_UnderlayOffsetX",
+        0.5
+      ],
+      [
+        "_UnderlayOffsetY",
+        -0.5
+      ],
+      [
+        "_UnderlaySoftness",
+        0.05000000074505806
+      ],
+      [
+        "_VertexOffsetX",
+        0.0
+      ],
+      [
+        "_VertexOffsetY",
+        0.0
+      ],
+      [
+        "_WeightBold",
+        0.75
+      ],
+      [
+        "_WeightNormal",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_ClipRect",
+        {
+          "r": -32767.0,
+          "g": -32767.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_EnvMatrixRotation",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_FaceColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_GlowColor",
+        {
+          "r": 0.0,
+          "g": 1.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ],
+      [
+        "_MaskCoord",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_OutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectFaceColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectOutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SpecularColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_UnderlayColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 120,
+    "name": "LiberationSans SDF - Outline",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4488
+    },
+    "keywords": [
+      "OUTLINE_ON"
+    ],
+    "floats": [
+      [
+        "_Ambient",
+        0.5
+      ],
+      [
+        "_Bevel",
+        0.5
+      ],
+      [
+        "_BevelClamp",
+        0.0
+      ],
+      [
+        "_BevelOffset",
+        0.0
+      ],
+      [
+        "_BevelRoundness",
+        0.0
+      ],
+      [
+        "_BevelWidth",
+        0.0
+      ],
+      [
+        "_BumpFace",
+        0.0
+      ],
+      [
+        "_BumpOutline",
+        0.0
+      ],
+      [
+        "_ColorMask",
+        15.0
+      ],
+      [
+        "_CullMode",
+        0.0
+      ],
+      [
+        "_Diffuse",
+        0.5
+      ],
+      [
+        "_FaceDilate",
+        0.10000000149011612
+      ],
+      [
+        "_FaceUVSpeedX",
+        0.0
+      ],
+      [
+        "_FaceUVSpeedY",
+        0.0
+      ],
+      [
+        "_GlowInner",
+        0.05000000074505806
+      ],
+      [
+        "_GlowOffset",
+        0.0
+      ],
+      [
+        "_GlowOuter",
+        0.05000000074505806
+      ],
+      [
+        "_GlowPower",
+        0.75
+      ],
+      [
+        "_GradientScale",
+        10.0
+      ],
+      [
+        "_LightAngle",
+        3.1415998935699463
+      ],
+      [
+        "_MaskSoftnessX",
+        0.0
+      ],
+      [
+        "_MaskSoftnessY",
+        0.0
+      ],
+      [
+        "_OutlineSoftness",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedX",
+        0.0
+      ],
+      [
+        "_OutlineUVSpeedY",
+        0.0
+      ],
+      [
+        "_OutlineWidth",
+        0.10000000149011612
+      ],
+      [
+        "_PerspectiveFilter",
+        0.875
+      ],
+      [
+        "_Reflectivity",
+        10.0
+      ],
+      [
+        "_ScaleRatioA",
+        0.8999999761581421
+      ],
+      [
+        "_ScaleRatioB",
+        0.731249988079071
+      ],
+      [
+        "_ScaleRatioC",
+        0.6412500143051147
+      ],
+      [
+        "_ScaleX",
+        1.0
+      ],
+      [
+        "_ScaleY",
+        1.0
+      ],
+      [
+        "_ShaderFlags",
+        0.0
+      ],
+      [
+        "_Sharpness",
+        0.0
+      ],
+      [
+        "_SpecularPower",
+        2.0
+      ],
+      [
+        "_Stencil",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        8.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilReadMask",
+        255.0
+      ],
+      [
+        "_StencilWriteMask",
+        255.0
+      ],
+      [
+        "_TextureHeight",
+        1024.0
+      ],
+      [
+        "_TextureWidth",
+        1024.0
+      ],
+      [
+        "_UnderlayDilate",
+        0.0
+      ],
+      [
+        "_UnderlayOffsetX",
+        0.0
+      ],
+      [
+        "_UnderlayOffsetY",
+        0.0
+      ],
+      [
+        "_UnderlaySoftness",
+        0.0
+      ],
+      [
+        "_VertexOffsetX",
+        0.0
+      ],
+      [
+        "_VertexOffsetY",
+        0.0
+      ],
+      [
+        "_WeightBold",
+        0.75
+      ],
+      [
+        "_WeightNormal",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_ClipRect",
+        {
+          "r": -32767.0,
+          "g": -32767.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_EnvMatrixRotation",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.0
+        }
+      ],
+      [
+        "_FaceColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_GlowColor",
+        {
+          "r": 0.0,
+          "g": 1.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ],
+      [
+        "_MaskCoord",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_OutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectFaceColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_ReflectOutlineColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_SpecularColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_UnderlayColor",
+        {
+          "r": 0.0,
+          "g": 0.0,
+          "b": 0.0,
+          "a": 0.5
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 121,
+    "name": "SpriteMask-Default",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4486
+    },
+    "keywords": null,
+    "floats": [
+      [
+        "_Cutoff",
+        0.0
+      ],
+      [
+        "_EnableExternalAlpha",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_Flip",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ],
+      [
+        "_RendererColor",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 128,
+    "name": "TextMeshPro/Sprite",
+    "shader_ptr": {
+      "m_FileID": 0,
+      "m_PathID": 4482
+    },
+    "keywords": [
+      "UNITY_UI_CLIP_RECT"
+    ],
+    "floats": [
+      [
+        "_ColorMask",
+        15.0
+      ],
+      [
+        "_CullMode",
+        0.0
+      ],
+      [
+        "_Stencil",
+        0.0
+      ],
+      [
+        "_StencilComp",
+        8.0
+      ],
+      [
+        "_StencilOp",
+        0.0
+      ],
+      [
+        "_StencilReadMask",
+        255.0
+      ],
+      [
+        "_StencilWriteMask",
+        255.0
+      ],
+      [
+        "_UseUIAlphaClip",
+        0.0
+      ]
+    ],
+    "colors": [
+      [
+        "_ClipRect",
+        {
+          "r": -32767.0,
+          "g": -32767.0,
+          "b": 32767.0,
+          "a": 32767.0
+        }
+      ],
+      [
+        "_Color",
+        {
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      ]
+    ],
+    "tex_names": [
+      "_MainTex"
+    ]
+  }
+]

@@ -1,0 +1,912 @@
+[
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 6,
+    "name": "",
+    "parsed_name": "Legacy Shaders/VertexLit",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 7,
+    "name": "",
+    "parsed_name": "Legacy Shaders/Diffuse",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 19,
+    "name": "",
+    "parsed_name": "Hidden/Internal-StencilWrite",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 62,
+    "name": "",
+    "parsed_name": "Hidden/Internal-DepthNormalsTexture",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 64,
+    "name": "",
+    "parsed_name": "Hidden/Internal-ScreenSpaceShadows",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 65,
+    "name": "",
+    "parsed_name": "Hidden/Internal-CombineDepthNormals",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 66,
+    "name": "",
+    "parsed_name": "Hidden/BlitCopy",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 67,
+    "name": "",
+    "parsed_name": "Hidden/BlitCopyDepth",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 68,
+    "name": "",
+    "parsed_name": "Hidden/ConvertTexture",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 69,
+    "name": "",
+    "parsed_name": "Hidden/Internal-DeferredShading",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 74,
+    "name": "",
+    "parsed_name": "Hidden/Internal-DeferredReflections",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 75,
+    "name": "",
+    "parsed_name": "Hidden/Internal-MotionVectors",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 102,
+    "name": "",
+    "parsed_name": "Hidden/Internal-Flare",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 105,
+    "name": "",
+    "parsed_name": "Hidden/Internal-Halo",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 107,
+    "name": "",
+    "parsed_name": "Hidden/BlitCopyWithDepth",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 109,
+    "name": "",
+    "parsed_name": "Hidden/BlitToDepth",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 110,
+    "name": "",
+    "parsed_name": "Hidden/BlitToDepth_MSAA",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 111,
+    "name": "",
+    "parsed_name": "Hidden/BlitCopyHDRTonemap",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 113,
+    "name": "",
+    "parsed_name": "Hidden/Internal-DebugPattern",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9000,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUITextureClip",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9001,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUITextureClipText",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9002,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUITexture",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9003,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUITextureBlit",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9004,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUIRoundedRect",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9007,
+    "name": "",
+    "parsed_name": "Hidden/Internal-GUIRoundedRectWithColorPerBorder",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9100,
+    "name": "",
+    "parsed_name": "Hidden/Internal-UIRDefault",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9101,
+    "name": "",
+    "parsed_name": "Hidden/Internal-UIRAtlasBlitCopy",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 9102,
+    "name": "",
+    "parsed_name": "Hidden/Internal-UIRDefaultWorld",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 10753,
+    "name": "",
+    "parsed_name": "Sprites/Default",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 10757,
+    "name": "",
+    "parsed_name": "Sprites/Mask",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 10770,
+    "name": "",
+    "parsed_name": "UI/Default",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 10783,
+    "name": "",
+    "parsed_name": "UI/DefaultETC1",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15104,
+    "name": "",
+    "parsed_name": "Hidden/CubeBlur",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15105,
+    "name": "",
+    "parsed_name": "Hidden/CubeCopy",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15106,
+    "name": "",
+    "parsed_name": "Hidden/CubeBlend",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15304,
+    "name": "",
+    "parsed_name": "Hidden/VR/BlitTexArraySlice",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15308,
+    "name": "",
+    "parsed_name": "Hidden/Internal-ODSWorldTexture",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15309,
+    "name": "",
+    "parsed_name": "Hidden/Internal-CubemapToEquirect",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 15312,
+    "name": "",
+    "parsed_name": "Hidden/VR/BlitFromTex2DToTexArraySlice",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 16000,
+    "name": "",
+    "parsed_name": "Hidden/VideoComposite",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 16001,
+    "name": "",
+    "parsed_name": "Hidden/VideoDecode",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 17000,
+    "name": "",
+    "parsed_name": "Hidden/Compositing",
+    "container": null
+  },
+  {
+    "file": "unity_builtin_extra",
+    "path_id": 19011,
+    "name": "",
+    "parsed_name": "Hidden/TextCore/Distance Field SSD",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 52,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Sampling",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 53,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Stop NaN",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 54,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/TemporalAA",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 55,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/CameraMotionBlur",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 56,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/BokehDepthOfField",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 57,
+    "name": "",
+    "parsed_name": "Hidden/Core/FallbackError",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 58,
+    "name": "",
+    "parsed_name": "Hidden/PVZ/DuoPlantOpacity",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 59,
+    "name": "",
+    "parsed_name": "Hidden/Shadow2DShadowSprite",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 60,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 61,
+    "name": "",
+    "parsed_name": "Hidden/Universal/HDRDebugView",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 62,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/GaussianDepthOfField",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 63,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Bloom",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 64,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 65,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/LutBuilderLdr",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 66,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/LensFlareDataDriven",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 67,
+    "name": "",
+    "parsed_name": "Hidden/Shadow2DUnshadowGeometry",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 68,
+    "name": "",
+    "parsed_name": "Hidden/Light2D-Shape-Volumetric",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 69,
+    "name": "",
+    "parsed_name": "Hidden/Universal/CoreBlit",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 70,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/PaniniProjection",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 71,
+    "name": "",
+    "parsed_name": "Hidden/Universal/BlitHDROverlay",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 72,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/FinalPost",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 73,
+    "name": "",
+    "parsed_name": "Hidden/Light2d-Point-Volumetric",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 74,
+    "name": "",
+    "parsed_name": "Hidden/ShadowProjected2D",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 75,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Debug/DebugReplacement",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 76,
+    "name": "",
+    "parsed_name": "Hidden/Universal/CoreBlitColorAndDepth",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 77,
+    "name": "",
+    "parsed_name": "Hidden/Light2D-Shape",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 78,
+    "name": "",
+    "parsed_name": "Hidden/Shadow2DUnshadowSprite",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 79,
+    "name": "",
+    "parsed_name": "Hidden/Light2D-Point",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 80,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/FallbackError",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 81,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/UberPost",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 82,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/Scaling Setup",
+    "container": null
+  },
+  {
+    "file": "globalgamemanagers.assets",
+    "path_id": 83,
+    "name": "",
+    "parsed_name": "Hidden/Universal Render Pipeline/LutBuilderHdr",
+    "container": null
+  },
+  {
+    "file": "sharedassets0.assets",
+    "path_id": 5,
+    "name": "",
+    "parsed_name": "Universal Render Pipeline/2D/Sprite-Lit-Default",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4435,
+    "name": "",
+    "parsed_name": "Shader Graphs/Glow",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4436,
+    "name": "",
+    "parsed_name": "Shader Graphs/Brightness",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4437,
+    "name": "",
+    "parsed_name": "Shader Graphs/Colorful",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4438,
+    "name": "",
+    "parsed_name": "Shader Graphs/Fog",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4439,
+    "name": "",
+    "parsed_name": "Shader Graphs/MixTex",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4440,
+    "name": "",
+    "parsed_name": "Shader Graphs/IceRoad",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4441,
+    "name": "",
+    "parsed_name": "Shader Graphs/Half_y",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4442,
+    "name": "",
+    "parsed_name": "Shader Graphs/Half_x",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4443,
+    "name": "",
+    "parsed_name": "Shader Graphs/Gray",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4444,
+    "name": "",
+    "parsed_name": "Shader Graphs/Yellow",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4445,
+    "name": "",
+    "parsed_name": "Shader Graphs/Frame_iridescent",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4446,
+    "name": "",
+    "parsed_name": "Shader Graphs/Water2",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4447,
+    "name": "",
+    "parsed_name": "Shader Graphs/Frame_random",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4448,
+    "name": "",
+    "parsed_name": "Shader Graphs/StarOcean",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4449,
+    "name": "",
+    "parsed_name": "Shader Graphs/ScratchCard",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4450,
+    "name": "",
+    "parsed_name": "Shader Graphs/PortalFliter",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4451,
+    "name": "",
+    "parsed_name": "Shader Graphs/Light",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4452,
+    "name": "",
+    "parsed_name": "Shader Graphs/Coners",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4453,
+    "name": "",
+    "parsed_name": "Shader Graphs/Shadow",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4454,
+    "name": "",
+    "parsed_name": "Shader Graphs/White",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4455,
+    "name": "",
+    "parsed_name": "Shader Graphs/SuperLight",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4456,
+    "name": "",
+    "parsed_name": "Shader Graphs/ConerInner",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4457,
+    "name": "",
+    "parsed_name": "Shader Graphs/Wheat",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4458,
+    "name": "",
+    "parsed_name": "Shader Graphs/ConerOutter",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4459,
+    "name": "",
+    "parsed_name": "Shader Graphs/AutoRange",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4460,
+    "name": "",
+    "parsed_name": "Shader Graphs/GrayFilter",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4461,
+    "name": "",
+    "parsed_name": "Shader Graphs/New Shader Graph",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4462,
+    "name": "",
+    "parsed_name": "Shader Graphs/Water",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4463,
+    "name": "",
+    "parsed_name": "Shader Graphs/Shield",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4464,
+    "name": "",
+    "parsed_name": "Shader Graphs/FadeDeath",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4465,
+    "name": "",
+    "parsed_name": "Legacy Shaders/Particles/Alpha Blended Premultiply",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4466,
+    "name": "",
+    "parsed_name": "Particles/Standard Unlit",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4467,
+    "name": "",
+    "parsed_name": "Mobile/Particles/Additive",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4468,
+    "name": "",
+    "parsed_name": "Unlit/Texture",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4469,
+    "name": "",
+    "parsed_name": "Custom/UI/UIHighlightWithMaskSupport",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4470,
+    "name": "",
+    "parsed_name": "Universal Render Pipeline/2D/Sprite-Unlit-Default",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4471,
+    "name": "",
+    "parsed_name": "Spine/Skeleton",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4472,
+    "name": "",
+    "parsed_name": "GardenTerrain/Animated Pool Surface",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4473,
+    "name": "",
+    "parsed_name": "Custom/HotAtmosphere",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4474,
+    "name": "",
+    "parsed_name": "Custom/IceFrozenEffect",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4475,
+    "name": "",
+    "parsed_name": "TextMeshPro/Distance Field",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4476,
+    "name": "",
+    "parsed_name": "PVZ/DoomCloudComposite",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4477,
+    "name": "",
+    "parsed_name": "Custom/UI/UIGradientHorizontal",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4478,
+    "name": "",
+    "parsed_name": "PVZ/UI/TravelRogueCardWipe",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4479,
+    "name": "",
+    "parsed_name": "Custom/IceDoomEffect",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4480,
+    "name": "",
+    "parsed_name": "NewPVZ/GroundClippedSprite",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4481,
+    "name": "",
+    "parsed_name": "NewPVZ/GridXY",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4482,
+    "name": "",
+    "parsed_name": "TextMeshPro/Sprite",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4483,
+    "name": "",
+    "parsed_name": "PVZ/DoomCloud",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4484,
+    "name": "",
+    "parsed_name": "Hidden/Shader Graph/FallbackError",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4485,
+    "name": "",
+    "parsed_name": "GodFruitNinja/SlicedSprite",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4486,
+    "name": "",
+    "parsed_name": "Universal Render Pipeline/2D/Sprite-Mask",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4487,
+    "name": "",
+    "parsed_name": "GodFruitNinja/BladeGlow",
+    "container": null
+  },
+  {
+    "file": "resources.assets",
+    "path_id": 4488,
+    "name": "",
+    "parsed_name": "TextMeshPro/Mobile/Distance Field",
+    "container": null
+  }
+]

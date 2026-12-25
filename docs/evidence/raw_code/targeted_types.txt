@@ -1,0 +1,174 @@
+=== SEARCH: PlantData ===
+  tid=  235 m=   2 f= 15 HoverGardenPlantData
+  tid= 2363 m=   1 f=  1 SavedCustomPlantData
+  tid= 2365 m=   1 f=  7 PlantDataAsset+PlantValues
+  tid= 2366 m=   7 f=  5 PlantDataAsset
+  tid= 2367 m=   2 f=  7 PlantDataManager+PlantData
+  tid= 2368 m=  12 f=  4 PlantDataManager
+  tid= 2426 m=   1 f=  3 PrePlantData
+  tid= 2498 m=   3 f= 24 SavePlantData
+  tid= 2692 m=   1 f=  2 PlantDataMenu+MaterialCardState
+  tid= 2694 m=  45 f= 27 PlantDataMenu
+  tid= 3030 m=   7 f=  7 TravelRoguePlantData
+  tid= 3251 m=   2 f=  9 ZenGarden.GardenPlantData
+  tid= 3442 m=   7 f=  1 AutoChess.PlantData
+  tid=14401 m=   3 f=  7 NewPVZ.PlantDataAsset
+  tid=14558 m=   3 f=  4 NewPVZ.GameLevel.SavedPlantData
+
+=== SEARCH: ZombieData ===
+  tid= 2372 m=   1 f= 10 ZombieDataAsset+ZombieValues
+  tid= 2373 m=   7 f=  5 ZombieDataAsset
+  tid= 2374 m=   3 f= 10 ZombieDataManager+ZombieData
+  tid= 2376 m=   4 f=  1 ZombieDataManager
+  tid=14407 m=   2 f=  6 NewPVZ.ZombieDataAsset
+
+=== SEARCH: SunPea ===
+
+=== SEARCH: PeaSun ===
+  tid= 1097 m=   7 f=  0 PeaSunFlower
+  tid= 1967 m=   3 f=  0 Tower_peasunflower
+
+=== SEARCH: PeaNut ===
+  tid=  718 m=   3 f=  0 MoveWay_peaNut
+
+=== SEARCH: CherryPea ===
+
+=== SEARCH: PotatoNut ===
+  tid= 1099 m=   6 f=  4 PotatoNut
+  tid= 1186 m=   4 f=  0 DiamondPotatoNut
+  tid= 1365 m=   3 f=  1 ObsidianPotatoNut
+
+=== SEARCH: CherryNut ===
+  tid= 1092 m=   2 f=  0 CherryNut
+  tid= 1093 m=   1 f=  0 CherryNutPlus
+  tid= 2067 m=   2 f=  0 CherryNutZ
+
+=== SEARCH: SunNut ===
+  tid=  927 m=   1 f=  0 Ulti_sunNut
+  tid= 1106 m=   6 f=  2 SunNut
+  tid= 1113 m=   8 f=  0 AncientSunNut
+  tid= 1125 m=   6 f=  0 BigSunNut
+  tid= 1470 m=   3 f=  0 SuperSunNut
+  tid= 1561 m=   5 f=  0 UltimateSunNut
+  tid= 2244 m=   5 f=  1 SunNutZombie
+  tid= 2264 m=   4 f=  0 SuperSunNutZombie
+  tid= 3707 m=   8 f=  0 GameLevel.SuperSunNut
+
+=== SEARCH: PeaMine ===
+  tid= 1783 m=   6 f=  0 PeaMine
+  tid= 1853 m=   7 f=  0 SuperGatlingPeaMine
+  tid= 4517 m=   5 f=  0 GameLevel.RogueShooting.PeaMine
+
+=== SEARCH: Explosive ===
+
+=== SEARCH: MixData ===
+  tid= 1090 m=  17 f=  4 MixData
+
+=== SEARCH: TypeMgr ===
+  tid= 3172 m=  59 f=  0 TypeMgr
+
+=== SEARCH: InitZombieList ===
+  tid= 3086 m=  44 f= 14 InitZombieList
+
+=== SEARCH: WaveManager ===
+  tid= 3177 m=   5 f=  0 WaveManager
+
+=== SEARCH: LevelData ===
+  tid=  248 m=  14 f=  0 HoverGardenLevelData
+  tid= 2425 m=   1 f= 17 LevelData
+  tid= 2951 m=   9 f=  4 SynergyLevelData
+  tid= 3073 m=  15 f=  0 TravelRogueLevelData
+  tid= 3078 m=  12 f=  4 TravelLevelData
+  tid= 3319 m=   1 f=  6 RhythmGame.RhythmLevelData
+  tid= 3592 m=   0 f=  4 GameLevel.MaLiangLevelData+MaLiangMode
+  tid= 3593 m=   1 f=  3 GameLevel.MaLiangLevelData+SpriteData
+  tid= 3605 m=  26 f=  3 GameLevel.MaLiangLevelData
+  tid= 3615 m=  14 f=  1 GameLevel.AskFightZombieLevelData
+  tid= 3644 m=  11 f=  0 GameLevel.ScratchOffLevelData
+  tid= 3646 m=  45 f= 16 GameLevel.LevelData
+  tid= 3647 m=   4 f=  0 GameLevel.ChallengeLevelData
+  tid= 3648 m=  12 f=  0 GameLevel.MinesweeperLevelData
+  tid= 3675 m=  12 f=  0 GameLevel.NightSnowLevelData
+  tid= 3687 m=   8 f=  0 GameLevel.RhythmGameLevelData
+  tid= 3688 m=   4 f=  0 GameLevel.SkinLevelData
+  tid= 3698 m=   3 f=  0 GameLevel.SuperIZLevelData
+  tid= 3700 m=   4 f=  0 GameLevel.SurvivalLevelData
+  tid= 3703 m=  12 f=  1 GameLevel.TravelAdvantureLevelData
+  tid= 3725 m=  22 f=  8 GameLevel.CustomLevelData
+  tid= 3739 m=   9 f= 25 GameLevel.SerializedLevelData
+  tid= 3742 m=   1 f=  2 GameLevel.OnLine.OnlineLevelDataResponse
+  tid= 4157 m=  16 f=  2 GameLevel.IZ.IZLevelData
+  tid= 4185 m=   9 f=  0 GameLevel.Abyss.AbyssLevelData
+  tid= 4736 m=  19 f=  2 GameLevel.Tower.TowerLevelData
+  tid=14557 m=   3 f=  4 NewPVZ.GameLevel.SavedLevelData
+  tid=14559 m=  32 f=  6 NewPVZ.GameLevel.LevelData
+  tid=14582 m=   7 f=  0 NewPVZ.GameLevel.SurvivalLevelData
+  tid=14584 m=  31 f=  5 NewPVZ.GameLevel.ConfiguredLevelData
+
+=== SEARCH: Lawnf ===
+  tid= 3092 m= 101 f=  0 Lawnf
+  tid=15810 m=  56 f=  1 Core.Lawnf
+
+=== SEARCH: Material ===
+  tid= 2692 m=   1 f=  2 PlantDataMenu+MaterialCardState
+  tid= 3027 m=   6 f=  5 TravelRoguePlantMaterial
+  tid= 4747 m=   1 f=  3 GardenTerrain.TerrainMaterialEntry
+  tid=15799 m=  10 f=  3 Core.GameMaterial
+  tid=15800 m=   0 f=  6 Core.MaterialType
+
+=== SEARCH: Flash ===
+  tid=   29 m=   5 f=  2 FlashEffect
+
+=== SEARCH: Almanac ===
+  tid=  730 m=  17 f= 13 AlmanacCardUI
+  tid= 2517 m=   6 f=  5 Almanac
+  tid= 2518 m=   0 f=  5 AlmanacBuffMenu+CardInfo
+  tid= 2519 m=  34 f= 35 AlmanacBuffMenu
+  tid= 2525 m=  33 f= 12 AlmanacPlantMenu
+  tid= 2526 m=  10 f= 15 AlmanacPlantWindow
+  tid= 2527 m=   1 f=  4 AlmanacSecondMenu
+  tid= 2529 m=  13 f=  6 AlmanacZombieMenu
+  tid= 2530 m=   7 f= 13 AlmanacZombieWindow
+  tid= 3281 m=   7 f=  3 AlmanacData.AlmanacDataLoader
+  tid= 3282 m=   1 f=  3 AlmanacData.AlmanacData
+  tid= 3283 m=   1 f=  4 AlmanacData.Details
+  tid= 3284 m=   1 f=  2 AlmanacData.Link
+  tid= 3285 m=   1 f=  5 AlmanacData.PlantInfo
+  tid= 3286 m=   1 f=  4 AlmanacData.ZombieInfo
+  tid= 3288 m=   3 f=  5 AlmanacData.AlmanacSelectMenu
+  tid= 4365 m=  85 f= 94 GameLevel.RogueShooting.AlmanacShootingMenu
+  tid= 4367 m=   6 f=  1 GameLevel.RogueShooting.ShootingAlmanacCatalog
+  tid= 4368 m=   1 f=  6 GameLevel.RogueShooting.ShootingAlmanacIndexFile
+  tid= 4369 m=   1 f= 10 GameLevel.RogueShooting.ShootingAlmanacIndexedEntry
+  tid= 4370 m=   0 f=  7 GameLevel.RogueShooting.ShootingAlmanacCategory
+  tid= 4371 m=  11 f= 10 GameLevel.RogueShooting.ShootingAlmanacEntry
+  tid= 4372 m=   1 f=  2 GameLevel.RogueShooting.ShootingAlmanacIndexedPortrait
+  tid= 4373 m=   1 f=  3 GameLevel.RogueShooting.ShootingAlmanacIndexedPlant
+  tid= 4374 m=   1 f=  4 GameLevel.RogueShooting.ShootingAlmanacIndexedBuff
+  tid= 4376 m=   8 f=  6 GameLevel.RogueShooting.ShootingAlmanacDirectory
+  tid= 4377 m=   8 f=  6 GameLevel.RogueShooting.ShootingAlmanacPlant
+  tid= 4378 m=   9 f=  8 GameLevel.RogueShooting.ShootingAlmanacBuff
+  tid= 4379 m=   3 f=  1 GameLevel.RogueShooting.ShootingAlmanacPressSound
+  tid= 4380 m=   7 f=  2 GameLevel.RogueShooting.ShootingAlmanacRouteLayout
+  tid= 4381 m=   6 f=  1 GameLevel.RogueShooting.ShootingAlmanacSelectionHint
+  tid= 4390 m=  18 f= 11 GameLevel.RogueShooting.ShootingAlmanacUnlocks
+  tid=14493 m=   0 f=  4 NewPVZ.AlmanacMenu+PlantFilter
+  tid=14494 m=   1 f=  7 NewPVZ.AlmanacMenu+Entry
+  tid=14500 m=  32 f= 51 NewPVZ.AlmanacMenu
+  tid=14520 m=   3 f=  4 NewPVZ.AlmanacEntry
+
+=== SEARCH: CreatePlant ===
+  tid=  761 m=  28 f=  4 CreatePlant
+  tid= 3876 m=   6 f= 14 GameLevel.EventNodes.CreatePlantCardNode
+
+=== SEARCH: CreateZombie ===
+  tid=  763 m=  12 f=  3 CreateZombie
+  tid= 3871 m=   6 f= 17 GameLevel.EventNodes.CreateZombieNode
+  tid= 3895 m=   5 f=  7 GameLevel.EventNodes.CreateZombieExplodeNode
+
+=== SEARCH: GameAPP ===
+  tid= 2379 m=   0 f=  3 GameAPP+EVEPlant
+  tid= 2380 m=   0 f=  2 GameAPP+LastCards
+  tid= 2382 m=  16 f= 58 GameAPP
+  tid=14409 m=   5 f=  6 NewPVZ.GameAPP
+

@@ -1,0 +1,2740 @@
+{
+  "particle/prefabs/bombcloud": {
+    "root_pid": 42570,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "BombCloud",
+        "pid": 144713,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 7.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 1.5,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloud/BombCloudSmall",
+        "pid": 143535,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 12.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.75,
+          "minScalar": 0.5,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloud/Text",
+        "pid": 144700,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 2.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.2100000381469727,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/bombcloud_sun": {
+    "root_pid": 79471,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "BombCloud_sun",
+        "pid": 143793,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 3.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.75,
+          "minScalar": 0.5,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloud_sun/BombCloudSmall",
+        "pid": 143961,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.25,
+          "minScalar": 0.5,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.2100000381469727,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/bombcloud_vision_glow": {
+    "root_pid": 64920,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "BombCloud_vision_glow",
+        "pid": 144365,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 7.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.6000000238418579,
+          "minScalar": 0.20000000298023224,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 12,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.2100000381469727,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/bombcloud_white": {
+    "root_pid": 42579,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "BombCloud_white",
+        "pid": 144722,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 7.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 1.5,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloud_white/BombCloudSmall",
+        "pid": 143544,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 12.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.75,
+          "minScalar": 0.5,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloud_white/Text",
+        "pid": 144703,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 2.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.2100000381469727,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/bombcloudsmall": {
+    "root_pid": 42568,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "BombCloudSmall",
+        "pid": 144711,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 3.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.75,
+          "minScalar": 0.5,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloudSmall/BombCloudSmall",
+        "pid": 143533,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.5,
+          "minScalar": 0.25,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 15,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "BombCloudSmall/Text",
+        "pid": 144699,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 2.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -1.2100000381469727,
+        "y": 1.2999999523162842,
+        "z": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/cherrynutpartical": {
+    "root_pid": 39283,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprites-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "CherryNutPartical",
+        "pid": 144048,
+        "length_sec": 0.699999988079071,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.699999988079071,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 10.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -2.8782870769500732,
+        "y": -0.11828203499317169,
+        "z": 0.010029423050582409
+      },
+      "scale": {
+        "x": 0.10000000149011612,
+        "y": 0.10000000149011612,
+        "z": 0.10000000149011612
+      }
+    }
+  },
+  "particle/prefabs/cherrysplat": {
+    "root_pid": 40170,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Default-ParticleSystem (pid=34)"
+    ],
+    "particles": [
+      {
+        "node": "CherrySplat",
+        "pid": 143602,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 6,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 9999.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.039000000804662704,
+        "y": -0.2619999945163727,
+        "z": -2.1470000743865967
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      }
+    }
+  },
+  "particle/prefabs/dirt": {
+    "root_pid": 69563,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "Dirt",
+        "pid": 144463,
+        "length_sec": 0.10000000149011612,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.30000001192092896,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 15.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 8,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 100.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -3.674497365951538,
+        "y": 1.9600000381469727,
+        "z": -0.9701851606369019
+      },
+      "scale": {
+        "x": 0.17000000178813934,
+        "y": 0.17000000178813934,
+        "z": 0.17000000178813934
+      }
+    }
+  },
+  "particle/prefabs/dirtsplat": {
+    "root_pid": 78467,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Default-ParticleSystem (pid=34)"
+    ],
+    "particles": [
+      {
+        "node": "DirtSplat",
+        "pid": 144089,
+        "length_sec": 0.30000001192092896,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.30000001192092896,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.5,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 18,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 9999.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.039000000804662704,
+        "y": -0.2619999945163727,
+        "z": -2.1470000743865967
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      }
+    }
+  },
+  "particle/prefabs/peasplat": {
+    "root_pid": 40186,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Default-ParticleSystem (pid=34)"
+    ],
+    "particles": [
+      {
+        "node": "PeaSplat",
+        "pid": 143618,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.5,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 6,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 9999.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -0.039000000804662704,
+        "y": -0.2619999945163727,
+        "z": -2.1470000743865967
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      }
+    }
+  },
+  "particle/prefabs/potaoexplode": {
+    "root_pid": 85571,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [
+      {
+        "node": "PotaoExplode/PotaoParticle/ExplosionSpudow",
+        "animator_pid": 143152,
+        "controller": {
+          "type": "AnimatorController",
+          "name": "Puxi",
+          "path_id": 7936,
+          "states": [],
+          "all_clips": [
+            {
+              "name": "puxi",
+              "path_id": 5291,
+              "sample_rate": 60.0,
+              "start_time": 0.0,
+              "stop_time": 0.416667,
+              "duration_sec": 0.416667,
+              "loop_time": true,
+              "events": []
+            }
+          ]
+        }
+      }
+    ],
+    "sprite_ppus": {
+      "100.0": 2
+    },
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)",
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "PotaoExplode",
+        "pid": 144060,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 5.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1000,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 10.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle",
+        "pid": 144155,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 13.0,
+          "minScalar": 9.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical1",
+        "pid": 144586,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 15.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical2",
+        "pid": 144886,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 15.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical3",
+        "pid": 143512,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 15.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical4",
+        "pid": 144801,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 15.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical5",
+        "pid": 143925,
+        "length_sec": 0.800000011920929,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 0.800000011920929,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 3,
+          "scalar": 15.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 3,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 1000.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/potatorise": {
+    "root_pid": 67393,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "PotatoRise",
+        "pid": 144093,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.20000000298023224,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 2,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 8.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotatoRise/PotatoRise1",
+        "pid": 144454,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.20000000298023224,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 2,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 8.0,
+          "minScalar": 4.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotatoRise/PotatoRise2",
+        "pid": 143635,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.20000000298023224,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 2,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 8.0,
+          "minScalar": 4.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotatoRise/PotatoRise3",
+        "pid": 144131,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.20000000298023224,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 2,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 8.0,
+          "minScalar": 4.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "PotatoRise/PotatoRise4",
+        "pid": 144879,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 0.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 0,
+          "scalar": 0.20000000298023224,
+          "minScalar": 1.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 2,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 8.0,
+          "minScalar": 4.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": -2.7850000858306885,
+        "y": -0.5019999742507935,
+        "z": 0.000964880979154259
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  },
+  "particle/prefabs/protalglow": {
+    "root_pid": 47472,
+    "scripts": [],
+    "colliders": [],
+    "shoot_or_marker_transforms": [],
+    "animators": [],
+    "sprite_ppus": {},
+    "materials": [
+      "PS:Sprite-Lit-Default (pid=2)"
+    ],
+    "particles": [
+      {
+        "node": "ProtalGlow",
+        "pid": 143738,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": true,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.15000000596046448,
+          "minScalar": 0.10000000149011612,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1000,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 10.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      },
+      {
+        "node": "ProtalGlow/ProtalGlow",
+        "pid": 144752,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": true,
+        "start_lifetime": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_speed": {
+          "minMaxState": 0,
+          "scalar": 1.0,
+          "minScalar": 5.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "start_size": {
+          "minMaxState": 3,
+          "scalar": 0.15000000596046448,
+          "minScalar": 0.10000000149011612,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "max_particles": 1000,
+        "rate_over_time": {
+          "minMaxState": 0,
+          "scalar": 10.0,
+          "minScalar": 10.0,
+          "maxCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          },
+          "minCurve": {
+            "m_Curve": [],
+            "m_PreInfinity": 2,
+            "m_PostInfinity": 2,
+            "m_RotationOrder": 4
+          }
+        },
+        "bursts": []
+      }
+    ],
+    "root_transform": {
+      "pos": {
+        "x": 0.38440001010894775,
+        "y": 2.2908999919891357,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,5901 @@
+{
+  "source": "data.unity3d -> resources.assets -> MonoBehaviour (Assembly-CSharp::ZombieDataAsset)",
+  "count": 244,
+  "errors": 0,
+  "nonzero_trailing": 0,
+  "items": [
+    {
+      "m_Name": "ArmedGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ArmedGargantuar",
+        "theAttackDamage": 3600,
+        "theMaxHealth": 16000,
+        "theFirstArmorMaxHealth": 16000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "小凯巨",
+      "categories": [
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/armedgargantuar",
+      "path_id": 212100
+    },
+    {
+      "m_Name": "ArmoredImpZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ArmoredImpZombie",
+        "theAttackDamage": 200,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铠甲小鬼",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/armoredimpzombie",
+      "path_id": 212101
+    },
+    {
+      "m_Name": "BalloonZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BalloonZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 20,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 2,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "气球",
+      "categories": [
+        "IsAirZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/balloonzombie",
+      "path_id": 212102
+    },
+    {
+      "m_Name": "BedRockSnowZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BedRockSnowZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 160000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "基岩雪人僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bedrocksnowzombie",
+      "path_id": 212103
+    },
+    {
+      "m_Name": "BlackElephantZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackElephantZombie",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 18000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "精锐战象",
+      "categories": [
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackelephantzombie",
+      "path_id": 212104
+    },
+    {
+      "m_Name": "BlackFlagFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFlagFootball",
+        "theAttackDamage": 100,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "旗帜黑橄榄",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackflagfootball",
+      "path_id": 212105
+    },
+    {
+      "m_Name": "BlackFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFootball",
+        "theAttackDamage": 100,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackfootball",
+      "path_id": 212106
+    },
+    {
+      "m_Name": "BlackFootball_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFootball_a",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级黑橄榄",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackfootball_a",
+      "path_id": 212107
+    },
+    {
+      "m_Name": "BlackFootball_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFootball_b",
+        "theAttackDamage": 100,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级黑橄榄",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackfootball_b",
+      "path_id": 212108
+    },
+    {
+      "m_Name": "BlackFootball_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFootball_c",
+        "theAttackDamage": 200,
+        "theMaxHealth": 24000,
+        "theFirstArmorMaxHealth": 24000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级黑橄榄",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackfootball_c",
+      "path_id": 212109
+    },
+    {
+      "m_Name": "BlackFootball_c2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackFootball_c2",
+        "theAttackDamage": 200,
+        "theMaxHealth": 24000,
+        "theFirstArmorMaxHealth": 24000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级黑机枪",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackfootball_c2",
+      "path_id": 212110
+    },
+    {
+      "m_Name": "BlackHorse",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackHorse",
+        "theAttackDamage": 200,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 6000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄骑兵",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackhorse",
+      "path_id": 212111
+    },
+    {
+      "m_Name": "BlackJackboxZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackJackboxZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 4400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑丑王",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blackjackboxzombie",
+      "path_id": 212112
+    },
+    {
+      "m_Name": "BlackTrainZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlackTrainZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑雪橇车小队",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/blacktrainzombie",
+      "path_id": 212113
+    },
+    {
+      "m_Name": "BlueGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BlueGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 450,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "蓝眼巨人",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bluegargantuar",
+      "path_id": 212114
+    },
+    {
+      "m_Name": "BoatImp",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BoatImp",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "快艇小鬼",
+      "categories": [
+        "UselessHypnoZombie",
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/boatimp",
+      "path_id": 212115
+    },
+    {
+      "m_Name": "BucketNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BucketNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 2200,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 150,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶坚果僵尸",
+      "categories": [
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bucketnutzombie",
+      "path_id": 212116
+    },
+    {
+      "m_Name": "BucketPaper",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BucketPaper",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 1100,
+        "cost": 225,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶二爷",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bucketpaper",
+      "path_id": 212117
+    },
+    {
+      "m_Name": "BucketPolevaulterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BucketPolevaulterZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 2,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶撑杆僵尸",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bucketpolevaulterzombie",
+      "path_id": 212118
+    },
+    {
+      "m_Name": "BucketZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BucketZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶",
+      "categories": [],
+      "waterForm": "BucketZombieDuck",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bucketzombie",
+      "path_id": 212119
+    },
+    {
+      "m_Name": "BucketZombieDuck",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BucketZombieDuck",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶鸭子",
+      "categories": [
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bucketzombieduck",
+      "path_id": 212120
+    },
+    {
+      "m_Name": "BungiZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "BungiZombie",
+        "theAttackDamage": 0,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 3,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "蹦极僵尸",
+      "categories": [
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/bungizombie",
+      "path_id": 212121
+    },
+    {
+      "m_Name": "CatapultZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CatapultZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 850,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "篮球",
+      "categories": [
+        "IsDriverZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/catapultzombie",
+      "path_id": 212122
+    },
+    {
+      "m_Name": "CherryCatapultZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherryCatapultZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "爆破篮球车",
+      "categories": [
+        "IsDriverZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherrycatapultzombie",
+      "path_id": 212123
+    },
+    {
+      "m_Name": "CherryNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherryNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "樱桃坚果僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherrynutzombie",
+      "path_id": 212124
+    },
+    {
+      "m_Name": "CherryPaperZ95",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherryPaperZ95",
+        "theAttackDamage": 400,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1500,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机枪二爷",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherrypaperz95",
+      "path_id": 212125
+    },
+    {
+      "m_Name": "CherryPaperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherryPaperZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 200,
+        "cost": 1000,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "樱桃读报",
+      "categories": [
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherrypaperzombie",
+      "path_id": 212126
+    },
+    {
+      "m_Name": "CherryShooterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherryShooterZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "樱桃射手僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherryshooterzombie",
+      "path_id": 212127
+    },
+    {
+      "m_Name": "CherrySubmarine",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CherrySubmarine",
+        "theAttackDamage": 500,
+        "theMaxHealth": 9000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机爆鲸鱼重艇",
+      "categories": [
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/cherrysubmarine",
+      "path_id": 212128
+    },
+    {
+      "m_Name": "ChickenImp",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ChickenImp",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "鸡骑士",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/chickenimp",
+      "path_id": 212129
+    },
+    {
+      "m_Name": "CoachPaper",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "CoachPaper",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 720,
+        "cost": 150,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "撑杆教练二爷",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/coachpaper",
+      "path_id": 212130
+    },
+    {
+      "m_Name": "ConeZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ConeZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 370,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 2,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "路障",
+      "categories": [],
+      "waterForm": "ConeZombieDuck",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/conezombie",
+      "path_id": 212131
+    },
+    {
+      "m_Name": "ConeZombieDuck",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ConeZombieDuck",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 370,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 2,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "路障鸭子",
+      "categories": [
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/conezombieduck",
+      "path_id": 212132
+    },
+    {
+      "m_Name": "DancePolZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DancePolZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 400,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "舞王撑杆",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dancepolzombie",
+      "path_id": 212133
+    },
+    {
+      "m_Name": "DancePolZombie2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DancePolZombie2",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 1,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "伴舞撑杆",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dancepolzombie2",
+      "path_id": 212134
+    },
+    {
+      "m_Name": "DiamondRandomZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DiamondRandomZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 20000,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "钻石盲盒",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "DiamondRandomZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/diamondrandomzombie",
+      "path_id": 212135
+    },
+    {
+      "m_Name": "DollDiamond",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DollDiamond",
+        "theAttackDamage": 50,
+        "theMaxHealth": 2000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "钻石套娃",
+      "categories": [
+        "BannedInRandomZombies",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolldiamond",
+      "path_id": 212136
+    },
+    {
+      "m_Name": "DollGold",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DollGold",
+        "theAttackDamage": 50,
+        "theMaxHealth": 2000,
+        "theFirstArmorMaxHealth": 1350,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 6,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "金套娃",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dollgold",
+      "path_id": 212137
+    },
+    {
+      "m_Name": "DollSilver",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DollSilver",
+        "theAttackDamage": 50,
+        "theMaxHealth": 2000,
+        "theFirstArmorMaxHealth": 720,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 5,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "银套娃",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dollsilver",
+      "path_id": 212138
+    },
+    {
+      "m_Name": "DolphinGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DolphinGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚巨人",
+      "categories": [
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolphingargantuar",
+      "path_id": 212139
+    },
+    {
+      "m_Name": "DolphinGatlingZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DolphinGatlingZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机枪海豚",
+      "categories": [
+        "WaterZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolphingatlingzombie",
+      "path_id": 212140
+    },
+    {
+      "m_Name": "DolphinPaper",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DolphinPaper",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 720,
+        "cost": 125,
+        "summonLevel": 3,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚读报",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolphinpaper",
+      "path_id": 212141
+    },
+    {
+      "m_Name": "DolphinPeaZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DolphinPeaZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "豌豆雪人海豚",
+      "categories": [
+        "UselessHypnoZombie",
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolphinpeazombie",
+      "path_id": 212142
+    },
+    {
+      "m_Name": "Dolphinrider",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Dolphinrider",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 3,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚",
+      "categories": [
+        "UselessHypnoZombie",
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/dolphinrider",
+      "path_id": 212143
+    },
+    {
+      "m_Name": "DoomPaper",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DoomPaper",
+        "theAttackDamage": 400,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1500,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "毁灭机枪二爷",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/doompaper",
+      "path_id": 212144
+    },
+    {
+      "m_Name": "DoomZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DoomZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "毁灭菇僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/doomzombie",
+      "path_id": 212145
+    },
+    {
+      "m_Name": "DoorZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DoorZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1100,
+        "cost": 100,
+        "summonLevel": 4,
+        "summonWeight": 3500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁门",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/doorzombie",
+      "path_id": 212146
+    },
+    {
+      "m_Name": "Driver_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Driver_a",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "1级黑车",
+      "categories": [
+        "UltiZombie_level_a",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/driver_a",
+      "path_id": 212148
+    },
+    {
+      "m_Name": "Driver_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Driver_b",
+        "theAttackDamage": 500,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 200.0,
+        "cd": 0.0
+      },
+      "notes": "2级黑车",
+      "categories": [
+        "UltiZombie_level_b",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/driver_b",
+      "path_id": 212149
+    },
+    {
+      "m_Name": "Driver_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Driver_c",
+        "theAttackDamage": 500,
+        "theMaxHealth": 24000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 300.0,
+        "cd": 0.0
+      },
+      "notes": "3级黑车",
+      "categories": [
+        "UltiZombie_level_c",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/driver_c",
+      "path_id": 212150
+    },
+    {
+      "m_Name": "DriverZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DriverZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "冰车",
+      "categories": [
+        "IsDriverZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/driverzombie",
+      "path_id": 212147
+    },
+    {
+      "m_Name": "Drown_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drown_a",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级马超",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drown_a",
+      "path_id": 212153
+    },
+    {
+      "m_Name": "Drown_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drown_b",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级马超",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drown_b",
+      "path_id": 212154
+    },
+    {
+      "m_Name": "Drown_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drown_c",
+        "theAttackDamage": 50,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级马超",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drown_c",
+      "path_id": 212155
+    },
+    {
+      "m_Name": "DrownGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DrownGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "水路巨人",
+      "categories": [
+        "WaterZombie",
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drowngargantuar",
+      "path_id": 212151
+    },
+    {
+      "m_Name": "Drownpult_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drownpult_a",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级叉车",
+      "categories": [
+        "UltiZombie_level_a",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drownpult_a",
+      "path_id": 212157
+    },
+    {
+      "m_Name": "Drownpult_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drownpult_b",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级叉车",
+      "categories": [
+        "UltiZombie_level_b",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drownpult_b",
+      "path_id": 212158
+    },
+    {
+      "m_Name": "Drownpult_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Drownpult_c",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级叉车",
+      "categories": [
+        "UltiZombie_level_c",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drownpult_c",
+      "path_id": 212159
+    },
+    {
+      "m_Name": "DrownpultZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DrownpultZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 4400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "叉车",
+      "categories": [
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drownpultzombie",
+      "path_id": 212156
+    },
+    {
+      "m_Name": "DrownZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "DrownZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 2,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "三叉戟",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/drownzombie",
+      "path_id": 212152
+    },
+    {
+      "m_Name": "ElephantZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ElephantZombie",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "战象",
+      "categories": [
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/elephantzombie",
+      "path_id": 212160
+    },
+    {
+      "m_Name": "ElephantZombie_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ElephantZombie_a",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 18000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级象",
+      "categories": [
+        "UltiZombie_level_a",
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/elephantzombie_a",
+      "path_id": 212161
+    },
+    {
+      "m_Name": "ElephantZombie_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ElephantZombie_b",
+        "theAttackDamage": 3600,
+        "theMaxHealth": 36000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级象",
+      "categories": [
+        "UltiZombie_level_b",
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/elephantzombie_b",
+      "path_id": 212162
+    },
+    {
+      "m_Name": "ElephantZombie_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ElephantZombie_c",
+        "theAttackDamage": 7200,
+        "theMaxHealth": 72000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级象",
+      "categories": [
+        "UltiZombie_level_c",
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/elephantzombie_c",
+      "path_id": 212163
+    },
+    {
+      "m_Name": "ElitePaperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ElitePaperZombie",
+        "theAttackDamage": 400,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1100,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "学者",
+      "categories": [
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/elitepaperzombie",
+      "path_id": 212164
+    },
+    {
+      "m_Name": "EndoFlameZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "EndoFlameZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "僵尸火红莲",
+      "categories": [
+        "BannedInRandomZombies",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/endoflamezombie",
+      "path_id": 212165
+    },
+    {
+      "m_Name": "EternalZombie_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "EternalZombie_a",
+        "theAttackDamage": 250,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级尸王",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/eternalzombie_a",
+      "path_id": 212166
+    },
+    {
+      "m_Name": "EternalZombie_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "EternalZombie_b",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级尸王",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/eternalzombie_b",
+      "path_id": 212167
+    },
+    {
+      "m_Name": "EternalZombie_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "EternalZombie_c",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级尸王",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/eternalzombie_c",
+      "path_id": 212168
+    },
+    {
+      "m_Name": "FlagFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FlagFootball",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "旗帜橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/flagfootball",
+      "path_id": 212169
+    },
+    {
+      "m_Name": "FlagZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FlagZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "旗帜僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/flagzombie",
+      "path_id": 212170
+    },
+    {
+      "m_Name": "FootballBoss",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FootballBoss",
+        "theAttackDamage": 500,
+        "theMaxHealth": 90000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄将军boss",
+      "categories": [
+        "BossZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/footballboss",
+      "path_id": 212171
+    },
+    {
+      "m_Name": "FootballDolphin",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FootballDolphin",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/footballdolphin",
+      "path_id": 212172
+    },
+    {
+      "m_Name": "FootballDrown",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FootballDrown",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 7500,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "超级三叉戟",
+      "categories": [
+        "UselessHypnoZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/footballdrown",
+      "path_id": 212173
+    },
+    {
+      "m_Name": "FootballZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "FootballZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 7,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/footballzombie",
+      "path_id": 212174
+    },
+    {
+      "m_Name": "Gargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Gargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "白眼巨人",
+      "categories": [
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gargantuar",
+      "path_id": 212175
+    },
+    {
+      "m_Name": "GargantuarDolphin",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GargantuarDolphin",
+        "theAttackDamage": 0,
+        "theMaxHealth": 600,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 0,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚（巨人投掷物）",
+      "categories": [
+        "BannedInRandomZombies",
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gargantuardolphin",
+      "path_id": 212176
+    },
+    {
+      "m_Name": "GatlingBlackFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingBlackFootball",
+        "theAttackDamage": 100,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄机枪",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingblackfootball",
+      "path_id": 212177
+    },
+    {
+      "m_Name": "GatlingFootballZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingFootballZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 250,
+        "summonLevel": 7,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机枪橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingfootballzombie",
+      "path_id": 212178
+    },
+    {
+      "m_Name": "GatlingPaper_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingPaper_a",
+        "theAttackDamage": 400,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1500,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级二爷",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingpaper_a",
+      "path_id": 212179
+    },
+    {
+      "m_Name": "GatlingPaper_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingPaper_b",
+        "theAttackDamage": 400,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 3000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级二爷",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingpaper_b",
+      "path_id": 212180
+    },
+    {
+      "m_Name": "GatlingPaper_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingPaper_c",
+        "theAttackDamage": 400,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 6000,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级二爷",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingpaper_c",
+      "path_id": 212181
+    },
+    {
+      "m_Name": "GatlingPeaZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GatlingPeaZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 150,
+        "summonLevel": 4,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机枪僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/gatlingpeazombie",
+      "path_id": 212182
+    },
+    {
+      "m_Name": "GoldBungiZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GoldBungiZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 1,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "金蹦极",
+      "categories": [
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/goldbungizombie",
+      "path_id": 212183
+    },
+    {
+      "m_Name": "GoldZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GoldZombie",
+        "theAttackDamage": 0,
+        "theMaxHealth": 300,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 50,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "金僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/goldzombie",
+      "path_id": 212184
+    },
+    {
+      "m_Name": "GreenGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "GreenGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 450,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "绿眼巨人",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/greengargantuar",
+      "path_id": 212185
+    },
+    {
+      "m_Name": "HorseBoss",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "HorseBoss",
+        "theAttackDamage": 500,
+        "theMaxHealth": 90000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄尸骑士",
+      "categories": [
+        "BossZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/horseboss",
+      "path_id": 212186
+    },
+    {
+      "m_Name": "HorseZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "HorseZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "骑兵",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/horsezombie",
+      "path_id": 212187
+    },
+    {
+      "m_Name": "HypnoJalapenoPickaxeZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "HypnoJalapenoPickaxeZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "魅惑矿工辣椒僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/hypnojalapenopickaxezombie",
+      "path_id": 212188
+    },
+    {
+      "m_Name": "HypnoJalapenoZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "HypnoJalapenoZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "魅惑辣椒僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/hypnojalapenozombie",
+      "path_id": 212189
+    },
+    {
+      "m_Name": "IceClawZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IceClawZombie",
+        "theAttackDamage": 300,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪爪",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/iceclawzombie",
+      "path_id": 212190
+    },
+    {
+      "m_Name": "ImpKing",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ImpKing",
+        "theAttackDamage": 50,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "小鬼国王快艇",
+      "categories": [
+        "BossZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/impking",
+      "path_id": 212191
+    },
+    {
+      "m_Name": "ImpZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ImpZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 50,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "小鬼",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/impzombie",
+      "path_id": 212192
+    },
+    {
+      "m_Name": "IronBalloonZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronBalloonZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 500,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶气球",
+      "categories": [
+        "IsAirZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironballoonzombie",
+      "path_id": 212193
+    },
+    {
+      "m_Name": "IronBalloonZombie2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronBalloonZombie2",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 500,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶豌豆气球",
+      "categories": [
+        "IsAirZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironballoonzombie2",
+      "path_id": 212194
+    },
+    {
+      "m_Name": "IronConeZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronConeZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1470,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 150,
+        "summonLevel": 4,
+        "summonWeight": 2500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁路障僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironconezombie",
+      "path_id": 212195
+    },
+    {
+      "m_Name": "IronGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronGargantuar",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 250,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机械白眼",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/irongargantuar",
+      "path_id": 212196
+    },
+    {
+      "m_Name": "IronPeaDoorZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronPeaDoorZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 1100,
+        "cost": 225,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "三爷",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironpeadoorzombie",
+      "path_id": 212197
+    },
+    {
+      "m_Name": "IronPeaZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronPeaZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "铁桶豌豆僵尸",
+      "categories": [
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironpeazombie",
+      "path_id": 212198
+    },
+    {
+      "m_Name": "IronRedGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "IronRedGargantuar",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 350,
+        "summonLevel": 10,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机械红眼",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ironredgargantuar",
+      "path_id": 212199
+    },
+    {
+      "m_Name": "Jackbox_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackbox_a",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级丑跳",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackbox_a",
+      "path_id": 212202
+    },
+    {
+      "m_Name": "Jackbox_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackbox_b",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级丑跳",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackbox_b",
+      "path_id": 212203
+    },
+    {
+      "m_Name": "Jackbox_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackbox_c",
+        "theAttackDamage": 50,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级丑跳",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackbox_c",
+      "path_id": 212204
+    },
+    {
+      "m_Name": "JackboxJumpZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JackboxJumpZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 4400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "丑跳",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "WaterJackboxJumpZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackboxjumpzombie",
+      "path_id": 212200
+    },
+    {
+      "m_Name": "JackboxZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JackboxZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 150,
+        "summonLevel": 3,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "小丑",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackboxzombie",
+      "path_id": 212201
+    },
+    {
+      "m_Name": "Jackson_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackson_a",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级麦蔻",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackson_a",
+      "path_id": 212209
+    },
+    {
+      "m_Name": "Jackson_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackson_b",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级麦蔻",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackson_b",
+      "path_id": 212210
+    },
+    {
+      "m_Name": "Jackson_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Jackson_c",
+        "theAttackDamage": 50,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级麦蔻",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jackson_c",
+      "path_id": 212211
+    },
+    {
+      "m_Name": "JacksonDriver",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JacksonDriver",
+        "theAttackDamage": 500,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "舞王冰车",
+      "categories": [
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jacksondriver",
+      "path_id": 212205
+    },
+    {
+      "m_Name": "JacksonDriver_bossSummoned",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JacksonDriver_bossSummoned",
+        "theAttackDamage": 500,
+        "theMaxHealth": 300000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 7,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "白车召唤物",
+      "categories": [
+        "IsDriverZombie",
+        "UltimateZombie",
+        "UltiZombie_level_c"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jacksondriver_bosssummoned",
+      "path_id": 212207
+    },
+    {
+      "m_Name": "JacksonDriverBoss",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JacksonDriverBoss",
+        "theAttackDamage": 500,
+        "theMaxHealth": 90000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "舞台车boss",
+      "categories": [
+        "BossZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jacksondriverboss",
+      "path_id": 212206
+    },
+    {
+      "m_Name": "JacksonZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JacksonZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 600,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "舞王",
+      "categories": [
+        "NotRandomBungiZombie",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jacksonzombie",
+      "path_id": 212208
+    },
+    {
+      "m_Name": "JalapenoZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JalapenoZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "辣椒僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jalapenozombie",
+      "path_id": 212213
+    },
+    {
+      "m_Name": "JalaSquashZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "JalaSquashZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 250,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "火爆窝瓜僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/jalasquashzombie",
+      "path_id": 212212
+    },
+    {
+      "m_Name": "Kirov_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Kirov_a",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级飞艇",
+      "categories": [
+        "UltiZombie_level_a",
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/kirov_a",
+      "path_id": 212215
+    },
+    {
+      "m_Name": "Kirov_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Kirov_b",
+        "theAttackDamage": 5000,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级飞艇",
+      "categories": [
+        "UltiZombie_level_b",
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/kirov_b",
+      "path_id": 212216
+    },
+    {
+      "m_Name": "Kirov_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Kirov_c",
+        "theAttackDamage": 500,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级飞艇",
+      "categories": [
+        "UltiZombie_level_c",
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/kirov_c",
+      "path_id": 212217
+    },
+    {
+      "m_Name": "KirovZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "KirovZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 500,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "飞艇",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/kirovzombie",
+      "path_id": 212214
+    },
+    {
+      "m_Name": "LadderZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LadderZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 720,
+        "cost": 150,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "扶梯",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ladderzombie",
+      "path_id": 212218
+    },
+    {
+      "m_Name": "LandSubmarine",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LandSubmarine",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "地鱼",
+      "categories": [
+        "BannedInRandomZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/landsubmarine",
+      "path_id": 212219
+    },
+    {
+      "m_Name": "LegionSniperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LegionSniperZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "阿尔法狙击兵",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/legionsniperzombie",
+      "path_id": 212220
+    },
+    {
+      "m_Name": "LegionZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LegionZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 6000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "阿尔法",
+      "categories": [
+        "UselessHypnoZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/legionzombie",
+      "path_id": 212221
+    },
+    {
+      "m_Name": "LevatationZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LevatationZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪人飞碟",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/levatationzombie",
+      "path_id": 212222
+    },
+    {
+      "m_Name": "LostMachine",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostMachine",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 1,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "失落机关",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostmachine",
+      "path_id": 212223
+    },
+    {
+      "m_Name": "LostMachineII",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostMachineII",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 500,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "护盾失落机关",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostmachineii",
+      "path_id": 212224
+    },
+    {
+      "m_Name": "LostMachineIII",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostMachineIII",
+        "theAttackDamage": 400,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "红刃失落机关",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostmachineiii",
+      "path_id": 212225
+    },
+    {
+      "m_Name": "LostMachineIV",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostMachineIV",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "红炮失落机关",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostmachineiv",
+      "path_id": 212226
+    },
+    {
+      "m_Name": "LostPenguin",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostPenguin",
+        "theAttackDamage": 100,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 7,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "失落机械企鹅",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostpenguin",
+      "path_id": 212227
+    },
+    {
+      "m_Name": "LostSnowMonster",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "LostSnowMonster",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "失落雪兽",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/lostsnowmonster",
+      "path_id": 212228
+    },
+    {
+      "m_Name": "MachineLevatation",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "MachineLevatation",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 4500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "究极鱼型飞碟",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/machinelevatation",
+      "path_id": 212229
+    },
+    {
+      "m_Name": "MachineNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "MachineNutZombie",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机械保龄球",
+      "categories": [
+        "NotRandomBungiZombie",
+        "BigZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/machinenutzombie",
+      "path_id": 212230
+    },
+    {
+      "m_Name": "MinerZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "MinerZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "矿工",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/minerzombie",
+      "path_id": 212231
+    },
+    {
+      "m_Name": "MiniSandMonster",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "MiniSandMonster",
+        "theAttackDamage": 50,
+        "theMaxHealth": 300,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 3,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "迷你沙兽",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/minisandmonster",
+      "path_id": 212232
+    },
+    {
+      "m_Name": "MiniSnowMonster",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "MiniSnowMonster",
+        "theAttackDamage": 50,
+        "theMaxHealth": 300,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 2,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "迷你雪兽",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/minisnowmonster",
+      "path_id": 212233
+    },
+    {
+      "m_Name": "NewYearZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "NewYearZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 8888,
+        "theFirstArmorMaxHealth": 8888,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "年兽",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/newyearzombie",
+      "path_id": 212234
+    },
+    {
+      "m_Name": "NormalZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "NormalZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 50,
+        "summonLevel": 1,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "普僵",
+      "categories": [],
+      "waterForm": "ZombieDuck",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/normalzombie",
+      "path_id": 212235
+    },
+    {
+      "m_Name": "Nothing",
+      "hasStats": false,
+      "data": {
+        "theZombieType": "Nothing",
+        "theAttackDamage": 0,
+        "theMaxHealth": 0,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 0,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "仅类型配置，保持原类型没有战斗数值的行为",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/nothing",
+      "path_id": 212236
+    },
+    {
+      "m_Name": "ObsidianClawZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ObsidianClawZombie",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 4400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "究极雪爪",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/obsidianclawzombie",
+      "path_id": 212237
+    },
+    {
+      "m_Name": "ObsidianImpZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ObsidianImpZombie",
+        "theAttackDamage": 200,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑曜石小鬼",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/obsidianimpzombie",
+      "path_id": 212238
+    },
+    {
+      "m_Name": "ObsidianTallNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ObsidianTallNutZombie",
+        "theAttackDamage": 200,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 4500,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 400,
+        "summonLevel": 4,
+        "summonWeight": 1500,
+        "armor": 900.0,
+        "cd": 0.0
+      },
+      "notes": "黑曜石高坚果僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/obsidiantallnutzombie",
+      "path_id": 212239
+    },
+    {
+      "m_Name": "PaperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PaperZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 200,
+        "cost": 75,
+        "summonLevel": 2,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "读报",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/paperzombie",
+      "path_id": 212240
+    },
+    {
+      "m_Name": "PeaShooterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PeaShooterZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 4,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "豌豆僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/peashooterzombie",
+      "path_id": 212241
+    },
+    {
+      "m_Name": "PenguinZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PenguinZombie",
+        "theAttackDamage": 100,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "企鹅僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/penguinzombie",
+      "path_id": 212242
+    },
+    {
+      "m_Name": "Pickaxe_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Pickaxe_a",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 3000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级矿工",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/pickaxe_a",
+      "path_id": 212244
+    },
+    {
+      "m_Name": "Pickaxe_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Pickaxe_b",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级矿工",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/pickaxe_b",
+      "path_id": 212245
+    },
+    {
+      "m_Name": "Pickaxe_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Pickaxe_c",
+        "theAttackDamage": 50,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级矿工",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/pickaxe_c",
+      "path_id": 212246
+    },
+    {
+      "m_Name": "PickaxeZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PickaxeZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 2,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "镐子",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/pickaxezombie",
+      "path_id": 212243
+    },
+    {
+      "m_Name": "PogoZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PogoZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "跳跳",
+      "categories": [
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/pogozombie",
+      "path_id": 212247
+    },
+    {
+      "m_Name": "PolevaulterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PolevaulterZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 2,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "撑杆",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/polevaulterzombie",
+      "path_id": 212249
+    },
+    {
+      "m_Name": "PolFootballZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PolFootballZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 275,
+        "summonLevel": 7,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "撑杆橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/polfootballzombie",
+      "path_id": 212248
+    },
+    {
+      "m_Name": "PortalBalloonZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PortalBalloonZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "究极超时空坚果气球",
+      "categories": [
+        "IsAirZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/portalballoonzombie",
+      "path_id": 212250
+    },
+    {
+      "m_Name": "PortalPolevaulter",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "PortalPolevaulter",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "超时空撑杆",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/portalpolevaulter",
+      "path_id": 212251
+    },
+    {
+      "m_Name": "ProjectileZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ProjectileZombie",
+        "theAttackDamage": 0,
+        "theMaxHealth": 1000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 500,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "僵尸炮弹",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/projectilezombie",
+      "path_id": 212252
+    },
+    {
+      "m_Name": "ProtalZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ProtalZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 200,
+        "cost": 200,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "超时空僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/protalzombie",
+      "path_id": 212253
+    },
+    {
+      "m_Name": "QingZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "QingZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "尸王",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/qingzombie",
+      "path_id": 212254
+    },
+    {
+      "m_Name": "QuickJacksonZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "QuickJacksonZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "白舞王",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/quickjacksonzombie",
+      "path_id": 212255
+    },
+    {
+      "m_Name": "RandomGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "RandomGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 500,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "随机巨人",
+      "categories": [
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/randomgargantuar",
+      "path_id": 212256
+    },
+    {
+      "m_Name": "RandomPlusZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "RandomPlusZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 720,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黄金盲盒僵尸",
+      "categories": [
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "RandomPlusZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/randompluszombie",
+      "path_id": 212257
+    },
+    {
+      "m_Name": "RandomZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "RandomZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 370,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 4,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "盲盒僵尸",
+      "categories": [
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "RandomZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/randomzombie",
+      "path_id": 212258
+    },
+    {
+      "m_Name": "RedGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "RedGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 450,
+        "summonLevel": 10,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "红眼巨人",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/redgargantuar",
+      "path_id": 212259
+    },
+    {
+      "m_Name": "RedZombieLoonNut",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "RedZombieLoonNut",
+        "theAttackDamage": 200,
+        "theMaxHealth": 2700,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "红眼僵尸保龄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/redzombieloonnut",
+      "path_id": 212260
+    },
+    {
+      "m_Name": "SandJackson",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SandJackson",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 450,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "沙滩舞王",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/sandjackson",
+      "path_id": 212261
+    },
+    {
+      "m_Name": "SilverZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SilverZombie",
+        "theAttackDamage": 0,
+        "theMaxHealth": 200,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 25,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "银僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/silverzombie",
+      "path_id": 212262
+    },
+    {
+      "m_Name": "SnorkleZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnorkleZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 3,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "潜水",
+      "categories": [
+        "UselessHypnoZombie",
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snorklezombie",
+      "path_id": 212263
+    },
+    {
+      "m_Name": "SnowBirdZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowBirdZombie",
+        "theAttackDamage": 200,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "僵尸雪行鸟",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowbirdzombie",
+      "path_id": 212264
+    },
+    {
+      "m_Name": "SnowBucketZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowBucketZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪原铁桶",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowbucketzombie",
+      "path_id": 212265
+    },
+    {
+      "m_Name": "SnowConeZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowConeZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 370,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 2,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "冰块僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowconezombie",
+      "path_id": 212266
+    },
+    {
+      "m_Name": "SnowCrab",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowCrab",
+        "theAttackDamage": 50,
+        "theMaxHealth": 200,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 2,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "冰晶蟹",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowcrab",
+      "path_id": 212267
+    },
+    {
+      "m_Name": "SnowDolphinrider",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowDolphinrider",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪人海豚",
+      "categories": [
+        "UselessHypnoZombie",
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowdolphinrider",
+      "path_id": 212268
+    },
+    {
+      "m_Name": "SnowDrownZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowDrownZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 2,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪叉",
+      "categories": [
+        "SnowMapOnly"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowdrownzombie",
+      "path_id": 212269
+    },
+    {
+      "m_Name": "SnowFootballDrown",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowFootballDrown",
+        "theAttackDamage": 200,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 6000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "马超-冰",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowfootballdrown",
+      "path_id": 212270
+    },
+    {
+      "m_Name": "SnowGatlingPeaZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowGatlingPeaZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "寒冰机枪僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowgatlingpeazombie",
+      "path_id": 212271
+    },
+    {
+      "m_Name": "SnowGunZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowGunZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 500,
+        "summonLevel": 3,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪枪",
+      "categories": [
+        "SnowMapOnly",
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowgunzombie",
+      "path_id": 212272
+    },
+    {
+      "m_Name": "SnowMonsterRider",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowMonsterRider",
+        "theAttackDamage": 500,
+        "theMaxHealth": 9000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪兽骑士",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowmonsterrider",
+      "path_id": 212273
+    },
+    {
+      "m_Name": "SnowMonsterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowMonsterZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪兽",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowmonsterzombie",
+      "path_id": 212274
+    },
+    {
+      "m_Name": "SnowNormalZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowNormalZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 50,
+        "summonLevel": 1,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪原普僵",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snownormalzombie",
+      "path_id": 212275
+    },
+    {
+      "m_Name": "SnowShieldZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowShieldZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 2200,
+        "cost": 200,
+        "summonLevel": 4,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪盾",
+      "categories": [
+        "SnowMapOnly"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowshieldzombie",
+      "path_id": 212276
+    },
+    {
+      "m_Name": "SnowZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SnowZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪人",
+      "categories": [
+        "NotRandomBungiZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/snowzombie",
+      "path_id": 212277
+    },
+    {
+      "m_Name": "SqualourZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SqualourZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 250,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "猫瓜僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/squalourzombie",
+      "path_id": 212278
+    },
+    {
+      "m_Name": "SquashZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SquashZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 100,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "窝瓜僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/squashzombie",
+      "path_id": 212279
+    },
+    {
+      "m_Name": "StoneDancer",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "StoneDancer",
+        "theAttackDamage": 50,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 25,
+        "summonLevel": 1,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "伴舞石像",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/stonedancer",
+      "path_id": 212280
+    },
+    {
+      "m_Name": "Submarine_a",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Submarine_a",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 4,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "1级鱼",
+      "categories": [
+        "UltiZombie_level_a",
+        "UltieZombie_level_water",
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarine_a",
+      "path_id": 212282
+    },
+    {
+      "m_Name": "Submarine_b",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Submarine_b",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级鱼",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltieZombie_level_water",
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarine_b",
+      "path_id": 212283
+    },
+    {
+      "m_Name": "Submarine_b2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Submarine_b2",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 600,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "2级鱼2",
+      "categories": [
+        "UltiZombie_level_b",
+        "UltieZombie_level_water",
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarine_b2",
+      "path_id": 212284
+    },
+    {
+      "m_Name": "Submarine_c",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Submarine_c",
+        "theAttackDamage": 500,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 6,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级鱼",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltieZombie_level_water",
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarine_c",
+      "path_id": 212285
+    },
+    {
+      "m_Name": "Submarine_c2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Submarine_c2",
+        "theAttackDamage": 500,
+        "theMaxHealth": 12000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 7,
+        "summonWeight": 300,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "3级鱼2",
+      "categories": [
+        "UltiZombie_level_c",
+        "UltieZombie_level_water",
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarine_c2",
+      "path_id": 212286
+    },
+    {
+      "m_Name": "SubmarineZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SubmarineZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 275,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机械海豚",
+      "categories": [
+        "WaterZombie",
+        "IsDriverZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/submarinezombie",
+      "path_id": 212281
+    },
+    {
+      "m_Name": "SummonedHorse",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SummonedHorse",
+        "theAttackDamage": 500,
+        "theMaxHealth": 15000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄骑士的灵魂",
+      "categories": [
+        "BannedInRandomZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/summonedhorse",
+      "path_id": 212287
+    },
+    {
+      "m_Name": "SunNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SunNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 75,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "阳光坚果僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/sunnutzombie",
+      "path_id": 212288
+    },
+    {
+      "m_Name": "SuperBlackFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperBlackFootball",
+        "theAttackDamage": 200,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "旗帜黑橄榄高坚果僵尸",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superblackfootball",
+      "path_id": 212289
+    },
+    {
+      "m_Name": "SuperBlackHorse",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperBlackHorse",
+        "theAttackDamage": 200,
+        "theMaxHealth": 4500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 9000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄骑兵团长",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superblackhorse",
+      "path_id": 212290
+    },
+    {
+      "m_Name": "SuperBombThrower",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperBombThrower",
+        "theAttackDamage": 500,
+        "theMaxHealth": 500,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "迷你基洛夫",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superbombthrower",
+      "path_id": 212291
+    },
+    {
+      "m_Name": "SuperCherryShooterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperCherryShooterZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "超级樱桃射手僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supercherryshooterzombie",
+      "path_id": 212292
+    },
+    {
+      "m_Name": "SuperDancePolZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperDancePolZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "白撑杆",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superdancepolzombie",
+      "path_id": 212293
+    },
+    {
+      "m_Name": "SuperDriver",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperDriver",
+        "theAttackDamage": 500,
+        "theMaxHealth": 2700,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 3,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "红车",
+      "categories": [
+        "IsDriverZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superdriver",
+      "path_id": 212294
+    },
+    {
+      "m_Name": "SuperGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperGargantuar",
+        "theAttackDamage": 3600,
+        "theMaxHealth": 8000,
+        "theFirstArmorMaxHealth": 24000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 800,
+        "summonLevel": 15,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "武装巨人",
+      "categories": [
+        "BossZombies",
+        "BannedInRandomZombies",
+        "IsGargantuar"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supergargantuar",
+      "path_id": 212295
+    },
+    {
+      "m_Name": "SuperHorse",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperHorse",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1800,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1400,
+        "cost": 300,
+        "summonLevel": 7,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "橄榄球骑兵团长",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superhorse",
+      "path_id": 212296
+    },
+    {
+      "m_Name": "SuperJackboxZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperJackboxZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 370,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 200,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "小丑王",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superjackboxzombie",
+      "path_id": 212297
+    },
+    {
+      "m_Name": "SuperKirov",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperKirov",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "基洛夫飞艇",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superkirov",
+      "path_id": 212298
+    },
+    {
+      "m_Name": "SuperLadderZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperLadderZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 1350,
+        "cost": 175,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "咒梯僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superladderzombie",
+      "path_id": 212299
+    },
+    {
+      "m_Name": "SuperLevatation",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperLevatation",
+        "theAttackDamage": 300,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "镭射幽浮",
+      "categories": [
+        "IsAirZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superlevatation",
+      "path_id": 212300
+    },
+    {
+      "m_Name": "SuperMachineNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperMachineNutZombie",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "鱼蛋",
+      "categories": [
+        "BigZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supermachinenutzombie",
+      "path_id": 212301
+    },
+    {
+      "m_Name": "SuperPenguinZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperPenguinZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 1440,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "帝王企鹅",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superpenguinzombie",
+      "path_id": 212302
+    },
+    {
+      "m_Name": "SuperPogoZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperPogoZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 720,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 150,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "瓜跳",
+      "categories": [
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superpogozombie",
+      "path_id": 212303
+    },
+    {
+      "m_Name": "SuperPolevaulter",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperPolevaulter",
+        "theAttackDamage": 50,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "冠军撑杆",
+      "categories": [
+        "NotRandomBungiZombie",
+        "UselessHypnoZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/superpolevaulter",
+      "path_id": 212304
+    },
+    {
+      "m_Name": "SuperSnowMonsterZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperSnowMonsterZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 300,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "雪兽王",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supersnowmonsterzombie",
+      "path_id": 212305
+    },
+    {
+      "m_Name": "SuperSubmarine",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperSubmarine",
+        "theAttackDamage": 500,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "机鱼",
+      "categories": [
+        "WaterZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supersubmarine",
+      "path_id": 212306
+    },
+    {
+      "m_Name": "SuperSunNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "SuperSunNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 25,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "阳光帝果僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/supersunnutzombie",
+      "path_id": 212307
+    },
+    {
+      "m_Name": "TallFireNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "TallFireNutZombie",
+        "theAttackDamage": 100,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 2200,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 4,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "火焰高坚果僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/tallfirenutzombie",
+      "path_id": 212308
+    },
+    {
+      "m_Name": "TallIceNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "TallIceNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 2200,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 175,
+        "summonLevel": 4,
+        "summonWeight": 2000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "寒冰高坚果僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/tallicenutzombie",
+      "path_id": 212309
+    },
+    {
+      "m_Name": "TallNutFootballDolphin",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "TallNutFootballDolphin",
+        "theAttackDamage": 100,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 12000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "海豚高橄榄",
+      "categories": [
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/tallnutfootballdolphin",
+      "path_id": 212310
+    },
+    {
+      "m_Name": "TallNutFootballZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "TallNutFootballZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 4400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 250,
+        "summonLevel": 7,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "橄榄球高坚果僵尸",
+      "categories": [
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/tallnutfootballzombie",
+      "path_id": 212311
+    },
+    {
+      "m_Name": "TrainingDummy",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "TrainingDummy",
+        "theAttackDamage": 0,
+        "theMaxHealth": 10000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 1,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "训练假人",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/trainingdummy",
+      "path_id": 212312
+    },
+    {
+      "m_Name": "UltimateChomperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateChomperZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 2200,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 500,
+        "summonLevel": 7,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "战神僵尸",
+      "categories": [
+        "BannedInRandomZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatechomperzombie",
+      "path_id": 212314
+    },
+    {
+      "m_Name": "UltimateDolphin",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateDolphin",
+        "theAttackDamage": 300,
+        "theMaxHealth": 48000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极海豚僵尸",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatedolphin",
+      "path_id": 212315
+    },
+    {
+      "m_Name": "UltimateEndoflameZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateEndoflameZombie",
+        "theAttackDamage": 100,
+        "theMaxHealth": 48000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极僵尸火红莲",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "UltimateEndoflameZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimateendoflamezombie",
+      "path_id": 212316
+    },
+    {
+      "m_Name": "UltimateFootballDrown",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateFootballDrown",
+        "theAttackDamage": 50,
+        "theMaxHealth": 24000,
+        "theFirstArmorMaxHealth": 24000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极马超",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatefootballdrown",
+      "path_id": 212317
+    },
+    {
+      "m_Name": "UltimateFootballDrownBoss",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateFootballDrownBoss",
+        "theAttackDamage": 500,
+        "theMaxHealth": 90000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "究极渊海三叉戟 Boss：驻守、召唤、雷电双变种",
+      "categories": [
+        "BossZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "UltimateFootballDrownBoss",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatefootballdrownboss",
+      "path_id": 212318
+    },
+    {
+      "m_Name": "UltimateFootballZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateFootballZombie",
+        "theAttackDamage": 200,
+        "theMaxHealth": 24000,
+        "theFirstArmorMaxHealth": 24000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄将军",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatefootballzombie",
+      "path_id": 212319
+    },
+    {
+      "m_Name": "UltimateGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateGargantuar",
+        "theAttackDamage": 7200,
+        "theMaxHealth": 32000,
+        "theFirstArmorMaxHealth": 32000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极黑巨",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimategargantuar",
+      "path_id": 212320
+    },
+    {
+      "m_Name": "UltimateGoldGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateGoldGargantuar",
+        "theAttackDamage": 4800,
+        "theMaxHealth": 18000,
+        "theFirstArmorMaxHealth": 18000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黄金巨",
+      "categories": [
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimategoldgargantuar",
+      "path_id": 212321
+    },
+    {
+      "m_Name": "UltimateHorse",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateHorse",
+        "theAttackDamage": 500,
+        "theMaxHealth": 36000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "大帅",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatehorse",
+      "path_id": 212322
+    },
+    {
+      "m_Name": "UltimateHorse2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateHorse2",
+        "theAttackDamage": 500,
+        "theMaxHealth": 18000,
+        "theFirstArmorMaxHealth": 18000,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "黑橄榄机枪2",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatehorse2",
+      "path_id": 212323
+    },
+    {
+      "m_Name": "UltimateImpKing",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateImpKing",
+        "theAttackDamage": 500,
+        "theMaxHealth": 48000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极小鬼快艇",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "WaterZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "UltimateImpKing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimateimpking",
+      "path_id": 212324
+    },
+    {
+      "m_Name": "UltimateJackboxZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateJackboxZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 48000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极丑皇",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatejackboxzombie",
+      "path_id": 212325
+    },
+    {
+      "m_Name": "UltimateJacksonDriver",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateJacksonDriver",
+        "theAttackDamage": 500,
+        "theMaxHealth": 48000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "白车",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "BigZombie",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatejacksondriver",
+      "path_id": 212326
+    },
+    {
+      "m_Name": "UltimateKirovZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateKirovZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 15000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "裂空机甲",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "BigZombie",
+        "IsAirShipZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatekirovzombie",
+      "path_id": 212327
+    },
+    {
+      "m_Name": "UltimateLegionZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateLegionZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 30000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 30000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极阿尔法",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatelegionzombie",
+      "path_id": 212328
+    },
+    {
+      "m_Name": "UltimateMachineNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateMachineNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 300000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极鱼丸",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "BigZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatemachinenutzombie",
+      "path_id": 212329
+    },
+    {
+      "m_Name": "UltimatePaperZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimatePaperZombie",
+        "theAttackDamage": 500,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 15000,
+        "theSecondArmorMaxHealth": 3000,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极二爷",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "IsDriverZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatepaperzombie",
+      "path_id": 212330
+    },
+    {
+      "m_Name": "UltimateSnowZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateSnowZombie",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 64000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "雪皇",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimatesnowzombie",
+      "path_id": 212331
+    },
+    {
+      "m_Name": "UltimateSwordZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltimateSwordZombie",
+        "theAttackDamage": 1000,
+        "theMaxHealth": 15000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 0,
+        "armor": 100.0,
+        "cd": 0.0
+      },
+      "notes": "究极尸皇",
+      "categories": [
+        "BossZombies",
+        "LeaderZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "UltimateSwordZombie",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultimateswordzombie",
+      "path_id": 212332
+    },
+    {
+      "m_Name": "UltiWaterGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "UltiWaterGargantuar",
+        "theAttackDamage": 3600,
+        "theMaxHealth": 18000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "究极水路巨人",
+      "categories": [
+        "WaterZombie",
+        "IsGargantuar",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/ultiwatergargantuar",
+      "path_id": 212313
+    },
+    {
+      "m_Name": "VoodooDollZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "VoodooDollZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 10000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 0,
+        "summonWeight": 0,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "巫毒娃娃僵尸",
+      "categories": [
+        "BannedInRandomZombies",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/voodoodollzombie",
+      "path_id": 212333
+    },
+    {
+      "m_Name": "WallNutZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "WallNutZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1100,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 125,
+        "summonLevel": 4,
+        "summonWeight": 3000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "坚果僵尸",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/wallnutzombie",
+      "path_id": 212334
+    },
+    {
+      "m_Name": "WaterJackboxJumpZombie",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "WaterJackboxJumpZombie",
+        "theAttackDamage": 50,
+        "theMaxHealth": 6000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "水丑跳",
+      "categories": [
+        "WaterZombie",
+        "UltimateZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/waterjackboxjumpzombie",
+      "path_id": 212335
+    },
+    {
+      "m_Name": "WhiteFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "WhiteFootball",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 275,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "白色橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/whitefootball",
+      "path_id": 212336
+    },
+    {
+      "m_Name": "YellowFootball",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "YellowFootball",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 1400,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 225,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黄色橄榄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/yellowfootball",
+      "path_id": 212337
+    },
+    {
+      "m_Name": "YellowGargantuar",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "YellowGargantuar",
+        "theAttackDamage": 1800,
+        "theMaxHealth": 3000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 450,
+        "summonLevel": 10,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "黄眼巨人",
+      "categories": [
+        "IsGargantuar",
+        "EliteZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/yellowgargantuar",
+      "path_id": 212338
+    },
+    {
+      "m_Name": "Zombie9527",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "Zombie9527",
+        "theAttackDamage": 50,
+        "theMaxHealth": 9527,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 600,
+        "summonLevel": 7,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "笑笑苏",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/zombie9527",
+      "path_id": 212339
+    },
+    {
+      "m_Name": "ZombieBoss",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ZombieBoss",
+        "theAttackDamage": 0,
+        "theMaxHealth": 45000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 9999,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "僵王博士",
+      "categories": [
+        "BossZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/zombieboss",
+      "path_id": 212340
+    },
+    {
+      "m_Name": "ZombieBoss2",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ZombieBoss2",
+        "theAttackDamage": 0,
+        "theMaxHealth": 45000,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 9999,
+        "summonLevel": 10,
+        "summonWeight": 1000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "奖杯僵王",
+      "categories": [
+        "BossZombies"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/zombieboss2",
+      "path_id": 212341
+    },
+    {
+      "m_Name": "ZombieDuck",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ZombieDuck",
+        "theAttackDamage": 50,
+        "theMaxHealth": 270,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 50,
+        "summonLevel": 1,
+        "summonWeight": 4000,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "普僵鸭子",
+      "categories": [
+        "WaterZombie"
+      ],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/zombieduck",
+      "path_id": 212342
+    },
+    {
+      "m_Name": "ZombieLoonNut",
+      "hasStats": true,
+      "data": {
+        "theZombieType": "ZombieLoonNut",
+        "theAttackDamage": 100,
+        "theMaxHealth": 1350,
+        "theFirstArmorMaxHealth": 0,
+        "theSecondArmorMaxHealth": 0,
+        "cost": 0,
+        "summonLevel": 5,
+        "summonWeight": 1500,
+        "armor": 0.0,
+        "cd": 0.0
+      },
+      "notes": "僵尸保龄球",
+      "categories": [],
+      "waterForm": "Nothing",
+      "unconsumed_bytes": 0,
+      "rm_path": "data/zombies/zombieloonnut",
+      "path_id": 212343
+    }
+  ]
+}

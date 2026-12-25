@@ -1,0 +1,23 @@
+# Reference game binary build (617 MB Unity IL2CPP build — kept local only)
+PC_PVZ-Fusion-4.2/
+
+# Local portable Godot 4 engine binaries (>100 MB — see HANDOFF.md for 1-line download)
+tools/godot/
+windows_demo/
+
+# Godot 4 generated caches & local editor metadata
+pvz_fusion_godot/.godot/
+pvz_fusion_godot/export_presets.cfg
+*.translation
+
+# Python / Node / OS / Editor artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log

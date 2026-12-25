@@ -1,0 +1,1179 @@
+{
+  "PlayerSettings": {
+    "productGUID": {
+      "data[0]": 4114940825,
+      "data[1]": 1169893066,
+      "data[2]": 4002547851,
+      "data[3]": 2704278582
+    },
+    "AndroidProfiler": false,
+    "AndroidFilterTouchesWhenObscured": false,
+    "AndroidEnableSustainedPerformanceMode": false,
+    "defaultScreenOrientation": 3,
+    "targetDevice": 2,
+    "useOnDemandResources": false,
+    "accelerometerFrequency": 60,
+    "companyName": "LanPiaoPiao",
+    "productName": "PlantsVsZombiesRH",
+    "defaultCursor": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "cursorHotspot": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "m_SplashScreenBackgroundColor": {
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 1.0
+    },
+    "m_ShowUnitySplashScreen": true,
+    "m_ShowUnitySplashLogo": true,
+    "m_SplashScreenOverlayOpacity": 1.0,
+    "m_SplashScreenAnimation": 0,
+    "m_SplashScreenLogoStyle": 1,
+    "m_SplashScreenDrawMode": 1,
+    "m_SplashScreenBackgroundAnimationZoom": 0.0,
+    "m_SplashScreenLogoAnimationZoom": 1.0,
+    "m_SplashScreenBackgroundLandscapeAspect": 1.0,
+    "m_SplashScreenBackgroundPortraitAspect": 1.0,
+    "m_SplashScreenBackgroundLandscapeUvs": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "m_SplashScreenBackgroundPortraitUvs": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "m_SplashScreenLogos": [
+      {
+        "logo": {
+          "m_FileID": 1,
+          "m_PathID": 4300
+        },
+        "duration": 2.0
+      },
+      {
+        "logo": {
+          "m_FileID": 1,
+          "m_PathID": 4299
+        },
+        "duration": 2.0
+      }
+    ],
+    "m_SplashScreenBackgroundLandscape": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_SplashScreenBackgroundPortrait": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_UnitySplashLogo": {
+      "m_FileID": 1,
+      "m_PathID": 4299
+    },
+    "m_VirtualRealitySplashScreen": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_HolographicTrackingLossScreen": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "defaultScreenWidth": 1280,
+    "defaultScreenHeight": 720,
+    "defaultScreenWidthWeb": 960,
+    "defaultScreenHeightWeb": 600,
+    "m_StereoRenderingPath": 0,
+    "m_ActiveColorSpace": 1,
+    "unsupportedMSAAFallback": 0,
+    "m_SpriteBatchVertexThreshold": 300,
+    "m_MTRendering": true,
+    "mobileMTRenderingBaked": false,
+    "AID": {
+      "bytes[0]": 140,
+      "bytes[1]": 113,
+      "bytes[2]": 64,
+      "bytes[3]": 132,
+      "bytes[4]": 132,
+      "bytes[5]": 127,
+      "bytes[6]": 145,
+      "bytes[7]": 171,
+      "bytes[8]": 105,
+      "bytes[9]": 164,
+      "bytes[10]": 49,
+      "bytes[11]": 49,
+      "bytes[12]": 85,
+      "bytes[13]": 20,
+      "bytes[14]": 4,
+      "bytes[15]": 220
+    },
+    "playerMinOpenGLESVersion": 0,
+    "mipStripping": false,
+    "numberOfMipsStripped": 0,
+    "numberOfMipsStrippedPerMipmapLimitGroup": [],
+    "m_StackTraceTypes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "iosShowActivityIndicatorOnLoading": -1,
+    "androidShowActivityIndicatorOnLoading": -1,
+    "iosUseCustomAppBackgroundBehavior": false,
+    "allowedAutorotateToPortrait": true,
+    "allowedAutorotateToPortraitUpsideDown": true,
+    "allowedAutorotateToLandscapeRight": true,
+    "allowedAutorotateToLandscapeLeft": true,
+    "useOSAutorotation": true,
+    "use32BitDisplayBuffer": true,
+    "preserveFramebufferAlpha": false,
+    "disableDepthAndStencilBuffers": false,
+    "androidStartInFullscreen": true,
+    "androidRenderOutsideSafeArea": true,
+    "androidUseSwappy": true,
+    "androidBlitType": 0,
+    "androidResizableWindow": false,
+    "androidDefaultWindowWidth": 1920,
+    "androidDefaultWindowHeight": 1080,
+    "androidMinimumWindowWidth": 400,
+    "androidMinimumWindowHeight": 300,
+    "androidFullscreenMode": 1,
+    "androidAutoRotationBehavior": 1,
+    "androidPredictiveBackSupport": true,
+    "defaultIsNativeResolution": false,
+    "macRetinaSupport": true,
+    "runInBackground": true,
+    "captureSingleScreen": false,
+    "muteOtherAudioSources": false,
+    "Prepare IOS For Recording": false,
+    "Force IOS Speakers When Recording": false,
+    "audioSpatialExperience": 0,
+    "deferSystemGesturesMode": 0,
+    "hideHomeButton": false,
+    "submitAnalytics": true,
+    "usePlayerLog": true,
+    "dedicatedServerOptimizations": false,
+    "bakeCollisionMeshes": false,
+    "forceSingleInstance": true,
+    "useFlipModelSwapchain": true,
+    "resizableWindow": true,
+    "useMacAppStoreValidation": false,
+    "macAppStoreCategory": "public.app-category.games",
+    "gpuSkinning": false,
+    "xboxPIXTextureCapture": false,
+    "xboxEnableAvatar": false,
+    "xboxEnableKinect": false,
+    "xboxEnableKinectAutoTracking": false,
+    "xboxEnableFitness": false,
+    "visibleInBackground": true,
+    "allowFullscreenSwitch": true,
+    "fullscreenMode": 3,
+    "xboxSpeechDB": 0,
+    "xboxEnableHeadOrientation": false,
+    "xboxEnableGuest": false,
+    "xboxEnablePIXSampling": false,
+    "metalFramebufferOnly": false,
+    "xboxOneResolution": 0,
+    "xboxOneSResolution": 0,
+    "xboxOneXResolution": 3,
+    "xboxOneMonoLoggingLevel": 0,
+    "xboxOneLoggingLevel": 1,
+    "xboxOneDisableEsram": false,
+    "xboxOneEnableTypeOptimization": false,
+    "xboxOnePresentImmediateThreshold": 0,
+    "switchQueueCommandMemory": 1048576,
+    "switchQueueControlMemory": 16384,
+    "switchQueueComputeMemory": 262144,
+    "switchNVNShaderPoolsGranularity": 33554432,
+    "switchNVNDefaultPoolsGranularity": 16777216,
+    "switchNVNOtherPoolsGranularity": 16777216,
+    "switchGpuScratchPoolGranularity": 2097152,
+    "switchAllowGpuScratchShrinking": false,
+    "switchNVNMaxPublicTextureIDCount": 0,
+    "switchNVNMaxPublicSamplerIDCount": 0,
+    "switchNVNGraphicsFirmwareMemory": 32,
+    "switchMaxWorkerMultiple": 8,
+    "stadiaPresentMode": 0,
+    "stadiaTargetFramerate": 0,
+    "vulkanNumSwapchainBuffers": 3,
+    "vulkanEnableSetSRGBWrite": false,
+    "vulkanEnablePreTransform": false,
+    "vulkanEnableLateAcquireNextImage": false,
+    "vulkanEnableCommandBufferRecycling": true,
+    "loadStoreDebugModeEnabled": false,
+    "invalidatedPatternTexture": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "visionOSBundleVersion": "1.0",
+    "tvOSBundleVersion": "1.0",
+    "bundleVersion": "4.1",
+    "preloadedAssets": [],
+    "metroInputSource": 0,
+    "wsaTransparentSwapchain": false,
+    "m_HolographicPauseOnTrackingLoss": true,
+    "xboxOneDisableKinectGpuReservation": true,
+    "xboxOneEnable7thCore": true,
+    "vrSettings": {
+      "enable360StereoCapture": false
+    },
+    "isWsaHolographicRemotingEnabled": false,
+    "enableFrameTimingStats": false,
+    "enableOpenGLProfilerGPURecorders": true,
+    "allowHDRDisplaySupport": false,
+    "useHDRDisplay": false,
+    "hdrBitDepth": 0,
+    "m_ColorGamuts": [
+      0
+    ],
+    "targetPixelDensity": 1000,
+    "resolutionScalingMode": 0,
+    "resetResolutionOnWindowResize": false,
+    "androidSupportedAspectRatio": 1,
+    "androidMaxAspectRatio": 2.0,
+    "activeInputHandler": 0,
+    "windowsGamepadBackendHint": 0,
+    "cloudProjectId": "012c5cb7-1b21-4daa-9bde-ed7567e70778",
+    "framebufferDepthMemorylessMode": 0,
+    "qualitySettingsNames": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High",
+      "Ultra"
+    ],
+    "projectName": "PlantsVsZombiesRH",
+    "organizationId": "943702573-qq-com",
+    "cloudEnabled": false,
+    "legacyClampBlendShapeWeights": false,
+    "hmiLoadingImage": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "platformRequiresReadableAssets": false,
+    "virtualTexturingSupportEnabled": false,
+    "insecureHttpOption": 2
+  },
+  "Physics2DSettings": {
+    "m_Gravity": {
+      "x": 0.0,
+      "y": -9.8100004196167
+    },
+    "m_DefaultMaterial": {
+      "m_FileID": 0,
+      "m_PathID": 0
+    },
+    "m_VelocityIterations": 4,
+    "m_PositionIterations": 3,
+    "m_VelocityThreshold": 1.0,
+    "m_MaxLinearCorrection": 0.20000000298023224,
+    "m_MaxAngularCorrection": 8.0,
+    "m_MaxTranslationSpeed": 100.0,
+    "m_MaxRotationSpeed": 360.0,
+    "m_BaumgarteScale": 0.20000000298023224,
+    "m_BaumgarteTimeOfImpactScale": 0.75,
+    "m_TimeToSleep": 0.5,
+    "m_LinearSleepTolerance": 0.009999999776482582,
+    "m_AngularSleepTolerance": 2.0,
+    "m_DefaultContactOffset": 0.009999999776482582,
+    "m_JobOptions": {
+      "useMultithreading": true,
+      "useConsistencySorting": false,
+      "m_InterpolationPosesPerJob": 100,
+      "m_NewContactsPerJob": 30,
+      "m_CollideContactsPerJob": 100,
+      "m_ClearFlagsPerJob": 200,
+      "m_ClearBodyForcesPerJob": 200,
+      "m_SyncDiscreteFixturesPerJob": 50,
+      "m_SyncContinuousFixturesPerJob": 50,
+      "m_FindNearestContactsPerJob": 100,
+      "m_UpdateTriggerContactsPerJob": 100,
+      "m_IslandSolverCostThreshold": 100,
+      "m_IslandSolverBodyCostScale": 1,
+      "m_IslandSolverContactCostScale": 10,
+      "m_IslandSolverJointCostScale": 10,
+      "m_IslandSolverBodiesPerJob": 50,
+      "m_IslandSolverContactsPerJob": 50
+    },
+    "m_SimulationMode": 0,
+    "m_QueriesHitTriggers": true,
+    "m_QueriesStartInColliders": true,
+    "m_CallbacksOnDisable": true,
+    "m_ReuseCollisionCallbacks": true,
+    "m_AutoSyncTransforms": false,
+    "m_LayerCollisionMatrix": [
+      4294868959,
+      4294866943,
+      4294866943,
+      4294866943,
+      4294866943,
+      4294836254,
+      4294902943,
+      4294887263,
+      4294877343,
+      4294910111,
+      4294910175,
+      4294838273,
+      4294836255,
+      4294838047,
+      4294852767,
+      4294836608,
+      4294903360,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295,
+      4294967295
+    ]
+  },
+  "TimeManager": {
+    "Fixed Timestep": 0.019999999552965164,
+    "Maximum Allowed Timestep": 0.3333333432674408,
+    "m_TimeScale": 1.0,
+    "Maximum Particle Timestep": 0.029999999329447746
+  },
+  "TagManager": {
+    "tags": [
+      "Card",
+      "Plant",
+      "Zombie",
+      "Item",
+      "Preview",
+      "ZombieHead",
+      "other",
+      "ZombieHand",
+      "gravebutton",
+      "button",
+      "swb",
+      "progress",
+      "Background",
+      "MenuName",
+      "ZombieArmUpper",
+      "ZombieJaw",
+      "Mower"
+    ],
+    "layers": [
+      "Default",
+      "TransparentFX",
+      "Ignore Raycast",
+      "Explode",
+      "Water",
+      "UI",
+      "Bullet",
+      "Zombie",
+      "",
+      "Plant",
+      "TorchWood",
+      "Player",
+      "Ladder",
+      "ZombieBullet",
+      "BilliardBall",
+      "Block",
+      "AirProjectile",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "m_SortingLayers": [
+      {
+        "name": "Default",
+        "uniqueID": 0
+      },
+      {
+        "name": "iceroad",
+        "uniqueID": 2640843759
+      },
+      {
+        "name": "pumpkinback0",
+        "uniqueID": 1984699043
+      },
+      {
+        "name": "plantlow0",
+        "uniqueID": 1925464861
+      },
+      {
+        "name": "plant0",
+        "uniqueID": 821177707
+      },
+      {
+        "name": "pumpkinfront0",
+        "uniqueID": 2133931959
+      },
+      {
+        "name": "fly0",
+        "uniqueID": 4042715363
+      },
+      {
+        "name": "zombie0",
+        "uniqueID": 2026729093
+      },
+      {
+        "name": "bullet0",
+        "uniqueID": 1700823033
+      },
+      {
+        "name": "particle0",
+        "uniqueID": 2226946975
+      },
+      {
+        "name": "pumpkinback1",
+        "uniqueID": 3949585691
+      },
+      {
+        "name": "plantlow1",
+        "uniqueID": 2352814571
+      },
+      {
+        "name": "plant1",
+        "uniqueID": 110145437
+      },
+      {
+        "name": "pumpkinfront1",
+        "uniqueID": 373854663
+      },
+      {
+        "name": "fly1",
+        "uniqueID": 3859020363
+      },
+      {
+        "name": "zombie1",
+        "uniqueID": 1425040035
+      },
+      {
+        "name": "bullet1",
+        "uniqueID": 2749242661
+      },
+      {
+        "name": "mower1",
+        "uniqueID": 3240847671
+      },
+      {
+        "name": "particle1",
+        "uniqueID": 1584691125
+      },
+      {
+        "name": "pumpkinback2",
+        "uniqueID": 1000701617
+      },
+      {
+        "name": "plantlow2",
+        "uniqueID": 2026493315
+      },
+      {
+        "name": "plant2",
+        "uniqueID": 1239939629
+      },
+      {
+        "name": "pumpkinfront2",
+        "uniqueID": 3818730509
+      },
+      {
+        "name": "fly2",
+        "uniqueID": 3067023749
+      },
+      {
+        "name": "zombie2",
+        "uniqueID": 4141997293
+      },
+      {
+        "name": "bullet2",
+        "uniqueID": 389883871
+      },
+      {
+        "name": "particle2",
+        "uniqueID": 3213154843
+      },
+      {
+        "name": "pumpkinback3",
+        "uniqueID": 133560575
+      },
+      {
+        "name": "plantlow3",
+        "uniqueID": 563632411
+      },
+      {
+        "name": "plant3",
+        "uniqueID": 2054189697
+      },
+      {
+        "name": "pumpkinfront3",
+        "uniqueID": 3519270683
+      },
+      {
+        "name": "fly3",
+        "uniqueID": 4207595911
+      },
+      {
+        "name": "zombie3",
+        "uniqueID": 1839875491
+      },
+      {
+        "name": "bullet3",
+        "uniqueID": 1073562673
+      },
+      {
+        "name": "particle3",
+        "uniqueID": 47817221
+      },
+      {
+        "name": "pumpkinback4",
+        "uniqueID": 3427884103
+      },
+      {
+        "name": "plantlow4",
+        "uniqueID": 2199005579
+      },
+      {
+        "name": "plant4",
+        "uniqueID": 1502006493
+      },
+      {
+        "name": "pumpkinfront4",
+        "uniqueID": 3746906789
+      },
+      {
+        "name": "fly4",
+        "uniqueID": 668662651
+      },
+      {
+        "name": "zombie4",
+        "uniqueID": 2512983269
+      },
+      {
+        "name": "bullet4",
+        "uniqueID": 1069783123
+      },
+      {
+        "name": "particle4",
+        "uniqueID": 2717222525
+      },
+      {
+        "name": "pumpkinback5",
+        "uniqueID": 3624676075
+      },
+      {
+        "name": "plantlow5",
+        "uniqueID": 2474070201
+      },
+      {
+        "name": "plant5",
+        "uniqueID": 3123972891
+      },
+      {
+        "name": "pumpkinfront5",
+        "uniqueID": 671657219
+      },
+      {
+        "name": "fly5",
+        "uniqueID": 3149572503
+      },
+      {
+        "name": "zombie5",
+        "uniqueID": 3597740203
+      },
+      {
+        "name": "bullet5",
+        "uniqueID": 1322983597
+      },
+      {
+        "name": "particle5",
+        "uniqueID": 2317548503
+      },
+      {
+        "name": "pumpkinback6",
+        "uniqueID": 641426885
+      },
+      {
+        "name": "plantlow6",
+        "uniqueID": 410049621
+      },
+      {
+        "name": "plant6",
+        "uniqueID": 932899667
+      },
+      {
+        "name": "pumpkinfront6",
+        "uniqueID": 1358711375
+      },
+      {
+        "name": "fly6",
+        "uniqueID": 312655127
+      },
+      {
+        "name": "zombie6",
+        "uniqueID": 1579380307
+      },
+      {
+        "name": "bullet6",
+        "uniqueID": 1204590593
+      },
+      {
+        "name": "particle6",
+        "uniqueID": 3928741075
+      },
+      {
+        "name": "pumpkinback7",
+        "uniqueID": 3237325651
+      },
+      {
+        "name": "plantlow7",
+        "uniqueID": 3633290803
+      },
+      {
+        "name": "plant7",
+        "uniqueID": 1716704297
+      },
+      {
+        "name": "pumpkinfront7",
+        "uniqueID": 4231898459
+      },
+      {
+        "name": "fly7",
+        "uniqueID": 3485203371
+      },
+      {
+        "name": "zombie7",
+        "uniqueID": 2375840885
+      },
+      {
+        "name": "bullet7",
+        "uniqueID": 2914831315
+      },
+      {
+        "name": "particle7",
+        "uniqueID": 709383273
+      },
+      {
+        "name": "pumpkinback8",
+        "uniqueID": 3335599961
+      },
+      {
+        "name": "plantlow8",
+        "uniqueID": 1424200689
+      },
+      {
+        "name": "plant8",
+        "uniqueID": 2751947867
+      },
+      {
+        "name": "pumpkinfront8",
+        "uniqueID": 3195378143
+      },
+      {
+        "name": "fly8",
+        "uniqueID": 2414677375
+      },
+      {
+        "name": "zombie8",
+        "uniqueID": 2985220083
+      },
+      {
+        "name": "bullet8",
+        "uniqueID": 4101394141
+      },
+      {
+        "name": "particle8",
+        "uniqueID": 721416257
+      },
+      {
+        "name": "pumpkinback9",
+        "uniqueID": 285975007
+      },
+      {
+        "name": "plantlow9",
+        "uniqueID": 3509243003
+      },
+      {
+        "name": "plant9",
+        "uniqueID": 1729512273
+      },
+      {
+        "name": "pumpkinfront9",
+        "uniqueID": 1897272441
+      },
+      {
+        "name": "fly9",
+        "uniqueID": 364634009
+      },
+      {
+        "name": "zombie9",
+        "uniqueID": 3237926909
+      },
+      {
+        "name": "bullet9",
+        "uniqueID": 2848133491
+      },
+      {
+        "name": "particle9",
+        "uniqueID": 1205531661
+      },
+      {
+        "name": "pumpkinback10",
+        "uniqueID": 3328141437
+      },
+      {
+        "name": "plantlow10",
+        "uniqueID": 106410427
+      },
+      {
+        "name": "plant10",
+        "uniqueID": 1785600793
+      },
+      {
+        "name": "pumpkinfront10",
+        "uniqueID": 4266515789
+      },
+      {
+        "name": "fly10",
+        "uniqueID": 3370710035
+      },
+      {
+        "name": "zombie10",
+        "uniqueID": 1587292911
+      },
+      {
+        "name": "bullet10",
+        "uniqueID": 831177411
+      },
+      {
+        "name": "particle10",
+        "uniqueID": 2522727951
+      },
+      {
+        "name": "pumpkinback11",
+        "uniqueID": 523874895
+      },
+      {
+        "name": "plantlow11",
+        "uniqueID": 3035404103
+      },
+      {
+        "name": "plant11",
+        "uniqueID": 1084719657
+      },
+      {
+        "name": "pumpkinfront11",
+        "uniqueID": 609544609
+      },
+      {
+        "name": "fly11",
+        "uniqueID": 2435866387
+      },
+      {
+        "name": "zombie11",
+        "uniqueID": 1152095999
+      },
+      {
+        "name": "bullet11",
+        "uniqueID": 363228695
+      },
+      {
+        "name": "particle11",
+        "uniqueID": 2634348021
+      },
+      {
+        "name": "fog",
+        "uniqueID": 456764893
+      },
+      {
+        "name": "coin",
+        "uniqueID": 1923799275
+      },
+      {
+        "name": "lowup",
+        "uniqueID": 1142935515
+      },
+      {
+        "name": "up",
+        "uniqueID": 327025431
+      },
+      {
+        "name": "up1",
+        "uniqueID": 3429065625
+      },
+      {
+        "name": "UI",
+        "uniqueID": 2471945603
+      }
+    ]
+  },
+  "QualitySettings": {
+    "m_CurrentQuality": 5,
+    "m_QualitySettings": [
+      {
+        "name": "Very Low",
+        "pixelLightCount": 0,
+        "shadows": 0,
+        "shadowResolution": 0,
+        "shadowProjection": 1,
+        "shadowCascades": 1,
+        "shadowDistance": 15.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 0,
+        "skinWeights": 1,
+        "globalTextureMipmapLimit": 1,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 0,
+        "antiAliasing": 0,
+        "softParticles": false,
+        "softVegetation": false,
+        "realtimeReflectionProbes": false,
+        "billboardsFaceCameraPosition": false,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 0,
+        "realtimeGICPUUsage": 25,
+        "lodBias": 0.30000001192092896,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 4,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      },
+      {
+        "name": "Low",
+        "pixelLightCount": 0,
+        "shadows": 0,
+        "shadowResolution": 0,
+        "shadowProjection": 1,
+        "shadowCascades": 1,
+        "shadowDistance": 20.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 0,
+        "skinWeights": 2,
+        "globalTextureMipmapLimit": 0,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 0,
+        "antiAliasing": 0,
+        "softParticles": false,
+        "softVegetation": false,
+        "realtimeReflectionProbes": false,
+        "billboardsFaceCameraPosition": false,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 0,
+        "realtimeGICPUUsage": 25,
+        "lodBias": 0.4000000059604645,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 16,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      },
+      {
+        "name": "Medium",
+        "pixelLightCount": 1,
+        "shadows": 1,
+        "shadowResolution": 0,
+        "shadowProjection": 1,
+        "shadowCascades": 1,
+        "shadowDistance": 20.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 0,
+        "skinWeights": 2,
+        "globalTextureMipmapLimit": 0,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 1,
+        "antiAliasing": 0,
+        "softParticles": false,
+        "softVegetation": false,
+        "realtimeReflectionProbes": false,
+        "billboardsFaceCameraPosition": false,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 1,
+        "realtimeGICPUUsage": 25,
+        "lodBias": 0.699999988079071,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 64,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      },
+      {
+        "name": "High",
+        "pixelLightCount": 2,
+        "shadows": 2,
+        "shadowResolution": 1,
+        "shadowProjection": 1,
+        "shadowCascades": 2,
+        "shadowDistance": 40.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 1,
+        "skinWeights": 2,
+        "globalTextureMipmapLimit": 0,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 1,
+        "antiAliasing": 0,
+        "softParticles": false,
+        "softVegetation": true,
+        "realtimeReflectionProbes": true,
+        "billboardsFaceCameraPosition": true,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 1,
+        "realtimeGICPUUsage": 50,
+        "lodBias": 1.0,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 256,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      },
+      {
+        "name": "Very High",
+        "pixelLightCount": 3,
+        "shadows": 2,
+        "shadowResolution": 2,
+        "shadowProjection": 1,
+        "shadowCascades": 2,
+        "shadowDistance": 70.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 1,
+        "skinWeights": 4,
+        "globalTextureMipmapLimit": 0,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 2,
+        "antiAliasing": 2,
+        "softParticles": true,
+        "softVegetation": true,
+        "realtimeReflectionProbes": true,
+        "billboardsFaceCameraPosition": true,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 1,
+        "realtimeGICPUUsage": 50,
+        "lodBias": 1.5,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 1024,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      },
+      {
+        "name": "Ultra",
+        "pixelLightCount": 4,
+        "shadows": 2,
+        "shadowResolution": 2,
+        "shadowProjection": 1,
+        "shadowCascades": 4,
+        "shadowDistance": 150.0,
+        "shadowNearPlaneOffset": 3.0,
+        "shadowCascade2Split": 0.3333333432674408,
+        "shadowCascade4Split": {
+          "x": 0.06666667014360428,
+          "y": 0.20000000298023224,
+          "z": 0.46666666865348816
+        },
+        "shadowmaskMode": 1,
+        "skinWeights": 255,
+        "globalTextureMipmapLimit": 0,
+        "textureMipmapLimitSettings": [],
+        "anisotropicTextures": 2,
+        "antiAliasing": 0,
+        "softParticles": true,
+        "softVegetation": true,
+        "realtimeReflectionProbes": true,
+        "billboardsFaceCameraPosition": true,
+        "useLegacyDetailDistribution": true,
+        "vSyncCount": 1,
+        "realtimeGICPUUsage": 100,
+        "lodBias": 2.0,
+        "maximumLODLevel": 0,
+        "enableLODCrossFade": true,
+        "streamingMipmapsActive": false,
+        "streamingMipmapsAddAllCameras": true,
+        "streamingMipmapsMemoryBudget": 512.0,
+        "streamingMipmapsRenderersPerFrame": 512,
+        "streamingMipmapsMaxLevelReduction": 2,
+        "streamingMipmapsMaxFileIORequests": 1024,
+        "particleRaycastBudget": 4096,
+        "asyncUploadTimeSlice": 2,
+        "asyncUploadBufferSize": 16,
+        "asyncUploadPersistentBuffer": true,
+        "resolutionScalingFixedDPIFactor": 1.0,
+        "customRenderPipeline": {
+          "m_FileID": 1,
+          "m_PathID": 4301
+        },
+        "terrainQualityOverrides": 0,
+        "terrainPixelError": 1.0,
+        "terrainDetailDensityScale": 1.0,
+        "terrainBasemapDistance": 1000.0,
+        "terrainDetailDistance": 80.0,
+        "terrainTreeDistance": 5000.0,
+        "terrainBillboardStart": 50.0,
+        "terrainFadeLength": 5.0,
+        "terrainMaxTrees": 50
+      }
+    ],
+    "m_TextureMipmapLimitGroupNames": [],
+    "m_StrippedMaximumLODLevel": 0
+  },
+  "BuildSettings": {
+    "error": "read_int_array out of bounds"
+  }
+}

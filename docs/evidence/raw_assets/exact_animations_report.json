@@ -1,0 +1,4182 @@
+{
+  "Peashooter": {
+    "controller_name": "PeaShooter",
+    "controller_pid": 8139,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 5834,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "Shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "Nothing",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "shoot",
+                "clip_pid": 5835,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 5834,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "shoot",
+        "path_id": 5835,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "SunFlower": {
+    "controller_name": "sunflower",
+    "controller_pid": 8280,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6218,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6218,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      }
+    ]
+  },
+  "WallNut": {
+    "controller_name": "WallNut",
+    "controller_pid": 8382,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6504,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "nothing",
+                "clip_pid": 6506,
+                "raw_dur": 0.333333,
+                "eff_dur": 0.333333,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6504,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "nothing",
+        "path_id": 6506,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.333333,
+        "duration_sec": 0.333333,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "PotatoMine": {
+    "controller_name": "PotatoMine",
+    "controller_pid": 8169,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 5899,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "rise",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "rise",
+                "clip_pid": 5901,
+                "raw_dur": 0.833333,
+                "eff_dur": 0.833333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimStartRise",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "AnimRiseOver",
+                    "clip_time": 0.833333,
+                    "eff_time": 0.833333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "armed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "armed",
+                "clip_pid": 5897,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "mashed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "mashed",
+                "clip_pid": 5900,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimMeshed",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "flash",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "flash",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "flash",
+                "clip_pid": 5898,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 5899,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "rise",
+        "path_id": 5901,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.833333,
+        "duration_sec": 0.833333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimStartRise",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 0.833333,
+            "functionName": "AnimRiseOver",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "armed",
+        "path_id": 5897,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "mashed",
+        "path_id": 5900,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimMeshed",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 3
+      },
+      {
+        "name": "flash",
+        "path_id": 5898,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": false,
+        "events": [],
+        "clip_idx": 4
+      }
+    ]
+  },
+  "CherryBomb": {
+    "controller_name": "CherryBomb",
+    "controller_pid": 8003,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "idle",
+                "clip_pid": 5476,
+                "raw_dur": 2.5,
+                "eff_dur": 2.5,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "Bomb",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "Bomb",
+                "clip_pid": 5461,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlaySoundStart",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "Bomb",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "New Layer",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "shake",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "shake",
+                "clip_pid": 6637,
+                "raw_dur": 0.25,
+                "eff_dur": 0.25,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "Bomb",
+        "path_id": 5461,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "PlaySoundStart",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.0,
+            "functionName": "Bomb",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "idle",
+        "path_id": 5476,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.5,
+        "duration_sec": 2.5,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      },
+      {
+        "name": "shake",
+        "path_id": 6637,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.25,
+        "duration_sec": 0.25,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      }
+    ]
+  },
+  "PeaSunFlower": {
+    "controller_name": "PeaSunFlower",
+    "controller_pid": 8426,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6606,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "Shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "shoot",
+                "clip_pid": 6607,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6606,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "shoot",
+        "path_id": 6607,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "CherryShooter": {
+    "controller_name": "CherryShooter",
+    "controller_pid": 8393,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.3,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6531,
+                "raw_dur": 2.0,
+                "eff_dur": 1.538462,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "Shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "shoot",
+                "clip_pid": 6532,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6531,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "shoot",
+        "path_id": 6532,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "SuperCherryShooter": {
+    "controller_name": "SuperCherryShooter",
+    "controller_pid": 8439,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.4,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6649,
+                "raw_dur": 2.0,
+                "eff_dur": 1.428571,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "Shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "shoot",
+                "clip_pid": 6650,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6649,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "shoot",
+        "path_id": 6650,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "SunBomb": {
+    "controller_name": "SunBomb",
+    "controller_pid": 8435,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "idle",
+                "clip_pid": 6636,
+                "raw_dur": 2.5,
+                "eff_dur": 2.5,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "Bomb",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "Bomb",
+                "clip_pid": 6635,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlaySoundStart",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "Bomb",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "new",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "shake",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "shake",
+                "clip_pid": 6637,
+                "raw_dur": 0.25,
+                "eff_dur": 0.25,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "Bomb",
+        "path_id": 6635,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "PlaySoundStart",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.0,
+            "functionName": "Bomb",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "idle",
+        "path_id": 6636,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.5,
+        "duration_sec": 2.5,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      },
+      {
+        "name": "shake",
+        "path_id": 6637,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.25,
+        "duration_sec": 0.25,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      }
+    ]
+  },
+  "CherryNut": {
+    "controller_name": "CherryNut",
+    "controller_pid": 8392,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6529,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "nothing",
+                "clip_pid": 6530,
+                "raw_dur": 0.333333,
+                "eff_dur": 0.333333,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6529,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "nothing",
+        "path_id": 6530,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.333333,
+        "duration_sec": 0.333333,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "SunNut": {
+    "controller_name": "SunNut",
+    "controller_pid": 8438,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6647,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "nothing",
+                "clip_pid": 6648,
+                "raw_dur": 0.333333,
+                "eff_dur": 0.333333,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6647,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "nothing",
+        "path_id": 6648,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.333333,
+        "duration_sec": 0.333333,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "PeaMine": {
+    "controller_name": "PeaMine",
+    "controller_pid": 8423,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6600,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "rise",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "rise",
+                "clip_pid": 6602,
+                "raw_dur": 0.833333,
+                "eff_dur": 0.833333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimStartRise",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "AnimRiseOver",
+                    "clip_time": 0.833333,
+                    "eff_time": 0.833333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "armed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "armed",
+                "clip_pid": 6599,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "mashed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "mashed",
+                "clip_pid": 6601,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimMeshed",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "shoot",
+                "clip_pid": 6603,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 2,
+        "layer_name": "New Layer",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "flash",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6600,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": false,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "rise",
+        "path_id": 6602,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.833333,
+        "duration_sec": 0.833333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimStartRise",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 0.833333,
+            "functionName": "AnimRiseOver",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "armed",
+        "path_id": 6599,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "mashed",
+        "path_id": 6601,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimMeshed",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 3
+      },
+      {
+        "name": "shoot",
+        "path_id": 6603,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      }
+    ]
+  },
+  "SunMine": {
+    "controller_name": "SunMine",
+    "controller_pid": 8437,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 6644,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "rise",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "rise",
+                "clip_pid": 6646,
+                "raw_dur": 0.833333,
+                "eff_dur": 0.833333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimStartRise",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "AnimRiseOver",
+                    "clip_time": 0.833333,
+                    "eff_time": 0.833333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "armed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "armed",
+                "clip_pid": 6642,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "mashed",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "mashed",
+                "clip_pid": 6645,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimMeshed",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "flash",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "flash",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "flash",
+                "clip_pid": 6643,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 6644,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": false,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "rise",
+        "path_id": 6646,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.833333,
+        "duration_sec": 0.833333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimStartRise",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 0.833333,
+            "functionName": "AnimRiseOver",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "armed",
+        "path_id": 6642,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "mashed",
+        "path_id": 6645,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "AnimMeshed",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 3
+      },
+      {
+        "name": "flash",
+        "path_id": 6643,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": false,
+        "events": [],
+        "clip_idx": 4
+      }
+    ]
+  },
+  "PotatoNut": {
+    "controller_name": "PotatoNut",
+    "controller_pid": 8428,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "armed",
+                "clip_pid": 6612,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "flash",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "flash",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "flash",
+                "clip_pid": 6613,
+                "raw_dur": 0.083333,
+                "eff_dur": 0.083333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "armed",
+        "path_id": 6612,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "flash",
+        "path_id": 6613,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.083333,
+        "duration_sec": 0.083333,
+        "loop_time": false,
+        "events": [],
+        "clip_idx": 1
+      }
+    ]
+  },
+  "CherryMine": {
+    "controller_name": "CherryMine",
+    "controller_pid": 8159,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 5855,
+                "raw_dur": 2.016667,
+                "eff_dur": 2.016667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 5855,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.016667,
+        "duration_sec": 2.016667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      }
+    ]
+  },
+  "NormalZombie": {
+    "controller_name": "NormalZombie",
+    "controller_pid": 8571,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 0.7,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idle",
+                "clip_pid": 7157,
+                "raw_dur": 2.0,
+                "eff_dur": 2.857143,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "die",
+                "clip_pid": 7156,
+                "raw_dur": 1.333333,
+                "eff_dur": 1.333333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 1.333333,
+                    "eff_time": 1.333333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attack",
+                "clip_pid": 7155,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 0.4,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk",
+                "clip_pid": 7161,
+                "raw_dur": 1.916667,
+                "eff_dur": 4.791667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 4,
+            "is_default": false,
+            "state_name": "attack2",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attack",
+                "clip_pid": 7155,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 5,
+            "is_default": false,
+            "state_name": "walk2",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 5,
+                "clip_name": "walk2",
+                "clip_pid": 7162,
+                "raw_dur": 1.916667,
+                "eff_dur": 3.833334,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 6,
+            "is_default": false,
+            "state_name": "walk_flag",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 6,
+                "clip_name": "walk",
+                "clip_pid": 7168,
+                "raw_dur": 1.916667,
+                "eff_dur": 1.916667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 7,
+            "is_default": false,
+            "state_name": "idle_flag",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 7,
+                "clip_name": "idle",
+                "clip_pid": 7167,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 8,
+            "is_default": false,
+            "state_name": "attack_flag",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 8,
+                "clip_name": "attack_lose",
+                "clip_pid": 7164,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "shoot",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "attack",
+        "path_id": 7155,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "die",
+        "path_id": 7156,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "duration_sec": 1.333333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.0,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.333333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "idle",
+        "path_id": 7157,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "walk",
+        "path_id": 7161,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      },
+      {
+        "name": "attack",
+        "path_id": 7155,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      },
+      {
+        "name": "walk2",
+        "path_id": 7162,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 5
+      },
+      {
+        "name": "walk",
+        "path_id": 7168,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 6
+      },
+      {
+        "name": "idle",
+        "path_id": 7167,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 7
+      },
+      {
+        "name": "attack_lose",
+        "path_id": 7164,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 8
+      }
+    ]
+  },
+  "FlagZombie": {
+    "controller_name": "FlagZombie",
+    "controller_pid": 8573,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idle",
+                "clip_pid": 7167,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "walk",
+                "clip_pid": 7168,
+                "raw_dur": 1.916667,
+                "eff_dur": 1.916667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "die",
+                "clip_pid": 7165,
+                "raw_dur": 1.333333,
+                "eff_dur": 1.333333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 1.333333,
+                    "eff_time": 1.333333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "attack",
+                "clip_pid": 7163,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 4,
+            "is_default": false,
+            "state_name": "attack2",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "attack_lose",
+                "clip_pid": 7164,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 5,
+            "is_default": false,
+            "state_name": "walk_",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "walk",
+                "clip_pid": 7168,
+                "raw_dur": 1.916667,
+                "eff_dur": 1.916667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "flag",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 6,
+                "clip_name": "flag",
+                "clip_pid": 7166,
+                "raw_dur": 0.666667,
+                "eff_dur": 0.666667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "die",
+        "path_id": 7165,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "duration_sec": 1.333333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.0,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.333333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "walk",
+        "path_id": 7168,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      },
+      {
+        "name": "idle",
+        "path_id": 7167,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "attack",
+        "path_id": 7163,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 3
+      },
+      {
+        "name": "attack_lose",
+        "path_id": 7164,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      },
+      {
+        "name": "walk",
+        "path_id": 7168,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 5
+      },
+      {
+        "name": "flag",
+        "path_id": 7166,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.666667,
+        "duration_sec": 0.666667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 6
+      }
+    ]
+  },
+  "PeaShooterZombie": {
+    "controller_name": "Zombie",
+    "controller_pid": 8555,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 0.7,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idle",
+                "clip_pid": 7080,
+                "raw_dur": 2.0,
+                "eff_dur": 2.857143,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "die",
+                "clip_pid": 7079,
+                "raw_dur": 1.333333,
+                "eff_dur": 1.333333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 1.333333,
+                    "eff_time": 1.333333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attack",
+                "clip_pid": 7077,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk2",
+                "clip_pid": 7083,
+                "raw_dur": 1.916667,
+                "eff_dur": 3.833334,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "shoot",
+                "clip_pid": 7082,
+                "raw_dur": 1.0,
+                "eff_dur": 0.5,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.666667,
+                    "eff_time": 0.333334,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "attack",
+        "path_id": 7077,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "die",
+        "path_id": 7079,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "duration_sec": 1.333333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.0,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.333333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "idle",
+        "path_id": 7080,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "walk2",
+        "path_id": 7083,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      },
+      {
+        "name": "shoot",
+        "path_id": 7082,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.666667,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      }
+    ]
+  },
+  "WallNutZombie": {
+    "controller_name": "WallNutZ",
+    "controller_pid": 8554,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 0.7,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idleW",
+                "clip_pid": 7081,
+                "raw_dur": 2.0,
+                "eff_dur": 2.857143,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "die",
+                "clip_pid": 7079,
+                "raw_dur": 1.333333,
+                "eff_dur": 1.333333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 1.333333,
+                    "eff_time": 1.333333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attackW",
+                "clip_pid": 7078,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk2W",
+                "clip_pid": 7084,
+                "raw_dur": 1.916667,
+                "eff_dur": 3.833334,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 4,
+            "is_default": false,
+            "state_name": "attack 0",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attackW",
+                "clip_pid": 7078,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 5,
+            "is_default": false,
+            "state_name": "idle 0",
+            "speed": 0.7,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idleW",
+                "clip_pid": 7081,
+                "raw_dur": 2.0,
+                "eff_dur": 2.857143,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 6,
+            "is_default": false,
+            "state_name": "walk2",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk2W",
+                "clip_pid": 7084,
+                "raw_dur": 1.916667,
+                "eff_dur": 3.833334,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "attackW",
+        "path_id": 7078,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "die",
+        "path_id": 7079,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "duration_sec": 1.333333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.0,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.333333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "idleW",
+        "path_id": 7081,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "walk2W",
+        "path_id": 7084,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      },
+      {
+        "name": "attackW",
+        "path_id": 7078,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      },
+      {
+        "name": "idleW",
+        "path_id": 7081,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 5
+      },
+      {
+        "name": "walk2W",
+        "path_id": 7084,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 6
+      }
+    ]
+  },
+  "CherryNutZombie": {
+    "controller_name": "CherryNutZ",
+    "controller_pid": 8549,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 0.7,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idleW",
+                "clip_pid": 7061,
+                "raw_dur": 2.0,
+                "eff_dur": 2.857143,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "die",
+                "clip_pid": 7079,
+                "raw_dur": 1.333333,
+                "eff_dur": 1.333333,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 1.333333,
+                    "eff_time": 1.333333,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attackW",
+                "clip_pid": 7059,
+                "raw_dur": 1.35,
+                "eff_dur": 1.35,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.333333,
+                    "eff_time": 0.333333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.1,
+                    "eff_time": 1.1,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk2W",
+                "clip_pid": 7062,
+                "raw_dur": 1.916667,
+                "eff_dur": 3.833334,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "attackW",
+        "path_id": 7059,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.35,
+        "duration_sec": 1.35,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.333333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.1,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "die",
+        "path_id": 7079,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.333333,
+        "duration_sec": 1.333333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.0,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.333333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "idleW",
+        "path_id": 7061,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "walk2W",
+        "path_id": 7062,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.916667,
+        "duration_sec": 1.916667,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      }
+    ]
+  },
+  "PolevaulterZombie": {
+    "controller_name": "Zombie_polevaulter",
+    "controller_pid": 8623,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "Zombie_polevaulter_idle",
+                "clip_pid": 7423,
+                "raw_dur": 1.5,
+                "eff_dur": 1.5,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 2.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "Zombie_polevaulter_run",
+                "clip_pid": 7425,
+                "raw_dur": 3.0,
+                "eff_dur": 1.2,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "jump",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "Zombie_polevaulter_jump",
+                "clip_pid": 7424,
+                "raw_dur": 3.5,
+                "eff_dur": 1.75,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayJumpSound1",
+                    "clip_time": 0.75,
+                    "eff_time": 0.375,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayJumpSound2",
+                    "clip_time": 1.5,
+                    "eff_time": 0.75,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "JumpFail",
+                    "clip_time": 2.0,
+                    "eff_time": 1.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "JumpOver",
+                    "clip_time": 3.5,
+                    "eff_time": 1.75,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk2",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "Zombie_polevaulter_walk",
+                "clip_pid": 7426,
+                "raw_dur": 3.333333,
+                "eff_dur": 6.666666,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 4,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 1.8,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "Zombie_polevaulter_die",
+                "clip_pid": 7421,
+                "raw_dur": 2.166667,
+                "eff_dur": 1.203704,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 1.5,
+                    "eff_time": 0.833333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 2.166667,
+                    "eff_time": 1.203704,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 5,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 5,
+                "clip_name": "Zombie_polevaulter_eat",
+                "clip_pid": 7422,
+                "raw_dur": 2.25,
+                "eff_dur": 2.25,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 0.983333,
+                    "eff_time": 0.983333,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 2.0,
+                    "eff_time": 2.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "Zombie_polevaulter_idle",
+        "path_id": 7423,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.5,
+        "duration_sec": 1.5,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "Zombie_polevaulter_run",
+        "path_id": 7425,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 3.0,
+        "duration_sec": 3.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 1
+      },
+      {
+        "name": "Zombie_polevaulter_jump",
+        "path_id": 7424,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 3.5,
+        "duration_sec": 3.5,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.75,
+            "functionName": "PlayJumpSound1",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.5,
+            "functionName": "PlayJumpSound2",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 2.0,
+            "functionName": "JumpFail",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 3.5,
+            "functionName": "JumpOver",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 2
+      },
+      {
+        "name": "Zombie_polevaulter_walk",
+        "path_id": 7426,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 3.333333,
+        "duration_sec": 3.333333,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      },
+      {
+        "name": "Zombie_polevaulter_die",
+        "path_id": 7421,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.166667,
+        "duration_sec": 2.166667,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.5,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 2.166667,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      },
+      {
+        "name": "Zombie_polevaulter_eat",
+        "path_id": 7422,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.25,
+        "duration_sec": 2.25,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.983333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 2.0,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 5
+      }
+    ]
+  },
+  "PaperZombie": {
+    "controller_name": "PaperZombieAn",
+    "controller_pid": 8545,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 2,
+                "clip_name": "idle",
+                "clip_pid": 7046,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "die",
+            "speed": 0.5,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "die",
+                "clip_pid": 7045,
+                "raw_dur": 0.833333,
+                "eff_dur": 1.666666,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "PlayFallSound",
+                    "clip_time": 0.433333,
+                    "eff_time": 0.866666,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "DestoryZombie",
+                    "clip_time": 0.833333,
+                    "eff_time": 1.666666,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 2,
+            "is_default": false,
+            "state_name": "attack",
+            "speed": 2.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "attack",
+                "clip_pid": 7043,
+                "raw_dur": 2.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.083333,
+                    "eff_time": 0.541667,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 3,
+            "is_default": false,
+            "state_name": "walk",
+            "speed": 0.4,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 3,
+                "clip_name": "walk",
+                "clip_pid": 7048,
+                "raw_dur": 2.0,
+                "eff_dur": 5.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          },
+          {
+            "state_idx": 4,
+            "is_default": false,
+            "state_name": "losePaper",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 4,
+                "clip_name": "losePaper",
+                "clip_pid": 7047,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AngrySound",
+                    "clip_time": 1.916667,
+                    "eff_time": 1.916667,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 5,
+            "is_default": false,
+            "state_name": "walk2",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 5,
+                "clip_name": "walk2",
+                "clip_pid": 7049,
+                "raw_dur": 2.016667,
+                "eff_dur": 2.016667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "Angry",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "state_idx": 6,
+            "is_default": false,
+            "state_name": "attack2",
+            "speed": 3.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 6,
+                "clip_name": "attack2",
+                "clip_pid": 7044,
+                "raw_dur": 2.0,
+                "eff_dur": 0.666667,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": [
+                  {
+                    "func": "Angry",
+                    "clip_time": 0.0,
+                    "eff_time": 0.0,
+                    "str": "",
+                    "int": 0
+                  },
+                  {
+                    "func": "PlayEatSound",
+                    "clip_time": 1.083333,
+                    "eff_time": 0.361111,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "attack",
+        "path_id": 7043,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 1.083333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 0
+      },
+      {
+        "name": "die",
+        "path_id": 7045,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 0.833333,
+        "duration_sec": 0.833333,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.433333,
+            "functionName": "PlayFallSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 0.833333,
+            "functionName": "DestoryZombie",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      },
+      {
+        "name": "idle",
+        "path_id": 7046,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 2
+      },
+      {
+        "name": "walk",
+        "path_id": 7048,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 3
+      },
+      {
+        "name": "losePaper",
+        "path_id": 7047,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 1.916667,
+            "functionName": "AngrySound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 4
+      },
+      {
+        "name": "walk2",
+        "path_id": 7049,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.016667,
+        "duration_sec": 2.016667,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "Angry",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 5
+      },
+      {
+        "name": "attack2",
+        "path_id": 7044,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [
+          {
+            "time": 0.0,
+            "functionName": "Angry",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          },
+          {
+            "time": 1.083333,
+            "functionName": "PlayEatSound",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 6
+      }
+    ]
+  },
+  "PeaNut": {
+    "controller_name": "PeaNut",
+    "controller_pid": 7810,
+    "layers": [
+      {
+        "layer_idx": 0,
+        "layer_name": "Base Layer",
+        "default_weight": 0.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "idle",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": [
+              {
+                "clip_idx": 0,
+                "clip_name": "idle",
+                "clip_pid": 4949,
+                "raw_dur": 2.0,
+                "eff_dur": 2.0,
+                "fps": 60.0,
+                "loop_time": true,
+                "events": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "layer_idx": 1,
+        "layer_name": "Shoot",
+        "default_weight": 1.0,
+        "states": [
+          {
+            "state_idx": 0,
+            "is_default": true,
+            "state_name": "New State",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": true,
+            "clips": []
+          },
+          {
+            "state_idx": 1,
+            "is_default": false,
+            "state_name": "shoot",
+            "speed": 1.0,
+            "speed_param": null,
+            "loop": false,
+            "clips": [
+              {
+                "clip_idx": 1,
+                "clip_name": "shoot",
+                "clip_pid": 4950,
+                "raw_dur": 1.0,
+                "eff_dur": 1.0,
+                "fps": 60.0,
+                "loop_time": false,
+                "events": [
+                  {
+                    "func": "AnimShoot",
+                    "clip_time": 0.75,
+                    "eff_time": 0.75,
+                    "str": "",
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "all_clips": [
+      {
+        "name": "idle",
+        "path_id": 4949,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 2.0,
+        "duration_sec": 2.0,
+        "loop_time": true,
+        "events": [],
+        "clip_idx": 0
+      },
+      {
+        "name": "shoot",
+        "path_id": 4950,
+        "sample_rate": 60.0,
+        "start_time": 0.0,
+        "stop_time": 1.0,
+        "duration_sec": 1.0,
+        "loop_time": false,
+        "events": [
+          {
+            "time": 0.75,
+            "functionName": "AnimShoot",
+            "intParam": 0,
+            "floatParam": 0.0,
+            "stringParam": ""
+          }
+        ],
+        "clip_idx": 1
+      }
+    ]
+  }
+}

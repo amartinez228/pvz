@@ -1,0 +1,2755 @@
+{
+  "grids": [
+    {
+      "file": "resources.assets",
+      "grid_pid": 210042,
+      "go_name": "Background",
+      "go_pid": 35580,
+      "cell_size": {
+        "x": 5.179999828338623,
+        "y": 5.880000114440918,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 0
+    },
+    {
+      "file": "resources.assets",
+      "grid_pid": 210043,
+      "go_name": "GardenPrefab",
+      "go_pid": 55144,
+      "cell_size": {
+        "x": 1.4299999475479126,
+        "y": 1.5399999618530273,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 0
+    },
+    {
+      "file": "resources.assets",
+      "grid_pid": 210044,
+      "go_name": "GridMap",
+      "go_pid": 56139,
+      "cell_size": {
+        "x": 1.350000023841858,
+        "y": 1.6699999570846558,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 0
+    },
+    {
+      "file": "resources.assets",
+      "grid_pid": 210045,
+      "go_name": "GridMap",
+      "go_pid": 56140,
+      "cell_size": {
+        "x": 1.350000023841858,
+        "y": 1.6699999570846558,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 0
+    },
+    {
+      "file": "resources.assets",
+      "grid_pid": 210046,
+      "go_name": "GridMap",
+      "go_pid": 60667,
+      "cell_size": {
+        "x": 1.350000023841858,
+        "y": 1.6699999570846558,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 0
+    },
+    {
+      "file": "resources.assets",
+      "grid_pid": 210047,
+      "go_name": "New Palette",
+      "go_pid": 49914,
+      "cell_size": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "cell_gap": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "cell_layout": 1
+    }
+  ],
+  "background_prefabs": {
+    "background/prefab/day": {
+      "name": "Day",
+      "path_id": 48921,
+      "layer": 0,
+      "tag": 20012,
+      "active": true,
+      "components": [],
+      "children": [
+        {
+          "name": "bg",
+          "path_id": 48119,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Animator",
+              "path_id": 141945,
+              "update_mode": 0,
+              "culling_mode": 0,
+              "controller": {
+                "type": "AnimatorController",
+                "name": "Bg1",
+                "path_id": 7854,
+                "states": [],
+                "clips": [
+                  {
+                    "name": "motion1",
+                    "path_id": 5149,
+                    "sample_rate": 60.0,
+                    "start_time": 0.0,
+                    "stop_time": 8.0,
+                    "duration_sec": 8.0,
+                    "loop_time": true,
+                    "events": [
+                      {
+                        "time": 6.5,
+                        "functionName": "AnimGive",
+                        "intParam": 0,
+                        "floatParam": 0.0,
+                        "stringParam": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "MonoBehaviour",
+              "path_id": 223113,
+              "script": "Assembly-CSharp::.GiveFertilize"
+            },
+            {
+              "type": "SortingGroup",
+              "path_id": 146852
+            }
+          ],
+          "children": [
+            {
+              "name": "jiyu",
+              "path_id": 57953,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 160084,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -101,
+                  "sprite": {
+                    "sprite_name": "jiyu",
+                    "sprite_pid": 20508,
+                    "rect": {
+                      "x": 1637.0,
+                      "y": 104.0,
+                      "width": 94.0,
+                      "height": 50.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 118883,
+                "local_pos": {
+                  "x": -5.005000114440918,
+                  "y": 4.379000186920166,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "house",
+              "path_id": 60229,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 172189,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -102,
+                  "sprite": {
+                    "sprite_name": "house",
+                    "sprite_pid": 11368,
+                    "rect": {
+                      "x": 1412.0,
+                      "y": 4.0,
+                      "width": 216.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 133975,
+                "local_pos": {
+                  "x": -5.920000076293945,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bag",
+              "path_id": 54515,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 174479,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -103,
+                  "sprite": {
+                    "sprite_name": "bag",
+                    "sprite_pid": 22314,
+                    "rect": {
+                      "x": 1669.0,
+                      "y": 187.0,
+                      "width": 117.0,
+                      "height": 137.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 121071,
+                "local_pos": {
+                  "x": -5.026000022888184,
+                  "y": 5.2820000648498535,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "fireflame",
+              "path_id": 70403,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 171307,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -104,
+                  "sprite": {
+                    "sprite_name": "fireflame",
+                    "sprite_pid": 9626,
+                    "rect": {
+                      "x": 1794.0,
+                      "y": 163.0,
+                      "width": 77.0,
+                      "height": 85.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 114799,
+                "local_pos": {
+                  "x": -5.425000190734863,
+                  "y": 5.385000228881836,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow1",
+              "path_id": 41848,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161543,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -105,
+                  "sprite": {
+                    "sprite_name": "shadow1",
+                    "sprite_pid": 25647,
+                    "rect": {
+                      "x": 1636.0,
+                      "y": 332.0,
+                      "width": 306.0,
+                      "height": 67.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 102730,
+                "local_pos": {
+                  "x": -4.440000057220459,
+                  "y": 0.08499988913536072,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow2",
+              "path_id": 77406,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 159389,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -106,
+                  "sprite": {
+                    "sprite_name": "shadow2",
+                    "sprite_pid": 23757,
+                    "rect": {
+                      "x": 4.0,
+                      "y": 612.0,
+                      "width": 975.0,
+                      "height": 148.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 127758,
+                "local_pos": {
+                  "x": 2.125,
+                  "y": 0.49000000953674316,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bg",
+              "path_id": 51460,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161819,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -107,
+                  "sprite": {
+                    "sprite_name": "bg",
+                    "sprite_pid": 10295,
+                    "rect": {
+                      "x": 4.0,
+                      "y": 4.0,
+                      "width": 1400.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprites-Default",
+                      "mat_pid": 2,
+                      "file": "globalgamemanagers.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 129252,
+                "local_pos": {
+                  "x": 0.0,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            }
+          ],
+          "transform": {
+            "type": "Transform",
+            "path_id": 101907,
+            "local_pos": {
+              "x": 12.0,
+              "y": -10.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.7000000476837158,
+              "y": 1.7000000476837158,
+              "z": 1.7000000476837158
+            }
+          }
+        },
+        {
+          "name": "checklose",
+          "path_id": 76846,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "BoxCollider2D",
+              "path_id": 140379,
+              "is_trigger": true,
+              "offset": {
+                "x": 0.5,
+                "y": -2.5
+              },
+              "size": {
+                "x": 2.0,
+                "y": 10.0
+              }
+            },
+            {
+              "type": "MonoBehaviour",
+              "path_id": 225874,
+              "script": "Assembly-CSharp::.GameLose"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 102504,
+            "local_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.7000000476837158,
+              "y": 1.7000000476837158,
+              "z": 1.7000000476837158
+            }
+          }
+        },
+        {
+          "name": "floor0",
+          "path_id": 75695,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 225319,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 136802,
+            "local_pos": {
+              "x": 11.25,
+              "y": -2.9000000953674316,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor1",
+          "path_id": 41370,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 225065,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 104684,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -4.599999904632568,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor2",
+          "path_id": 65043,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 225544,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 103418,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -6.300000190734863,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor3",
+          "path_id": 58705,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 227783,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 110140,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -8.0,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor4",
+          "path_id": 52595,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 228741,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 136194,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -9.699999809265137,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ],
+      "transform": {
+        "type": "Transform",
+        "path_id": 119985,
+        "local_pos": {
+          "x": -10.0,
+          "y": 5.0,
+          "z": 0.0
+        },
+        "local_rot": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    "background/prefab/day_6": {
+      "name": "Day_6",
+      "path_id": 48909,
+      "layer": 0,
+      "tag": 20012,
+      "active": true,
+      "components": [
+        {
+          "type": "SpriteRenderer",
+          "path_id": 169853,
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "sorting_layer_id": 0,
+          "sorting_order": -1000,
+          "sprite": {
+            "sprite_name": "Circle",
+            "sprite_pid": 13954,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 256.0,
+              "height": 256.0
+            },
+            "ppu": 256.0,
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "tex_dim": [
+              256,
+              256
+            ]
+          },
+          "materials": [
+            {
+              "mat_name": "Sprites-Default",
+              "mat_pid": 2,
+              "file": "globalgamemanagers.assets"
+            }
+          ]
+        }
+      ],
+      "children": [
+        {
+          "name": "bg",
+          "path_id": 48113,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Animator",
+              "path_id": 141939,
+              "update_mode": 0,
+              "culling_mode": 0,
+              "controller": {
+                "type": "AnimatorController",
+                "name": "Bg1",
+                "path_id": 7854,
+                "states": [],
+                "clips": [
+                  {
+                    "name": "motion1",
+                    "path_id": 5149,
+                    "sample_rate": 60.0,
+                    "start_time": 0.0,
+                    "stop_time": 8.0,
+                    "duration_sec": 8.0,
+                    "loop_time": true,
+                    "events": [
+                      {
+                        "time": 6.5,
+                        "functionName": "AnimGive",
+                        "intParam": 0,
+                        "floatParam": 0.0,
+                        "stringParam": ""
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "MonoBehaviour",
+              "path_id": 223108,
+              "script": "Assembly-CSharp::.GiveFertilize"
+            }
+          ],
+          "children": [
+            {
+              "name": "jiyu",
+              "path_id": 57949,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 160081,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -101,
+                  "sprite": {
+                    "sprite_name": "jiyu",
+                    "sprite_pid": 20508,
+                    "rect": {
+                      "x": 1637.0,
+                      "y": 104.0,
+                      "width": 94.0,
+                      "height": 50.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 118879,
+                "local_pos": {
+                  "x": -5.005000114440918,
+                  "y": 4.379000186920166,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "house",
+              "path_id": 60225,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 172185,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -102,
+                  "sprite": {
+                    "sprite_name": "house",
+                    "sprite_pid": 11368,
+                    "rect": {
+                      "x": 1412.0,
+                      "y": 4.0,
+                      "width": 216.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 133971,
+                "local_pos": {
+                  "x": -5.920000076293945,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bag",
+              "path_id": 54511,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 174476,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -103,
+                  "sprite": {
+                    "sprite_name": "bag",
+                    "sprite_pid": 22314,
+                    "rect": {
+                      "x": 1669.0,
+                      "y": 187.0,
+                      "width": 117.0,
+                      "height": 137.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 121067,
+                "local_pos": {
+                  "x": -5.026000022888184,
+                  "y": 5.2820000648498535,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "fireflame",
+              "path_id": 70399,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 171304,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -104,
+                  "sprite": {
+                    "sprite_name": "fireflame",
+                    "sprite_pid": 9626,
+                    "rect": {
+                      "x": 1794.0,
+                      "y": 163.0,
+                      "width": 77.0,
+                      "height": 85.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 114795,
+                "local_pos": {
+                  "x": -5.425000190734863,
+                  "y": 5.385000228881836,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow1",
+              "path_id": 41845,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161540,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -105,
+                  "sprite": {
+                    "sprite_name": "shadow1",
+                    "sprite_pid": 25647,
+                    "rect": {
+                      "x": 1636.0,
+                      "y": 332.0,
+                      "width": 306.0,
+                      "height": 67.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 102727,
+                "local_pos": {
+                  "x": -4.440000057220459,
+                  "y": 0.08499988913536072,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow2",
+              "path_id": 77403,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 159386,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -106,
+                  "sprite": {
+                    "sprite_name": "shadow2",
+                    "sprite_pid": 23757,
+                    "rect": {
+                      "x": 4.0,
+                      "y": 612.0,
+                      "width": 975.0,
+                      "height": 148.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 127755,
+                "local_pos": {
+                  "x": 2.125,
+                  "y": 0.49000000953674316,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bg",
+              "path_id": 51456,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161815,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -107,
+                  "sprite": {
+                    "sprite_name": "day",
+                    "sprite_pid": 18071,
+                    "rect": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "width": 1400.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      1400,
+                      600
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprites-Default",
+                      "mat_pid": 2,
+                      "file": "globalgamemanagers.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 129248,
+                "local_pos": {
+                  "x": 0.0,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            }
+          ],
+          "transform": {
+            "type": "Transform",
+            "path_id": 101901,
+            "local_pos": {
+              "x": 12.0,
+              "y": -10.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.7000000476837158,
+              "y": 1.7000000476837158,
+              "z": 1.7000000476837158
+            }
+          }
+        },
+        {
+          "name": "checklose",
+          "path_id": 76836,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "BoxCollider2D",
+              "path_id": 140369,
+              "is_trigger": true,
+              "offset": {
+                "x": 0.5,
+                "y": -2.5
+              },
+              "size": {
+                "x": 2.0,
+                "y": 10.0
+              }
+            },
+            {
+              "type": "MonoBehaviour",
+              "path_id": 225864,
+              "script": "Assembly-CSharp::.GameLose"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 102494,
+            "local_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.7000000476837158,
+              "y": 1.7000000476837158,
+              "z": 1.7000000476837158
+            }
+          }
+        },
+        {
+          "name": "floor0",
+          "path_id": 56443,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 228401,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 111222,
+            "local_pos": {
+              "x": 11.25,
+              "y": -2.609999895095825,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor1",
+          "path_id": 88095,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 215197,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 133683,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -4.059999942779541,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor2",
+          "path_id": 87825,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 214589,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 119065,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -5.509999752044678,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor3",
+          "path_id": 46328,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 218153,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 129995,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -6.960000038146973,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor4",
+          "path_id": 70001,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 224962,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 123252,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -8.40999984741211,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor5",
+          "path_id": 52657,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 215305,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 116047,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -9.859999656677246,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ],
+      "transform": {
+        "type": "Transform",
+        "path_id": 119973,
+        "local_pos": {
+          "x": -10.0,
+          "y": 5.0,
+          "z": 0.0
+        },
+        "local_rot": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    "background/prefab/gridmap": {
+      "name": "GridMap",
+      "path_id": 60667,
+      "layer": 0,
+      "tag": 0,
+      "active": true,
+      "components": [
+        {
+          "type": "Grid",
+          "path_id": 210046,
+          "cell_size": {
+            "x": 1.350000023841858,
+            "y": 1.6699999570846558,
+            "z": 0.0
+          },
+          "cell_gap": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "cell_layout": 0,
+          "cell_swizzle": 0
+        },
+        {
+          "type": "MonoBehaviour",
+          "path_id": 221578,
+          "script": "Assembly-CSharp::GardenTerrain.DualGridTerrain"
+        },
+        {
+          "type": "MonoBehaviour",
+          "path_id": 221299,
+          "script": "Assembly-CSharp::GardenTerrain.DualGridClickToggle"
+        }
+      ],
+      "children": [
+        {
+          "name": "LogicLayer",
+          "path_id": 69217,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Tilemap",
+              "path_id": 210147
+            },
+            {
+              "type": "TilemapRenderer",
+              "path_id": 210052
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 104528,
+            "local_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "DrawLayer",
+          "path_id": 58804,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Tilemap",
+              "path_id": 210144
+            },
+            {
+              "type": "TilemapRenderer",
+              "path_id": 210059
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 102881,
+            "local_pos": {
+              "x": 0.675000011920929,
+              "y": 0.8349999785423279,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "DecorLayer",
+          "path_id": 54808,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Tilemap",
+              "path_id": 210139
+            },
+            {
+              "type": "TilemapRenderer",
+              "path_id": 210062
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 119677,
+            "local_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ],
+      "transform": {
+        "type": "Transform",
+        "path_id": 117747,
+        "local_pos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "local_rot": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    "background/prefab/izday": {
+      "name": "IZDay",
+      "path_id": 48919,
+      "layer": 0,
+      "tag": 20012,
+      "active": true,
+      "components": [
+        {
+          "type": "SpriteRenderer",
+          "path_id": 169857,
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "sorting_layer_id": 0,
+          "sorting_order": -1000,
+          "sprite": {
+            "sprite_name": "Circle",
+            "sprite_pid": 13954,
+            "rect": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 256.0,
+              "height": 256.0
+            },
+            "ppu": 256.0,
+            "pivot": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "tex_dim": [
+              256,
+              256
+            ]
+          },
+          "materials": [
+            {
+              "mat_name": "Sprites-Default",
+              "mat_pid": 2,
+              "file": "globalgamemanagers.assets"
+            }
+          ]
+        }
+      ],
+      "children": [
+        {
+          "name": "Null",
+          "path_id": 86882,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 134646,
+            "local_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "bg",
+          "path_id": 48117,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "Animator",
+              "path_id": 141943,
+              "update_mode": 0,
+              "culling_mode": 0,
+              "controller": {
+                "type": "AnimatorController",
+                "name": "BgIZE",
+                "path_id": 7855,
+                "states": [],
+                "clips": [
+                  {
+                    "name": "motionIZE",
+                    "path_id": 5150,
+                    "sample_rate": 60.0,
+                    "start_time": 0.0,
+                    "stop_time": 8.0,
+                    "duration_sec": 8.0,
+                    "loop_time": true,
+                    "events": []
+                  }
+                ]
+              }
+            }
+          ],
+          "children": [
+            {
+              "name": "jiyu",
+              "path_id": 57952,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 160083,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -101,
+                  "sprite": {
+                    "sprite_name": "fish",
+                    "sprite_pid": 22387,
+                    "rect": {
+                      "x": 1950.0,
+                      "y": 173.0,
+                      "width": 86.0,
+                      "height": 51.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 118882,
+                "local_pos": {
+                  "x": -5.005000114440918,
+                  "y": 4.379000186920166,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "house",
+              "path_id": 60228,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 172188,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -102,
+                  "sprite": {
+                    "sprite_name": "house",
+                    "sprite_pid": 11368,
+                    "rect": {
+                      "x": 1412.0,
+                      "y": 4.0,
+                      "width": 216.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 133974,
+                "local_pos": {
+                  "x": -5.920000076293945,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bag",
+              "path_id": 54514,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 174478,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -103,
+                  "sprite": {
+                    "sprite_name": "bag",
+                    "sprite_pid": 8758,
+                    "rect": {
+                      "x": 1636.0,
+                      "y": 4.0,
+                      "width": 150.0,
+                      "height": 161.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 121070,
+                "local_pos": {
+                  "x": -5.178999900817871,
+                  "y": 5.186999797821045,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "fireflame",
+              "path_id": 70402,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 171306,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -104,
+                  "sprite": {
+                    "sprite_name": "flame",
+                    "sprite_pid": 9691,
+                    "rect": {
+                      "x": 1794.0,
+                      "y": 4.0,
+                      "width": 77.0,
+                      "height": 85.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprite-Lit-Default",
+                      "mat_pid": 2,
+                      "file": "sharedassets0.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 114798,
+                "local_pos": {
+                  "x": -5.425000190734863,
+                  "y": 5.385000228881836,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow1",
+              "path_id": 41847,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161542,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -105,
+                  "sprite": {
+                    "sprite_name": "shadow1",
+                    "sprite_pid": 25742,
+                    "rect": {
+                      "x": 1636.0,
+                      "y": 173.0,
+                      "width": 306.0,
+                      "height": 67.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 102729,
+                "local_pos": {
+                  "x": -4.440000057220459,
+                  "y": 0.08499988913536072,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "shadow2",
+              "path_id": 77405,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 159388,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -106,
+                  "sprite": {
+                    "sprite_name": "shadow2",
+                    "sprite_pid": 12226,
+                    "rect": {
+                      "x": 4.0,
+                      "y": 612.0,
+                      "width": 975.0,
+                      "height": 148.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      2048,
+                      1024
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Shadow",
+                      "mat_pid": 21,
+                      "file": "resources.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 127757,
+                "local_pos": {
+                  "x": 2.125,
+                  "y": 0.49000000953674316,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            },
+            {
+              "name": "bg",
+              "path_id": 51459,
+              "layer": 0,
+              "tag": 0,
+              "active": true,
+              "components": [
+                {
+                  "type": "SpriteRenderer",
+                  "path_id": 161818,
+                  "color": {
+                    "r": 1.0,
+                    "g": 1.0,
+                    "b": 1.0,
+                    "a": 1.0
+                  },
+                  "sorting_layer_id": 0,
+                  "sorting_order": -107,
+                  "sprite": {
+                    "sprite_name": "IZMap",
+                    "sprite_pid": 17688,
+                    "rect": {
+                      "x": 0.0,
+                      "y": 0.0,
+                      "width": 1400.0,
+                      "height": 600.0
+                    },
+                    "ppu": 100.0,
+                    "pivot": {
+                      "x": 0.5,
+                      "y": 0.5
+                    },
+                    "tex_dim": [
+                      1400,
+                      600
+                    ]
+                  },
+                  "materials": [
+                    {
+                      "mat_name": "Sprites-Default",
+                      "mat_pid": 2,
+                      "file": "globalgamemanagers.assets"
+                    }
+                  ]
+                }
+              ],
+              "children": [],
+              "transform": {
+                "type": "Transform",
+                "path_id": 129251,
+                "local_pos": {
+                  "x": 0.0,
+                  "y": 3.0,
+                  "z": 0.0
+                },
+                "local_rot": {
+                  "x": -0.0,
+                  "y": -0.0,
+                  "z": -0.0,
+                  "w": 1.0
+                },
+                "local_scale": {
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                }
+              }
+            }
+          ],
+          "transform": {
+            "type": "Transform",
+            "path_id": 101905,
+            "local_pos": {
+              "x": 12.0,
+              "y": -10.0,
+              "z": 0.0
+            },
+            "local_rot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.7000000476837158,
+              "y": 1.7000000476837158,
+              "z": 1.7000000476837158
+            }
+          }
+        },
+        {
+          "name": "floor0",
+          "path_id": 76997,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 215379,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 135114,
+            "local_pos": {
+              "x": 11.25,
+              "y": -2.9000000953674316,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor1",
+          "path_id": 57316,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 216379,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 104733,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -4.599999904632568,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor2",
+          "path_id": 36144,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 215159,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 126722,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -6.300000190734863,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor3",
+          "path_id": 45953,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 228070,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 106320,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -8.0,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "name": "floor4",
+          "path_id": 47140,
+          "layer": 0,
+          "tag": 0,
+          "active": true,
+          "components": [
+            {
+              "type": "MonoBehaviour",
+              "path_id": 218061,
+              "script": "Assembly-CSharp::.FloorMgr"
+            }
+          ],
+          "children": [],
+          "transform": {
+            "type": "Transform",
+            "path_id": 110383,
+            "local_pos": {
+              "x": 11.281586647033691,
+              "y": -9.699999809265137,
+              "z": 0.0963544175028801
+            },
+            "local_rot": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -0.0,
+              "w": 1.0
+            },
+            "local_scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ],
+      "transform": {
+        "type": "Transform",
+        "path_id": 119983,
+        "local_pos": {
+          "x": -10.0,
+          "y": 5.0,
+          "z": 0.0
+        },
+        "local_rot": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "local_scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    }
+  }
+}

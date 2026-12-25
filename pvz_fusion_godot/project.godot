@@ -1,0 +1,57 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="PvZ Fusion Remake"
+config/description="Data-driven Plants vs. Zombies Fusion remake built in Godot 4 for iOS landscape."
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+run/max_fps=60
+
+[autoload]
+
+EventBus="*res://scripts/autoload/event_bus.gd"
+FusionRegistry="*res://scripts/autoload/fusion_registry.gd"
+
+[debug]
+
+gdscript/warnings/enable=true
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=2
+gdscript/warnings/inference_on_variant=2
+gdscript/warnings/unsafe_method_access=2
+gdscript/warnings/unsafe_property_access=2
+gdscript/warnings/unsafe_call_argument=2
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/vsync/vsync_mode=1
+window/ios/allow_high_refresh_rate=false
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/canvas_textures/default_texture_filter=1

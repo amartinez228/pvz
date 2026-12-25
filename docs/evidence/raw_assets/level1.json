@@ -1,0 +1,9 @@
+{
+    "levelType": 11,
+    "levelNumber": 1,
+    "sceneType": 1,
+    "maxWave": 20,
+    "zombiesToAppear": [
+        0,
+    ],
+}

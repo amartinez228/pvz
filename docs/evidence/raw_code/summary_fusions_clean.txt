@@ -1,0 +1,446 @@
+; === WallNut.ReplaceSprite (RVA 0x5B2CE0..0x5B3002, size 802 bytes) ===
+  1805b2ce6:	8b 91 fc 00 00 00    	mov    edx,DWORD PTR [rcx+0xfc]
+  1805b2cf6:	f7 ea                	imul   edx
+  1805b2cff:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  1805b2d0d:	e8 8e 7c 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2d23:	e8 78 bb 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2d36:	e8 25 7c 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2d4c:	e8 7f b9 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2d56:	e8 45 7c 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2d67:	ba 01 00 00 00       	mov    edx,0x1
+  1805b2d6f:	e8 2c bb 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2d82:	e8 d9 7b 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2d98:	e8 33 b9 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2da2:	e8 f9 7b 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2db3:	ba 02 00 00 00       	mov    edx,0x2
+  1805b2dbb:	e8 e0 ba 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2dce:	e8 8d 7b 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2de4:	e8 e7 b8 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2dee:	f7 ab fc 00 00 00    	imul   DWORD PTR [rbx+0xfc]
+  1805b2dfb:	39 93 00 01 00 00    	cmp    DWORD PTR [rbx+0x100],edx
+  1805b2e07:	8b 8b fc 00 00 00    	mov    ecx,DWORD PTR [rbx+0xfc]
+  1805b2e14:	f7 e9                	imul   ecx
+  1805b2e1d:	39 93 00 01 00 00    	cmp    DWORD PTR [rbx+0x100],edx
+  1805b2e2e:	e8 6d 7b 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2e44:	e8 57 ba 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2e57:	e8 04 7b 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2e6d:	e8 5e b8 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2e77:	e8 24 7b 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2e88:	ba 01 00 00 00       	mov    edx,0x1
+  1805b2e90:	e8 0b ba 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2ea3:	e8 b8 7a 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2eb9:	e8 12 b8 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2ec3:	e8 d8 7a 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2ed4:	ba 02 00 00 00       	mov    edx,0x2
+  1805b2edc:	e8 bf b9 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2eef:	e8 6c 7a 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2f05:	e8 c6 b7 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2f0f:	f7 ab fc 00 00 00    	imul   DWORD PTR [rbx+0xfc]
+  1805b2f1c:	39 93 00 01 00 00    	cmp    DWORD PTR [rbx+0x100],edx
+  1805b2f2d:	e8 6e 7a 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2f43:	e8 58 b9 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2f56:	e8 05 7a 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2f6c:	e8 5f b7 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2f76:	e8 25 7a 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2f83:	ba 01 00 00 00       	mov    edx,0x1
+  1805b2f8b:	e8 10 b9 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2f9a:	e8 c1 79 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2fac:	e8 1f b7 37 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805b2fb6:	e8 e5 79 37 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805b2fc3:	ba 02 00 00 00       	mov    edx,0x2
+  1805b2fcb:	e8 d0 b8 38 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805b2fda:	e8 81 79 37 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805b2ff1:	e9 da b6 37 02       	jmp    0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+; === PotatoMine.Awake (RVA 0x5244A0..0x5244DB, size 59 bytes) ===
+  1805244ab:	e8 00 9f fc ff       	call   0x1804ee3b0    ;; CALL Plant.Awake
+  1805244b0:	f3 0f 10 0d d4 87 6d 	movss  xmm1,DWORD PTR [rip+0x26d87d4]        # 0x182bfcc8c    ;; f32=16
+  1805244bb:	f3 0f 10 05 c5 87 6d 	movss  xmm0,DWORD PTR [rip+0x26d87c5]        # 0x182bfcc88    ;; f32=14
+  1805244c3:	e8 b8 14 41 02       	call   0x182935980    ;; CALL UnityEngine.Random.Range
+  1805244d6:	e9 55 6c fd ff       	jmp    0x1804fb130    ;; CALL Plant.set_AttributeCountdown
+; === PotatoMine.PotatoUpdate (RVA 0x524B70..0x524C29, size 185 bytes) ===
+  180524b8a:	48 8d 0d 3f f9 17 03 	lea    rcx,[rip+0x317f93f]        # 0x1836a44d0    ;; STR[14924]='rise'
+  180524ba0:	0f 2f 8b f0 01 00 00 	comiss xmm1,DWORD PTR [rbx+0x1f0]
+  180524baf:	e8 7c 65 fd ff       	call   0x1804fb130    ;; CALL Plant.set_AttributeCountdown
+  180524bbd:	48 8b 15 0c f9 17 03 	mov    rdx,QWORD PTR [rip+0x317f90c]        # 0x1836a44d0    ;; STR[14924]='rise'
+  180524bc7:	e8 04 c5 3c 02       	call   0x1828f10d0    ;; CALL UnityEngine.Animator.SetTrigger | UnityEngine.Animator.SetTriggerString
+  180524bd1:	e8 5a 00 00 00       	call   0x180524c30    ;; CALL PotatoMine.SetFlash
+  180524bd6:	80 bb 78 02 00 00 00 	cmp    BYTE PTR [rbx+0x278],0x0
+  180524bdf:	f3 0f 58 b3 8c 02 00 	addss  xmm6,DWORD PTR [rbx+0x28c]
+  180524be7:	0f 2f b3 88 02 00 00 	comiss xmm6,DWORD PTR [rbx+0x288]
+  180524bee:	f3 0f 11 b3 8c 02 00 	movss  DWORD PTR [rbx+0x28c],xmm6
+  180524bfe:	c7 83 8c 02 00 00 00 	mov    DWORD PTR [rbx+0x28c],0x0
+; === PotatoMine.Explode (RVA 0x524560..0x5246C1, size 353 bytes) ===
+  18052460d:	e8 5e c0 41 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180524638:	41 b9 0b 00 00 00    	mov    r9d,0xb
+  180524649:	ba 08 00 00 00       	mov    edx,0x8
+  180524656:	e8 45 b1 fb ff       	call   0x1804df7a0    ;; CALL ParticleManager.SetParticle
+  180524670:	f3 0f 10 15 d0 84 6d 	movss  xmm2,DWORD PTR [rip+0x26d84d0]        # 0x182bfcb48    ;; f32=1
+  18052467b:	f3 0f 10 0d b9 84 6d 	movss  xmm1,DWORD PTR [rip+0x26d84b9]        # 0x182bfcb3c    ;; f32=0.5
+  180524683:	b9 2f 00 00 00       	mov    ecx,0x2f
+  180524688:	e8 e3 62 24 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+  1805246a2:	f3 0f 10 05 76 86 6d 	movss  xmm0,DWORD PTR [rip+0x26d8676]        # 0x182bfcd20    ;; f32=0.15
+  1805246b6:	e9 d5 19 17 00       	jmp    0x180696090    ;; CALL ScreenShake.TriggerShake
+; === CherryBomb.Start (RVA 0x4EAA60..0x4EAAB2, size 82 bytes) ===
+  1804eaa72:	48 8d 0d 97 ba 1f 03 	lea    rcx,[rip+0x31fba97]        # 0x1836e6510    ;; STR[2640]='Bomb'
+  1804eaa8a:	e8 41 ac 00 00       	call   0x1804f56d0    ;; CALL Plant.Start
+  1804eaa98:	48 8b 15 71 ba 1f 03 	mov    rdx,QWORD PTR [rip+0x31fba71]        # 0x1836e6510    ;; STR[2640]='Bomb'
+  1804eaaa7:	e9 14 61 40 02       	jmp    0x1828f0bc0    ;; CALL UnityEngine.Animator.Play
+; === CherryBomb.Bomb (RVA 0x4EA880..0x4EA93D, size 189 bytes) ===
+  1804ea8b3:	e8 b8 5d 45 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  1804ea8c8:	f3 0f 58 15 6c 22 71 	addss  xmm2,DWORD PTR [rip+0x271226c]        # 0x182bfcb3c    ;; f32=0.5
+  1804ea8f9:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  1804ea8fd:	8b 83 08 01 00 00    	mov    eax,DWORD PTR [rbx+0x108]
+  1804ea90b:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  1804ea90f:	e8 bc 73 fa ff       	call   0x180491cd0    ;; CALL BoardAction.CreateCherryExplode
+; === PeaSunFlower.Shoot1 (RVA 0x522E40..0x522FB3, size 371 bytes) ===
+  180522e8e:	e8 dd d7 41 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180522ed5:	f3 0f 58 0d 47 9c 6d 	addss  xmm1,DWORD PTR [rip+0x26d9c47]        # 0x182bfcb24    ;; f32=0.1
+  180522ef8:	c7 44 24 28 00 00 00 	mov    DWORD PTR [rsp+0x28],0x0
+  180522f00:	c7 44 24 20 08 00 00 	mov    DWORD PTR [rsp+0x20],0x8
+  180522f08:	e8 c3 07 f3 ff       	call   0x1804536d0    ;; CALL CreateBullet.SetBullet
+  180522f51:	8b 97 08 01 00 00    	mov    edx,DWORD PTR [rdi+0x108]
+  180522f57:	e8 94 13 65 00       	call   0x180b742f0    ;; CALL Bullet.set_Damage
+  180522f5f:	ba 05 00 00 00       	mov    edx,0x5
+  180522f64:	b9 03 00 00 00       	mov    ecx,0x3
+  180522f69:	e8 d2 29 41 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  180522f85:	f3 0f 10 15 bb 9b 6d 	movss  xmm2,DWORD PTR [rip+0x26d9bbb]        # 0x182bfcb48    ;; f32=1
+  180522f90:	f3 0f 10 0d a4 9b 6d 	movss  xmm1,DWORD PTR [rip+0x26d9ba4]        # 0x182bfcb3c    ;; f32=0.5
+  180522f9a:	e8 d1 79 24 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+; === PeaSunFlower.PeaSunProduceUpdate (RVA 0x522C40..0x522D4F, size 271 bytes) ===
+  180522c5a:	48 8d 0d 4f e0 1b 03 	lea    rcx,[rip+0x31be04f]        # 0x1836e0cb0    ;; STR[7988]='ProduceSun'
+  180522c8d:	8b 87 58 01 00 00    	mov    eax,DWORD PTR [rdi+0x158]
+  180522c96:	f3 0f 10 b7 58 01 00 	movss  xmm6,DWORD PTR [rdi+0x158]
+  180522c9e:	ba 03 00 00 00       	mov    edx,0x3
+  180522ca3:	b9 fe ff ff ff       	mov    ecx,0xfffffffe
+  180522cb3:	e8 88 2c 41 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  180522d20:	e8 6b d6 40 02       	call   0x182930390    ;; CALL UnityEngine.MonoBehaviour.StartCoroutine | UnityEngine.MonoBehaviour.StartCoroutine_Auto
+  180522d25:	f3 0f 10 15 0f 9e 6d 	movss  xmm2,DWORD PTR [rip+0x26d9e0f]        # 0x182bfcb3c    ;; f32=0.5
+  180522d30:	48 8b 15 79 df 1b 03 	mov    rdx,QWORD PTR [rip+0x31bdf79]        # 0x1836e0cb0    ;; STR[7988]='ProduceSun'
+  180522d3a:	e8 51 d4 40 02       	call   0x182930190    ;; CALL UnityEngine.MonoBehaviour.Invoke
+; === PeaSunFlower.ProduceSun (RVA 0x522D50..0x522E34, size 228 bytes) ===
+  180522d88:	ba 05 00 00 00       	mov    edx,0x5
+  180522d8d:	b9 03 00 00 00       	mov    ecx,0x3
+  180522d92:	e8 a9 2b 41 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  180522dae:	f3 0f 10 15 92 9d 6d 	movss  xmm2,DWORD PTR [rip+0x26d9d92]        # 0x182bfcb48    ;; f32=1
+  180522db9:	f3 0f 10 0d 73 9d 6d 	movss  xmm1,DWORD PTR [rip+0x26d9d73]        # 0x182bfcb34    ;; f32=0.3
+  180522dc3:	e8 a8 7b 24 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+  180522e0e:	89 54 24 20          	mov    DWORD PTR [rsp+0x20],edx
+  180522e1e:	e8 8d 0f f3 ff       	call   0x180453db0    ;; CALL CreateItem.SetCoin
+; NOT FOUND: CherryShooter.Shoot1
+; === SuperCherryShooter.Shoot1 (RVA 0x65C6A0..0x65C806, size 358 bytes) ===
+  18065c6ee:	e8 7d 3f 2e 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18065c74d:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  18065c751:	c7 44 24 20 03 00 00 	mov    DWORD PTR [rsp+0x20],0x3
+  18065c759:	e8 72 6f df ff       	call   0x1804536d0    ;; CALL CreateBullet.SetBullet
+  18065c76a:	8b 97 08 01 00 00    	mov    edx,DWORD PTR [rdi+0x108]
+  18065c776:	e8 75 7b 51 00       	call   0x180b742f0    ;; CALL Bullet.set_Damage
+  18065c78a:	b9 03 00 00 00       	mov    ecx,0x3
+  18065c78f:	ba 05 00 00 00       	mov    edx,0x5
+  18065c794:	e8 a7 91 2d 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  18065c7b0:	f3 0f 10 15 90 03 5a 	movss  xmm2,DWORD PTR [rip+0x25a0390]        # 0x182bfcb48    ;; f32=1
+  18065c7bb:	f3 0f 10 0d 79 03 5a 	movss  xmm1,DWORD PTR [rip+0x25a0379]        # 0x182bfcb3c    ;; f32=0.5
+  18065c7c5:	e8 a6 e1 10 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+  18065c7cc:	b9 9a 3a 00 00       	mov    ecx,0x3a9a
+  18065c7d1:	e8 7a c1 26 00       	call   0x1808c8950    ;; CALL Lawnf.TravelAdvanced
+  18065c7ed:	e8 fe 7a 51 00       	call   0x180b742f0    ;; CALL Bullet.set_Damage
+; NOT FOUND: DoubleCherry.Shoot1
+; === CherryNut.DieEvent (RVA 0x5133C0..0x5134E5, size 293 bytes) ===
+  18051341c:	e8 4f d2 42 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180513431:	f3 0f 58 15 03 97 6e 	addss  xmm2,DWORD PTR [rip+0x26e9703]        # 0x182bfcb3c    ;; f32=0.5
+  180513469:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  180513472:	c7 44 24 20 08 07 00 	mov    DWORD PTR [rsp+0x20],0x708
+  18051347a:	e8 51 e8 f7 ff       	call   0x180491cd0    ;; CALL BoardAction.CreateCherryExplode
+  180513494:	f3 0f 10 05 84 98 6e 	movss  xmm0,DWORD PTR [rip+0x26e9884]        # 0x182bfcd20    ;; f32=0.15
+  18051349e:	e8 ed 2b 18 00       	call   0x180696090    ;; CALL ScreenShake.TriggerShake
+  1805134b8:	f3 0f 10 15 88 96 6e 	movss  xmm2,DWORD PTR [rip+0x26e9688]        # 0x182bfcb48    ;; f32=1
+  1805134c3:	f3 0f 10 0d 71 96 6e 	movss  xmm1,DWORD PTR [rip+0x26e9671]        # 0x182bfcb3c    ;; f32=0.5
+  1805134cb:	b9 28 00 00 00       	mov    ecx,0x28
+  1805134da:	e9 91 74 25 00       	jmp    0x18076a970    ;; CALL GameAPP.PlaySound
+; === PotatoNut.Tick (RVA 0x5253B0..0x5254EB, size 315 bytes) ===
+  1805253ca:	48 8d 0d c7 a9 1b 03 	lea    rcx,[rip+0x31ba9c7]        # 0x1836dfd98    ;; STR[13430]='flash'
+  1805253e6:	e8 f5 0f fd ff       	call   0x1804f63e0    ;; CALL Plant.Tick
+  1805253eb:	81 bb 00 01 00 00 b8 	cmp    DWORD PTR [rbx+0x100],0xbb8
+  1805253f7:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x40a00000
+  180525401:	81 bb 00 01 00 00 6b 	cmp    DWORD PTR [rbx+0x100],0xa6b
+  18052540d:	81 bb 00 01 00 00 b8 	cmp    DWORD PTR [rbx+0x100],0xbb8
+  180525419:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x3f800000
+  180525423:	81 bb 00 01 00 00 d0 	cmp    DWORD PTR [rbx+0x100],0x7d0
+  18052542f:	81 bb 00 01 00 00 6b 	cmp    DWORD PTR [rbx+0x100],0xa6b
+  18052543b:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x40a00000
+  180525445:	81 bb 00 01 00 00 35 	cmp    DWORD PTR [rbx+0x100],0x535
+  180525451:	81 bb 00 01 00 00 d0 	cmp    DWORD PTR [rbx+0x100],0x7d0
+  18052545d:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x3f800000
+  180525467:	81 bb 00 01 00 00 f4 	cmp    DWORD PTR [rbx+0x100],0x1f4
+  180525473:	81 bb 00 01 00 00 35 	cmp    DWORD PTR [rbx+0x100],0x535
+  18052547f:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x40a00000
+  180525489:	81 bb 00 01 00 00 f4 	cmp    DWORD PTR [rbx+0x100],0x1f4
+  180525495:	c7 83 7c 02 00 00 00 	mov    DWORD PTR [rbx+0x27c],0x3f800000
+  1805254cb:	48 8b 15 c6 a8 1b 03 	mov    rdx,QWORD PTR [rip+0x31ba8c6]        # 0x1836dfd98    ;; STR[13430]='flash'
+  1805254d5:	e8 e6 b6 3c 02       	call   0x1828f0bc0    ;; CALL UnityEngine.Animator.Play
+; === PotatoNut.ReplaceSprite (RVA 0x524F90..0x5252E5, size 853 bytes) ===
+  180524f96:	8b 91 fc 00 00 00    	mov    edx,DWORD PTR [rcx+0xfc]
+  180524fa6:	f7 ea                	imul   edx
+  180524faf:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  180524fc0:	f7 a9 fc 00 00 00    	imul   DWORD PTR [rcx+0xfc]
+  180524fcd:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  180524fdb:	e8 c0 59 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180524ff1:	e8 aa 98 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180525004:	e8 57 59 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18052501a:	e8 b1 96 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180525024:	e8 77 59 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180525035:	ba 01 00 00 00       	mov    edx,0x1
+  18052503d:	e8 5e 98 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180525050:	e8 0b 59 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  180525066:	e8 65 96 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180525070:	e8 2b 59 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180525081:	ba 03 00 00 00       	mov    edx,0x3
+  180525089:	e8 12 98 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18052509c:	e8 bf 58 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805250b2:	e8 19 96 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805250b7:	80 bb 78 02 00 00 00 	cmp    BYTE PTR [rbx+0x278],0x0
+  1805250c6:	ba f4 01 00 00       	mov    edx,0x1f4
+  1805250ce:	e8 fd fc ff ff       	call   0x180524dd0    ;; CALL PotatoNut.Explode
+  1805250d3:	c6 83 78 02 00 00 01 	mov    BYTE PTR [rbx+0x278],0x1
+  1805250e5:	f7 a9 fc 00 00 00    	imul   DWORD PTR [rcx+0xfc]
+  1805250f2:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  180525100:	e8 9b 58 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180525116:	e8 85 97 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180525129:	e8 32 58 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18052513f:	e8 8c 95 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180525149:	e8 52 58 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18052515a:	ba 01 00 00 00       	mov    edx,0x1
+  180525162:	e8 39 97 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180525175:	e8 e6 57 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18052518b:	e8 40 95 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180525195:	e8 06 58 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805251a6:	ba 02 00 00 00       	mov    edx,0x2
+  1805251ae:	e8 ed 96 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  1805251c1:	e8 9a 57 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805251dc:	e9 ef 94 40 02       	jmp    0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805251e3:	e8 b8 57 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1805251f4:	ba 01 00 00 00       	mov    edx,0x1
+  1805251fc:	e8 9f 96 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18052520f:	e8 4c 57 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  180525225:	e8 a6 94 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18052522f:	e8 6c 57 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180525240:	ba 02 00 00 00       	mov    edx,0x2
+  180525248:	e8 53 96 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18052525b:	e8 00 57 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18052526d:	e8 5e 94 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180525277:	e8 24 57 40 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180525284:	ba 03 00 00 00       	mov    edx,0x3
+  18052528c:	e8 0f 96 41 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18052529b:	e8 c0 56 40 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  1805252ad:	e8 1e 94 40 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  1805252b2:	80 bb 79 02 00 00 00 	cmp    BYTE PTR [rbx+0x279],0x0
+  1805252c5:	ba f4 01 00 00       	mov    edx,0x1f4
+  1805252cd:	e8 fe fa ff ff       	call   0x180524dd0    ;; CALL PotatoNut.Explode
+  1805252d2:	c6 83 79 02 00 00 01 	mov    BYTE PTR [rbx+0x279],0x1
+; === PotatoNut.Explode (RVA 0x524DD0..0x524F81, size 433 bytes) ===
+  180524e31:	e8 3a b8 41 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180524e46:	f3 0f 10 0d fa 7c 6d 	movss  xmm1,DWORD PTR [rip+0x26d7cfa]        # 0x182bfcb48    ;; f32=1
+  180524e71:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  180524e75:	89 7c 24 20          	mov    DWORD PTR [rsp+0x20],edi
+  180524e7f:	e8 bc 7a 36 00       	call   0x18088c940    ;; CALL AoeDamage.SmallBombPotato
+  180524ec2:	e8 a9 b7 41 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180524eed:	41 b9 0b 00 00 00    	mov    r9d,0xb
+  180524efe:	ba 08 00 00 00       	mov    edx,0x8
+  180524f0b:	e8 90 a8 fb ff       	call   0x1804df7a0    ;; CALL ParticleManager.SetParticle
+  180524f25:	f3 0f 10 15 1b 7c 6d 	movss  xmm2,DWORD PTR [rip+0x26d7c1b]        # 0x182bfcb48    ;; f32=1
+  180524f30:	f3 0f 10 0d 04 7c 6d 	movss  xmm1,DWORD PTR [rip+0x26d7c04]        # 0x182bfcb3c    ;; f32=0.5
+  180524f38:	b9 2f 00 00 00       	mov    ecx,0x2f
+  180524f3d:	e8 2e 5a 24 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+  180524f5c:	f3 0f 10 05 bc 7d 6d 	movss  xmm0,DWORD PTR [rip+0x26d7dbc]        # 0x182bfcd20    ;; f32=0.15
+  180524f66:	e8 25 11 17 00       	call   0x180696090    ;; CALL ScreenShake.TriggerShake
+; === PotatoNut.DieEvent (RVA 0x524DC0..0x524DD0, size 16 bytes) ===
+  180524dc6:	ba 08 07 00 00       	mov    edx,0x708
+  180524dcb:	e9 00 00 00 00       	jmp    0x180524dd0    ;; CALL PotatoNut.Explode
+; === SunNut.ReplaceSprite (RVA 0x539EC0..0x53A218, size 856 bytes) ===
+  180539ec6:	8b 91 fc 00 00 00    	mov    edx,DWORD PTR [rcx+0xfc]
+  180539ed6:	f7 ea                	imul   edx
+  180539edf:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  180539ef0:	f7 a9 fc 00 00 00    	imul   DWORD PTR [rcx+0xfc]
+  180539efd:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  180539f0b:	e8 90 0a 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180539f21:	e8 7a 49 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180539f34:	e8 27 0a 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  180539f4a:	e8 81 47 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180539f54:	e8 47 0a 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180539f65:	ba 01 00 00 00       	mov    edx,0x1
+  180539f6d:	e8 2e 49 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180539f80:	e8 db 09 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  180539f96:	e8 35 47 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180539fa0:	e8 fb 09 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180539fb1:	ba 02 00 00 00       	mov    edx,0x2
+  180539fb9:	e8 e2 48 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  180539fcc:	e8 8f 09 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  180539fe2:	e8 e9 46 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  180539fe7:	80 bb 78 02 00 00 00 	cmp    BYTE PTR [rbx+0x278],0x0
+  18053a006:	c6 83 78 02 00 00 01 	mov    BYTE PTR [rbx+0x278],0x1
+  18053a018:	f7 a9 fc 00 00 00    	imul   DWORD PTR [rcx+0xfc]
+  18053a025:	39 91 00 01 00 00    	cmp    DWORD PTR [rcx+0x100],edx
+  18053a033:	e8 68 09 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a049:	e8 52 48 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a05c:	e8 ff 08 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a072:	e8 59 46 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a07c:	e8 1f 09 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a08d:	ba 01 00 00 00       	mov    edx,0x1
+  18053a095:	e8 06 48 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a0a8:	e8 b3 08 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a0be:	e8 0d 46 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a0c8:	e8 d3 08 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a0d9:	ba 02 00 00 00       	mov    edx,0x2
+  18053a0e1:	e8 ba 47 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a0f4:	e8 67 08 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a10f:	e9 bc 45 3f 02       	jmp    0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a116:	e8 85 08 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a12c:	e8 6f 47 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a13f:	e8 1c 08 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a155:	e8 76 45 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a15f:	e8 3c 08 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a170:	ba 01 00 00 00       	mov    edx,0x1
+  18053a178:	e8 23 47 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a18b:	e8 d0 07 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a19d:	e8 2e 45 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a1a7:	e8 f4 07 3f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18053a1b4:	ba 02 00 00 00       	mov    edx,0x2
+  18053a1bc:	e8 df 46 40 02       	call   0x18293e8a0    ;; CALL UnityEngine.Transform.GetChild
+  18053a1cb:	e8 90 07 3f 02       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+  18053a1dd:	e8 ee 44 3f 02       	call   0x18292e6d0    ;; CALL UnityEngine.GameObject.SetActive
+  18053a1e2:	80 bb 79 02 00 00 00 	cmp    BYTE PTR [rbx+0x279],0x0
+  18053a205:	c6 83 79 02 00 00 01 	mov    BYTE PTR [rbx+0x279],0x1
+; === SunNut.DieEvent (RVA 0x539D60..0x539D98, size 56 bytes) ===
+; === PeaMine.AnimShoot (RVA 0x64A940..0x64AA9C, size 348 bytes) ===
+  18064a998:	e8 d3 5c 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064a9b0:	f3 0f 58 35 84 21 5b 	addss  xmm6,DWORD PTR [rip+0x25b2184]        # 0x182bfcb3c    ;; f32=0.5
+  18064aa02:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  18064aa06:	c7 44 24 20 07 00 00 	mov    DWORD PTR [rsp+0x20],0x7
+  18064aa0e:	e8 bd 8c e0 ff       	call   0x1804536d0    ;; CALL CreateBullet.SetBullet
+  18064aa1b:	8b 93 08 01 00 00    	mov    edx,DWORD PTR [rbx+0x108]
+  18064aa27:	e8 c4 98 52 00       	call   0x180b742f0    ;; CALL Bullet.set_Damage
+  18064aa3b:	ba 05 00 00 00       	mov    edx,0x5
+  18064aa40:	b9 03 00 00 00       	mov    ecx,0x3
+  18064aa45:	e8 f6 ae 2e 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  18064aa61:	f3 0f 10 15 df 20 5b 	movss  xmm2,DWORD PTR [rip+0x25b20df]        # 0x182bfcb48    ;; f32=1
+  18064aa6c:	f3 0f 10 0d c8 20 5b 	movss  xmm1,DWORD PTR [rip+0x25b20c8]        # 0x182bfcb3c    ;; f32=0.5
+  18064aa76:	e8 f5 fe 11 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+; === PeaMine.SetInterval (RVA 0x64AD10..0x64AE75, size 357 bytes) ===
+  18064ad8f:	e8 ec 3e 2e 02       	call   0x18292ec80    ;; CALL UnityEngine.GameObject.get_transform
+  18064ada8:	e8 c3 58 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064adb6:	e8 e5 fb 2d 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18064adcf:	e8 9c 58 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064add4:	f3 0f 10 05 64 1f 5b 	movss  xmm0,DWORD PTR [rip+0x25b1f64]        # 0x182bfcd40    ;; f32=6
+  18064ade5:	f3 0f 10 0d 5b 1d 5b 	movss  xmm1,DWORD PTR [rip+0x25b1d5b]        # 0x182bfcb48    ;; f32=1
+  18064adf9:	f3 0f 5e 05 6f 1d 5b 	divss  xmm0,DWORD PTR [rip+0x25b1d6f]        # 0x182bfcb70    ;; f32=5
+  18064ae13:	f3 0f 59 05 91 1e 5b 	mulss  xmm0,DWORD PTR [rip+0x25b1e91]        # 0x182bfccac    ;; f32=-1
+  18064ae1b:	f3 0f 58 05 31 1d 5b 	addss  xmm0,DWORD PTR [rip+0x25b1d31]        # 0x182bfcb54    ;; f32=1.5
+  18064ae23:	f3 0f 11 83 54 01 00 	movss  DWORD PTR [rbx+0x154],xmm0
+  18064ae3b:	c7 83 54 01 00 00 00 	mov    DWORD PTR [rbx+0x154],0x3f000000
+  18064ae5a:	c7 83 54 01 00 00 00 	mov    DWORD PTR [rbx+0x154],0x3fc00000
+; === PeaMine.DieEvent (RVA 0x64AB20..0x64AD0E, size 494 bytes) ===
+  18064ab5b:	f3 0f 10 3d 3d 21 5b 	movss  xmm7,DWORD PTR [rip+0x25b213d]        # 0x182bfcca0    ;; f32=90
+  18064abbe:	e8 ad 5a 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064abdc:	e8 8f 5a 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064ac06:	c7 44 24 28 05 00 00 	mov    DWORD PTR [rsp+0x28],0x5
+  18064ac0e:	c7 44 24 20 07 00 00 	mov    DWORD PTR [rsp+0x20],0x7
+  18064ac16:	e8 b5 8a e0 ff       	call   0x1804536d0    ;; CALL CreateBullet.SetBullet
+  18064ac2c:	e8 6f fd 2d 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18064ac8b:	e8 50 26 2d 02       	call   0x18291d2e0    ;; CALL UnityEngine.Quaternion.AngleAxis
+  18064aca8:	e8 03 62 2f 02       	call   0x182940eb0    ;; CALL UnityEngine.Transform.set_rotation
+  18064acad:	8b 97 08 01 00 00    	mov    edx,DWORD PTR [rdi+0x108]
+  18064acb9:	e8 32 96 52 00       	call   0x180b742f0    ;; CALL Bullet.set_Damage
+; === PeaMine.BombEffect (RVA 0x64AAA0..0x64AB1A, size 122 bytes) ===
+  18064aaba:	e8 b1 5b 2f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18064aabf:	6b 8b 08 01 00 00 3c 	imul   ecx,DWORD PTR [rbx+0x108],0x3c
+  18064aad8:	f3 0f 10 0d 68 20 5b 	movss  xmm1,DWORD PTR [rip+0x25b2068]        # 0x182bfcb48    ;; f32=1
+  18064aaf6:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  18064aafa:	89 4c 24 20          	mov    DWORD PTR [rsp+0x20],ecx
+  18064ab09:	e8 32 1e 24 00       	call   0x18088c940    ;; CALL AoeDamage.SmallBombPotato
+; === SunBomb.Bomb (RVA 0x539440..0x539500, size 192 bytes) ===
+  180539473:	e8 f8 71 40 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180539488:	f3 0f 58 15 ac 36 6c 	addss  xmm2,DWORD PTR [rip+0x26c36ac]        # 0x182bfcb3c    ;; f32=0.5
+  1805394a3:	41 b9 01 00 00 00    	mov    r9d,0x1
+  1805394bc:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  1805394c0:	8b 83 08 01 00 00    	mov    eax,DWORD PTR [rbx+0x108]
+  1805394ce:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  1805394d2:	e8 f9 87 f5 ff       	call   0x180491cd0    ;; CALL BoardAction.CreateCherryExplode
+; NOT FOUND: SunMine.Explode
+; NOT FOUND: CherryMine.Explode
+; === Bullet_cherry.HitZombie (RVA 0xB9E710..0xB9E9F1, size 737 bytes) ===
+  180b9e7a4:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  180b9e7af:	41 b9 04 00 00 00    	mov    r9d,0x4
+  180b9e80b:	e8 50 87 94 ff       	call   0x1804e6f60    ;; CALL TimeBomb.Charge
+  180b9e844:	ba 03 00 00 00       	mov    edx,0x3
+  180b9e849:	41 b8 02 00 00 00    	mov    r8d,0x2
+  180b9e84f:	e8 1c 10 cd ff       	call   0x18086f870    ;; CALL AdvantureData.GetResult
+  180b9e85f:	ba 06 00 00 00       	mov    edx,0x6
+  180b9e866:	e8 d5 70 d9 01       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  180b9e889:	e8 12 c1 d8 01       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180b9e8a2:	e8 c9 1d da 01       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180b9e8ce:	41 b9 02 00 00 00    	mov    r9d,0x2
+  180b9e8f6:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  180b9e8fd:	89 54 24 20          	mov    DWORD PTR [rsp+0x20],edx
+  180b9e906:	e8 c5 33 8f ff       	call   0x180491cd0    ;; CALL BoardAction.CreateCherryExplode
+  180b9e938:	e8 63 c0 d8 01       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180b9e951:	e8 1a 1d da 01       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180b9e975:	ba 0a 00 00 00       	mov    edx,0xa
+  180b9e9ae:	e8 cd 0e 94 ff       	call   0x1804df880    ;; CALL ParticleManager.Spawn
+  180b9e9bc:	e8 df 3b fd ff       	call   0x180b725a0    ;; CALL Bullet.PlaySound
+  180b9e9e6:	e9 05 12 fd ff       	jmp    0x180b6fbf0    ;; CALL Bullet.Die
+; === Bullet_superCherry.HitZombie (RVA 0x440BB0..0x440DA8, size 504 bytes) ===
+  180440bd8:	e8 c3 9d 4e 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180440bf1:	e8 7a fa 4f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180440c19:	41 b9 02 00 00 00    	mov    r9d,0x2
+  180440c40:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  180440c52:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  180440c56:	e8 75 10 05 00       	call   0x180491cd0    ;; CALL BoardAction.CreateCherryExplode
+  180440c71:	0f b6 8b 58 01 00 00 	movzx  ecx,BYTE PTR [rbx+0x158]
+  180440cad:	f3 0f 59 05 9f be 7b 	mulss  xmm0,DWORD PTR [rip+0x27bbe9f]        # 0x182bfcb54    ;; f32=1.5
+  180440cd8:	f3 0f 59 05 5c be 7b 	mulss  xmm0,DWORD PTR [rip+0x27bbe5c]        # 0x182bfcb3c    ;; f32=0.5
+  180440d1b:	e8 30 b8 02 00       	call   0x18046c550    ;; CALL BombCherry.Explode
+  180440d25:	e8 c6 ee 72 00       	call   0x180b6fbf0    ;; CALL Bullet.Die
+  180440d35:	b9 1f 00 00 00       	mov    ecx,0x1f
+  180440d3a:	e8 11 7c 48 00       	call   0x1808c8950    ;; CALL Lawnf.TravelAdvanced
+  180440d46:	ba 64 00 00 00       	mov    edx,0x64
+  180440d4d:	e8 ee 4b 4f 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+  180440d69:	44 6b 8b e4 00 00 00 	imul   r9d,DWORD PTR [rbx+0xe4],0xb
+  180440d85:	c7 44 24 20 b5 00 00 	mov    DWORD PTR [rsp+0x20],0xb5
+  180440d8d:	e8 6e 38 05 00       	call   0x180494600    ;; CALL BoardAction.FirePeas
+; === Bullet_potato_explode.HitZombie (RVA 0x431050..0x4311EF, size 415 bytes) ===
+  1804310bb:	e8 e0 98 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  1804310d4:	e8 97 f5 50 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18043110c:	41 b9 0b 00 00 00    	mov    r9d,0xb
+  18043111d:	ba 08 00 00 00       	mov    edx,0x8
+  18043112a:	e8 71 e6 0a 00       	call   0x1804df7a0    ;; CALL ParticleManager.SetParticle
+  180431144:	f3 0f 10 15 fc b9 7c 	movss  xmm2,DWORD PTR [rip+0x27cb9fc]        # 0x182bfcb48    ;; f32=1
+  18043114f:	f3 0f 10 0d e5 b9 7c 	movss  xmm1,DWORD PTR [rip+0x27cb9e5]        # 0x182bfcb3c    ;; f32=0.5
+  180431157:	b9 2f 00 00 00       	mov    ecx,0x2f
+  18043115c:	e8 0f 98 33 00       	call   0x18076a970    ;; CALL GameAPP.PlaySound
+  180431166:	e8 35 98 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  18043117b:	e8 f0 f4 50 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  18043119c:	f3 0f 10 0d b0 b9 7c 	movss  xmm1,DWORD PTR [rip+0x27cb9b0]        # 0x182bfcb54    ;; f32=1.5
+  1804311b7:	89 44 24 28          	mov    DWORD PTR [rsp+0x28],eax
+  1804311c1:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  1804311cb:	e8 10 b7 45 00       	call   0x18088c8e0    ;; CALL AoeDamage.MidBomb
+  1804311e4:	e9 07 ea 73 00       	jmp    0x180b6fbf0    ;; CALL Bullet.Die
+; === Bullet_smallSun.HitZombie (RVA 0x436B10..0x436CF7, size 487 bytes) ===
+  180436b79:	e8 22 3e 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180436b92:	e8 d9 9a 50 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180436ba4:	41 b9 0d 00 00 00    	mov    r9d,0xd
+  180436bcd:	89 6c 24 20          	mov    DWORD PTR [rsp+0x20],ebp
+  180436bd7:	e8 d4 d1 01 00       	call   0x180453db0    ;; CALL CreateItem.SetCoin
+  180436c15:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+  180436c25:	e8 76 b9 73 00       	call   0x180b725a0    ;; CALL Bullet.PlaySound
+  180436c57:	e8 44 3d 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+  180436c70:	e8 fb 99 50 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+  180436c90:	ba 54 00 00 00       	mov    edx,0x54
+  180436cc6:	e8 b5 8b 0a 00       	call   0x1804df880    ;; CALL ParticleManager.Spawn
+  180436cec:	e9 ff 8e 73 00       	jmp    0x180b6fbf0    ;; CALL Bullet.Die
+; === Mouse.TryRepairPlant (RVA 0x7A28B0..0x7A2B09, size 601 bytes) ===
+  1807a294d:	e8 8e 63 cd ff       	call   0x180478ce0    ;; CALL GridSystem.GetGrid
+  1807a2960:	e8 5b 9a cc ff       	call   0x18046c3c0    ;; CALL BoardGrid.get_plants
+  1807a2a1a:	e8 e1 7c 1b 00       	call   0x18095a700    ;; CALL TypeMgr.IsPumpkin
+  1807a2a27:	8b 8f fc 00 00 00    	mov    ecx,DWORD PTR [rdi+0xfc]
+  1807a2a34:	f7 e9                	imul   ecx
+  1807a2a3d:	39 97 00 01 00 00    	cmp    DWORD PTR [rdi+0x100],edx
+  1807a2a4c:	66 0f 6e 8f fc 00 00 	movd   xmm1,DWORD PTR [rdi+0xfc]

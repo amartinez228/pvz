@@ -1,0 +1,1478 @@
+# SECTION 1: KEY ENUMS & DATA SCHEMAS
+=== TYPE [1014] ParticleType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] ParticleType PeaSplat = 0
+    [   +0x0] ParticleType Dirt = 1
+    [   +0x0] ParticleType BombCloud = 2
+    [   +0x0] ParticleType SunBombCloud = 3
+    [   +0x0] ParticleType CherrySplat = 4
+    [   +0x0] ParticleType NutPartical = 5
+    [   +0x0] ParticleType CherryNutPartical = 6
+    [   +0x0] ParticleType NutSplat = 7
+    [   +0x0] ParticleType PotaoExplode = 8
+    [   +0x0] ParticleType PotatoRise = 9
+    [   +0x0] ParticleType GreenCherrySplat = 10
+    [   +0x0] ParticleType RandomCloud = 11
+    [   +0x0] ParticleType ZombieBlockSplat = 12
+    [   +0x0] ParticleType PurpleNutDust = 13
+    [   +0x0] ParticleType BombCloudSmall = 14
+    [   +0x0] ParticleType PotatoSplat = 15
+    [   +0x0] ParticleType Health = 16
+    [   +0x0] ParticleType PuffSplat = 17
+    [   +0x0] ParticleType IronPeaSplat = 18
+    [   +0x0] ParticleType Fume = 19
+    [   +0x0] ParticleType MindControl = 20
+    [   +0x0] ParticleType FumeColorful = 21
+    [   +0x0] ParticleType FumeColorful2 = 22
+    [   +0x0] ParticleType Star = 23
+    [   +0x0] ParticleType SnowPeaSplat = 24
+    [   +0x0] ParticleType Doom = 25
+    [   +0x0] ParticleType PuffBlackSplat = 26
+    [   +0x0] ParticleType DoomSplat = 27
+    [   +0x0] ParticleType IceDoomSplat = 28
+    [   +0x0] ParticleType IceDoom = 29
+    [   +0x0] ParticleType FumeIce = 30
+    [   +0x0] ParticleType FumeDoom = 31
+    [   +0x0] ParticleType WaterSplats = 32
+    [   +0x0] ParticleType Fire = 33
+    [   +0x0] ParticleType MachineExplode = 34
+    [   +0x0] ParticleType FireFree = 35
+    [   +0x0] ParticleType MachineExplodeRed = 36
+    [   +0x0] ParticleType Gloom = 37
+    [   +0x0] ParticleType GloomFire = 38
+    [   +0x0] ParticleType GloomIce = 39
+    [   +0x0] ParticleType LanternShine = 40
+    [   +0x0] ParticleType BombKirov = 41
+    [   +0x0] ParticleType BombJackbox = 42
+    [   +0x0] ParticleType LanternLaser = 43
+    [   +0x0] ParticleType StarSplat = 44
+    [   +0x0] ParticleType PickaxeStarSplat = 45
+    [   +0x0] ParticleType MagnetStarSplat = 46
+    [   +0x0] ParticleType JackboxStarSplat = 47
+    [   +0x0] ParticleType MagnetLight = 48
+    [   +0x0] ParticleType BombStarCloud = 49
+    [   +0x0] ParticleType UltimateStarSplat = 50
+    [   +0x0] ParticleType UltimateStarCloud = 51
+    [   +0x0] ParticleType SuperGloom = 52
+    [   +0x0] ParticleType LightningArcExplosion = 53
+    [   +0x0] ParticleType MachineExplodeBrown = 54
+    [   +0x0] ParticleType MelonSplat = 55
+    [   +0x0] ParticleType WinterMelonSplat = 56
+    [   +0x0] ParticleType Splat_white = 57
+    [   +0x0] ParticleType Splat_white_big = 58
+    [   +0x0] ParticleType CannonSplat = 59
+    [   +0x0] ParticleType MelonSplat_kernal = 60
+    [   +0x0] ParticleType MelonSplat_butter = 61
+    [   +0x0] ParticleType PrizeSplat = 62
+    [   +0x0] ParticleType BallFire = 63
+    [   +0x0] ParticleType BallIce = 64
+    [   +0x0] ParticleType ZumaSplat = 65
+    [   +0x0] ParticleType CannonMelonSplat = 66
+    [   +0x0] ParticleType SilverCoinSplat = 67
+    [   +0x0] ParticleType SmallCannonSplat = 68
+    [   +0x0] ParticleType SuperKillEffect = 69
+    [   +0x0] ParticleType MelonSplat_silver = 70
+    [   +0x0] ParticleType MelonSplat_gold = 71
+    [   +0x0] ParticleType Flame = 72
+    [   +0x0] ParticleType JalaedCloudSmall = 73
+    [   +0x0] ParticleType MelonSplat_fire = 74
+    [   +0x0] ParticleType BossExplosion = 75
+    [   +0x0] ParticleType SummonFireBall = 76
+    [   +0x0] ParticleType SummonIceBall = 77
+    [   +0x0] ParticleType GarlicCloud = 78
+    [   +0x0] ParticleType Fume_magnet = 79
+    [   +0x0] ParticleType Fume_iron = 80
+    [   +0x0] ParticleType Fume_helmet = 81
+    [   +0x0] ParticleType Fume_garlic = 82
+    [   +0x0] ParticleType SteelPeaSplat = 83
+    [   +0x0] ParticleType Splat_sun = 84
+    [   +0x0] ParticleType IceBallExplode = 85
+    [   +0x0] ParticleType Doom_solar = 86
+    [   +0x0] ParticleType ElectricSplat = 87
+    [   +0x0] ParticleType LanternCloud = 88
+    [   +0x0] ParticleType Fume_fire = 89
+    [   +0x0] ParticleType EmberedCloudSmall = 90
+    [   +0x0] ParticleType AttackEnergy = 91
+    [   +0x0] ParticleType DirtSplat = 92
+    [   +0x0] ParticleType BombCloud_vision = 93
+    [   +0x0] ParticleType FireOcean = 94
+    [   +0x0] ParticleType Pow = 95
+    [   +0x0] ParticleType ShootCloud = 96
+    [   +0x0] ParticleType ProtalPeaSplat = 97
+    [   +0x0] ParticleType ProtalGlow = 98
+    [   +0x0] ParticleType HypnoEmperorSkinCloud = 99
+    [   +0x0] ParticleType BombCloud_blue = 100
+    [   +0x0] ParticleType DirtSplat2 = 101
+    [   +0x0] ParticleType BrownCloud_small = 102
+    [   +0x0] ParticleType FastShoot = 103
+    [   +0x0] ParticleType DirtSplat3 = 104
+    [   +0x0] ParticleType BombCloud_vision_doom = 105
+    [   +0x0] ParticleType PointsSplat = 106
+    [   +0x0] ParticleType BombCloud_Darkgreen = 107
+    [   +0x0] ParticleType BombCloud_vision_water = 108
+    [   +0x0] ParticleType BambooDeath = 109
+    [   +0x0] ParticleType ShootFire = 110
+    [   +0x0] ParticleType SmallMelonSplat = 111
+    [   +0x0] ParticleType MelonSplat_hypno = 112
+    [   +0x0] ParticleType BombCloud_vision_pea = 113
+    [   +0x0] ParticleType HypnoPeaSplat = 114
+    [   +0x0] ParticleType Fume_long = 115
+    [   +0x0] ParticleType LightRedSplat = 116
+    [   +0x0] ParticleType BombCloud_sun = 117
+    [   +0x0] ParticleType BombCloud_vision_glow = 118
+    [   +0x0] ParticleType GraveSplat = 119
+    [   +0x0] ParticleType Fade = 120
+    [   +0x0] ParticleType BombCloud_black = 121
+    [   +0x0] ParticleType BigWaterSplats = 122
+    [   +0x0] ParticleType MelonSplat_magnet = 123
+    [   +0x0] ParticleType MelonSplat_iron = 124
+    [   +0x0] ParticleType MelonSplat_portal = 125
+    [   +0x0] ParticleType RandomCloud_small = 126
+    [   +0x0] ParticleType BombCloudSmall_vision = 127
+    [   +0x0] ParticleType FireCloud = 128
+    [   +0x0] ParticleType BombCloud_vison_blue = 129
+    [   +0x0] ParticleType FreeFume = 130
+    [   +0x0] ParticleType BombCloud_vision_light = 131
+    [   +0x0] ParticleType Shield = 132
+    [   +0x0] ParticleType Fume_potato = 133
+    [   +0x0] ParticleType LavaSplats = 134
+    [   +0x0] ParticleType LavaBigExplosion = 135
+    [   +0x0] ParticleType LavaPreExplode = 136
+    [   +0x0] ParticleType ShockWave = 137
+    [   +0x0] ParticleType Shield_obsidian = 138
+    [   +0x0] ParticleType Shield_machineNut = 139
+    [   +0x0] ParticleType Shield_dark = 140
+    [   +0x0] ParticleType DeathMineExplode = 141
+    [   +0x0] ParticleType Fume_torch = 142
+    [   +0x0] ParticleType IceDoomSplat_poison = 143
+    [   +0x0] ParticleType Fume_cactus = 144
+    [   +0x0] ParticleType IceTrap = 145
+    [   +0x0] ParticleType Perfect = 146
+    [   +0x0] ParticleType Great = 147
+    [   +0x0] ParticleType Good = 148
+    [   +0x0] ParticleType PotaoExplode_ice = 149
+    [   +0x0] ParticleType BombCloud_purple = 150
+    [   +0x0] ParticleType BombCloud_purple_small = 151
+    [   +0x0] ParticleType IronPeaSplat_curse = 152
+    [   +0x0] ParticleType Fume_cherry = 153
+    [   +0x0] ParticleType SteelPeaSplat_fire = 154
+    [   +0x0] ParticleType TemperExplode = 155
+    [   +0x0] ParticleType BigChomp = 156
+    [   +0x0] ParticleType ZombieNutSplat = 157
+    [   +0x0] ParticleType Fume_caltrop = 158
+    [   +0x0] ParticleType Fume_fire_zombie = 159
+    [   +0x0] ParticleType ShockWave_small = 160
+    [   +0x0] ParticleType Fume_green = 161
+    [   +0x0] ParticleType Fume_zombie = 162
+    [   +0x0] ParticleType LostSplat = 163
+    [   +0x0] ParticleType LostSplat_big = 164
+    [   +0x0] ParticleType Dizziness = 165
+    [   +0x0] ParticleType LichenAttack = 166
+    [   +0x0] ParticleType BombCloud_white = 167
+    [   +0x0] ParticleType PuffSplat_green = 168
+    [   +0x0] ParticleType Fume_squash = 169
+    [   +0x0] ParticleType IceImpact = 170
+    [   +0x0] ParticleType BombCloud_white_poison = 171
+    [   +0x0] ParticleType WhiteBombCloud = 172
+    [   +0x0] ParticleType BombCloud_vision_hole = 173
+    [   +0x0] ParticleType Doom_yellow = 174
+    [   +0x0] ParticleType Doom_ultiHypno = 175
+    [   +0x0] ParticleType Doom_portal = 176
+    [   +0x0] ParticleType Doom_fire = 177
+    [   +0x0] ParticleType Doom_nuclear = 178
+    [   +0x0] ParticleType Doom_nuclear2 = 179
+    [   +0x0] ParticleType Doom_fire_big = 180
+    [   +0x0] ParticleType Doom_portal_big = 181
+    [   +0x0] ParticleType IceDoom_big = 182
+    [   +0x0] ParticleType Miasma = 183
+    [   +0x0] ParticleType Miasma2 = 184
+    [   +0x0] ParticleType Doom_shader = 185
+    [   +0x0] ParticleType External = -1
+  -- METHODS --
+=== TYPE [2991] ZombieKind ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] ZombieKind None = -1
+    [   +0x0] ZombieKind Normal = 0
+    [   +0x0] ZombieKind Plant = 1
+    [   +0x0] ZombieKind Ultimate = 2
+    [   +0x0] ZombieKind Evolved = 3
+  -- METHODS --
+=== TYPE [2767] DamageType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] DamageType Normal = 0
+    [   +0x0] DamageType NormalAll = 1
+    [   +0x0] DamageType Ice = 2
+    [   +0x0] DamageType IceAll = 3
+    [   +0x0] DamageType Shieldless = 4
+    [   +0x0] DamageType IceShieldless = 5
+    [   +0x0] DamageType RealDamage = 6
+    [   +0x0] DamageType Explode = 10
+    [   +0x0] DamageType Squash = 11
+    [   +0x0] DamageType Carred = 12
+    [   +0x0] DamageType Hammer = 13
+    [   +0x0] DamageType MaxDamage = 14
+    [   +0x0] DamageType CherryExplode = 15
+    [   +0x0] DamageType JackboxExplode = 16
+    [   +0x0] DamageType UltimateTallNutAll = 17
+    [   +0x0] DamageType DoomExplode = 18
+    [   +0x0] DamageType UltimateBamboo = 19
+    [   +0x0] DamageType Crash = 20
+    [   +0x0] DamageType Curse = 21
+    [   +0x0] DamageType PhysicalCherryExplode = 22
+  -- METHODS --
+=== TYPE [478] BulletMoveWay ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] BulletMoveWay MoveRight = 0
+    [   +0x0] BulletMoveWay Puff = 1
+    [   +0x0] BulletMoveWay MoveRight_threePeater = 2
+    [   +0x0] BulletMoveWay Track = 3
+    [   +0x0] BulletMoveWay Fly = 4
+    [   +0x0] BulletMoveWay Free = 5
+    [   +0x0] BulletMoveWay Left = 6
+    [   +0x0] BulletMoveWay Split_left = 7
+    [   +0x0] BulletMoveWay Throw = 8
+    [   +0x0] BulletMoveWay Cannon = 9
+    [   +0x0] BulletMoveWay PeaNut = 10
+    [   +0x0] BulletMoveWay Stable = 11
+    [   +0x0] BulletMoveWay SmoothTrack = 12
+    [   +0x0] BulletMoveWay Sin = 13
+    [   +0x0] BulletMoveWay Spin = 14
+    [   +0x0] BulletMoveWay Jump = 15
+    [   +0x0] BulletMoveWay SuperGatling = 16
+    [   +0x0] BulletMoveWay None = 17
+  -- METHODS --
+=== TYPE [2992] BulletType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] BulletType Bullet_pea = 0
+    [   +0x0] BulletType Bullet_cherry = 1
+    [   +0x0] BulletType Bullet_nut = 2
+    [   +0x0] BulletType Bullet_superCherry = 3
+    [   +0x0] BulletType Bullet_zombieBlock = 4
+    [   +0x0] BulletType Bullet_zombieBlock2 = 5
+    [   +0x0] BulletType Bullet_zombieBlock3 = 6
+    [   +0x0] BulletType Bullet_potato = 7
+    [   +0x0] BulletType Bullet_smallSun = 8
+    [   +0x0] BulletType Bullet_puff = 9
+    [   +0x0] BulletType Bullet_puffPea = 10
+    [   +0x0] BulletType Bullet_ironPea = 11
+    [   +0x0] BulletType Bullet_threeSpike = 12
+    [   +0x0] BulletType Bullet_puffRandomColor = 13
+    [   +0x0] BulletType Bullet_puffLove = 14
+    [   +0x0] BulletType Bullet_snowPea = 15
+    [   +0x0] BulletType Bullet_snowPuffPea = 16
+    [   +0x0] BulletType Bullet_iceSpark = 17
+    [   +0x0] BulletType Bullet_smallIceSpark = 18
+    [   +0x0] BulletType Bullet_magicTrack = 20
+    [   +0x0] BulletType Bullet_snowPuff = 21
+    [   +0x0] BulletType Bullet_blackPuff = 22
+    [   +0x0] BulletType Bullet_doom = 23
+    [   +0x0] BulletType Bullet_iceDoom = 24
+    [   +0x0] BulletType Bullet_firePea_yellow = 25
+    [   +0x0] BulletType Bullet_firePea_orange = 26
+    [   +0x0] BulletType Bullet_firePea_red = 27
+    [   +0x0] BulletType Bullet_squash = 28
+    [   +0x0] BulletType Bullet_kelp = 29
+    [   +0x0] BulletType Bullet_fireKelp = 30
+    [   +0x0] BulletType Bullet_squashKelp = 32
+    [   +0x0] BulletType Bullet_normalTrack = 33
+    [   +0x0] BulletType Bullet_iceTrack = 34
+    [   +0x0] BulletType Bullet_fireTrack = 35
+    [   +0x0] BulletType Bullet_cherrySquash = 36
+    [   +0x0] BulletType Bullet_cactus = 37
+    [   +0x0] BulletType Bullet_lanternCactus_glow = 38
+    [   +0x0] BulletType Bullet_star = 39
+    [   +0x0] BulletType Bullet_lanternStar = 40
+    [   +0x0] BulletType Bullet_seaStar = 41
+    [   +0x0] BulletType Bullet_cactusStar = 42
+    [   +0x0] BulletType Bullet_jackboxStar = 43
+    [   +0x0] BulletType Bullet_pickaxeStar = 44
+    [   +0x0] BulletType Bullet_magnetStar = 45
+    [   +0x0] BulletType Bullet_ironStar = 46
+    [   +0x0] BulletType Bullet_magnetCactus = 47
+    [   +0x0] BulletType Bullet_superStar = 48
+    [   +0x0] BulletType Bullet_ultimateStar = 49
+    [   +0x0] BulletType Bullet_firePea_small = 50
+    [   +0x0] BulletType Bullet_sword = 51
+    [   +0x0] BulletType Bullet_cabbage = 52
+    [   +0x0] BulletType Bullet_sunCabbage = 53
+    [   +0x0] BulletType Bullet_kernal = 54
+    [   +0x0] BulletType Bullet_butter = 55
+    [   +0x0] BulletType Bullet_bigKernal = 56
+    [   +0x0] BulletType Bullet_bigButter = 57
+    [   +0x0] BulletType Bullet_basketball = 58
+    [   +0x0] BulletType Bullet_melon = 59
+    [   +0x0] BulletType Bullet_winterMelon = 60
+    [   +0x0] BulletType Bullet_garlicKernal = 61
+    [   +0x0] BulletType Bullet_garlicButter = 62
+    [   +0x0] BulletType Bullet_garlicCabbage = 63
+    [   +0x0] BulletType Bullet_garlicMelon = 64
+    [   +0x0] BulletType Bullet_cannon = 65
+    [   +0x0] BulletType Bullet_cornMelon = 66
+    [   +0x0] BulletType Bullet_butterMelon = 67
+    [   +0x0] BulletType Bullet_fireCannon = 68
+    [   +0x0] BulletType Bullet_iceCannon = 69
+    [   +0x0] BulletType Bullet_cabbageMelon = 70
+    [   +0x0] BulletType Bullet_superMelon = 71
+    [   +0x0] BulletType Bullet_ultimateMelon = 72
+    [   +0x0] BulletType Bullet_melonCannon = 73
+    [   +0x0] BulletType Bullet_silverCabbage = 74
+    [   +0x0] BulletType Bullet_goldCabbage = 75
+    [   +0x0] BulletType Bullet_silverKernal = 76
+    [   +0x0] BulletType Bullet_goldKernal = 77
+    [   +0x0] BulletType Bullet_silverButter = 78
+    [   +0x0] BulletType Bullet_goldButter = 79
+    [   +0x0] BulletType Bullet_smallGoldCannon = 80
+    [   +0x0] BulletType Bullet_silverMelon = 81
+    [   +0x0] BulletType Bullet_goldMelon = 82
+    [   +0x0] BulletType Bullet_goldMelonCannon = 83
+    [   +0x0] BulletType Bullet_ultimateCannon = 84
+    [   +0x0] BulletType Bullet_ultimateKernal = 85
+    [   +0x0] BulletType Bullet_fireMelon = 86
+    [   +0x0] BulletType Bullet_firePea_super = 87
+    [   +0x0] BulletType Bullet_garlicBomb = 89
+    [   +0x0] BulletType Bullet_puffIronPea = 90
+    [   +0x0] BulletType Bullet_lourCactus = 91
+    [   +0x0] BulletType Bullet_puffPotato = 92
+    [   +0x0] BulletType Bullet_steelPea = 93
+    [   +0x0] BulletType Bullet_shulkLeaf = 94
+    [   +0x0] BulletType Bullet_sunSpike = 95
+    [   +0x0] BulletType Bullet_endoSun = 96
+    [   +0x0] BulletType Bullet_extremeSnowPea = 97
+    [   +0x0] BulletType Bullet_silverCoin = 98
+    [   +0x0] BulletType Bullet_goldCoin = 99
+    [   +0x0] BulletType Bullet_ultimateCactus = 100
+    [   +0x0] BulletType Bullet_snowBall = 101
+    [   +0x0] BulletType Bullet_doomCactus = 102
+    [   +0x0] BulletType Bullet_bigMelon = 103
+    [   +0x0] BulletType Bullet_fireStar = 104
+    [   +0x0] BulletType Bullet_fireCherry = 105
+    [   +0x0] BulletType Bullet_lanternCactus_dark = 106
+    [   +0x0] BulletType Bullet_firePea_ultimate = 107
+    [   +0x0] BulletType Bullet_redIronPea = 108
+    [   +0x0] BulletType Bullet_normalSun = 109
+    [   +0x0] BulletType Bullet_firePea_purple = 110
+    [   +0x0] BulletType Bullet_springMelon = 111
+    [   +0x0] BulletType Bullet_smallKernal = 112
+    [   +0x0] BulletType Bullet_smallButter = 113
+    [   +0x0] BulletType Bullet_portalPea = 114
+    [   +0x0] BulletType Bullet_goldSquashKelp = 115
+    [   +0x0] BulletType Bullet_ironPea_air = 116
+    [   +0x0] BulletType Bullet_kernal_magnet = 117
+    [   +0x0] BulletType Bullet_butter_magnet = 118
+    [   +0x0] BulletType Bullet_kernal_portal = 119
+    [   +0x0] BulletType Bullet_butter_portal = 120
+    [   +0x0] BulletType Bullet_kernal_iron = 121
+    [   +0x0] BulletType Bullet_butter_iron = 122
+    [   +0x0] BulletType Bullet_pea_doom = 123
+    [   +0x0] BulletType Bullet_pea_doom_fire = 124
+    [   +0x0] BulletType Bullet_doom_fire = 125
+    [   +0x0] BulletType Bullet_doom_big = 126
+    [   +0x0] BulletType Bullet_spruce = 127
+    [   +0x0] BulletType Bullet_spruceShulk = 128
+    [   +0x0] BulletType Bullet_icePeach = 129
+    [   +0x0] BulletType Bullet_passionFruit = 130
+    [   +0x0] BulletType Bullet_passionFruit2 = 131
+    [   +0x0] BulletType Bullet_water = 132
+    [   +0x0] BulletType Bullet_iceBlock = 133
+    [   +0x0] BulletType Bullet_water_big = 134
+    [   +0x0] BulletType Bullet_iceBlock_big = 135
+    [   +0x0] BulletType Bullet_shulkLeaf_water = 136
+    [   +0x0] BulletType Bullet_iceBlock_recover = 137
+    [   +0x0] BulletType Bullet_shulkLeaf_ice = 138
+    [   +0x0] BulletType Bullet_lotusSpruce = 139
+    [   +0x0] BulletType Bullet_kernal_ultimate = 140
+    [   +0x0] BulletType Bullet_BlackHole_gold = 141
+    [   +0x0] BulletType Bullet_shulkLeaf_ultimate = 142
+    [   +0x0] BulletType Bullet_iceSword = 143
+    [   +0x0] BulletType Bullet_fireStar_red = 144
+    [   +0x0] BulletType Bullet_cherryStar = 145
+    [   +0x0] BulletType Bullet_jalaStar = 146
+    [   +0x0] BulletType Bullet_ultimateStar_fire = 147
+    [   +0x0] BulletType Bullet_spruceBallista = 148
+    [   +0x0] BulletType Bullet_waterBallista = 149
+    [   +0x0] BulletType Bullet_waterBallista2 = 150
+    [   +0x0] BulletType Bullet_spruce_bamboo = 151
+    [   +0x0] BulletType Bullet_doom_throw = 152
+    [   +0x0] BulletType Bullet_hypnoPea = 153
+    [   +0x0] BulletType Bullet_hypnoPea_fire = 154
+    [   +0x0] BulletType Bullet_puff_cherry = 155
+    [   +0x0] BulletType Bullet_melon_small = 156
+    [   +0x0] BulletType Bullet_cabbage_small = 157
+    [   +0x0] BulletType Bullet_melon_hypno = 158
+    [   +0x0] BulletType Bullet_ultimatePuff = 159
+    [   +0x0] BulletType Bullet_corn_ulti = 160
+    [   +0x0] BulletType Bullet_butter_ulti = 161
+    [   +0x0] BulletType Bullet_cabbage_ulti = 162
+    [   +0x0] BulletType Bullet_melon_ulti = 163
+    [   +0x0] BulletType Bullet_watercan = 164
+    [   +0x0] BulletType Bullet_ultimateSun = 165
+    [   +0x0] BulletType Bullet_ultimateExplodeCannon = 166
+    [   +0x0] BulletType Bullet_cherryJalapeno = 167
+    [   +0x0] BulletType Bullet_helmetPea = 168
+    [   +0x0] BulletType Bullet_lunarCabbage = 169
+    [   +0x0] BulletType Bullet_redLunarCabbage = 170
+    [   +0x0] BulletType Bullet_puffNut = 171
+    [   +0x0] BulletType Bullet_melon_magnet = 172
+    [   +0x0] BulletType Bullet_melon_iron = 173
+    [   +0x0] BulletType Bullet_melon_portal = 174
+    [   +0x0] BulletType Bullet_pea_jala = 175
+    [   +0x0] BulletType Bullet_winterMelon_ultimate = 176
+    [   +0x0] BulletType Bullet_pea_garlic = 177
+    [   +0x0] BulletType Bullet_pea_threeCherry = 178
+    [   +0x0] BulletType Bullet_pea_bombCherry = 179
+    [   +0x0] BulletType Bullet_ultimateCattail = 180
+    [   +0x0] BulletType Bullet_nuclear = 181
+    [   +0x0] BulletType Bullet_seaShroom = 182
+    [   +0x0] BulletType Bullet_smallIceSpark_skin2 = 183
+    [   +0x0] BulletType Bullet_cannon_sun = 184
+    [   +0x0] BulletType Bullet_lourCactus1 = 185
+    [   +0x0] BulletType Bullet_squashMelon = 186
+    [   +0x0] BulletType Bullet_melonCannon2 = 187
+    [   +0x0] BulletType Bullet_cabbage_explode = 188
+    [   +0x0] BulletType Bullet_ultimateStar_magic = 189
+    [   +0x0] BulletType Bullet_ultimateStar_fire_magic = 190
+    [   +0x0] BulletType Bullet_fireStar_magic = 191
+    [   +0x0] BulletType Bullet_cannon_jalaNut = 192
+    [   +0x0] BulletType Bullet_starFume = 193
+    [   +0x0] BulletType Bullet_doom_ulti = 194
+    [   +0x0] BulletType Bullet_doom_big_ulti = 195
+    [   +0x0] BulletType Bullet_kernal_squash = 196
+    [   +0x0] BulletType Bullet_butter_squash = 197
+    [   +0x0] BulletType Bullet_iceTrack_big = 198
+    [   +0x0] BulletType Bullet_star_ifv = 199
+    [   +0x0] BulletType Bullet_cabbage_ice = 200
+    [   +0x0] BulletType Bullet_kernal_ice = 201
+    [   +0x0] BulletType Bullet_butter_ice = 202
+    [   +0x0] BulletType Bullet_squashCabbage = 203
+    [   +0x0] BulletType Bullet_helmetPea_black = 204
+    [   +0x0] BulletType Bullet_helmetPea_black_fire = 205
+    [   +0x0] BulletType Bullet_firePea_garlic = 206
+    [   +0x0] BulletType Bullet_poisonSpark = 207
+    [   +0x0] BulletType Bullet_smallIceSpark_sp = 208
+    [   +0x0] BulletType Bullet_sunSpike_sp = 209
+    [   +0x0] BulletType Bullet_shadow_poison = 210
+    [   +0x0] BulletType Bullet_cabbage_fire = 211
+    [   +0x0] BulletType Bullet_cabbage_ulti2 = 212
+    [   +0x0] BulletType Bullet_melon_ulti2 = 213
+    [   +0x0] BulletType Bullet_butter_ulti2 = 214
+    [   +0x0] BulletType Bullet_corn_ulti2 = 215
+    [   +0x0] BulletType Bullet_ultimatePuff2 = 216
+    [   +0x0] BulletType Bullet_smallIceSpark_sp2 = 217
+    [   +0x0] BulletType Bullet_smallIceSpark2 = 218
+    [   +0x0] BulletType Bullet_cabbage_doom = 219
+    [   +0x0] BulletType Bullet_kernal_jala = 220
+    [   +0x0] BulletType Bullet_butter_jala = 221
+    [   +0x0] BulletType Bullet_springMelon_obsidian = 222
+    [   +0x0] BulletType Bullet_doomMelon = 223
+    [   +0x0] BulletType Bullet_snowBall_black = 224
+    [   +0x0] BulletType Bullet_kernal_doom = 225
+    [   +0x0] BulletType Bullet_butter_doom = 226
+    [   +0x0] BulletType Bullet_pea_star = 227
+    [   +0x0] BulletType Bullet_magicTrack_hypno = 228
+    [   +0x0] BulletType Bullet_ironPea_curse = 229
+    [   +0x0] BulletType Bullet_petKirov = 230
+    [   +0x0] BulletType Bullet_potato_explode = 231
+    [   +0x0] BulletType Bullet_nut_fire = 232
+    [   +0x0] BulletType Bullet_jackbox_black = 233
+    [   +0x0] BulletType Bullet_cactus_ice = 234
+    [   +0x0] BulletType Bullet_squash_doom = 235
+    [   +0x0] BulletType Bullet_squash_bigDoom = 236
+    [   +0x0] BulletType Bullet_squash_doom_ulti = 237
+    [   +0x0] BulletType Bullet_squash_bigDoom_ulti = 238
+    [   +0x0] BulletType Bullet_steelPea_fire = 239
+    [   +0x0] BulletType Bullet_pea_chomper = 240
+    [   +0x0] BulletType Bullet_helmetPea_black_big = 241
+    [   +0x0] BulletType Bullet_cabbage_three = 242
+    [   +0x0] BulletType Bullet_star_ice = 243
+    [   +0x0] BulletType Bullet_sword_ulti = 244
+    [   +0x0] BulletType Bullet_pea2 = 245
+    [   +0x0] BulletType Bullet_star_garlic = 246
+    [   +0x0] BulletType Bullet_lunarEssence = 247
+    [   +0x0] BulletType Bullet_pea_curse = 248
+    [   +0x0] BulletType Bullet_star_holy = 249
+    [   +0x0] BulletType Bullet_ultimateStar_solar = 250
+    [   +0x0] BulletType Bullet_ultimateStar_lunar = 251
+    [   +0x0] BulletType Bullet_ultimateMelon1 = 252
+    [   +0x0] BulletType Bullet_cactus_green = 253
+    [   +0x0] BulletType Bullet_ultimateStar_lunar_fire = 254
+    [   +0x0] BulletType Bullet_ultimateStar_solar_fire = 255
+    [   +0x0] BulletType Bullet_lostMachine_red = 256
+    [   +0x0] BulletType Bullet_puff_green = 257
+    [   +0x0] BulletType Bullet_cabbage_magnet = 258
+    [   +0x0] BulletType Bullet_cabbage_iron = 259
+    [   +0x0] BulletType Bullet_cabbage_portal = 260
+    [   +0x0] BulletType Bullet_ultimateJalaPea = 261
+    [   +0x0] BulletType Bullet_dragonFlame = 262
+    [   +0x0] BulletType Bullet_floatingFumeSpore = 263
+    [   +0x0] BulletType Bullet_peaMelon = 264
+    [   +0x0] BulletType Bullet_peaMelonHead = 265
+    [   +0x0] BulletType Bullet_peaCabbage = 266
+    [   +0x0] BulletType Bullet_peaCabbageHead = 267
+    [   +0x0] BulletType Bullet_scaredyMelon = 268
+  -- METHODS --
+=== TYPE [3083] SceneType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] SceneType Day = 0
+    [   +0x0] SceneType Night = 1
+    [   +0x0] SceneType Pool = 2
+    [   +0x0] SceneType NightPool = 3
+    [   +0x0] SceneType Roof = 4
+    [   +0x0] SceneType NightRoof = 5
+    [   +0x0] SceneType Day_6 = 6
+    [   +0x0] SceneType Night_6 = 7
+    [   +0x0] SceneType SuperDay = 8
+    [   +0x0] SceneType SuperPool = 9
+    [   +0x0] SceneType Travel_roof = 10
+    [   +0x0] SceneType Test_green = 11
+    [   +0x0] SceneType Travel_roof_dusk = 12
+    [   +0x0] SceneType Travel_roof_night = 13
+    [   +0x0] SceneType MidDay = 14
+    [   +0x0] SceneType BilliardBallDay = 15
+    [   +0x0] SceneType BilliardBallMidDay = 16
+    [   +0x0] SceneType PVPScaryPot = 17
+    [   +0x0] SceneType Snow = 18
+    [   +0x0] SceneType Chess = 19
+    [   +0x0] SceneType Snow_6 = 20
+    [   +0x0] SceneType ReversalPool = 21
+    [   +0x0] SceneType BigPool = 22
+    [   +0x0] SceneType Roof_Pool = 23
+    [   +0x0] SceneType River = 24
+    [   +0x0] SceneType IZDay = 25
+    [   +0x0] SceneType SnowPool = 26
+    [   +0x0] SceneType LongMap = 27
+    [   +0x0] SceneType TreasureBeach = 28
+    [   +0x0] SceneType MidMap = 29
+    [   +0x0] SceneType LavaBeach = 30
+    [   +0x0] SceneType NormalBeach = 31
+    [   +0x0] SceneType SnowPool_night = 32
+    [   +0x0] SceneType RoofPool_dusk = 33
+    [   +0x0] SceneType RoofPool_night = 34
+    [   +0x0] SceneType Day_bubble = 35
+    [   +0x0] SceneType AutoChess = 36
+    [   +0x0] SceneType LavaPool = 37
+    [   +0x0] SceneType PVPRandom = 38
+    [   +0x0] SceneType LongMap_rhy = 39
+    [   +0x0] SceneType NightSnow = 40
+    [   +0x0] SceneType ShootingDay = 41
+    [   +0x0] SceneType NightWinter = 42
+    [   +0x0] SceneType Desert = 43
+    [   +0x0] SceneType ClassicTowerLawn = 44
+    [   +0x0] SceneType ClassicTowerLawn2 = 45
+    [   +0x0] SceneType Swamp = 46
+  -- METHODS --
+=== TYPE [3018] GameConfig ===
+  -- FIELDS --
+    [  +0x10] int difficulty
+    [  +0x14] float gameSpeed
+    [  +0x18] float cameraSize
+    [  +0x1C] float canvasMatch
+    [  +0x20] float snapassqutch
+    [  +0x24] float gameMusicVolume
+    [  +0x28] float gameSoundVolume
+    [  +0x2C] bool strongUltiZombieInRandom
+    [  +0x2D] bool leaderInRandom
+    [  +0x2E] bool levelZombieInRandom
+    [  +0x2F] bool enableBossHealthSlider
+    [  +0x30] bool autoEnterGame
+    [  +0x31] bool easyTravel
+    [  +0x32] bool shootingWithoutGlove
+    [  +0x33] bool disablelevelTutor
+    [  +0x34] bool wheatColor
+    [  +0x35] bool disablePreSelectInAdv
+    [  +0x36] bool distablexplodeFlash
+    [  +0x37] bool disableSolarStarEffect
+    [  +0x38] bool debug
+    [  +0x39] bool disableMenuAnim
+    [  +0x3A] bool ra2Sound
+    [  +0x3B] bool realEndless
+    [  +0x3C] bool disableBoardStatistics
+    [  +0x3D] bool disableHealthToData
+    [  +0x3E] bool showBulletDamage
+    [  +0x3F] bool disableScreenShake
+    [  +0x40] bool damagePop
+    [  +0x48] GameLevel.RogueShooting.RogueShootingData shootingData
+    [  +0x50] RhythmGame.PlayerSettings rhythmSettings
+    [  +0x58] GameLevel.LevelComplete levelComplete
+    [  +0x60] System.Collections.Generic.List<SavedCardGroup> savedCardGroups
+    [  +0x68] UI.UIConfig UIConfig
+    [  +0x70] GameLevel.Abyss.AbyssData abyssData
+    [  +0x78] OpenBLive.Runtime.BLiveConfig liveConfig
+    [  +0x80] System.Collections.Generic.List<PlantType> meetPlants
+    [  +0x88] System.Collections.Generic.HashSet<PlantType> meetPlant_runTime
+    [  +0x90] System.Collections.Generic.List<TravelAdvanture> travelLevelCompleted
+  -- METHODS --
+    [    0x88e9f0] System.Collections.Generic.IEnumerable<TravelAdvanture> GetCompletedTravelLevels()  // mid=16802
+    [    0x88eb90] void SetCompletedTravelLevels(System.Collections.Generic.IEnumerable<TravelAdvanture> levels)  // mid=16803
+    [    0x88eb30] void OnBeforeSerialize()  // mid=16804
+    [    0x88ea90] void OnAfterDeserialize()  // mid=16805
+    [    0x88ebf0] void .ctor()  // mid=16806
+=== TYPE [2367] PlantDataManager+PlantData ===
+  -- FIELDS --
+    [  +0x10] PlantType thePlantType
+    [  +0x14] float attackInterval
+    [  +0x18] float produceInterval
+    [  +0x1C] int attackDamage
+    [  +0x20] int maxHealth
+    [  +0x24] float cd
+    [  +0x28] int cost
+  -- METHODS --
+    [    0x3f7930] void .ctor()  // mid=13257
+    [    0x775ae0] void .ctor(PlantDataManager+PlantData plantData)  // mid=13258
+=== TYPE [2374] ZombieDataManager+ZombieData ===
+  -- FIELDS --
+    [  +0x10] ZombieType theZombieType
+    [  +0x14] int theAttackDamage
+    [  +0x18] int theMaxHealth
+    [  +0x1C] int theFirstArmorMaxHealth
+    [  +0x20] int theSecondArmorMaxHealth
+    [  +0x24] int cost
+    [  +0x28] int summonLevel
+    [  +0x2C] int summonWeight
+    [  +0x30] float armor
+    [  +0x34] float cd
+  -- METHODS --
+    [    0x3f7930] void .ctor()  // mid=13301
+    [    0x77b300] void .ctor(ZombieDataManager+ZombieData zombieData)  // mid=13302
+    [    0x77b2a0] void LoadData(Zombie zombie)  // mid=13303
+=== TYPE [837] Board+BoardTag ===
+  -- FIELDS --
+    [  +0x10] bool waveLeaders
+    [  +0x11] bool evolutionWar
+    [  +0x12] bool rhythmGame
+    [  +0x13] bool imZombieBoss
+    [  +0x14] bool allScaryPotShow
+    [  +0x15] bool customEdit
+    [  +0x16] bool allCards
+    [  +0x17] bool isIZ
+    [  +0x18] bool HorseBoss
+    [  +0x19] bool Iz_ai
+    [  +0x1A] bool rShowHealth
+    [  +0x1B] bool lessSun
+    [  +0x1C] bool lessMoney
+    [  +0x1D] bool zombieDropSun
+    [  +0x1E] bool disableNormalSun
+    [  +0x1F] bool zombieRevive
+    [  +0x20] bool isScaredyDream
+    [  +0x21] bool isTowerDefence
+    [  +0x22] bool isShooting
+    [  +0x23] bool rogueShooting
+    [  +0x24] bool newShooting
+    [  +0x25] bool isSeedRain
+    [  +0x26] bool isIndestructible
+    [  +0x27] bool isColumn
+    [  +0x28] bool isSuperRandom
+    [  +0x29] bool isNormalRandom
+    [  +0x2A] bool isElementRandom
+    [  +0x2B] bool isDrawCards
+    [  +0x2C] bool isUltimateSuperRandom
+    [  +0x2D] bool isNight
+    [  +0x2E] bool isBigMap
+    [  +0x2F] bool freeCamera
+    [  +0x30] bool isEndless
+    [  +0x31] bool isTravel
+    [  +0x32] bool isEasyTravel
+    [  +0x33] bool randomTravel
+    [  +0x34] bool superCustomEditorMode
+    [  +0x35] bool enableTravelPlant
+    [  +0x36] bool enableAllTravelPlant
+    [  +0x37] bool enableTravelBuff
+    [  +0x38] bool isRoof
+    [  +0x39] bool isGarden
+    [  +0x3A] bool isMirror
+    [  +0x3B] bool isConvey
+    [  +0x3C] bool isExchange
+    [  +0x3D] bool shooting_loon
+    [  +0x3E] bool isBoss
+    [  +0x3F] bool isBoss2
+    [  +0x40] bool isFreeCardSelect
+    [  +0x41] bool isTutor
+    [  +0x42] bool isObsidianImp
+    [  +0x43] bool isDixMix
+    [  +0x44] bool isSingle
+    [  +0x45] bool bungiBattle
+    [  +0x46] bool isBejeweled
+    [  +0x47] bool isBubbleGame
+    [  +0x48] bool isScaryPot
+    [  +0x49] bool isMidMap
+    [  +0x4A] bool isChess
+    [  +0x4B] bool isMidMap2
+    [  +0x4C] bool isLookStar
+    [  +0x4D] bool isGardenBattle
+    [  +0x4E] bool isRandomMix
+    [  +0x4F] bool isRandomMix2
+    [  +0x50] bool freeGloveZombie
+    [  +0x51] bool disableMower
+    [  +0x52] bool isHappyRandom
+    [  +0x53] bool oppsiteBuff
+    [  +0x54] bool pvpScaryPot
+    [  +0x55] bool pvpRandom
+    [  +0x56] bool ultimateEndless
+    [  +0x57] bool isHammerZombie
+    [  +0x58] bool fastZombie
+    [  +0x59] bool isHugeGravity
+    [  +0x5A] bool zombieSplit
+    [  +0x5B] bool fullStrike
+    [  +0x5C] bool billiardBall
+    [  +0x5D] bool isSnake
+    [  +0x5E] bool isSquash
+    [  +0x5F] bool zombieBattle
+    [  +0x60] bool plantingZombie
+    [  +0x61] bool is2048
+    [  +0x62] bool isFruitNinjia
+    [  +0x63] bool isFruitNinjia2
+    [  +0x64] bool lightShadow
+    [  +0x65] bool isLoonGame
+    [  +0x66] bool snowBoss
+    [  +0x67] bool playerShooting
+    [  +0x68] bool smallZombie
+    [  +0x69] bool isFlagGame
+    [  +0x6A] bool isTreasure
+    [  +0x6B] bool isBrick
+    [  +0x6C] bool disableSummonZombie
+    [  +0x6D] bool disableSelectCard
+    [  +0x6E] bool disableInInterlude
+  -- METHODS --
+=== TYPE [597] Bullet_nut ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x42cbb0] void HitZombie(Zombie zombie)  // mid=3349
+    [    0x42cd00] void SetPenetrationTime()  // mid=3350
+    [    0x42ca70] void HitLand()  // mid=3351
+    [    0x427090] void .ctor()  // mid=3352
+=== TYPE [645] Bullet_smallSun ===
+  -- FIELDS --
+    [ +0x158] UnityEngine.Animator Animator
+  -- METHODS --
+    [    0x4365a0] void Awake()  // mid=3527
+    [    0x436d00] void InitData()  // mid=3528
+    [    0x436620] void FixedUpdate()  // mid=3529
+    [    0x436b10] void HitZombie(Zombie zombie)  // mid=3530
+    [    0x436930] void HitLand()  // mid=3531
+    [    0x427090] void .ctor()  // mid=3532
+
+[Lookup Bullet_potato -> candidates: []]
+=== TYPE [516] Bullet_cherry ===
+  -- FIELDS --
+  -- METHODS --
+    [    0xb9e710] void HitZombie(Zombie zombie)  // mid=3077
+    [    0xb9e440] void HitLand()  // mid=3078
+    [    0xb9e580] void HitPlant(Plant plant)  // mid=3079
+    [    0x427090] void .ctor()  // mid=3080
+=== TYPE [677] Bullet_superCherry ===
+  -- FIELDS --
+    [ +0x158] bool physicalCherry
+  -- METHODS --
+    [    0x440db0] void InitData()  // mid=3650
+    [    0x440bb0] void HitZombie(Zombie zombie)  // mid=3651
+    [    0x440990] void HitLand()  // mid=3652
+    [    0x440a70] void HitPlant(Plant plant)  // mid=3653
+    [    0x427090] void .ctor()  // mid=3654
+
+[Lookup PeaShooterZombie -> candidates: []]
+
+[Lookup CherryPaperZombie -> candidates: []]
+
+[Lookup BucketNutZombie -> candidates: []]
+
+[Lookup CherryNutZombie -> candidates: []]
+
+[Lookup IronPeaZombie -> candidates: []]
+=== TYPE [2072] ConeZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x6b44d0] void FirstArmorBroken()  // mid=11024
+    [    0x6b4660] void FirstArmorFall()  // mid=11025
+    [    0x6a9590] void .ctor()  // mid=11026
+=== TYPE [2059] BucketZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x6ae730] void FirstArmorBroken()  // mid=10942
+    [    0x6ae8c0] void FirstArmorFall()  // mid=10943
+    [    0x6a9590] void .ctor()  // mid=10944
+=== TYPE [2111] FlagZombie ===
+  -- FIELDS --
+    [ +0x2D0] UnityEngine.GameObject flag
+    [ +0x2D8] UnityEngine.GameObject flagHand
+  -- METHODS --
+    [    0x6c9640] void Start()  // mid=11248
+    [    0x6c9670] void BodyTakeDamage(int theDamage)  // mid=11249
+    [    0x6c9790] void LoseHeadEvent()  // mid=11250
+    [    0x6c9830] void .ctor()  // mid=11251
+=== TYPE [2208] PolevaulterZombie ===
+  -- FIELDS --
+    [ +0x2D0] UnityEngine.Vector2 jumpPos2
+    [ +0x2D8] UnityEngine.Vector2 range
+    [ +0x2E0] float coachPush
+  -- METHODS --
+    [    0x705a10] void AddCoachPush(float v)  // mid=11994
+    [    0x705a30] void Awake()  // mid=11995
+    [    0x705f50] void OnFixedUpdate()  // mid=11996
+    [    0x706170] void PolUpdate()  // mid=11997
+    [    0x706630] void StartJump()  // mid=11998
+    [    0x706010] void OnTriggerStay2D(UnityEngine.Collider2D collision)  // mid=11999
+    [    0x705f00] void JumpOver()  // mid=12000
+    [    0x7060b0] void PlayJumpSound1()  // mid=12001
+    [    0x706110] void PlayJumpSound2()  // mid=12002
+    [    0x705a50] void ChangeArmSpirte(UnityEngine.GameObject arm)  // mid=12003
+    [    0x705ae0] void JumpFail()  // mid=12004
+    [    0x7059b0] void .ctor()  // mid=12005
+=== TYPE [2198] PaperZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x701240] void Start()  // mid=11920
+    [    0x701fc0] void SecondArmorBroken()  // mid=11921
+    [    0x702150] void SecondArmorFall()  // mid=11922
+    [    0x701f20] void ChangeArmSpirte(UnityEngine.GameObject arm)  // mid=11923
+    [    0x701e90] void AngrySound()  // mid=11924
+    [    0x7014f0] void Angry()  // mid=11925
+    [    0x6bd090] void .ctor()  // mid=11926
+=== TYPE [4153] GameLevel.Scene.SceneManager ===
+  -- FIELDS --
+    [   +0x0] System.Collections.Generic.Dictionary<SceneType, GameLevel.Scene.GameScene> scenes
+  -- METHODS --
+    [    0xae0f40] void .cctor()  // mid=23123
+    [    0xae0eb0] bool TryGetScene(SceneType sceneType, GameLevel.Scene.GameScene& scene)  // mid=23124
+
+[Extra enum/type search]
+  *ParticleType*: ['ParticleType', 'NewPVZ.ParticleType']
+=== TYPE [1014] ParticleType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] ParticleType PeaSplat = 0
+    [   +0x0] ParticleType Dirt = 1
+    [   +0x0] ParticleType BombCloud = 2
+    [   +0x0] ParticleType SunBombCloud = 3
+    [   +0x0] ParticleType CherrySplat = 4
+    [   +0x0] ParticleType NutPartical = 5
+    [   +0x0] ParticleType CherryNutPartical = 6
+    [   +0x0] ParticleType NutSplat = 7
+    [   +0x0] ParticleType PotaoExplode = 8
+    [   +0x0] ParticleType PotatoRise = 9
+    [   +0x0] ParticleType GreenCherrySplat = 10
+    [   +0x0] ParticleType RandomCloud = 11
+    [   +0x0] ParticleType ZombieBlockSplat = 12
+    [   +0x0] ParticleType PurpleNutDust = 13
+    [   +0x0] ParticleType BombCloudSmall = 14
+    [   +0x0] ParticleType PotatoSplat = 15
+    [   +0x0] ParticleType Health = 16
+    [   +0x0] ParticleType PuffSplat = 17
+    [   +0x0] ParticleType IronPeaSplat = 18
+    [   +0x0] ParticleType Fume = 19
+    [   +0x0] ParticleType MindControl = 20
+    [   +0x0] ParticleType FumeColorful = 21
+    [   +0x0] ParticleType FumeColorful2 = 22
+    [   +0x0] ParticleType Star = 23
+    [   +0x0] ParticleType SnowPeaSplat = 24
+    [   +0x0] ParticleType Doom = 25
+    [   +0x0] ParticleType PuffBlackSplat = 26
+    [   +0x0] ParticleType DoomSplat = 27
+    [   +0x0] ParticleType IceDoomSplat = 28
+    [   +0x0] ParticleType IceDoom = 29
+    [   +0x0] ParticleType FumeIce = 30
+    [   +0x0] ParticleType FumeDoom = 31
+    [   +0x0] ParticleType WaterSplats = 32
+    [   +0x0] ParticleType Fire = 33
+    [   +0x0] ParticleType MachineExplode = 34
+    [   +0x0] ParticleType FireFree = 35
+    [   +0x0] ParticleType MachineExplodeRed = 36
+    [   +0x0] ParticleType Gloom = 37
+    [   +0x0] ParticleType GloomFire = 38
+    [   +0x0] ParticleType GloomIce = 39
+    [   +0x0] ParticleType LanternShine = 40
+    [   +0x0] ParticleType BombKirov = 41
+    [   +0x0] ParticleType BombJackbox = 42
+    [   +0x0] ParticleType LanternLaser = 43
+    [   +0x0] ParticleType StarSplat = 44
+    [   +0x0] ParticleType PickaxeStarSplat = 45
+    [   +0x0] ParticleType MagnetStarSplat = 46
+    [   +0x0] ParticleType JackboxStarSplat = 47
+    [   +0x0] ParticleType MagnetLight = 48
+    [   +0x0] ParticleType BombStarCloud = 49
+    [   +0x0] ParticleType UltimateStarSplat = 50
+    [   +0x0] ParticleType UltimateStarCloud = 51
+    [   +0x0] ParticleType SuperGloom = 52
+    [   +0x0] ParticleType LightningArcExplosion = 53
+    [   +0x0] ParticleType MachineExplodeBrown = 54
+    [   +0x0] ParticleType MelonSplat = 55
+    [   +0x0] ParticleType WinterMelonSplat = 56
+    [   +0x0] ParticleType Splat_white = 57
+    [   +0x0] ParticleType Splat_white_big = 58
+    [   +0x0] ParticleType CannonSplat = 59
+    [   +0x0] ParticleType MelonSplat_kernal = 60
+    [   +0x0] ParticleType MelonSplat_butter = 61
+    [   +0x0] ParticleType PrizeSplat = 62
+    [   +0x0] ParticleType BallFire = 63
+    [   +0x0] ParticleType BallIce = 64
+    [   +0x0] ParticleType ZumaSplat = 65
+    [   +0x0] ParticleType CannonMelonSplat = 66
+    [   +0x0] ParticleType SilverCoinSplat = 67
+    [   +0x0] ParticleType SmallCannonSplat = 68
+    [   +0x0] ParticleType SuperKillEffect = 69
+    [   +0x0] ParticleType MelonSplat_silver = 70
+    [   +0x0] ParticleType MelonSplat_gold = 71
+    [   +0x0] ParticleType Flame = 72
+    [   +0x0] ParticleType JalaedCloudSmall = 73
+    [   +0x0] ParticleType MelonSplat_fire = 74
+    [   +0x0] ParticleType BossExplosion = 75
+    [   +0x0] ParticleType SummonFireBall = 76
+    [   +0x0] ParticleType SummonIceBall = 77
+    [   +0x0] ParticleType GarlicCloud = 78
+    [   +0x0] ParticleType Fume_magnet = 79
+    [   +0x0] ParticleType Fume_iron = 80
+    [   +0x0] ParticleType Fume_helmet = 81
+    [   +0x0] ParticleType Fume_garlic = 82
+    [   +0x0] ParticleType SteelPeaSplat = 83
+    [   +0x0] ParticleType Splat_sun = 84
+    [   +0x0] ParticleType IceBallExplode = 85
+    [   +0x0] ParticleType Doom_solar = 86
+    [   +0x0] ParticleType ElectricSplat = 87
+    [   +0x0] ParticleType LanternCloud = 88
+    [   +0x0] ParticleType Fume_fire = 89
+    [   +0x0] ParticleType EmberedCloudSmall = 90
+    [   +0x0] ParticleType AttackEnergy = 91
+    [   +0x0] ParticleType DirtSplat = 92
+    [   +0x0] ParticleType BombCloud_vision = 93
+    [   +0x0] ParticleType FireOcean = 94
+    [   +0x0] ParticleType Pow = 95
+    [   +0x0] ParticleType ShootCloud = 96
+    [   +0x0] ParticleType ProtalPeaSplat = 97
+    [   +0x0] ParticleType ProtalGlow = 98
+    [   +0x0] ParticleType HypnoEmperorSkinCloud = 99
+    [   +0x0] ParticleType BombCloud_blue = 100
+    [   +0x0] ParticleType DirtSplat2 = 101
+    [   +0x0] ParticleType BrownCloud_small = 102
+    [   +0x0] ParticleType FastShoot = 103
+    [   +0x0] ParticleType DirtSplat3 = 104
+    [   +0x0] ParticleType BombCloud_vision_doom = 105
+    [   +0x0] ParticleType PointsSplat = 106
+    [   +0x0] ParticleType BombCloud_Darkgreen = 107
+    [   +0x0] ParticleType BombCloud_vision_water = 108
+    [   +0x0] ParticleType BambooDeath = 109
+    [   +0x0] ParticleType ShootFire = 110
+    [   +0x0] ParticleType SmallMelonSplat = 111
+    [   +0x0] ParticleType MelonSplat_hypno = 112
+    [   +0x0] ParticleType BombCloud_vision_pea = 113
+    [   +0x0] ParticleType HypnoPeaSplat = 114
+    [   +0x0] ParticleType Fume_long = 115
+    [   +0x0] ParticleType LightRedSplat = 116
+    [   +0x0] ParticleType BombCloud_sun = 117
+    [   +0x0] ParticleType BombCloud_vision_glow = 118
+    [   +0x0] ParticleType GraveSplat = 119
+    [   +0x0] ParticleType Fade = 120
+    [   +0x0] ParticleType BombCloud_black = 121
+    [   +0x0] ParticleType BigWaterSplats = 122
+    [   +0x0] ParticleType MelonSplat_magnet = 123
+    [   +0x0] ParticleType MelonSplat_iron = 124
+    [   +0x0] ParticleType MelonSplat_portal = 125
+    [   +0x0] ParticleType RandomCloud_small = 126
+    [   +0x0] ParticleType BombCloudSmall_vision = 127
+    [   +0x0] ParticleType FireCloud = 128
+    [   +0x0] ParticleType BombCloud_vison_blue = 129
+    [   +0x0] ParticleType FreeFume = 130
+    [   +0x0] ParticleType BombCloud_vision_light = 131
+    [   +0x0] ParticleType Shield = 132
+    [   +0x0] ParticleType Fume_potato = 133
+    [   +0x0] ParticleType LavaSplats = 134
+    [   +0x0] ParticleType LavaBigExplosion = 135
+    [   +0x0] ParticleType LavaPreExplode = 136
+    [   +0x0] ParticleType ShockWave = 137
+    [   +0x0] ParticleType Shield_obsidian = 138
+    [   +0x0] ParticleType Shield_machineNut = 139
+    [   +0x0] ParticleType Shield_dark = 140
+    [   +0x0] ParticleType DeathMineExplode = 141
+    [   +0x0] ParticleType Fume_torch = 142
+    [   +0x0] ParticleType IceDoomSplat_poison = 143
+    [   +0x0] ParticleType Fume_cactus = 144
+    [   +0x0] ParticleType IceTrap = 145
+    [   +0x0] ParticleType Perfect = 146
+    [   +0x0] ParticleType Great = 147
+    [   +0x0] ParticleType Good = 148
+    [   +0x0] ParticleType PotaoExplode_ice = 149
+    [   +0x0] ParticleType BombCloud_purple = 150
+    [   +0x0] ParticleType BombCloud_purple_small = 151
+    [   +0x0] ParticleType IronPeaSplat_curse = 152
+    [   +0x0] ParticleType Fume_cherry = 153
+    [   +0x0] ParticleType SteelPeaSplat_fire = 154
+    [   +0x0] ParticleType TemperExplode = 155
+    [   +0x0] ParticleType BigChomp = 156
+    [   +0x0] ParticleType ZombieNutSplat = 157
+    [   +0x0] ParticleType Fume_caltrop = 158
+    [   +0x0] ParticleType Fume_fire_zombie = 159
+    [   +0x0] ParticleType ShockWave_small = 160
+    [   +0x0] ParticleType Fume_green = 161
+    [   +0x0] ParticleType Fume_zombie = 162
+    [   +0x0] ParticleType LostSplat = 163
+    [   +0x0] ParticleType LostSplat_big = 164
+    [   +0x0] ParticleType Dizziness = 165
+    [   +0x0] ParticleType LichenAttack = 166
+    [   +0x0] ParticleType BombCloud_white = 167
+    [   +0x0] ParticleType PuffSplat_green = 168
+    [   +0x0] ParticleType Fume_squash = 169
+    [   +0x0] ParticleType IceImpact = 170
+    [   +0x0] ParticleType BombCloud_white_poison = 171
+    [   +0x0] ParticleType WhiteBombCloud = 172
+    [   +0x0] ParticleType BombCloud_vision_hole = 173
+    [   +0x0] ParticleType Doom_yellow = 174
+    [   +0x0] ParticleType Doom_ultiHypno = 175
+    [   +0x0] ParticleType Doom_portal = 176
+    [   +0x0] ParticleType Doom_fire = 177
+    [   +0x0] ParticleType Doom_nuclear = 178
+    [   +0x0] ParticleType Doom_nuclear2 = 179
+    [   +0x0] ParticleType Doom_fire_big = 180
+    [   +0x0] ParticleType Doom_portal_big = 181
+    [   +0x0] ParticleType IceDoom_big = 182
+    [   +0x0] ParticleType Miasma = 183
+    [   +0x0] ParticleType Miasma2 = 184
+    [   +0x0] ParticleType Doom_shader = 185
+    [   +0x0] ParticleType External = -1
+  -- METHODS --
+=== TYPE [14386] NewPVZ.ParticleType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] NewPVZ.ParticleType PeaSplat = 0
+    [   +0x0] NewPVZ.ParticleType ZombieBodyPart = 1
+    [   +0x0] NewPVZ.ParticleType Sun = 2
+    [   +0x0] NewPVZ.ParticleType CherryExplosion = 3
+    [   +0x0] NewPVZ.ParticleType ZombieAsh = 4
+    [   +0x0] NewPVZ.ParticleType NutBite = 5
+    [   +0x0] NewPVZ.ParticleType NutCrack = 6
+    [   +0x0] NewPVZ.ParticleType PotatoExplosion = 7
+    [   +0x0] NewPVZ.ParticleType PotatoRise = 8
+    [   +0x0] NewPVZ.ParticleType RandomCloud = 9
+    [   +0x0] NewPVZ.ParticleType SunSplat = 10
+    [   +0x0] NewPVZ.ParticleType LittleSun = 11
+    [   +0x0] NewPVZ.ParticleType LittleCherryExplosion = 12
+    [   +0x0] NewPVZ.ParticleType NutSplat = 13
+    [   +0x0] NewPVZ.ParticleType PotatoSplat = 14
+    [   +0x0] NewPVZ.ParticleType ZombieBlockSplat = 15
+    [   +0x0] NewPVZ.ParticleType BurrowDirt = 16
+    [   +0x0] NewPVZ.ParticleType SunBombCloud = 17
+    [   +0x0] NewPVZ.ParticleType Health = 18
+    [   +0x0] NewPVZ.ParticleType Star = 19
+    [   +0x0] NewPVZ.ParticleType PrizeSplat = 20
+    [   +0x0] NewPVZ.ParticleType PlantDirt = 21
+  -- METHODS --
+  *MapType*: ['System.Runtime.Serialization.Formatters.Binary.BinaryObjectWithMapTyped']
+  *SceneType*: ['SceneType', 'ZenGarden.GardenSceneType']
+=== TYPE [3083] SceneType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] SceneType Day = 0
+    [   +0x0] SceneType Night = 1
+    [   +0x0] SceneType Pool = 2
+    [   +0x0] SceneType NightPool = 3
+    [   +0x0] SceneType Roof = 4
+    [   +0x0] SceneType NightRoof = 5
+    [   +0x0] SceneType Day_6 = 6
+    [   +0x0] SceneType Night_6 = 7
+    [   +0x0] SceneType SuperDay = 8
+    [   +0x0] SceneType SuperPool = 9
+    [   +0x0] SceneType Travel_roof = 10
+    [   +0x0] SceneType Test_green = 11
+    [   +0x0] SceneType Travel_roof_dusk = 12
+    [   +0x0] SceneType Travel_roof_night = 13
+    [   +0x0] SceneType MidDay = 14
+    [   +0x0] SceneType BilliardBallDay = 15
+    [   +0x0] SceneType BilliardBallMidDay = 16
+    [   +0x0] SceneType PVPScaryPot = 17
+    [   +0x0] SceneType Snow = 18
+    [   +0x0] SceneType Chess = 19
+    [   +0x0] SceneType Snow_6 = 20
+    [   +0x0] SceneType ReversalPool = 21
+    [   +0x0] SceneType BigPool = 22
+    [   +0x0] SceneType Roof_Pool = 23
+    [   +0x0] SceneType River = 24
+    [   +0x0] SceneType IZDay = 25
+    [   +0x0] SceneType SnowPool = 26
+    [   +0x0] SceneType LongMap = 27
+    [   +0x0] SceneType TreasureBeach = 28
+    [   +0x0] SceneType MidMap = 29
+    [   +0x0] SceneType LavaBeach = 30
+    [   +0x0] SceneType NormalBeach = 31
+    [   +0x0] SceneType SnowPool_night = 32
+    [   +0x0] SceneType RoofPool_dusk = 33
+    [   +0x0] SceneType RoofPool_night = 34
+    [   +0x0] SceneType Day_bubble = 35
+    [   +0x0] SceneType AutoChess = 36
+    [   +0x0] SceneType LavaPool = 37
+    [   +0x0] SceneType PVPRandom = 38
+    [   +0x0] SceneType LongMap_rhy = 39
+    [   +0x0] SceneType NightSnow = 40
+    [   +0x0] SceneType ShootingDay = 41
+    [   +0x0] SceneType NightWinter = 42
+    [   +0x0] SceneType Desert = 43
+    [   +0x0] SceneType ClassicTowerLawn = 44
+    [   +0x0] SceneType ClassicTowerLawn2 = 45
+    [   +0x0] SceneType Swamp = 46
+  -- METHODS --
+=== TYPE [3248] ZenGarden.GardenSceneType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] ZenGarden.GardenSceneType None = 0
+    [   +0x0] ZenGarden.GardenSceneType Main = 1
+    [   +0x0] ZenGarden.GardenSceneType Night = 2
+    [   +0x0] ZenGarden.GardenSceneType Morning = 3
+  -- METHODS --
+  *ZombieKind*: ['ZombieKind', 'ZombieKindAttribute', 'ZombieKindRegistry']
+=== TYPE [2991] ZombieKind ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] ZombieKind None = -1
+    [   +0x0] ZombieKind Normal = 0
+    [   +0x0] ZombieKind Plant = 1
+    [   +0x0] ZombieKind Ultimate = 2
+    [   +0x0] ZombieKind Evolved = 3
+  -- METHODS --
+=== TYPE [3178] ZombieKindAttribute ===
+  -- FIELDS --
+    [  +0x10] ZombieKind <Kind>k__BackingField
+  -- METHODS --
+    [    0x3f79d0] ZombieKind get_Kind()  // mid=17751
+    [    0x9619e0] void .ctor(ZombieKind kind)  // mid=17752
+=== TYPE [3179] ZombieKindRegistry ===
+  -- FIELDS --
+    [   +0x0] System.Collections.Generic.Dictionary<ZombieType, ZombieKind> kinds
+  -- METHODS --
+    [    0x961a10] ZombieKind GetKind(ZombieType type)  // mid=17753
+    [    0x961ab0] System.Collections.Generic.Dictionary<ZombieType, ZombieKind> LoadKinds()  // mid=17754
+    [    0x961f30] void .cctor()  // mid=17755
+  *PlantKind*: []
+  *BulletMoveWay*: ['BulletMoveWay']
+=== TYPE [478] BulletMoveWay ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] BulletMoveWay MoveRight = 0
+    [   +0x0] BulletMoveWay Puff = 1
+    [   +0x0] BulletMoveWay MoveRight_threePeater = 2
+    [   +0x0] BulletMoveWay Track = 3
+    [   +0x0] BulletMoveWay Fly = 4
+    [   +0x0] BulletMoveWay Free = 5
+    [   +0x0] BulletMoveWay Left = 6
+    [   +0x0] BulletMoveWay Split_left = 7
+    [   +0x0] BulletMoveWay Throw = 8
+    [   +0x0] BulletMoveWay Cannon = 9
+    [   +0x0] BulletMoveWay PeaNut = 10
+    [   +0x0] BulletMoveWay Stable = 11
+    [   +0x0] BulletMoveWay SmoothTrack = 12
+    [   +0x0] BulletMoveWay Sin = 13
+    [   +0x0] BulletMoveWay Spin = 14
+    [   +0x0] BulletMoveWay Jump = 15
+    [   +0x0] BulletMoveWay SuperGatling = 16
+    [   +0x0] BulletMoveWay None = 17
+  -- METHODS --
+  *ZombieData*: ['ZombieDataAsset+ZombieValues', 'ZombieDataAsset', 'ZombieDataManager+ZombieData', 'ZombieDataManager+<>c__DisplayClass1_0', 'ZombieDataManager', 'NewPVZ.ZombieDataAsset']
+  *PlantData*: ['HoverGardenPlantData', 'SavedCustomPlantData', 'PlantDataAsset+PlantValues', 'PlantDataAsset', 'PlantDataManager+PlantData', 'PlantDataManager', 'PrePlantData', 'SavePlantData', 'PlantDataMenu+MaterialCardState', 'PlantDataMenu+<>c__DisplayClass51_0', 'PlantDataMenu', 'TravelRoguePlantData+<>c', 'TravelRoguePlantData+<>c__DisplayClass12_0', 'TravelRoguePlantData', 'ZenGarden.GardenPlantData']
+
+# SECTION 2: JUMP TABLE DECODING
+--- Jump table Board.SetUniqueLevel Advanture switch @ RVA 0x48DD90 (count=20) ---
+  idx  0: 0x18048d9b8 (RVA 0x48d9b8)
+  idx  1: 0x18048cc33 (RVA 0x48cc33)
+  idx  2: 0x18048cc33 (RVA 0x48cc33)
+  idx  3: 0x18048d9b8 (RVA 0x48d9b8)
+  idx  4: 0x18048d9b8 (RVA 0x48d9b8)
+  idx  5: 0x18048cc33 (RVA 0x48cc33)
+  idx  6: 0x18048d9b8 (RVA 0x48d9b8)
+  idx  7: 0x24ccccccc (RVA 0xcccccccc)
+  idx  8: 0x1a45c8948 (RVA 0x245c8948)
+  idx  9: 0x1f4894808 (RVA 0x74894808)
+  idx 10: 0x1c8571024 (RVA 0x48571024)
+  idx 11: 0x20020ec83 (RVA 0x8020ec83)
+  idx 12: 0x1c2c4e43d (RVA 0x42c4e43d)
+  idx 13: 0x20b480003 (RVA 0x8b480003)
+  idx 14: 0x1c83775f9 (RVA 0x483775f9)
+  idx 15: 0x2574e0d8d (RVA 0xd74e0d8d)
+  idx 16: 0x209e8031f (RVA 0x89e8031f)
+  idx 17: 0x1c8ffee1c (RVA 0x48ffee1c)
+  idx 18: 0x1e22a0d8d (RVA 0x622a0d8d)
+  idx 19: 0x1fde80321 (RVA 0x7de80321)
+--- Jump table MapData_cs.SceneSettings switch (idx = sceneType - 1) @ RVA 0x8E7FEC (count=40) ---
+  idx  0: 0x1808e7025 (RVA 0x8e7025)
+  idx  1: 0x1808e75ca (RVA 0x8e75ca)
+  idx  2: 0x1808e6ac9 (RVA 0x8e6ac9)
+  idx  3: 0x1808e6ba7 (RVA 0x8e6ba7)
+  idx  4: 0x1808e7036 (RVA 0x8e7036)
+  idx  5: 0x1808e7102 (RVA 0x8e7102)
+  idx  6: 0x1808e701b (RVA 0x8e701b)
+  idx  7: 0x1808e6c8a (RVA 0x8e6c8a)
+  idx  8: 0x1808e6cac (RVA 0x8e6cac)
+  idx  9: 0x1808e6e20 (RVA 0x8e6e20)
+  idx 10: 0x1808e6cac (RVA 0x8e6cac)
+  idx 11: 0x1808e6e20 (RVA 0x8e6e20)
+  idx 12: 0x1808e6eff (RVA 0x8e6eff)
+  idx 13: 0x1808e6feb (RVA 0x8e6feb)
+  idx 14: 0x1808e7008 (RVA 0x8e7008)
+  idx 15: 0x1808e7828 (RVA 0x8e7828)
+  idx 16: 0x1808e701b (RVA 0x8e701b)
+  idx 17: 0x1808e6fdf (RVA 0x8e6fdf)
+  idx 18: 0x1808e7089 (RVA 0x8e7089)
+  idx 19: 0x1808e70f8 (RVA 0x8e70f8)
+  idx 20: 0x1808e7111 (RVA 0x8e7111)
+  idx 21: 0x1808e7284 (RVA 0x8e7284)
+  idx 22: 0x1808e7aa7 (RVA 0x8e7aa7)
+  idx 23: 0x1808e744e (RVA 0x8e744e)
+  idx 24: 0x1808e7036 (RVA 0x8e7036)
+  idx 25: 0x1808e75ca (RVA 0x8e75ca)
+  idx 26: 0x1808e76aa (RVA 0x8e76aa)
+  idx 27: 0x1808e76b9 (RVA 0x8e76b9)
+  idx 28: 0x1808e7828 (RVA 0x8e7828)
+  idx 29: 0x1808e7860 (RVA 0x8e7860)
+  idx 30: 0x1808e7036 (RVA 0x8e7036)
+  idx 31: 0x1808e79c5 (RVA 0x8e79c5)
+  idx 32: 0x1808e7aa7 (RVA 0x8e7aa7)
+  idx 33: 0x1808e7c2f (RVA 0x8e7c2f)
+  idx 34: 0x1808e7036 (RVA 0x8e7036)
+  idx 35: 0x1808e7036 (RVA 0x8e7036)
+  idx 36: 0x1808e7dbf (RVA 0x8e7dbf)
+  idx 37: 0x1808e7102 (RVA 0x8e7102)
+  idx 38: 0x1808e7f52 (RVA 0x8e7f52)
+  idx 39: 0x1808e7025 (RVA 0x8e7025)
+
+# SECTION 3: VERIFIED BASE-5 & EARLY TIER-2 FUSION RECIPES (from extracted_recipes.txt)
+Total parsed recipes: 961
+  SYMMETRIC calls (AddRecipe): 138
+  ORDERED calls (AddOrderedRecipe): 823
+Truly asymmetric / one-way recipes across ALL 961 entries: 262
+  ONE-WAY: (3) + (1027) -> (1027) TallNut [ORDERED @ 0x18051e685]
+  ONE-WAY: (17) + (1060) -> (1060) SpikeRock [ORDERED @ 0x18051e69a]
+  ONE-WAY: (7) + (1070) -> (1070) GloomShroom [ORDERED @ 0x18051e6af]
+  ONE-WAY: (12) + (1067) -> (1067) CattailPlant [ORDERED @ 0x18051e6c4]
+  ONE-WAY: (28) + (1120) -> (1120) CobCannon [ORDERED @ 0x18051e6d9]
+  ONE-WAY: (36) + (1247) -> (1247) SpruceBallista [ORDERED @ 0x18051e6f2]
+  ONE-WAY: (15) + (6) -> (1377) KelpPuff [ORDERED @ 0x180516d60]
+  ONE-WAY: (27) + (17) -> (1372) CaltropPot [ORDERED @ 0x180516efc]
+  ONE-WAY: (27) + (8) -> (1380) HypnoPot [ORDERED @ 0x180516f14]
+  ONE-WAY: (27) + (7) -> (1493) FumePot [ORDERED @ 0x180516f2c]
+  ONE-WAY: (27) + (22) -> (1437) BloverPot [ORDERED @ 0x180516f44]
+  ONE-WAY: (27) + (0) -> (1404) PeaPot [ORDERED @ 0x180516f59]
+  ONE-WAY: (27) + (1109) -> (1405) SniperPot [ORDERED @ 0x180516f71]
+  ONE-WAY: (27) + (14) -> (1442) ThreePot [ORDERED @ 0x180516f89]
+  ONE-WAY: (27) + (11) -> (1454) DoomPot [ORDERED @ 0x180516fa1]
+  ONE-WAY: (27) + (19) -> (1460) SeaPot [ORDERED @ 0x180516fb9]
+  ONE-WAY: (27) + (16) -> (1474) JalaPot [ORDERED @ 0x180516fd1]
+  ONE-WAY: (1067) + (1109) -> (1478) SniperCattail [ORDERED @ 0x180516fe9]
+  ONE-WAY: (24) + (10) -> (1436) IcePumpkin [ORDERED @ 0x180517062]
+  ONE-WAY: (24) + (14) -> (1435) ThreePumpkin [ORDERED @ 0x18051707a]
+  ONE-WAY: (24) + (16) -> (1413) JalaPumpkin [ORDERED @ 0x180517092]
+  ONE-WAY: (24) + (1168) -> (1407) SuperGatlingPumpkin [ORDERED @ 0x1805170aa]
+  ONE-WAY: (24) + (11) -> (1371) DoomPumpkin [ORDERED @ 0x1805170c2]
+  ONE-WAY: (6) + (13) -> (1370) PuffSquash [ORDERED @ 0x1805170da]
+  ONE-WAY: (6) + (16) -> (1384) PuffJalapeno [ORDERED @ 0x1805170f2]
+  ONE-WAY: (6) + (31) -> (1446) CoinShroom [ORDERED @ 0x18051710a]
+  ONE-WAY: (6) + (2) -> (1451) CherryPuff [ORDERED @ 0x180517122]
+  ONE-WAY: (6) + (5) -> (1459) PuffChomper [ORDERED @ 0x18051713a]
+  ONE-WAY: (6) + (21) -> (1488) CactusPuff [ORDERED @ 0x180517152]
+  ONE-WAY: (19) + (4) -> (1340) SeaMine_water [ORDERED-DIFF_REV->1339 @ 0x1805179b4]
+  ONE-WAY: (4) + (19) -> (1339) SeaMine_land [ORDERED-DIFF_REV->1340 @ 0x1805179cc]
+  ONE-WAY: (24) + (32) -> (1352) MelonPumpkin [ORDERED @ 0x1805180b6]
+  ONE-WAY: (24) + (7) -> (1350) FumePumpkin [ORDERED @ 0x1805180ce]
+  ONE-WAY: (24) + (6) -> (1349) PuffPumpkin [ORDERED @ 0x1805180e6]
+  ONE-WAY: (24) + (19) -> (1334) SeaPumpkin [ORDERED @ 0x1805180fe]
+  ONE-WAY: (24) + (5) -> (1327) ChomperPumpkin [ORDERED @ 0x180518116]
+  ONE-WAY: (24) + (29) -> (1323) GarlicPumpkin [ORDERED @ 0x18051812e]
+  ONE-WAY: (24) + (1) -> (1324) SunPumpkin [ORDERED @ 0x180518146]
+  ONE-WAY: (19) + (11) -> (1303) DoomSeaShroom [ORDERED @ 0x180518466]
+  ONE-WAY: (19) + (6) -> (1302) PuffSeaShroom [ORDERED @ 0x18051847e]
+
+--- ALL Base-5 x Base-5 Recipes ---
+  [SYMMETRIC] 0x18051a1d0 | (3) WallNut + (3) WallNut -> (255) BigWallNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a1e5 | (1) SunFlower + (1) SunFlower -> (1033) TwinFlower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a20c | (0) Peashooter + (0) Peashooter -> (1030) DoubleShooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a347 | (2) CherryBomb + (4) PotatoMine -> (1162) CherryMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a374 | (0) Peashooter + (1) SunFlower -> (1000) PeaSunFlower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a389 | (0) Peashooter + (2) CherryBomb -> (1001) Cherryshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a3a1 | (1) SunFlower + (2) CherryBomb -> (1002) SunBomb   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a3b9 | (2) CherryBomb + (3) WallNut -> (1003) CherryNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a3ce | (0) Peashooter + (3) WallNut -> (1004) PeaNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a3fe | (1) SunFlower + (3) WallNut -> (1006) SunNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a413 | (0) Peashooter + (4) PotatoMine -> (1007) PeaMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a4af | (0) Peashooter + (2) CherryBomb -> (1001) Cherryshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a50f | (1) SunFlower + (4) PotatoMine -> (1009) SunMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a527 | (3) WallNut + (4) PotatoMine -> (1010) PotatoNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+
+--- ALL Base-5 + Early-Tier-1 Recipes ---
+  [ORDERED  ] 0x18051c0ed | (3) WallNut + (1027) TallNut -> (1027) TallNut   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+  [SYMMETRIC] 0x18051a221 | (0) Peashooter + (1030) DoubleShooter -> (1090) SplitPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a3e6 | (1001) Cherryshooter + (2) CherryBomb -> (1005) SuperCherryShooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a428 | (0) Peashooter + (1001) Cherryshooter -> (1008) DoubleCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a43d | (0) Peashooter + (1008) DoubleCherry -> (1108) CherrySplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a452 | (0) Peashooter + (1108) CherrySplit -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a4c7 | (1030) DoubleShooter + (2) CherryBomb -> (1008) DoubleCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [ORDERED  ] 0x18051cfce | (1006) SunNut + (3) WallNut -> (905) SuperSunNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+  [ORDERED  ] 0x18051cfe6 | (3) WallNut + (1006) SunNut -> (905) SuperSunNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+  [ORDERED  ] 0x18051ec1e | (905) SuperSunNut + (3) WallNut -> (963) UltimateSunNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+  [ORDERED  ] 0x18051e685 | (3) WallNut + (1027) TallNut -> (1027) TallNut   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+
+--- ALL Early-Tier-1 x Early-Tier-1 Recipes ---
+  [SYMMETRIC] 0x18051a24b | (1030) DoubleShooter + (1030) DoubleShooter -> (1032) GatlingPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a46a | (1030) DoubleShooter + (1001) Cherryshooter -> (1108) CherrySplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+  [SYMMETRIC] 0x18051a482 | (1030) DoubleShooter + (1008) DoubleCherry -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+
+# SECTION 4: METHOD DISCOVERY
+Plant matching ['Damage', 'Flash', 'Light', 'Repair', 'Health', 'Recover']:
+  - Recover (RVA 0x4f3060) // mid=5459
+  - InsteadRecover (RVA 0x4f0eb0) // mid=5461
+  - LimHealth (RVA 0x4f1100) // mid=5462
+  - RealTakeDamage (RVA 0x4f2f30) // mid=5466
+  - TakeDamage (RVA 0x4f5970) // mid=5467
+  - DecreaseHealth (RVA 0x4ef280) // mid=5469
+  - ModifyDamageBeforeRedirect (RVA 0x4f1120) // mid=5470
+  - GetDamage (RVA 0x4f03a0) // mid=5471
+  - TryRedirectDamage (RVA 0x4f6d50) // mid=5473
+  - FlashOnce (RVA 0x4f0180) // mid=5474
+  - FlashUpdate (RVA 0x4f01a0) // mid=5485
+  - ResolveZeroHealth (RVA 0x4f40e0) // mid=5486
+  - ModifyTempDamage (RVA 0x4f1d90) // mid=5517
+  - RefreshTempDamage (RVA 0x4f3a20) // mid=5518
+  - ModifyDamage (RVA 0x4f1130) // mid=5519
+  - ModifyHealth (RVA 0x4f1780) // mid=5525
+  - AdjustDamage (RVA 0x4edf80) // mid=5526
+  - get_LimDamage (RVA 0x4f9c10) // mid=5553
+Mouse matching ['Repair', 'Nut', 'Plant']:
+  - SetPlantFromCard (RVA 0x79dfe0) // mid=13666
+  - TrySynchronizeHeldPlant (RVA 0x7a2dc0) // mid=13667
+  - TryToSetPlantByCard (RVA 0x7a3b60) // mid=13668
+  - CreatePlantOnMouse (RVA 0x797370) // mid=13674
+  - PlantPreviewUpdate (RVA 0x79ca90) // mid=13677
+  - TryRepairPlant (RVA 0x7a28b0) // mid=13679
+  - TryChomperPlant (RVA 0x7a2060) // mid=13681
+  - TrySubmarinePlant (RVA 0x7a2b10) // mid=13682
+  - TryHamburgerPlant (RVA 0x7a2660) // mid=13683
+  - TryToSetPlantByGlove (RVA 0x7a4c90) // mid=13686
+  - StartPlantGloveCooldown (RVA 0x7a1f10) // mid=13687
+  - SetPlantLevel (RVA 0x79e0d0) // mid=13688
+  - DisassemblePlant (RVA 0x797810) // mid=13689
+  - ReinforcePlant (RVA 0x79d5a0) // mid=13696
+  - LightUpPlantUnderMouse (RVA 0x79c290) // mid=13698
+  - TryToPickPlant (RVA 0x7a2fc0) // mid=13699
+  - GetPlantsOnMouse (RVA 0x798630) // mid=13700
+  - TurnPlantsToNewPlants (RVA 0x7a5bf0) // mid=13715
+  - ResurrectionPlant (RVA 0x79d690) // mid=13718
+Bullet matching ['Move', 'Nut', 'Hit', 'PeaNut']:
+  - get_MoveWay (RVA 0xb742c0) // mid=2893
+  - set_MoveWay (RVA 0xb743b0) // mid=2894
+  - get_HitDamageType (RVA 0xb742a0) // mid=2902
+  - OnMoveWayChanged (RVA 0xb71db0) // mid=2904
+  - MoveDieUpdate (RVA 0xb71d30) // mid=2913
+  - HitLandUpdate (RVA 0xb70e20) // mid=2914
+  - HitLand (RVA 0xb710a0) // mid=2915
+  - HitBlock (RVA 0x4b4970) // mid=2916
+  - KeepHiting (RVA 0xb71ca0) // mid=2918
+  - HitPlantInDream (RVA 0xb71130) // mid=2923
+  - OnThrowHit (RVA 0xb71f30) // mid=2925
+  - HitPlant (RVA 0x3f79a0) // mid=2931
+  - Hit (RVA 0xb71610) // mid=2932
+  - HitZombie (RVA 0xb71590) // mid=2933
+  - <OnThrowHit>b__95_0 (RVA 0xb74190) // mid=2955
+Zombie matching ['Attack', 'Eat', 'Bite', 'Move', 'Armor', 'Crack', 'Flash', 'Speed']:
+  - ModifyArmor (RVA 0x742ee0) // mid=12904
+  - InitArmor (RVA 0x741ef0) // mid=12907
+  - MoveUpdate (RVA 0x743210) // mid=12911
+  - UpdateSpeed (RVA 0x74a7e0) // mid=12912
+  - get_AnimationSpeed (RVA 0x74b5a0) // mid=12913
+  - OnAnimatorMove (RVA 0x743840) // mid=12915
+  - OnConerMove (RVA 0x743ac0) // mid=12916
+  - MoveXUpdate (RVA 0x743510) // mid=12917
+  - MoveYUpdate (RVA 0x7435a0) // mid=12918
+  - RemoveFromLink (RVA 0x745160) // mid=12932
+  - SecondArmorFall (RVA 0x745540) // mid=12949
+  - FlashUpdate (RVA 0x73ffc0) // mid=12956
+  - PlayEatSound2 (RVA 0x744880) // mid=12958
+  - AttackUpdate (RVA 0x738880) // mid=12959
+  - CanAttack (RVA 0x739890) // mid=12960
+  - CancelAttack (RVA 0x739e00) // mid=12964
+  - PlayEatSound (RVA 0x744a60) // mid=12965
+  - AttackBrain (RVA 0x7383d0) // mid=12966
+  - AttackZombie (RVA 0x738ae0) // mid=12967
+  - DropWheat (RVA 0x73d090) // mid=12975
+  - EatGarlic (RVA 0x73e420) // mid=13000
+  - DropArmor (RVA 0x3f8e80) // mid=13006
+  - FirstArmorBroken (RVA 0x3f79a0) // mid=13007
+  - FirstArmorFall (RVA 0x73f9e0) // mid=13008
+  - SetEventArmorHealth (RVA 0x746360) // mid=13009
+  - FirstArmorTakeDamage (RVA 0x73fc70) // mid=13010
+  - SecondArmorBroken (RVA 0x3f79a0) // mid=13011
+  - SecondArmorTakeDamage (RVA 0x7457d0) // mid=13012
+  - AttackPlant (RVA 0x7385d0) // mid=13017
+  - AttackEffect (RVA 0x738470) // mid=13018
+  - EatEffect (RVA 0x73d320) // mid=13019
+  - FadeDeath (RVA 0x73ec70) // mid=13032
+  - <AttackUpdate>b__205_0 (RVA 0x3f9030) // mid=13044
+Board matching ['Sun', 'Init', 'Start', 'Awake', 'Scene', 'Level', 'Unique']:
+  - Awake (RVA 0x47f4e0) // mid=4457
+  - Start (RVA 0x48ea50) // mid=4458
+  - SetSun (RVA 0x48b240) // mid=4463
+  - UseSun (RVA 0x490dc0) // mid=4464
+  - GetSun (RVA 0x482c10) // mid=4465
+  - OnGetSun (RVA 0x485480) // mid=4466
+  - SetUniqueLevel (RVA 0x48b850) // mid=4483
+  - InitIZSettings (RVA 0x483330) // mid=4487
+  - LevelUpdate (RVA 0x483c70) // mid=4492
+  - LevelUpUpdate (RVA 0x483970) // mid=4493
+  - SunUpdate (RVA 0x48ed50) // mid=4499
+  - InitSeedPool (RVA 0x483770) // mid=4501
+  - get_CanStartNextWave (RVA 0x491650) // mid=4505
+  - StartNextWave (RVA 0x48ea00) // mid=4506
+  - StartNextRound (RVA 0x48e670) // mid=4518
+  - TempAddLightLevel (RVA 0x48f7f0) // mid=4522
+  - AddLightLevel (RVA 0x47f1b0) // mid=4523
+  - <StartNextRound>b__200_0 (RVA 0x48fc50) // mid=4547
+WallNut matching ['']:
+  - TakeDamage (RVA 0x5229c0) // mid=8416
+  - ReplaceSprite (RVA 0x5b2ce0) // mid=8417
+  - OnTriggerStay2D (RVA 0x5ebbb0) // mid=8418
+  - FixedUpdate (RVA 0x539da0) // mid=8419
+  - .ctor (RVA 0x4b0c80) // mid=8420
+ParticleManager matching ['SetParticle', 'Spawn']:
+  - SetParticle (RVA 0x4df7a0) // mid=5332
+  - Spawn (RVA 0x4df880) // mid=5333
+  - Spawn (RVA 0x4dfb00) // mid=5334
+
+# SECTION 5: CROSS-REFERENCE FROM data.unity3d (@re-assets READ-ONLY)
+--- PlantDataAsset (data.unity3d) ---
+  BigWallNut           | cost= 100 cd= 30.0 hp= 4000 atkInt= 0.00 prodInt=  0.0 dmg=  600 | cats=['WallNutPlants', 'BigNutPlants', 'ClassicPlant'] pid=211338
+  CherryBomb           | cost= 150 cd= 50.0 hp=  300 atkInt= 0.00 prodInt=  0.0 dmg= 1800 | cats=['ClassicPlant'] pid=211380
+  CherryMine           | cost= 175 cd= 50.0 hp=  300 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['PotatoPlants'] pid=211387
+  CherryNut            | cost= 200 cd= 50.0 hp= 4000 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['WallNutPlants'] pid=211388
+  Cherryshooter        | cost= 250 cd= 50.0 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   40 | cats=[] pid=211399
+  CherrySplit          | cost= 450 cd= 50.0 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   40 | cats=[] pid=211393
+  Chomper              | cost= 150 cd=  7.5 hp=  300 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['ClassicPlant'] pid=211400
+  DoubleCherry         | cost= 350 cd= 50.0 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   40 | cats=[] pid=211455
+  DoubleShooter        | cost= 200 cd=  7.5 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   20 | cats=['ClassicPlant'] pid=211457
+  PeaMine              | cost= 125 cd= 30.0 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   30 | cats=['PotatoPlants'] pid=211721
+  PeaNut               | cost= 150 cd= 30.0 hp= 4000 atkInt= 1.50 prodInt=  0.0 dmg=   20 | cats=['WallNutPlants'] pid=211722
+  Peashooter           | cost= 100 cd=  7.5 hp=  300 atkInt= 1.50 prodInt=  0.0 dmg=   20 | cats=['ClassicPlant'] pid=211729
+  PeaSunFlower         | cost= 150 cd=  7.5 hp=  300 atkInt= 1.50 prodInt= 25.0 dmg=   30 | cats=[] pid=211728
+  PotatoMine           | cost=  25 cd= 30.0 hp=  300 atkInt= 0.00 prodInt=  0.0 dmg= 1800 | cats=['PotatoPlants', 'ClassicPlant'] pid=211748
+  PotatoNut            | cost=  75 cd= 30.0 hp= 4000 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['WallNutPlants', 'PotatoPlants'] pid=211749
+  SunBomb              | cost= 200 cd= 50.0 hp=  300 atkInt= 0.00 prodInt=  0.0 dmg= 1800 | cats=[] pid=211869
+  SunFlower            | cost=  50 cd=  7.5 hp=  300 atkInt= 0.00 prodInt= 25.0 dmg=    0 | cats=['ClassicPlant'] pid=211873
+  SunMine              | cost=  75 cd= 30.0 hp=  300 atkInt= 0.00 prodInt= 15.0 dmg= 1800 | cats=['PotatoPlants'] pid=211879
+  SunNut               | cost= 100 cd= 30.0 hp= 4000 atkInt= 0.00 prodInt= 15.0 dmg=    0 | cats=['WallNutPlants'] pid=211880
+  SuperCherryShooter   | cost= 400 cd= 50.0 hp=  300 atkInt= 3.00 prodInt=  0.0 dmg=  300 | cats=[] pid=211890
+  SuperSunNut          | cost= 150 cd= 50.0 hp= 4000 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['WallNutPlants'] pid=211915
+  TallNut              | cost= 125 cd= 50.0 hp= 8000 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['TallNutPlants', 'ClassicPlant', 'PurplePlants'] pid=211943
+  TwinFlower           | cost= 100 cd=  7.5 hp=  300 atkInt= 0.00 prodInt= 20.0 dmg=    0 | cats=['ClassicPlant'] pid=212008
+  WallNut              | cost=  50 cd= 30.0 hp= 4000 atkInt= 0.00 prodInt=  0.0 dmg=    0 | cats=['WallNutPlants', 'ClassicPlant'] pid=212085
+
+--- ZombieDataAsset (data.unity3d) ---
+  BucketNutZombie      | hp=  270 arm1= 2200 arm2=    0 dmg=  50 lvl= 4 wt=2000 armor=0.0 | cats=['EliteZombie'] pid=212116
+  BucketZombie         | hp=  270 arm1= 1100 arm2=    0 dmg=  50 lvl= 4 wt=3000 armor=0.0 | cats=[] pid=212119
+  CherryNutZombie      | hp=  270 arm1= 1100 arm2=    0 dmg=  50 lvl= 4 wt=1000 armor=0.0 | cats=[] pid=212124
+  CherryPaperZombie    | hp= 1500 arm1=    0 arm2=  200 dmg=  50 lvl= 7 wt=1000 armor=0.0 | cats=['EliteZombie'] pid=212126
+  CherryShooterZombie  | hp=  500 arm1=    0 arm2=    0 dmg=  50 lvl= 4 wt=3000 armor=0.0 | cats=[] pid=212127
+  ConeZombie           | hp=  270 arm1=  370 arm2=    0 dmg=  50 lvl= 2 wt=4000 armor=0.0 | cats=[] pid=212131
+  DollDiamond          | hp= 2000 arm1= 3000 arm2=    0 dmg=  50 lvl= 7 wt=1000 armor=0.0 | cats=['BannedInRandomZombies', 'EliteZombie'] pid=212136
+  DoorZombie           | hp=  270 arm1=    0 arm2= 1100 dmg=  50 lvl= 4 wt=3500 armor=0.0 | cats=[] pid=212146
+  FlagZombie           | hp=  270 arm1=    0 arm2=    0 dmg=  50 lvl= 1 wt=1000 armor=0.0 | cats=[] pid=212170
+  IronPeaZombie        | hp= 1350 arm1=    0 arm2=    0 dmg=  50 lvl= 4 wt=1000 armor=0.0 | cats=['EliteZombie'] pid=212198
+  NormalZombie         | hp=  270 arm1=    0 arm2=    0 dmg=  50 lvl= 1 wt=4000 armor=0.0 | cats=[] pid=212235
+  PaperZombie          | hp=  270 arm1=    0 arm2=  200 dmg=  50 lvl= 2 wt=1000 armor=0.0 | cats=[] pid=212240
+  PeaShooterZombie     | hp=  270 arm1=    0 arm2=    0 dmg=  50 lvl= 4 wt=4000 armor=0.0 | cats=[] pid=212241
+  PolevaulterZombie    | hp=  720 arm1=    0 arm2=    0 dmg=  50 lvl= 2 wt=2000 armor=0.0 | cats=['NotRandomBungiZombie', 'UselessHypnoZombie'] pid=212249
+  WallNutZombie        | hp=  270 arm1= 1100 arm2=    0 dmg=  50 lvl= 4 wt=3000 armor=0.0 | cats=[] pid=212334

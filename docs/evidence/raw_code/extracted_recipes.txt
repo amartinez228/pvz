@@ -1,0 +1,972 @@
+Total MixData AddRecipe/AddOrderedRecipe calls parsed: 970
+
+[ORDERED  ] 0x18051c0ed | (3) WallNut + (1027) TallNut -> (1027) TallNut   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[ORDERED  ] 0x18051c102 | (17) Caltrop + (1060) SpikeRock -> (1060) SpikeRock   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[ORDERED  ] 0x18051c117 | (7) FumeShroom + (1070) GloomShroom -> (1070) GloomShroom   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[ORDERED  ] 0x18051c12c | (12) LilyPad + (1067) CattailPlant -> (1067) CattailPlant   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[ORDERED  ] 0x18051c141 | (28) Cornpult + (1120) CobCannon -> (1120) CobCannon   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[ORDERED  ] 0x18051c156 | (36) SpruceShooter + (1247) SpruceBallista -> (1247) SpruceBallista   // ; === MixData.InitMixData (RVA 0x51C070..0x51C190, size 288 bytes) ===
+[SYMMETRIC] 0x18051538a | (23) StarFruit + (14) ThreePeater -> (1516) StarThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x1805153a2 | (22) Blover + (14) ThreePeater -> (1517) AirThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805153eb | (5) Chomper + (14) ThreePeater -> (1518) ThreeChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515403 | (14) ThreePeater + (5) Chomper -> (1518) ThreeChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051544c | (19) SeaShroom + (14) ThreePeater -> (1519) ThreeSeaShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515464 | (14) ThreePeater + (19) SeaShroom -> (1519) ThreeSeaShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805154ad | (20) Plantern + (13) Squash -> (1520) LanternSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805154c5 | (13) Squash + (20) Plantern -> (1520) LanternSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051550e | (14) ThreePeater + (10) IceShroom -> (1485) IceThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515526 | (10) IceShroom + (14) ThreePeater -> (1485) IceThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051556f | (7) FumeShroom + (13) Squash -> (1498) FumeSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515587 | (13) Squash + (7) FumeShroom -> (1498) FumeSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805155d0 | (5) Chomper + (22) Blover -> (1486) ChomperBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805155e8 | (22) Blover + (5) Chomper -> (1486) ChomperBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515631 | (22) Blover + (7) FumeShroom -> (1492) FloatingFumeShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515649 | (7) FumeShroom + (22) Blover -> (1492) FloatingFumeShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515692 | (30) Umbrellaleaf + (13) Squash -> (1495) UmbrellaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805156aa | (13) Squash + (30) Umbrellaleaf -> (1495) UmbrellaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805156f3 | (13) Squash + (25) Magnetshroom -> (1494) MagnetSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051570b | (25) Magnetshroom + (13) Squash -> (1494) MagnetSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515751 | (0) Peashooter + (32) Melonpult -> (1496) PeaMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515766 | (32) Melonpult + (0) Peashooter -> (1496) PeaMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805157ac | (0) Peashooter + (26) Cabbagepult -> (1499) PeaCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805157c1 | (26) Cabbagepult + (0) Peashooter -> (1499) PeaCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051580a | (14) ThreePeater + (9) ScaredyShroom -> (1497) ThreeScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515822 | (9) ScaredyShroom + (14) ThreePeater -> (1497) ThreeScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051586b | (9) ScaredyShroom + (32) Melonpult -> (1500) MelonScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515883 | (32) Melonpult + (9) ScaredyShroom -> (1500) MelonScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805158cc | (29) Garlic + (13) Squash -> (1501) GarlicSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805158e4 | (13) Squash + (29) Garlic -> (1501) GarlicSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051592d | (38) WaterAloes + (44) Lichen -> (1479) WaterLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515945 | (44) Lichen + (38) WaterAloes -> (1479) WaterLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051598e | (42) Swordshroom + (44) Lichen -> (1476) SwordLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805159a6 | (44) Lichen + (42) Swordshroom -> (1476) SwordLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805159ef | (43) Shieldshroom + (44) Lichen -> (1477) ShieldLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515a07 | (44) Lichen + (43) Shieldshroom -> (1477) ShieldLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515a50 | (38) WaterAloes + (41) TumbleSnow -> (1468) TumbleWater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515a68 | (41) TumbleSnow + (38) WaterAloes -> (1468) TumbleWater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515ab1 | (38) WaterAloes + (42) Swordshroom -> (1469) WaterSwordshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515ac9 | (42) Swordshroom + (38) WaterAloes -> (1469) WaterSwordshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515b12 | (38) WaterAloes + (43) Shieldshroom -> (1470) WaterShieldshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515b2a | (43) Shieldshroom + (38) WaterAloes -> (1470) WaterShieldshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515b73 | (42) Swordshroom + (43) Shieldshroom -> (1467) SwordShieldshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515b8b | (43) Shieldshroom + (42) Swordshroom -> (1467) SwordShieldshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515bd4 | (41) TumbleSnow + (42) Swordshroom -> (1465) TumbleSword   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515bec | (42) Swordshroom + (41) TumbleSnow -> (1465) TumbleSword   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515c35 | (41) TumbleSnow + (43) Shieldshroom -> (1466) TumbleShield   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515c4d | (43) Shieldshroom + (41) TumbleSnow -> (1466) TumbleShield   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515c96 | (41) TumbleSnow + (44) Lichen -> (1475) TumbleLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515cae | (44) Lichen + (41) TumbleSnow -> (1475) TumbleLichen   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515cf7 | (14) ThreePeater + (7) FumeShroom -> (1472) ThreeFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515d0f | (7) FumeShroom + (14) ThreePeater -> (1472) ThreeFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515d58 | (17) Caltrop + (24) Pumpkin -> (1464) CaltropPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515d70 | (24) Pumpkin + (17) Caltrop -> (1464) CaltropPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515db9 | (13) Squash + (21) Cactus -> (1463) CactusSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515dd1 | (21) Cactus + (13) Squash -> (1463) CactusSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515e1a | (5) Chomper + (10) IceShroom -> (1462) IceChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515e32 | (10) IceShroom + (5) Chomper -> (1462) IceChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515e7b | (23) StarFruit + (29) Garlic -> (1461) GarlicStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515e93 | (29) Garlic + (23) StarFruit -> (1461) GarlicStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515edc | (7) FumeShroom + (5) Chomper -> (1458) FumeChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515ef4 | (5) Chomper + (7) FumeShroom -> (1458) FumeChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515f3d | (10) IceShroom + (23) StarFruit -> (1457) IceStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515f55 | (23) StarFruit + (10) IceShroom -> (1457) IceStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515f9e | (11) DoomShroom + (30) Umbrellaleaf -> (1455) DoomUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515fb6 | (30) Umbrellaleaf + (11) DoomShroom -> (1455) DoomUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180515fff | (7) FumeShroom + (30) Umbrellaleaf -> (1453) UmbrellaFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516017 | (30) Umbrellaleaf + (7) FumeShroom -> (1453) UmbrellaFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516060 | (5) Chomper + (9) ScaredyShroom -> (1452) ChomperScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516078 | (9) ScaredyShroom + (5) Chomper -> (1452) ChomperScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805160c1 | (7) FumeShroom + (31) Marigold -> (1447) BigCoinShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805160d9 | (31) Marigold + (7) FumeShroom -> (1447) BigCoinShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516122 | (23) StarFruit + (13) Squash -> (1441) StarSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051613a | (13) Squash + (23) StarFruit -> (1441) StarSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516183 | (14) ThreePeater + (11) DoomShroom -> (1440) DoomThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051619b | (11) DoomShroom + (14) ThreePeater -> (1440) DoomThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805161e4 | (14) ThreePeater + (26) Cabbagepult -> (1439) ThreeCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805161fc | (26) Cabbagepult + (14) ThreePeater -> (1439) ThreeCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516245 | (17) Caltrop + (7) FumeShroom -> (1438) CaltropFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051625d | (7) FumeShroom + (17) Caltrop -> (1438) CaltropFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805162a6 | (14) ThreePeater + (28) Cornpult -> (1434) ThreeCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805162be | (28) Cornpult + (14) ThreePeater -> (1434) ThreeCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516307 | (14) ThreePeater + (32) Melonpult -> (1433) ThreeMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051631f | (32) Melonpult + (14) ThreePeater -> (1433) ThreeMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516368 | (7) FumeShroom + (2) CherryBomb -> (1428) CherryFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516380 | (2) CherryBomb + (7) FumeShroom -> (1428) CherryFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805163c9 | (21) Cactus + (10) IceShroom -> (1427) IceCactus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805163e1 | (10) IceShroom + (21) Cactus -> (1427) IceCactus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051642a | (4) PotatoMine + (22) Blover -> (1426) BloverMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516442 | (22) Blover + (4) PotatoMine -> (1426) BloverMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516488 | (0) Peashooter + (9) ScaredyShroom -> (1425) PeaScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051649d | (9) ScaredyShroom + (0) Peashooter -> (1425) PeaScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805164e6 | (4) PotatoMine + (18) TorchWood -> (1421) TorchMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805164fe | (18) TorchWood + (4) PotatoMine -> (1421) TorchMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516544 | (22) Blover + (22) Blover -> (1420) HurricaneBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516559 | (22) Blover + (22) Blover -> (1420) HurricaneBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805165a2 | (17) Caltrop + (1) SunFlower -> (1419) SunCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805165ba | (1) SunFlower + (17) Caltrop -> (1419) SunCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516603 | (17) Caltrop + (26) Cabbagepult -> (1417) CabbageCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051661b | (26) Cabbagepult + (17) Caltrop -> (1417) CabbageCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516664 | (17) Caltrop + (32) Melonpult -> (1418) MelonCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051667c | (32) Melonpult + (17) Caltrop -> (1418) MelonCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805166c5 | (40) Thorns + (33) Shulkflower -> (1416) ThornsShulk   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805166dd | (33) Shulkflower + (40) Thorns -> (1416) ThornsShulk   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516726 | (21) Cactus + (17) Caltrop -> (1415) CactusCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051673e | (17) Caltrop + (21) Cactus -> (1415) CactusCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516784 | (23) StarFruit + (0) Peashooter -> (1412) StarPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516799 | (0) Peashooter + (23) StarFruit -> (1412) StarPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805167e2 | (11) DoomShroom + (28) Cornpult -> (1411) DoomCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805167fa | (28) Cornpult + (11) DoomShroom -> (1411) DoomCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516843 | (40) Thorns + (38) WaterAloes -> (1409) ThronsAloes   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051685b | (38) WaterAloes + (40) Thorns -> (1409) ThronsAloes   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805168a4 | (32) Melonpult + (11) DoomShroom -> (1408) DoomMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805168bc | (11) DoomShroom + (32) Melonpult -> (1408) DoomMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516905 | (36) SpruceShooter + (40) Thorns -> (1406) ThornsSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051691d | (40) Thorns + (36) SpruceShooter -> (1406) ThornsSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516966 | (37) IceLotus + (40) Thorns -> (1403) ThornsLotus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051697e | (40) Thorns + (37) IceLotus -> (1403) ThornsLotus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805169c7 | (39) Bamboo + (40) Thorns -> (1402) ThornsBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805169df | (40) Thorns + (39) Bamboo -> (1402) ThornsBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516a28 | (28) Cornpult + (16) Jalapeno -> (1400) JalaCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516a40 | (16) Jalapeno + (28) Cornpult -> (1400) JalaCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516a89 | (11) DoomShroom + (26) Cabbagepult -> (1399) DoomCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516aa1 | (26) Cabbagepult + (11) DoomShroom -> (1399) DoomCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516aea | (16) Jalapeno + (26) Cabbagepult -> (1398) FireCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516b02 | (26) Cabbagepult + (16) Jalapeno -> (1398) FireCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516b4b | (18) TorchWood + (8) HypnoShroom -> (1394) HypnoTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516b63 | (8) HypnoShroom + (18) TorchWood -> (1394) HypnoTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516bac | (7) FumeShroom + (21) Cactus -> (1393) CactusFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516bc4 | (21) Cactus + (7) FumeShroom -> (1393) CactusFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516c0d | (29) Garlic + (18) TorchWood -> (1391) GarlicTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516c25 | (18) TorchWood + (29) Garlic -> (1391) GarlicTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516c6e | (13) Squash + (5) Chomper -> (1390) ChomperSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516c86 | (5) Chomper + (13) Squash -> (1390) ChomperSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516ccf | (7) FumeShroom + (18) TorchWood -> (1389) TorchFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516ce7 | (18) TorchWood + (7) FumeShroom -> (1389) TorchFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516d30 | (26) Cabbagepult + (13) Squash -> (1378) CabbageSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516d48 | (13) Squash + (26) Cabbagepult -> (1378) CabbageSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516d60 | (15) Tanglekelp + (6) SmallPuff -> (1377) KelpPuff   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516da9 | (10) IceShroom + (28) Cornpult -> (1376) IceCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516dc1 | (28) Cornpult + (10) IceShroom -> (1376) IceCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516e0a | (10) IceShroom + (26) Cabbagepult -> (1375) IceCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516e22 | (26) Cabbagepult + (10) IceShroom -> (1375) IceCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516e6b | (10) IceShroom + (4) PotatoMine -> (1401) IceMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516e83 | (4) PotatoMine + (10) IceShroom -> (1401) IceMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516ecc | (22) Blover + (13) Squash -> (1374) SquashBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516ee4 | (13) Squash + (22) Blover -> (1374) SquashBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516efc | (27) Pot + (17) Caltrop -> (1372) CaltropPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f14 | (27) Pot + (8) HypnoShroom -> (1380) HypnoPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f2c | (27) Pot + (7) FumeShroom -> (1493) FumePot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f44 | (27) Pot + (22) Blover -> (1437) BloverPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f59 | (27) Pot + (0) Peashooter -> (1404) PeaPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f71 | (27) Pot + (1109) SniperPea -> (1405) SniperPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516f89 | (27) Pot + (14) ThreePeater -> (1442) ThreePot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516fa1 | (27) Pot + (11) DoomShroom -> (1454) DoomPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516fb9 | (27) Pot + (19) SeaShroom -> (1460) SeaPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516fd1 | (27) Pot + (16) Jalapeno -> (1474) JalaPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180516fe9 | (1067) CattailPlant + (1109) SniperPea -> (1478) SniperCattail   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517032 | (1070) GloomShroom + (1168) SuperGatling -> (1484) SuperGatlingGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051704a | (1168) SuperGatling + (1070) GloomShroom -> (1484) SuperGatlingGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517062 | (24) Pumpkin + (10) IceShroom -> (1436) IcePumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051707a | (24) Pumpkin + (14) ThreePeater -> (1435) ThreePumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517092 | (24) Pumpkin + (16) Jalapeno -> (1413) JalaPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805170aa | (24) Pumpkin + (1168) SuperGatling -> (1407) SuperGatlingPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805170c2 | (24) Pumpkin + (11) DoomShroom -> (1371) DoomPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805170da | (6) SmallPuff + (13) Squash -> (1370) PuffSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805170f2 | (6) SmallPuff + (16) Jalapeno -> (1384) PuffJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051710a | (6) SmallPuff + (31) Marigold -> (1446) CoinShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517122 | (6) SmallPuff + (2) CherryBomb -> (1451) CherryPuff   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051713a | (6) SmallPuff + (5) Chomper -> (1459) PuffChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517152 | (6) SmallPuff + (21) Cactus -> (1488) CactusPuff   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051719b | (7) FumeShroom + (26) Cabbagepult -> (1369) CabbageFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805171b3 | (26) Cabbagepult + (7) FumeShroom -> (1369) CabbageFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805171fc | (10) IceShroom + (31) Marigold -> (1367) SilverIceShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517214 | (31) Marigold + (10) IceShroom -> (1367) SilverIceShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051725d | (8) HypnoShroom + (23) StarFruit -> (1365) StarHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517275 | (23) StarFruit + (8) HypnoShroom -> (1365) StarHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805172bb | (0) Peashooter + (13) Squash -> (1366) PeaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805172d0 | (13) Squash + (0) Peashooter -> (1366) PeaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517319 | (4) PotatoMine + (11) DoomShroom -> (1364) PotatoDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517331 | (11) DoomShroom + (4) PotatoMine -> (1364) PotatoDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051737a | (28) Cornpult + (13) Squash -> (1363) SquashCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517392 | (13) Squash + (28) Cornpult -> (1363) SquashCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805173db | (7) FumeShroom + (4) PotatoMine -> (1362) PotatoFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805173f3 | (4) PotatoMine + (7) FumeShroom -> (1362) PotatoFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051743c | (26) Cabbagepult + (22) Blover -> (1359) CabbageBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517454 | (22) Blover + (26) Cabbagepult -> (1359) CabbageBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051749d | (28) Cornpult + (22) Blover -> (1360) CornBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805174b5 | (22) Blover + (28) Cornpult -> (1360) CornBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805174fe | (32) Melonpult + (22) Blover -> (1361) MelonBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517516 | (22) Blover + (32) Melonpult -> (1361) MelonBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051755f | (7) FumeShroom + (20) Plantern -> (1358) LanternFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517577 | (20) Plantern + (7) FumeShroom -> (1358) LanternFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805175c0 | (7) FumeShroom + (23) StarFruit -> (1356) StarFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805175d8 | (23) StarFruit + (7) FumeShroom -> (1356) StarFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517621 | (29) Garlic + (11) DoomShroom -> (1355) DoomGarlic   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517639 | (11) DoomShroom + (29) Garlic -> (1355) DoomGarlic   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517682 | (4) PotatoMine + (13) Squash -> (1353) PotatoSquashBody   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051769a | (13) Squash + (4) PotatoMine -> (1353) PotatoSquashBody   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805176e3 | (1) SunFlower + (13) Squash -> (1351) SunSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805176fb | (13) Squash + (1) SunFlower -> (1351) SunSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517744 | (1) SunFlower + (22) Blover -> (1348) SunBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051775c | (22) Blover + (1) SunFlower -> (1348) SunBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805177a2 | (0) Peashooter + (14) ThreePeater -> (1347) AllPeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805177b7 | (14) ThreePeater + (0) Peashooter -> (1347) AllPeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517800 | (7) FumeShroom + (28) Cornpult -> (1346) CornFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517818 | (28) Cornpult + (7) FumeShroom -> (1346) CornFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517861 | (13) Squash + (2) CherryBomb -> (1344) CherrySquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517879 | (2) CherryBomb + (13) Squash -> (1344) CherrySquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805178c2 | (13) Squash + (11) DoomShroom -> (1345) DoomSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805178da | (11) DoomShroom + (13) Squash -> (1345) DoomSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517923 | (32) Melonpult + (13) Squash -> (1343) SquashMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051793b | (13) Squash + (32) Melonpult -> (1343) SquashMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517984 | (11) DoomShroom + (20) Plantern -> (1341) DoomPlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051799c | (20) Plantern + (11) DoomShroom -> (1341) DoomPlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805179b4 | (19) SeaShroom + (4) PotatoMine -> (1340) SeaMine_water   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805179cc | (4) PotatoMine + (19) SeaShroom -> (1339) SeaMine_land   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517a15 | (10) IceShroom + (20) Plantern -> (1338) IcePlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517a2d | (20) Plantern + (10) IceShroom -> (1338) IcePlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517a76 | (17) Caltrop + (28) Cornpult -> (1337) CornCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517a8e | (28) Cornpult + (17) Caltrop -> (1337) CornCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517ad7 | (8) HypnoShroom + (5) Chomper -> (1335) HypnoChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517aef | (5) Chomper + (8) HypnoShroom -> (1335) HypnoChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517b38 | (8) HypnoShroom + (16) Jalapeno -> (1336) HypnoJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517b50 | (16) Jalapeno + (8) HypnoShroom -> (1336) HypnoJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517b99 | (2) CherryBomb + (8) HypnoShroom -> (1333) CherryHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517bb1 | (8) HypnoShroom + (2) CherryBomb -> (1333) CherryHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517bfa | (2) CherryBomb + (11) DoomShroom -> (1332) DoomCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517c12 | (11) DoomShroom + (2) CherryBomb -> (1332) DoomCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517c5b | (1168) SuperGatling + (2) CherryBomb -> (1331) SuperCherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517c73 | (2) CherryBomb + (1168) SuperGatling -> (1331) SuperCherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517cbc | (1168) SuperGatling + (4) PotatoMine -> (1432) SuperGatlingPeaMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517cd4 | (4) PotatoMine + (1168) SuperGatling -> (1432) SuperGatlingPeaMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517d1d | (1168) SuperGatling + (7) FumeShroom -> (1445) SuperGatlingFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517d35 | (7) FumeShroom + (1168) SuperGatling -> (1445) SuperGatlingFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517d7e | (1168) SuperGatling + (22) Blover -> (1471) SuperGatlingBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517d96 | (22) Blover + (1168) SuperGatling -> (1471) SuperGatlingBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517ddf | (14) ThreePeater + (2) CherryBomb -> (1330) CherryThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517df7 | (2) CherryBomb + (14) ThreePeater -> (1330) CherryThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517e40 | (14) ThreePeater + (29) Garlic -> (1328) GarlicThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517e58 | (29) Garlic + (14) ThreePeater -> (1328) GarlicThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517ea1 | (14) ThreePeater + (1) SunFlower -> (1510) SunThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517eb9 | (1) SunFlower + (14) ThreePeater -> (1510) SunThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517f02 | (14) ThreePeater + (25) Magnetshroom -> (1511) ThreeMagnetshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517f1a | (25) Magnetshroom + (14) ThreePeater -> (1511) ThreeMagnetshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517f63 | (14) ThreePeater + (8) HypnoShroom -> (1515) ThreeHypnoShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517f7b | (8) HypnoShroom + (14) ThreePeater -> (1515) ThreeHypnoShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517fc4 | (14) ThreePeater + (20) Plantern -> (1379) ThreePlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180517fdc | (20) Plantern + (14) ThreePeater -> (1379) ThreePlantern   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518025 | (1) SunFlower + (8) HypnoShroom -> (1326) SunHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051803d | (8) HypnoShroom + (1) SunFlower -> (1326) SunHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518086 | (1) SunFlower + (10) IceShroom -> (1325) SunIceShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051809e | (10) IceShroom + (1) SunFlower -> (1325) SunIceShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805180b6 | (24) Pumpkin + (32) Melonpult -> (1352) MelonPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805180ce | (24) Pumpkin + (7) FumeShroom -> (1350) FumePumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805180e6 | (24) Pumpkin + (6) SmallPuff -> (1349) PuffPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805180fe | (24) Pumpkin + (19) SeaShroom -> (1334) SeaPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518116 | (24) Pumpkin + (5) Chomper -> (1327) ChomperPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051812e | (24) Pumpkin + (29) Garlic -> (1323) GarlicPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518146 | (24) Pumpkin + (1) SunFlower -> (1324) SunPumpkin   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051818f | (16) Jalapeno + (11) DoomShroom -> (1317) DoomJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805181a7 | (11) DoomShroom + (16) Jalapeno -> (1317) DoomJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805181f0 | (32) Melonpult + (25) Magnetshroom -> (1314) MagnetMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518208 | (25) Magnetshroom + (32) Melonpult -> (1314) MagnetMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518251 | (3) WallNut + (7) FumeShroom -> (1312) NutFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518269 | (7) FumeShroom + (3) WallNut -> (1312) NutFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805182b2 | (3) WallNut + (9) ScaredyShroom -> (1310) ScaredyNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805182ca | (9) ScaredyShroom + (3) WallNut -> (1310) ScaredyNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518313 | (3) WallNut + (20) Plantern -> (1309) LanternNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051832b | (20) Plantern + (3) WallNut -> (1309) LanternNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518374 | (1) SunFlower + (16) Jalapeno -> (1308) SunJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051838c | (16) Jalapeno + (1) SunFlower -> (1308) SunJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805183d5 | (1) SunFlower + (23) StarFruit -> (1307) SunStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805183ed | (23) StarFruit + (1) SunFlower -> (1307) SunStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518436 | (1) SunFlower + (18) TorchWood -> (1304) TorchSunflower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051844e | (18) TorchWood + (1) SunFlower -> (1304) TorchSunflower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518466 | (19) SeaShroom + (11) DoomShroom -> (1303) DoomSeaShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051847e | (19) SeaShroom + (6) SmallPuff -> (1302) PuffSeaShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518496 | (19) SeaShroom + (8) HypnoShroom -> (1305) SeaHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805184ae | (19) SeaShroom + (13) Squash -> (1392) SeaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805184c6 | (19) SeaShroom + (18) TorchWood -> (1430) TorchSeaShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805184de | (19) SeaShroom + (5) Chomper -> (1456) SeaChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518524 | (0) Peashooter + (7) FumeShroom -> (1298) PeaFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518539 | (7) FumeShroom + (0) Peashooter -> (1298) PeaFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518582 | (4) PotatoMine + (31) Marigold -> (1296) TreasureMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051859a | (31) Marigold + (4) PotatoMine -> (1296) TreasureMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805185e3 | (3) WallNut + (14) ThreePeater -> (1295) ThreeNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805185fb | (14) ThreePeater + (3) WallNut -> (1295) ThreeNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518613 | (19) SeaShroom + (9) ScaredyShroom -> (1294) SeaScaredyshroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051862b | (19) SeaShroom + (7) FumeShroom -> (1291) SeaFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518643 | (19) SeaShroom + (10) IceShroom -> (1297) IceSeashroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051868c | (32) Melonpult + (8) HypnoShroom -> (1286) HypnoMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805186a4 | (8) HypnoShroom + (32) Melonpult -> (1286) HypnoMelon   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805186ed | (3) WallNut + (31) Marigold -> (1284) SilverNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518705 | (31) Marigold + (3) WallNut -> (1284) SilverNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051874e | (3) WallNut + (18) TorchWood -> (1282) NutTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518766 | (18) TorchWood + (3) WallNut -> (1282) NutTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805187af | (3) WallNut + (25) Magnetshroom -> (1279) MagnetNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805187c7 | (25) Magnetshroom + (3) WallNut -> (1279) MagnetNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518810 | (3) WallNut + (29) Garlic -> (1278) GarlicNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518828 | (29) Garlic + (3) WallNut -> (1278) GarlicNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518871 | (23) StarFruit + (11) DoomShroom -> (1277) DoomStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518889 | (11) DoomShroom + (23) StarFruit -> (1277) DoomStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805188d2 | (22) Blover + (10) IceShroom -> (1276) IceBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805188ea | (10) IceShroom + (22) Blover -> (1276) IceBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518933 | (22) Blover + (11) DoomShroom -> (1275) DoomBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051894b | (11) DoomShroom + (22) Blover -> (1275) DoomBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518994 | (2) CherryBomb + (9) ScaredyShroom -> (1274) CherryScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805189ac | (9) ScaredyShroom + (2) CherryBomb -> (1274) CherryScaredy   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805189f5 | (22) Blover + (9) ScaredyShroom -> (1273) ScaredyBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518a0d | (9) ScaredyShroom + (22) Blover -> (1273) ScaredyBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518a53 | (0) Peashooter + (8) HypnoShroom -> (1267) HypnoPeashooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518a68 | (8) HypnoShroom + (0) Peashooter -> (1267) HypnoPeashooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518ab1 | (1030) DoubleShooter + (8) HypnoShroom -> (1268) HypnoRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518ac9 | (8) HypnoShroom + (1030) DoubleShooter -> (1268) HypnoRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518b12 | (1090) SplitPea + (8) HypnoShroom -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518b2a | (8) HypnoShroom + (1090) SplitPea -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518b73 | (1032) GatlingPea + (8) HypnoShroom -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518b8b | (8) HypnoShroom + (1032) GatlingPea -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518bd1 | (0) Peashooter + (1267) HypnoPeashooter -> (1268) HypnoRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518be6 | (1267) HypnoPeashooter + (0) Peashooter -> (1268) HypnoRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518c2c | (0) Peashooter + (1268) HypnoRepeater -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518c41 | (1268) HypnoRepeater + (0) Peashooter -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518c87 | (0) Peashooter + (1269) HypnoSplit -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518c9c | (1269) HypnoSplit + (0) Peashooter -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518ce5 | (1030) DoubleShooter + (1267) HypnoPeashooter -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518cfd | (1267) HypnoPeashooter + (1030) DoubleShooter -> (1269) HypnoSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518d46 | (1030) DoubleShooter + (1268) HypnoRepeater -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518d5e | (1268) HypnoRepeater + (1030) DoubleShooter -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518da7 | (1090) SplitPea + (1267) HypnoPeashooter -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518dbf | (1267) HypnoPeashooter + (1090) SplitPea -> (1270) HypnoGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518e05 | (0) Peashooter + (20) Plantern -> (1373) LanternPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518e1a | (20) Plantern + (0) Peashooter -> (1373) LanternPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518e63 | (1030) DoubleShooter + (20) Plantern -> (1381) LanternRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518e7b | (20) Plantern + (1030) DoubleShooter -> (1381) LanternRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518ec4 | (1090) SplitPea + (20) Plantern -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518edc | (20) Plantern + (1090) SplitPea -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518f25 | (1032) GatlingPea + (20) Plantern -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518f3d | (20) Plantern + (1032) GatlingPea -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518f83 | (0) Peashooter + (1373) LanternPea -> (1381) LanternRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518f98 | (1373) LanternPea + (0) Peashooter -> (1381) LanternRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518fde | (0) Peashooter + (1381) LanternRepeater -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180518ff3 | (1381) LanternRepeater + (0) Peashooter -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519039 | (0) Peashooter + (1382) LanternSplit -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051904e | (1382) LanternSplit + (0) Peashooter -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519097 | (1030) DoubleShooter + (1373) LanternPea -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805190af | (1373) LanternPea + (1030) DoubleShooter -> (1382) LanternSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805190f8 | (1030) DoubleShooter + (1381) LanternRepeater -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519110 | (1381) LanternRepeater + (1030) DoubleShooter -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519159 | (1090) SplitPea + (1373) LanternPea -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519171 | (1373) LanternPea + (1090) SplitPea -> (1383) LanternGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805191b7 | (0) Peashooter + (29) Garlic -> (1385) GarlicPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805191cc | (29) Garlic + (0) Peashooter -> (1385) GarlicPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519215 | (1030) DoubleShooter + (29) Garlic -> (1386) GarlicRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051922d | (29) Garlic + (1030) DoubleShooter -> (1386) GarlicRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519276 | (1090) SplitPea + (29) Garlic -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051928e | (29) Garlic + (1090) SplitPea -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805192d7 | (1032) GatlingPea + (29) Garlic -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805192ef | (29) Garlic + (1032) GatlingPea -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519335 | (0) Peashooter + (1385) GarlicPea -> (1386) GarlicRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051934a | (1385) GarlicPea + (0) Peashooter -> (1386) GarlicRepeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519390 | (0) Peashooter + (1386) GarlicRepeater -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805193a5 | (1386) GarlicRepeater + (0) Peashooter -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805193eb | (0) Peashooter + (1387) GarlicSplit -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519400 | (1387) GarlicSplit + (0) Peashooter -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519449 | (1030) DoubleShooter + (1385) GarlicPea -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519461 | (1385) GarlicPea + (1030) DoubleShooter -> (1387) GarlicSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805194aa | (1030) DoubleShooter + (1386) GarlicRepeater -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805194c2 | (1386) GarlicRepeater + (1030) DoubleShooter -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051950b | (1090) SplitPea + (1385) GarlicPea -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519523 | (1385) GarlicPea + (1090) SplitPea -> (1388) GarlicGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519569 | (0) Peashooter + (16) Jalapeno -> (1319) JalaPeashooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051957e | (16) Jalapeno + (0) Peashooter -> (1319) JalaPeashooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805195c7 | (1030) DoubleShooter + (16) Jalapeno -> (1320) JalaDoubleshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805195df | (16) Jalapeno + (1030) DoubleShooter -> (1320) JalaDoubleshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519628 | (1090) SplitPea + (16) Jalapeno -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519640 | (16) Jalapeno + (1090) SplitPea -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519689 | (1032) GatlingPea + (16) Jalapeno -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805196a1 | (16) Jalapeno + (1032) GatlingPea -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805196e7 | (0) Peashooter + (1319) JalaPeashooter -> (1320) JalaDoubleshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805196fc | (1319) JalaPeashooter + (0) Peashooter -> (1320) JalaDoubleshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519742 | (0) Peashooter + (1320) JalaDoubleshooter -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519757 | (1320) JalaDoubleshooter + (0) Peashooter -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051979d | (0) Peashooter + (1321) JalaSplit -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805197b2 | (1321) JalaSplit + (0) Peashooter -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805197fb | (1030) DoubleShooter + (1319) JalaPeashooter -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519813 | (1319) JalaPeashooter + (1030) DoubleShooter -> (1321) JalaSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051985c | (1030) DoubleShooter + (1320) JalaDoubleshooter -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519874 | (1320) JalaDoubleshooter + (1030) DoubleShooter -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805198bd | (1090) SplitPea + (1319) JalaPeashooter -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805198d5 | (1319) JalaPeashooter + (1090) SplitPea -> (1322) JalaGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051991e | (33) Shulkflower + (39) Bamboo -> (1264) ShulkBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519936 | (39) Bamboo + (33) Shulkflower -> (1264) ShulkBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051997f | (3) WallNut + (28) Cornpult -> (1263) CornNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519997 | (28) Cornpult + (3) WallNut -> (1263) CornNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805199e0 | (3) WallNut + (26) Cabbagepult -> (1262) CabbageNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x1805199f8 | (26) Cabbagepult + (3) WallNut -> (1262) CabbageNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519a41 | (3) WallNut + (32) Melonpult -> (1261) MelonNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519a59 | (32) Melonpult + (3) WallNut -> (1261) MelonNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519aa2 | (36) SpruceShooter + (39) Bamboo -> (1260) BambooSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519aba | (39) Bamboo + (36) SpruceShooter -> (1260) BambooSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519b03 | (37) IceLotus + (39) Bamboo -> (1258) LotusBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519b1b | (39) Bamboo + (37) IceLotus -> (1258) LotusBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519b64 | (38) WaterAloes + (39) Bamboo -> (1259) WaterBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519b7c | (39) Bamboo + (38) WaterAloes -> (1259) WaterBamboo   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519b94 | (3) WallNut + (23) StarFruit -> (1257) StarNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519bac | (3) WallNut + (21) Cactus -> (1256) CactusNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519bc4 | (3) WallNut + (22) Blover -> (1255) NutBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519bdc | (1247) SpruceBallista + (38) WaterAloes -> (1254) WaterBallista   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519bf4 | (11) DoomShroom + (31) Marigold -> (1251) SilverDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c0c | (13) Squash + (3) WallNut -> (1250) SquashNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c24 | (1) SunFlower + (11) DoomShroom -> (1248) DoomSunflower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c3c | (1) SunFlower + (9) ScaredyShroom -> (1246) ScaredSun   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c54 | (1) SunFlower + (7) FumeShroom -> (1245) BigSunShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c6c | (2) CherryBomb + (22) Blover -> (1244) CherryBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519c84 | (27) Pot + (2) CherryBomb -> (1243) CherryPot   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519c9c | (5) Chomper + (20) Plantern -> (1241) LanternChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519cb4 | (14) ThreePeater + (4) PotatoMine -> (1240) ThreeMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519ccc | (17) Caltrop + (15) Tanglekelp -> (1238) CaltropKelp_land   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519ce4 | (15) Tanglekelp + (17) Caltrop -> (1237) CaltropKelp_water   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519cfc | (3) WallNut + (11) DoomShroom -> (1236) DoomNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519d14 | (3) WallNut + (16) Jalapeno -> (1235) FireNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519d2c | (4) PotatoMine + (15) Tanglekelp -> (1232) KelpMine_land   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519d44 | (15) Tanglekelp + (4) PotatoMine -> (1233) KelpMine_water   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x180519d5c | (15) Tanglekelp + (3) WallNut -> (1313) KelpNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519d74 | (4) PotatoMine + (8) HypnoShroom -> (1231) HypnoMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519d8c | (29) Garlic + (8) HypnoShroom -> (1230) HypnoGarlic   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519da4 | (13) Squash + (8) HypnoShroom -> (1229) HypnoSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519dbc | (13) Squash + (10) IceShroom -> (1228) IceSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519dd4 | (38) WaterAloes + (37) IceLotus -> (1227) LotusAloes   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519dec | (33) Shulkflower + (37) IceLotus -> (1222) ShulkLotus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e04 | (36) SpruceShooter + (37) IceLotus -> (1221) LotusSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e1c | (1219) WaterSpruce + (33) Shulkflower -> (1220) SuperSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e34 | (1218) WaterShulk + (36) SpruceShooter -> (1220) SuperSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e4c | (1217) SpruceShulk + (38) WaterAloes -> (1220) SuperSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e64 | (38) WaterAloes + (36) SpruceShooter -> (1219) WaterSpruce   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e7c | (33) Shulkflower + (38) WaterAloes -> (1218) WaterShulk   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519e94 | (33) Shulkflower + (36) SpruceShooter -> (1217) SpruceShulk   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519ea9 | (0) Peashooter + (22) Blover -> (1216) PeaBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519ec1 | (11) DoomShroom + (25) Magnetshroom -> (1213) MagnetDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519ed9 | (2) CherryBomb + (10) IceShroom -> (1212) IceCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519ef1 | (28) Cornpult + (25) Magnetshroom -> (1209) MagnetCorn   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f09 | (26) Cabbagepult + (25) Magnetshroom -> (1489) MagnetCabbage   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f21 | (30) Umbrellaleaf + (2) CherryBomb -> (1207) CherryUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f39 | (30) Umbrellaleaf + (3) WallNut -> (1206) NutUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f51 | (30) Umbrellaleaf + (22) Blover -> (1204) BloverUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f69 | (9) ScaredyShroom + (23) StarFruit -> (1201) ScaredyStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f81 | (11) DoomShroom + (18) TorchWood -> (1199) DoomTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519f99 | (23) StarFruit + (16) Jalapeno -> (1198) JalaStar   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519fb1 | (23) StarFruit + (18) TorchWood -> (1197) StarTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519fc9 | (7) FumeShroom + (32) Melonpult -> (1196) MelonFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519fde | (0) Peashooter + (11) DoomShroom -> (1194) DoomPeashooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x180519ff6 | (7) FumeShroom + (16) Jalapeno -> (1193) FireFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a00e | (5) Chomper + (11) DoomShroom -> (1192) DoomChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a026 | (21) Cactus + (11) DoomShroom -> (1191) DoomCactus   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a03e | (3) WallNut + (10) IceShroom -> (1189) IceNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a056 | (31) Marigold + (1) SunFlower -> (1187) SilverSunflower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a06e | (3) WallNut + (17) Caltrop -> (1048) CaltropNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a086 | (30) Umbrellaleaf + (21) Cactus -> (1186) CactusUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a09e | (30) Umbrellaleaf + (17) Caltrop -> (1507) CaltropUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a0b6 | (30) Umbrellaleaf + (20) Plantern -> (1185) LanternUmbrella   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a0ce | (10) IceShroom + (18) TorchWood -> (1182) IceTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a0e6 | (22) Blover + (29) Garlic -> (1181) GarlicBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a0fe | (10) IceShroom + (17) Caltrop -> (1180) IceCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a116 | (2) CherryBomb + (16) Jalapeno -> (1179) CherryJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a12b | (33) Shulkflower + (33) Shulkflower -> (1177) Twinshulk   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a143 | (2) CherryBomb + (18) TorchWood -> (1178) CherryTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a15b | (22) Blover + (8) HypnoShroom -> (1176) HypnoBlover   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a173 | (10) IceShroom + (16) Jalapeno -> (1173) ObsidianJalapeno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a18b | (29) Garlic + (7) FumeShroom -> (1172) GarlicFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a1a3 | (9) ScaredyShroom + (4) PotatoMine -> (1171) ScaredyPotato   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a1bb | (3) WallNut + (8) HypnoShroom -> (1147) HypnoNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a1d0 | (3) WallNut + (3) WallNut -> (255) BigWallNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a1e5 | (1) SunFlower + (1) SunFlower -> (1033) TwinFlower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a1fa | (24) Pumpkin + (24) Pumpkin -> (1410) Pumpiner   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a20c | (0) Peashooter + (0) Peashooter -> (1030) DoubleShooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a221 | (0) Peashooter + (1030) DoubleShooter -> (1090) SplitPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a236 | (0) Peashooter + (1090) SplitPea -> (1032) GatlingPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a24b | (1030) DoubleShooter + (1030) DoubleShooter -> (1032) GatlingPea   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a260 | (0) Peashooter + (1034) SnowPeaShooter -> (1105) DoubleSnow   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a275 | (0) Peashooter + (1105) DoubleSnow -> (1107) SnowSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a28a | (0) Peashooter + (1107) SnowSplit -> (1106) SnowGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a2a2 | (1030) DoubleShooter + (1034) SnowPeaShooter -> (1107) SnowSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a2ba | (1030) DoubleShooter + (1105) DoubleSnow -> (1106) SnowGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a2d2 | (1090) SplitPea + (1034) SnowPeaShooter -> (1106) SnowGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a2e7 | (0) Peashooter + (10) IceShroom -> (1034) SnowPeaShooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a2ff | (1030) DoubleShooter + (10) IceShroom -> (1105) DoubleSnow   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a317 | (1090) SplitPea + (10) IceShroom -> (1107) SnowSplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a32f | (1032) GatlingPea + (10) IceShroom -> (1106) SnowGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a347 | (2) CherryBomb + (4) PotatoMine -> (1162) CherryMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a35f | (16) Jalapeno + (4) PotatoMine -> (1163) JalaMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a374 | (0) Peashooter + (1) SunFlower -> (1000) PeaSunFlower   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a389 | (0) Peashooter + (2) CherryBomb -> (1001) Cherryshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a3a1 | (1) SunFlower + (2) CherryBomb -> (1002) SunBomb   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a3b9 | (2) CherryBomb + (3) WallNut -> (1003) CherryNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a3ce | (0) Peashooter + (3) WallNut -> (1004) PeaNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a3e6 | (1001) Cherryshooter + (2) CherryBomb -> (1005) SuperCherryShooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a3fe | (1) SunFlower + (3) WallNut -> (1006) SunNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a413 | (0) Peashooter + (4) PotatoMine -> (1007) PeaMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a428 | (0) Peashooter + (1001) Cherryshooter -> (1008) DoubleCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a43d | (0) Peashooter + (1008) DoubleCherry -> (1108) CherrySplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a452 | (0) Peashooter + (1108) CherrySplit -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a46a | (1030) DoubleShooter + (1001) Cherryshooter -> (1108) CherrySplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a482 | (1030) DoubleShooter + (1008) DoubleCherry -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a49a | (1090) SplitPea + (1001) Cherryshooter -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a4af | (0) Peashooter + (2) CherryBomb -> (1001) Cherryshooter   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a4c7 | (1030) DoubleShooter + (2) CherryBomb -> (1008) DoubleCherry   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a4df | (1090) SplitPea + (2) CherryBomb -> (1108) CherrySplit   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a4f7 | (1032) GatlingPea + (2) CherryBomb -> (1017) CherryGatling   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a50f | (1) SunFlower + (4) PotatoMine -> (1009) SunMine   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a527 | (3) WallNut + (4) PotatoMine -> (1010) PotatoNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a53c | (0) Peashooter + (5) Chomper -> (1011) PeaChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a554 | (3) WallNut + (5) Chomper -> (1012) NutChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a569 | (1012) NutChomper + (0) Peashooter -> (1013) SuperChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a581 | (1011) PeaChomper + (3) WallNut -> (1013) SuperChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a599 | (1004) PeaNut + (5) Chomper -> (1013) SuperChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a5b1 | (1) SunFlower + (5) Chomper -> (1014) SunChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a5c9 | (5) Chomper + (4) PotatoMine -> (1015) PotatoChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a5e1 | (5) Chomper + (2) CherryBomb -> (1016) CherryChomper   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a5f9 | (7) FumeShroom + (8) HypnoShroom -> (1023) HypnoFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a611 | (8) HypnoShroom + (9) ScaredyShroom -> (1024) ScaredyHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a629 | (7) FumeShroom + (9) ScaredyShroom -> (1025) ScaredFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a641 | (1025) ScaredFume + (8) HypnoShroom -> (1026) SuperHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a659 | (1024) ScaredyHypno + (7) FumeShroom -> (1026) SuperHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a671 | (1023) HypnoFume + (9) ScaredyShroom -> (1026) SuperHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a689 | (10) IceShroom + (7) FumeShroom -> (1037) IceFumeShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a6a1 | (10) IceShroom + (9) ScaredyShroom -> (1038) IceScaredyShroom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a6b9 | (1027) TallNut + (10) IceShroom -> (1039) TallIceNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a6d1 | (1189) IceNut + (1027) TallNut -> (1039) TallIceNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a6e9 | (10) IceShroom + (8) HypnoShroom -> (1041) IceHypno   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a701 | (10) IceShroom + (11) DoomShroom -> (1040) IceDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a719 | (7) FumeShroom + (11) DoomShroom -> (1043) DoomFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a731 | (9) ScaredyShroom + (11) DoomShroom -> (1042) ScaredyDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a749 | (8) HypnoShroom + (11) DoomShroom -> (1045) HypnoDoom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a761 | (1040) IceDoom + (7) FumeShroom -> (1046) SuperFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a779 | (1037) IceFumeShroom + (11) DoomShroom -> (1046) SuperFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a791 | (1043) DoomFume + (10) IceShroom -> (1046) SuperFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a7a9 | (1193) FireFume + (1070) GloomShroom -> (1071) FireGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a7c1 | (1037) IceFumeShroom + (1070) GloomShroom -> (1072) IceGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a7d9 | (1070) GloomShroom + (10) IceShroom -> (1072) IceGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a7f1 | (1070) GloomShroom + (16) Jalapeno -> (1071) FireGloom   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a809 | (14) ThreePeater + (13) Squash -> (1047) ThreeSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a821 | (14) ThreePeater + (18) TorchWood -> (1055) ThreeTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a839 | (13) Squash + (16) Jalapeno -> (1054) JalaSquash   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a851 | (14) ThreePeater + (16) Jalapeno -> (1058) DarkThreePeater   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a869 | (13) Squash + (18) TorchWood -> (1059) SquashTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a881 | (18) TorchWood + (16) Jalapeno -> (1053) JalaTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a899 | (16) Jalapeno + (1053) JalaTorch -> (1052) SuperTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a8b1 | (15) Tanglekelp + (11) DoomShroom -> (1414) DoomKelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a8c9 | (15) Tanglekelp + (16) Jalapeno -> (1049) Jalakelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a8e1 | (15) Tanglekelp + (13) Squash -> (1050) Squashkelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a8f9 | (15) Tanglekelp + (14) ThreePeater -> (1051) Threekelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a911 | (15) Tanglekelp + (18) TorchWood -> (1056) KelpTorch   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a929 | (15) Tanglekelp + (7) FumeShroom -> (1395) KelpFume   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a941 | (17) Caltrop + (8) HypnoShroom -> (1504) HypnoCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a959 | (17) Caltrop + (11) DoomShroom -> (1506) DoomCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a971 | (17) Caltrop + (18) TorchWood -> (1061) TorchSpike   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a989 | (17) Caltrop + (16) Jalapeno -> (1062) JalaCaltrop   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a9a1 | (17) Caltrop + (13) Squash -> (1063) SquashSpike   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[SYMMETRIC] 0x18051a9b9 | (17) Caltrop + (14) ThreePeater -> (1064) ThreeSpike   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a9d1 | (1050) Squashkelp + (14) ThreePeater -> (1066) SuperKelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051a9e9 | (1051) Threekelp + (13) Squash -> (1066) SuperKelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa01 | (15) Tanglekelp + (1047) ThreeSquash -> (1066) SuperKelp   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa19 | (1067) CattailPlant + (10) IceShroom -> (1068) IceCattail   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa31 | (1067) CattailPlant + (16) Jalapeno -> (1069) FireCattail   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa49 | (1027) TallNut + (16) Jalapeno -> (1073) TallFireNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa61 | (1235) FireNut + (1027) TallNut -> (1073) TallFireNut   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa79 | (1060) SpikeRock + (16) Jalapeno -> (1075) FireSpikeRock   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aa91 | (1062) JalaCaltrop + (1060) SpikeRock -> (1075) FireSpikeRock   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aaa9 | (1060) SpikeRock + (10) IceShroom -> (1074) IceSpikeRock   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051aac1 | (1180) IceCaltrop + (1060) SpikeRock -> (1074) IceSpikeRock   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051ab9f | (None) None + (224) BucketPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051abcc | (None) None + (225) HelmetPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051abfc | (None) None + (212) JackboxPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051ac2c | (None) None + (213) PickaxePlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051ac5c | (None) None + (215) MachineShardPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051ac8c | (None) None + (216) SuperMachineShardPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051acbc | (None) None + (214) PortalPlant -> (None) None   // ; === MixData.FirstMix (RVA 0x5152D0..0x51AD48, size 23160 bytes) ===
+[ORDERED  ] 0x18051d675 | (6) SmallPuff + (0) Peashooter -> (1018) PeaPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d6be | (6) SmallPuff + (14) ThreePeater -> (1512) ThreePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d6d6 | (14) ThreePeater + (6) SmallPuff -> (1512) ThreePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d6ee | (6) SmallPuff + (1030) DoubleShooter -> (1019) DoublePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d706 | (6) SmallPuff + (1090) SplitPea -> (1153) SplitPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d71e | (6) SmallPuff + (1032) GatlingPea -> (1065) GatlingPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d733 | (1018) PeaPuff + (0) Peashooter -> (1019) DoublePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d74b | (1018) PeaPuff + (1030) DoubleShooter -> (1153) SplitPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d763 | (1018) PeaPuff + (1090) SplitPea -> (1065) GatlingPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d778 | (1019) DoublePuff + (0) Peashooter -> (1153) SplitPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d790 | (1019) DoublePuff + (1030) DoubleShooter -> (1065) GatlingPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d7a5 | (1153) SplitPuff + (0) Peashooter -> (1065) GatlingPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d7bd | (6) SmallPuff + (1034) SnowPeaShooter -> (1035) IcePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d7d5 | (1018) PeaPuff + (10) IceShroom -> (1035) IcePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d7ea | (1036) SmallIceShroom + (0) Peashooter -> (1035) IcePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d802 | (6) SmallPuff + (1) SunFlower -> (1031) SunShroom   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d81a | (6) SmallPuff + (1020) IronPea -> (1152) IronPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d832 | (6) SmallPuff + (3) WallNut -> (1021) PuffNut   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d84a | (6) SmallPuff + (8) HypnoShroom -> (1022) HypnoPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d862 | (6) SmallPuff + (10) IceShroom -> (1036) SmallIceShroom   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d87a | (6) SmallPuff + (11) DoomShroom -> (1044) PuffDoom   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d892 | (6) SmallPuff + (4) PotatoMine -> (1170) PotatoPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d8aa | (6) SmallPuff + (26) Cabbagepult -> (1281) CabbagePuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d8c2 | (6) SmallPuff + (28) Cornpult -> (1203) CornPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d8da | (6) SmallPuff + (32) Melonpult -> (1280) MelonPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d8f2 | (6) SmallPuff + (30) Umbrellaleaf -> (1301) SmallUmbrella   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d90a | (6) SmallPuff + (23) StarFruit -> (1183) StarPuff   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d922 | (6) SmallPuff + (7) FumeShroom -> (1396) SpreadFume   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051d93e | (6) SmallPuff + (9) ScaredyShroom -> (1397) SpreadScaredyShroom   // ; === MixData.PuffMix (RVA 0x51D630..0x51D943, size 787 bytes) ===
+[ORDERED  ] 0x18051adc9 | (25) Magnetshroom + (7) FumeShroom -> (1158) MagnetFume   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ade1 | (7) FumeShroom + (25) Magnetshroom -> (1158) MagnetFume   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051adf9 | (19) SeaShroom + (3) WallNut -> (1293) SeaNut   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae11 | (19) SeaShroom + (21) Cactus -> (1076) SeaCactus   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae29 | (19) SeaShroom + (1) SunFlower -> (1077) SeaSunShroom   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae41 | (19) SeaShroom + (20) Plantern -> (1078) SeaLantern   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae59 | (19) SeaShroom + (23) StarFruit -> (1083) SeaStarfruit   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae71 | (19) SeaShroom + (22) Blover -> (1086) SeaBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051ae89 | (19) SeaShroom + (25) Magnetshroom -> (1101) SeaMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051aed2 | (20) Plantern + (21) Cactus -> (1079) LanternCactus   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051aeea | (21) Cactus + (20) Plantern -> (1079) LanternCactus   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051af33 | (20) Plantern + (22) Blover -> (1080) LanternBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051af4b | (22) Blover + (20) Plantern -> (1080) LanternBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051af94 | (20) Plantern + (23) StarFruit -> (1081) LanternStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051afac | (23) StarFruit + (20) Plantern -> (1081) LanternStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051aff5 | (21) Cactus + (22) Blover -> (1082) CactusBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b00d | (22) Blover + (21) Cactus -> (1082) CactusBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b056 | (23) StarFruit + (22) Blover -> (1084) StarBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b06e | (22) Blover + (23) StarFruit -> (1084) StarBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b0b7 | (23) StarFruit + (21) Cactus -> (1085) CacstusStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b0cf | (21) Cactus + (23) StarFruit -> (1085) CacstusStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b118 | (23) StarFruit + (25) Magnetshroom -> (1093) MagnetStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b130 | (25) Magnetshroom + (23) StarFruit -> (1093) MagnetStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b179 | (1) SunFlower + (25) Magnetshroom -> (1154) SunMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b191 | (25) Magnetshroom + (1) SunFlower -> (1154) SunMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b1da | (20) Plantern + (25) Magnetshroom -> (1100) LanternMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b1f2 | (25) Magnetshroom + (20) Plantern -> (1100) LanternMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b23b | (22) Blover + (25) Magnetshroom -> (1102) MagnetBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b253 | (25) Magnetshroom + (22) Blover -> (1102) MagnetBlover   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b29c | (21) Cactus + (25) Magnetshroom -> (1103) MagnetCactus   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b2b4 | (25) Magnetshroom + (21) Cactus -> (1103) MagnetCactus   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b2fd | (8) HypnoShroom + (25) Magnetshroom -> (1157) HypnoMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b315 | (25) Magnetshroom + (8) HypnoShroom -> (1157) HypnoMagnet   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b35e | (1081) LanternStar + (25) Magnetshroom -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b376 | (25) Magnetshroom + (1081) LanternStar -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b3bf | (1093) MagnetStar + (20) Plantern -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b3d7 | (20) Plantern + (1093) MagnetStar -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b420 | (1100) LanternMagnet + (23) StarFruit -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b438 | (23) StarFruit + (1100) LanternMagnet -> (1104) SuperStar   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b450 | (24) Pumpkin + (18) TorchWood -> (1288) TorchPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b468 | (24) Pumpkin + (2) CherryBomb -> (1164) CherryPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b480 | (24) Pumpkin + (20) Plantern -> (1087) LanternPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b498 | (24) Pumpkin + (21) Cactus -> (1088) CactusPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b4b0 | (24) Pumpkin + (23) StarFruit -> (1089) StarPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b4c8 | (24) Pumpkin + (22) Blover -> (1091) BlowerPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b4e0 | (24) Pumpkin + (25) Magnetshroom -> (1092) MagnetPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b4f8 | (24) Pumpkin + (25) Magnetshroom -> (1092) MagnetPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b510 | (24) Pumpkin + (13) Squash -> (1202) SquashPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b528 | (24) Pumpkin + (8) HypnoShroom -> (1205) HypnoPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b540 | (24) Pumpkin + (3) WallNut -> (1299) NutPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b555 | (24) Pumpkin + (0) Peashooter -> (1318) PeaPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b56d | (24) Pumpkin + (9) ScaredyShroom -> (1200) ScaredyPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b585 | (24) Pumpkin + (4) PotatoMine -> (1190) PotatoPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b59d | (1088) CactusPumpkin + (22) Blover -> (1110) SuperPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051b5b9 | (1091) BlowerPumpkin + (21) Cactus -> (1110) SuperPumpkin   // ; === MixData.FogPlant (RVA 0x51AD50..0x51B5BE, size 2158 bytes) ===
+[ORDERED  ] 0x18051d9c9 | (1) SunFlower + (26) Cabbagepult -> (1111) SunCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051d9e1 | (26) Cabbagepult + (1) SunFlower -> (1111) SunCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051da2a | (26) Cabbagepult + (28) Cornpult -> (1113) CornCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051da42 | (28) Cornpult + (26) Cabbagepult -> (1113) CornCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051da5a | (27) Pot + (9) ScaredyShroom -> (1357) ScaredyPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051da72 | (27) Pot + (3) WallNut -> (1311) NutPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051da8a | (27) Pot + (26) Cabbagepult -> (1112) CabbagePot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051daa2 | (27) Pot + (28) Cornpult -> (1114) CornPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051daba | (27) Pot + (30) Umbrellaleaf -> (1133) UmbrellaPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dad2 | (27) Pot + (29) Garlic -> (1130) GarlicPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051daea | (27) Pot + (31) Marigold -> (1136) SilverPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051db02 | (27) Pot + (32) Melonpult -> (1125) MelonPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051db1a | (27) Pot + (1) SunFlower -> (1184) SunPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051db32 | (27) Pot + (20) Plantern -> (1195) LanternPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051db4a | (27) Pot + (10) IceShroom -> (1287) IcePot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051db62 | (27) Pot + (13) Squash -> (1505) SquashPot   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dbab | (30) Umbrellaleaf + (26) Cabbagepult -> (1128) CabbageUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dbc3 | (26) Cabbagepult + (30) Umbrellaleaf -> (1128) CabbageUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dc0c | (30) Umbrellaleaf + (28) Cornpult -> (1115) CornUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dc24 | (28) Cornpult + (30) Umbrellaleaf -> (1115) CornUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dc6d | (30) Umbrellaleaf + (29) Garlic -> (1127) GarlicUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dc85 | (29) Garlic + (30) Umbrellaleaf -> (1127) GarlicUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dcce | (30) Umbrellaleaf + (32) Melonpult -> (1131) MelonUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dce6 | (32) Melonpult + (30) Umbrellaleaf -> (1131) MelonUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dd2f | (32) Melonpult + (10) IceShroom -> (1116) WinterMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dd47 | (10) IceShroom + (32) Melonpult -> (1116) WinterMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dd90 | (32) Melonpult + (16) Jalapeno -> (1149) FireMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dda8 | (16) Jalapeno + (32) Melonpult -> (1149) FireMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051ddf1 | (28) Cornpult + (29) Garlic -> (1117) GarlicCorn   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051de09 | (29) Garlic + (28) Cornpult -> (1117) GarlicCorn   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051de52 | (26) Cabbagepult + (29) Garlic -> (1118) GarlicCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051de6a | (29) Garlic + (26) Cabbagepult -> (1118) GarlicCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051deb3 | (32) Melonpult + (29) Garlic -> (1119) GarlicMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051decb | (29) Garlic + (32) Melonpult -> (1119) GarlicMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051df14 | (32) Melonpult + (28) Cornpult -> (1121) CornMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051df2c | (28) Cornpult + (32) Melonpult -> (1121) CornMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051df44 | (1120) CobCannon + (10) IceShroom -> (1123) IceCannon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051df5c | (1120) CobCannon + (16) Jalapeno -> (1122) FireCannon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dfa5 | (32) Melonpult + (26) Cabbagepult -> (1124) CabbageMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051dfbd | (26) Cabbagepult + (32) Melonpult -> (1124) CabbageMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e006 | (26) Cabbagepult + (1121) CornMelon -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e01e | (1121) CornMelon + (26) Cabbagepult -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e067 | (28) Cornpult + (1124) CabbageMelon -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e07f | (1124) CabbageMelon + (28) Cornpult -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e0c8 | (32) Melonpult + (1113) CornCabbage -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e0e0 | (1113) CornCabbage + (32) Melonpult -> (1126) SuperMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e129 | (26) Cabbagepult + (31) Marigold -> (1134) SilverCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e141 | (31) Marigold + (26) Cabbagepult -> (1134) SilverCabbage   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e18a | (13) Squash + (31) Marigold -> (1502) SilverSquash   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e1a2 | (31) Marigold + (13) Squash -> (1502) SilverSquash   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e1eb | (17) Caltrop + (31) Marigold -> (1508) SilverCaltrop   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e203 | (31) Marigold + (17) Caltrop -> (1508) SilverCaltrop   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e24c | (14) ThreePeater + (31) Marigold -> (1513) SilverThreePeater   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e264 | (31) Marigold + (14) ThreePeater -> (1513) SilverThreePeater   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e2ad | (28) Cornpult + (31) Marigold -> (1138) SilverCorn   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e2c5 | (31) Marigold + (28) Cornpult -> (1138) SilverCorn   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e30e | (30) Umbrellaleaf + (31) Marigold -> (1143) SilverUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e326 | (31) Marigold + (30) Umbrellaleaf -> (1143) SilverUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e36f | (29) Garlic + (31) Marigold -> (1145) SilverGarlic   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e387 | (31) Marigold + (29) Garlic -> (1145) SilverGarlic   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e3d0 | (8) HypnoShroom + (31) Marigold -> (1449) SilverHypnoShroom   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e3e8 | (31) Marigold + (8) HypnoShroom -> (1449) SilverHypnoShroom   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e431 | (32) Melonpult + (31) Marigold -> (1141) SilverMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e449 | (31) Marigold + (32) Melonpult -> (1141) SilverMelon   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e48f | (31) Marigold + (31) Marigold -> (1140) TwinMarigold   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e4a4 | (31) Marigold + (31) Marigold -> (1140) TwinMarigold   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e4ed | (1144) GoldUmbrella + (29) Garlic -> (1148) SuperUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e505 | (29) Garlic + (1144) GoldUmbrella -> (1148) SuperUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e54e | (1146) GoldGarlic + (30) Umbrellaleaf -> (1148) SuperUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e566 | (30) Umbrellaleaf + (1146) GoldGarlic -> (1148) SuperUmbrella   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e5af | (31) Marigold + (25) Magnetshroom -> (1150) GoldMagnet   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e5c7 | (25) Magnetshroom + (31) Marigold -> (1150) GoldMagnet   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e610 | (2) CherryBomb + (25) Magnetshroom -> (1166) CherryMagnet   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051e62c | (25) Magnetshroom + (2) CherryBomb -> (1166) CherryMagnet   // ; === MixData.RoofPlant (RVA 0x51D950..0x51E631, size 3297 bytes) ===
+[ORDERED  ] 0x18051c209 | (1410) Pumpiner + (1215) PortalNut -> (5002) EndPumpiner   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c221 | (1215) PortalNut + (1410) Pumpiner -> (5002) EndPumpiner   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c26a | (1250) SquashNut + (1279) MagnetNut -> (5008) MagnetSquashNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c282 | (1279) MagnetNut + (1250) SquashNut -> (5008) MagnetSquashNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c2cb | (1420) HurricaneBlover + (22) Blover -> (998) SuperHurricaneBlover   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c2e3 | (22) Blover + (1420) HurricaneBlover -> (998) SuperHurricaneBlover   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c2fb | (1266) HugeWallNut + (1173) ObsidianJalapeno -> (997) UltimateHugeNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c313 | (8) HypnoShroom + (252) CattailGirl -> (994) HypnoCattailGirl_land   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c32b | (252) CattailGirl + (8) HypnoShroom -> (993) HypnoCattailGirl   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c343 | (1040) IceDoom + (10) IceShroom -> (992) UltimateIceShroom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c38c | (1020) IronPea + (1306) HelmetGatling -> (985) UltimateHelmetGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c3a4 | (1306) HelmetGatling + (1020) IronPea -> (985) UltimateHelmetGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c3ed | (1208) PortalPea + (1382) LanternSplit -> (984) UltimateLanternSplit   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c405 | (1382) LanternSplit + (1208) PortalPea -> (984) UltimateLanternSplit   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c44e | (1067) CattailPlant + (248) Squalour -> (926) CattailLour   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c466 | (248) Squalour + (1067) CattailPlant -> (926) CattailLour   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c4af | (1179) CherryJalapeno + (222) Firecracker -> (979) BambooDragon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c4c7 | (222) Firecracker + (1179) CherryJalapeno -> (979) BambooDragon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c50d | (1173) ObsidianJalapeno + (1173) ObsidianJalapeno -> (977) UltimateJalapeno   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c522 | (1173) ObsidianJalapeno + (1173) ObsidianJalapeno -> (977) UltimateJalapeno   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c56b | (1337) CornCaltrop + (1063) SquashSpike -> (970) SuperCaltrop   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c583 | (1063) SquashSpike + (1337) CornCaltrop -> (970) SuperCaltrop   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c59b | (1175) BigSeaShroom + (1302) PuffSeaShroom -> (960) UltimateSeaShroom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c5e4 | (1332) DoomCherry + (2) CherryBomb -> (959) NuclearDoomCherry   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c5fc | (2) CherryBomb + (1332) DoomCherry -> (959) NuclearDoomCherry   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c614 | (1069) FireCattail + (1179) CherryJalapeno -> (958) UltimateCattail   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c65d | (1116) WinterMelon + (1316) PortalMelon -> (957) UltimateWinterMelon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c675 | (1316) PortalMelon + (1116) WinterMelon -> (957) UltimateWinterMelon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c6be | (1192) DoomChomper + (1317) DoomJalapeno -> (956) DeathChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c6d6 | (1317) DoomJalapeno + (1192) DoomChomper -> (956) DeathChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c71f | (1188) GoldSunflower + (1304) TorchSunflower -> (954) UltimateSunflower   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c737 | (1304) TorchSunflower + (1188) GoldSunflower -> (954) UltimateSunflower   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c74f | (6) SmallPuff + (1109) SniperPea -> (1290) SniperPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c798 | (1109) SniperPea + (11) DoomShroom -> (1272) DoomSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c7b0 | (11) DoomShroom + (1109) SniperPea -> (1272) DoomSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c7f9 | (1109) SniperPea + (29) Garlic -> (1329) GarlicSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c811 | (29) Garlic + (1109) SniperPea -> (1329) GarlicSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c85a | (1109) SniperPea + (16) Jalapeno -> (1167) FireSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c872 | (16) Jalapeno + (1109) SniperPea -> (1167) FireSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c8bb | (1109) SniperPea + (5) Chomper -> (1424) SniperChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c8d3 | (5) Chomper + (1109) SniperPea -> (1424) SniperChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c91c | (1109) SniperPea + (23) StarFruit -> (1429) StarSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c934 | (23) StarFruit + (1109) SniperPea -> (1429) StarSniper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c97d | (1109) SniperPea + (9) ScaredyShroom -> (1448) SniperScaredy   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c995 | (9) ScaredyShroom + (1109) SniperPea -> (1448) SniperScaredy   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c9de | (1168) SuperGatling + (14) ThreePeater -> (1271) SuperThreeGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051c9f6 | (14) ThreePeater + (1168) SuperGatling -> (1271) SuperThreeGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ca3f | (1168) SuperGatling + (8) HypnoShroom -> (1292) SuperHypnoGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ca57 | (8) HypnoShroom + (1168) SuperGatling -> (1292) SuperHypnoGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051caa0 | (1168) SuperGatling + (10) IceShroom -> (1165) SuperSnowGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cab8 | (10) IceShroom + (1168) SuperGatling -> (1165) SuperSnowGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cb01 | (1168) SuperGatling + (3) WallNut -> (1423) SuperNutShooter   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cb19 | (3) WallNut + (1168) SuperGatling -> (1423) SuperNutShooter   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cb31 | (1174) BigChomper + (1241) LanternChomper -> (951) UltimateBigChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cb7a | (1220) SuperSpruce + (1221) LotusSpruce -> (947) UltimateSpruce   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cb92 | (1221) LotusSpruce + (1220) SuperSpruce -> (947) UltimateSpruce   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cbdb | (1166) CherryMagnet + (1100) LanternMagnet -> (944) UltimateMagnet   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cbf3 | (1100) LanternMagnet + (1166) CherryMagnet -> (944) UltimateMagnet   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cc0b | (1203) CornPuff + (1210) PortalCorn -> (943) UltimateCorn   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cc23 | (1152) IronPuff + (25) Magnetshroom -> (942) IFVIronPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cc3b | (1066) SuperKelp + (1140) TwinMarigold -> (941) UltimateKelp   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cc84 | (1149) FireMelon + (1160) HelmetFume -> (940) UltimateSpring   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cc9c | (1160) HelmetFume + (1149) FireMelon -> (940) UltimateSpring   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cce5 | (1079) LanternCactus + (1185) LanternUmbrella -> (937) LaserUmbrella   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ccfd | (1185) LanternUmbrella + (1079) LanternCactus -> (937) LaserUmbrella   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cd15 | (1137) GoldPot + (1) SunFlower -> (936) SolarPot   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cd2d | (1092) MagnetPumpkin + (25) Magnetshroom -> (935) IFVPumpkin   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cd76 | (1135) GoldCabbage + (1111) SunCabbage -> (934) UltimateCabbage   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cd8e | (1111) SunCabbage + (1135) GoldCabbage -> (934) UltimateCabbage   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cdd7 | (1055) ThreeTorch + (1150) GoldMagnet -> (932) GoldThreeTorch   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cdef | (1150) GoldMagnet + (1055) ThreeTorch -> (932) GoldThreeTorch   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ce38 | (1045) HypnoDoom + (11) DoomShroom -> (928) SuperHypnoDoom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ce50 | (11) DoomShroom + (1045) HypnoDoom -> (928) SuperHypnoDoom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ce68 | (1161) BigGatling + (1173) ObsidianJalapeno -> (927) UltimateBigGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051ceb1 | (1058) DarkThreePeater + (16) Jalapeno -> (918) AshThreePeater   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cec9 | (16) Jalapeno + (1058) DarkThreePeater -> (918) AshThreePeater   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cf12 | (918) AshThreePeater + (16) Jalapeno -> (919) SuperThreePeater   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cf2a | (16) Jalapeno + (918) AshThreePeater -> (919) SuperThreePeater   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cf70 | (8) HypnoShroom + (8) HypnoShroom -> (900) HypnoEmperor   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cf85 | (8) HypnoShroom + (8) HypnoShroom -> (900) HypnoEmperor   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cfce | (1006) SunNut + (3) WallNut -> (905) SuperSunNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051cfe6 | (3) WallNut + (1006) SunNut -> (905) SuperSunNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d02c | (1236) DoomNut + (1236) DoomNut -> (5009) BigDoomNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d041 | (1236) DoomNut + (1236) DoomNut -> (5009) BigDoomNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d08a | (1074) IceSpikeRock + (1075) FireSpikeRock -> (906) ObsidianSpike   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d0a2 | (1075) FireSpikeRock + (1074) IceSpikeRock -> (906) ObsidianSpike   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d0eb | (1073) TallFireNut + (1039) TallIceNut -> (913) UltimateTallNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d103 | (1039) TallIceNut + (1073) TallFireNut -> (913) UltimateTallNut   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d14c | (1017) CherryGatling + (1005) SuperCherryShooter -> (901) UltimateGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d164 | (1005) SuperCherryShooter + (1017) CherryGatling -> (901) UltimateGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d1ad | (1052) SuperTorch + (1054) JalaSquash -> (902) UltimateTorch   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d1c5 | (1054) JalaSquash + (1052) SuperTorch -> (902) UltimateTorch   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d20e | (1013) SuperChomper + (1016) CherryChomper -> (903) UltimateChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d226 | (1016) CherryChomper + (1013) SuperChomper -> (903) UltimateChomper   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d26f | (1046) SuperFume + (1041) IceHypno -> (904) UltimateFume   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d287 | (1041) IceHypno + (1046) SuperFume -> (904) UltimateFume   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d2d0 | (1032) GatlingPea + (11) DoomShroom -> (907) DoomGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d2e8 | (11) DoomShroom + (1032) GatlingPea -> (907) DoomGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d331 | (1194) DoomPeashooter + (1090) SplitPea -> (907) DoomGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d349 | (1090) SplitPea + (1194) DoomPeashooter -> (907) DoomGatling   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d361 | (6) SmallPuff + (1106) SnowGatling -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d379 | (1065) GatlingPuff + (10) IceShroom -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d391 | (1035) IcePuff + (1090) SplitPea -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d3a9 | (1019) DoublePuff + (1105) DoubleSnow -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d3c1 | (1036) SmallIceShroom + (1032) GatlingPea -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d3d9 | (1153) SplitPuff + (1034) SnowPeaShooter -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d3f1 | (1018) PeaPuff + (1107) SnowSplit -> (908) SnowGatlingPuff   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d43a | (1104) SuperStar + (1103) MagnetCactus -> (909) UltimateStar   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d452 | (1103) MagnetCactus + (1104) SuperStar -> (909) UltimateStar   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d49b | (1072) IceGloom + (1046) SuperFume -> (910) UltimateGloom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d4b3 | (1046) SuperFume + (1072) IceGloom -> (910) UltimateGloom   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d4cb | (1110) SuperPumpkin + (1102) MagnetBlover -> (911) UltimatePumpkin   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d514 | (1126) SuperMelon + (1119) GarlicMelon -> (914) UltimateMelon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d52c | (1119) GarlicMelon + (1126) SuperMelon -> (914) UltimateMelon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d544 | (1123) IceCannon + (1040) IceDoom -> (915) UltimateCannon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d55c | (1122) FireCannon + (1179) CherryJalapeno -> (953) UltimateExplodeCannon   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d5a5 | (1148) SuperUmbrella + (1128) CabbageUmbrella -> (916) EmeraldUmbrella   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d5bd | (1128) CabbageUmbrella + (1148) SuperUmbrella -> (916) EmeraldUmbrella   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d606 | (1026) SuperHypno + (1157) HypnoMagnet -> (924) UltimateHypno   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051d622 | (1157) HypnoMagnet + (1026) SuperHypno -> (924) UltimateHypno   // ; === MixData.InitTravel (RVA 0x51C190..0x51D627, size 5271 bytes) ===
+[ORDERED  ] 0x18051e748 | (5009) BigDoomNut + (17) Caltrop -> (5010) LongDoomCaltrop   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e760 | (5010) LongDoomCaltrop + (3) WallNut -> (5009) BigDoomNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e778 | (27) Pot + (979) BambooDragon -> (5005) DragonPot   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e790 | (941) UltimateKelp + (250) PresentZombie -> (5003) UltimatePresentKelp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e7a8 | (5003) UltimatePresentKelp + (256) Present -> (941) UltimateKelp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e7c0 | (958) UltimateCattail + (19) SeaShroom -> (996) UltimateFireSeaShroom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e7d8 | (996) UltimateFireSeaShroom + (1067) CattailPlant -> (958) UltimateCattail   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e7f0 | (992) UltimateIceShroom + (11) DoomShroom -> (995) UltimateIceShroom2   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e808 | (995) UltimateIceShroom2 + (10) IceShroom -> (992) UltimateIceShroom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e820 | (940) UltimateSpring + (28) Cornpult -> (991) UltimateCornFume   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e838 | (991) UltimateCornFume + (32) Melonpult -> (940) UltimateSpring   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e850 | (984) UltimateLanternSplit + (29) Garlic -> (989) UltimateGarlicSplit   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e868 | (989) UltimateGarlicSplit + (20) Plantern -> (984) UltimateLanternSplit   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e880 | (956) DeathChomper + (4) PotatoMine -> (983) DeathMine   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e898 | (983) DeathMine + (5) Chomper -> (956) DeathChomper   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e8b0 | (982) GoldThreePlantern + (18) TorchWood -> (932) GoldThreeTorch   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e8c8 | (932) GoldThreeTorch + (20) Plantern -> (982) GoldThreePlantern   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e8e0 | (957) UltimateWinterMelon + (11) DoomShroom -> (981) UltimateIceDoom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e8f8 | (981) UltimateIceDoom + (32) Melonpult -> (957) UltimateWinterMelon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e910 | (947) UltimateSpruce + (39) Bamboo -> (980) UltimateBamboo   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e928 | (980) UltimateBamboo + (36) SpruceShooter -> (947) UltimateSpruce   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e940 | (6) SmallPuff + (977) UltimateJalapeno -> (990) UltimateJalaPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e958 | (6) SmallPuff + (914) UltimateMelon -> (952) UltimateMelonPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e970 | (952) UltimateMelonPuff + (32) Melonpult -> (914) UltimateMelon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e988 | (27) Pot + (970) SuperCaltrop -> (978) SuperCaltropPot   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e99e | (935) IFVPumpkin + (23) StarFruit -> (935) IFVPumpkin   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e9b6 | (24) Pumpkin + (976) IFVStar -> (935) IFVPumpkin   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e9ce | (937) LaserUmbrella + (10) IceShroom -> (975) IceLaserUmbrella   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e9e6 | (975) IceLaserUmbrella + (20) Plantern -> (937) LaserUmbrella   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e9fe | (944) UltimateMagnet + (1) SunFlower -> (974) UltimateSunMagnet   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea16 | (974) UltimateSunMagnet + (2) CherryBomb -> (944) UltimateMagnet   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea2e | (926) CattailLour + (34) ElectricOnion -> (973) PinkOnion   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea46 | (973) PinkOnion + (1067) CattailPlant -> (926) CattailLour   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea5b | (972) UltimateDoomScaredy + (0) Peashooter -> (971) UltimateDoomGatling   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea73 | (971) UltimateDoomGatling + (9) ScaredyShroom -> (972) UltimateDoomScaredy   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ea8b | (930) GatlingDoomScaredy + (11) DoomShroom -> (972) UltimateDoomScaredy   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eaa3 | (907) DoomGatling + (11) DoomShroom -> (971) UltimateDoomGatling   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eabb | (905) SuperSunNut + (16) Jalapeno -> (968) SuperJalaNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ead3 | (968) SuperJalaNut + (1) SunFlower -> (905) SuperSunNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eae8 | (908) SnowGatlingPuff + (0) Peashooter -> (987) UltimateSnowGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eafd | (929) SunGatlingPuff + (0) Peashooter -> (988) UltimateSunGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb15 | (987) UltimateSnowGatlingPuff + (1) SunFlower -> (988) UltimateSunGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb2d | (988) UltimateSunGatlingPuff + (10) IceShroom -> (987) UltimateSnowGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb45 | (928) SuperHypnoDoom + (11) DoomShroom -> (5006) SuperHypnoDoom_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb5d | (5006) SuperHypnoDoom_sp + (31) Marigold -> (5007) GoldHypnoDoom_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb75 | (938) GoldHypnoDoom + (11) DoomShroom -> (5007) GoldHypnoDoom_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eb8d | (5007) GoldHypnoDoom_sp + (8) HypnoShroom -> (5006) SuperHypnoDoom_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eba5 | (919) SuperThreePeater + (16) Jalapeno -> (999) SuperThreePeater_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ebee | (999) SuperThreePeater_sp + (22) Blover -> (5000) FlyingThreePeater_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec06 | (22) Blover + (999) SuperThreePeater_sp -> (5000) FlyingThreePeater_sp   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec1e | (905) SuperSunNut + (3) WallNut -> (963) UltimateSunNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec36 | (968) SuperJalaNut + (3) WallNut -> (969) UltimateJalaNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec4e | (963) UltimateSunNut + (16) Jalapeno -> (969) UltimateJalaNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec66 | (969) UltimateJalaNut + (1) SunFlower -> (963) UltimateSunNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec7e | (24) Pumpkin + (924) UltimateHypno -> (967) UltimateHypnoPumpkin   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ec96 | (953) UltimateExplodeCannon + (26) Cabbagepult -> (966) UltimateCabbageCannon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ecae | (966) UltimateCabbageCannon + (28) Cornpult -> (953) UltimateExplodeCannon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ecc6 | (965) NuclearSquash + (2) CherryBomb -> (959) NuclearDoomCherry   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ecde | (959) NuclearDoomCherry + (13) Squash -> (965) NuclearSquash   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ecf6 | (915) UltimateCannon + (32) Melonpult -> (964) UltimateMelonCannon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed0e | (964) UltimateMelonCannon + (28) Cornpult -> (915) UltimateCannon   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed26 | (919) SuperThreePeater + (22) Blover -> (962) FlyingThreePeater   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed3e | (942) IFVIronPuff + (22) Blover -> (961) IFVBlover   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed56 | (961) IFVBlover + (25) Magnetshroom -> (942) IFVIronPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed6e | (934) UltimateCabbage + (20) Plantern -> (955) UltimateLunarCabbage   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed86 | (955) UltimateLunarCabbage + (1) SunFlower -> (934) UltimateCabbage   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ed9e | (302) UltimateRedLunar + (20) Plantern -> (955) UltimateLunarCabbage   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051edb6 | (910) UltimateGloom + (20) Plantern -> (949) UltimatePlantern   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051edce | (949) UltimatePlantern + (1070) GloomShroom -> (910) UltimateGloom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ede6 | (902) UltimateTorch + (23) StarFruit -> (948) UltimateStarTorch   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051edfe | (948) UltimateStarTorch + (13) Squash -> (902) UltimateTorch   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee16 | (927) UltimateBigGatling + (1109) SniperPea -> (946) UltimateBigSniper   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee2b | (946) UltimateBigSniper + (0) Peashooter -> (927) UltimateBigGatling   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee43 | (943) UltimateCorn + (3) WallNut -> (945) UltimatePortalNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee5b | (945) UltimatePortalNut + (28) Cornpult -> (943) UltimateCorn   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee73 | (901) UltimateGatling + (22) Blover -> (939) UltimateGatlingBlover   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ee8b | (928) SuperHypnoDoom + (31) Marigold -> (938) GoldHypnoDoom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eea3 | (938) GoldHypnoDoom + (8) HypnoShroom -> (928) SuperHypnoDoom   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eebb | (933) UltimateCactus + (7) FumeShroom -> (904) UltimateFume   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eed3 | (904) UltimateFume + (21) Cactus -> (933) UltimateCactus   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eeeb | (906) ObsidianSpike + (3) WallNut -> (931) ObsidianWallNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef03 | (931) ObsidianWallNut + (1060) SpikeRock -> (906) ObsidianSpike   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef18 | (930) GatlingDoomScaredy + (0) Peashooter -> (907) DoomGatling   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef30 | (907) DoomGatling + (9) ScaredyShroom -> (930) GatlingDoomScaredy   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef48 | (908) SnowGatlingPuff + (1) SunFlower -> (929) SunGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef60 | (929) SunGatlingPuff + (10) IceShroom -> (908) SnowGatlingPuff   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef78 | (916) EmeraldUmbrella + (32) Melonpult -> (923) RedEmeraldUmbrella   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051ef90 | (923) RedEmeraldUmbrella + (26) Cabbagepult -> (916) EmeraldUmbrella   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051efa8 | (909) UltimateStar + (22) Blover -> (920) UltimateBlover   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051efc0 | (920) UltimateBlover + (23) StarFruit -> (909) UltimateStar   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051efd8 | (911) UltimatePumpkin + (2) CherryBomb -> (922) CherryUltimatePumpkin   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051eff0 | (922) CherryUltimatePumpkin + (21) Cactus -> (911) UltimatePumpkin   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f008 | (903) UltimateChomper + (29) Garlic -> (921) GarlicUltimateChomper   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f020 | (921) GarlicUltimateChomper + (2) CherryBomb -> (903) UltimateChomper   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f038 | (900) HypnoEmperor + (2) CherryBomb -> (917) HypnoQueen   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f050 | (917) HypnoQueen + (8) HypnoShroom -> (900) HypnoEmperor   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f068 | (913) UltimateTallNut + (4) PotatoMine -> (925) UltimatePotatoNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f080 | (925) UltimatePotatoNut + (1027) TallNut -> (913) UltimateTallNut   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f095 | (1109) SniperPea + (0) Peashooter -> (1168) SuperGatling   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051f0ae | (1168) SuperGatling + (0) Peashooter -> (1109) SniperPea   // ; === MixData.SubInit (RVA 0x51E700..0x51F0B3, size 2483 bytes) ===
+[ORDERED  ] 0x18051e685 | (3) WallNut + (1027) TallNut -> (1027) TallNut   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x18051e69a | (17) Caltrop + (1060) SpikeRock -> (1060) SpikeRock   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x18051e6af | (7) FumeShroom + (1070) GloomShroom -> (1070) GloomShroom   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x18051e6c4 | (12) LilyPad + (1067) CattailPlant -> (1067) CattailPlant   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x18051e6d9 | (28) Cornpult + (1120) CobCannon -> (1120) CobCannon   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x18051e6f2 | (36) SpruceShooter + (1247) SpruceBallista -> (1247) SpruceBallista   // ; === MixData.SpecialPlant (RVA 0x51E640..0x51E6F7, size 183 bytes) ===
+[ORDERED  ] 0x1805152a1 | (None) None + (None) None -> (None) None   // ; === MixData.AddRecipe (RVA 0x515250..0x5152C4, size 116 bytes) ===
+[ORDERED  ] 0x1805152bf | (None) None + (None) None -> (None) None   // ; === MixData.AddRecipe (RVA 0x515250..0x5152C4, size 116 bytes) ===

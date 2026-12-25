@@ -1,0 +1,1153 @@
+{
+  "animator_root_motion_flags": {
+    "NormalZombie": {
+      "animator_pid": 142030,
+      "m_ApplyRootMotion": true,
+      "m_LinearVelocityBlending": false,
+      "m_UpdateMode": 0,
+      "m_HasTransformHierarchy": true
+    },
+    "FlagZombie": {
+      "animator_pid": 142031,
+      "m_ApplyRootMotion": true,
+      "m_LinearVelocityBlending": false,
+      "m_UpdateMode": 0,
+      "m_HasTransformHierarchy": true
+    },
+    "PolevaulterZombie": {
+      "animator_pid": 142741,
+      "m_ApplyRootMotion": true,
+      "m_LinearVelocityBlending": false,
+      "m_UpdateMode": 0,
+      "m_HasTransformHierarchy": true
+    },
+    "PaperZombie": {
+      "animator_pid": 142692,
+      "m_ApplyRootMotion": true,
+      "m_LinearVelocityBlending": false,
+      "m_UpdateMode": 0,
+      "m_HasTransformHierarchy": true
+    },
+    "PeaShooterZombie": {
+      "animator_pid": 142901,
+      "m_ApplyRootMotion": true,
+      "m_LinearVelocityBlending": false,
+      "m_UpdateMode": 0,
+      "m_HasTransformHierarchy": true
+    }
+  },
+  "clips": [
+    {
+      "label": "NormalZombie/Cone/Bucket walk",
+      "clip_pid": 7161,
+      "clip_name": "walk",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 0.4,
+      "eff_loop_sec": 4.791667,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 54,
+      "curve_counts": {
+        "streamed": 114,
+        "dense": 0,
+        "const": 0
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          -0.816667
+        ],
+        [
+          0.47917,
+          -1.69568
+        ],
+        [
+          0.95833,
+          -1.943333
+        ],
+        [
+          1.4375,
+          -3.071344
+        ],
+        [
+          1.91667,
+          -3.436666
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          -0.816667
+        ],
+        [
+          0.16667,
+          -0.95
+        ],
+        [
+          0.33333,
+          -1.39
+        ],
+        [
+          0.5,
+          -1.73
+        ],
+        [
+          0.66667,
+          -1.913333
+        ],
+        [
+          0.83333,
+          -1.943333
+        ],
+        [
+          1.0,
+          -1.943333
+        ],
+        [
+          1.16667,
+          -2.426666
+        ],
+        [
+          1.33333,
+          -2.926667
+        ],
+        [
+          1.5,
+          -3.146667
+        ],
+        [
+          1.66667,
+          -3.436666
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.47917,
+          0.0
+        ],
+        [
+          0.95833,
+          0.0
+        ],
+        [
+          1.4375,
+          0.0
+        ],
+        [
+          1.91667,
+          0.0
+        ]
+      ],
+      "dx_per_loop_local": -2.619999,
+      "speed_if_parent_scale_1_u_per_s": 0.546782,
+      "speed_if_parent_scale_1_cells_per_s": 0.405024,
+      "speed_if_scaled_by_root_u_per_s": 0.169503,
+      "speed_if_scaled_by_root_cells_per_s": 0.125557
+    },
+    {
+      "label": "NormalZombie/Cone/Bucket walk2",
+      "clip_pid": 7162,
+      "clip_name": "walk2",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 0.5,
+      "eff_loop_sec": 3.833333,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 54,
+      "curve_counts": {
+        "streamed": 117,
+        "dense": 0,
+        "const": 0
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.47917,
+          2.195527
+        ],
+        [
+          0.95833,
+          1.968268
+        ],
+        [
+          1.4375,
+          0.841121
+        ],
+        [
+          1.91667,
+          0.558064
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.38333,
+          2.374193
+        ],
+        [
+          0.66667,
+          1.970968
+        ],
+        [
+          0.81667,
+          2.022581
+        ],
+        [
+          0.96667,
+          1.96129
+        ],
+        [
+          1.1,
+          1.693548
+        ],
+        [
+          1.33333,
+          1.03871
+        ],
+        [
+          1.61667,
+          0.558064
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -7.906452
+        ],
+        [
+          0.47917,
+          -7.906452
+        ],
+        [
+          0.95833,
+          -7.906452
+        ],
+        [
+          1.4375,
+          -7.906452
+        ],
+        [
+          1.91667,
+          -7.906452
+        ]
+      ],
+      "dx_per_loop_local": -2.548388,
+      "speed_if_parent_scale_1_u_per_s": 0.664797,
+      "speed_if_parent_scale_1_cells_per_s": 0.492442,
+      "speed_if_scaled_by_root_u_per_s": 0.206087,
+      "speed_if_scaled_by_root_cells_per_s": 0.152657
+    },
+    {
+      "label": "FlagZombie walk",
+      "clip_pid": 7168,
+      "clip_name": "walk",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 1.0,
+      "eff_loop_sec": 1.916667,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 54,
+      "curve_counts": {
+        "streamed": 120,
+        "dense": 0,
+        "const": 0
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.47917,
+          2.195527
+        ],
+        [
+          0.95833,
+          1.968268
+        ],
+        [
+          1.4375,
+          0.841121
+        ],
+        [
+          1.91667,
+          0.558064
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.38333,
+          2.374193
+        ],
+        [
+          0.66667,
+          1.970968
+        ],
+        [
+          0.81667,
+          2.022581
+        ],
+        [
+          0.96667,
+          1.96129
+        ],
+        [
+          1.1,
+          1.693548
+        ],
+        [
+          1.33333,
+          1.03871
+        ],
+        [
+          1.61667,
+          0.558064
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -7.906452
+        ],
+        [
+          0.47917,
+          -7.906452
+        ],
+        [
+          0.95833,
+          -7.906452
+        ],
+        [
+          1.4375,
+          -7.906452
+        ],
+        [
+          1.91667,
+          -7.906452
+        ]
+      ],
+      "dx_per_loop_local": -2.548388,
+      "speed_if_parent_scale_1_u_per_s": 1.329594,
+      "speed_if_parent_scale_1_cells_per_s": 0.984884,
+      "speed_if_scaled_by_root_u_per_s": 0.412174,
+      "speed_if_scaled_by_root_cells_per_s": 0.305314
+    },
+    {
+      "label": "PeaShooterZombie walk2",
+      "clip_pid": 7083,
+      "clip_name": "walk2",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 0.5,
+      "eff_loop_sec": 3.833333,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 48,
+      "curve_counts": {
+        "streamed": 102,
+        "dense": 0,
+        "const": 6
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.47917,
+          2.195527
+        ],
+        [
+          0.95833,
+          1.968268
+        ],
+        [
+          1.4375,
+          0.841121
+        ],
+        [
+          1.91667,
+          0.558064
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.38333,
+          2.374193
+        ],
+        [
+          0.66667,
+          1.970968
+        ],
+        [
+          0.81667,
+          2.022581
+        ],
+        [
+          0.96667,
+          1.96129
+        ],
+        [
+          1.1,
+          1.693548
+        ],
+        [
+          1.33333,
+          1.03871
+        ],
+        [
+          1.61667,
+          0.558064
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -7.906452
+        ],
+        [
+          0.47917,
+          -7.906452
+        ],
+        [
+          0.95833,
+          -7.906452
+        ],
+        [
+          1.4375,
+          -7.906452
+        ],
+        [
+          1.91667,
+          -7.906452
+        ]
+      ],
+      "dx_per_loop_local": -2.548388,
+      "speed_if_parent_scale_1_u_per_s": 0.664797,
+      "speed_if_parent_scale_1_cells_per_s": 0.492442,
+      "speed_if_scaled_by_root_u_per_s": 0.206087,
+      "speed_if_scaled_by_root_cells_per_s": 0.152657
+    },
+    {
+      "label": "WallNutZombie walk2W",
+      "clip_pid": 7084,
+      "clip_name": "walk2W",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 0.5,
+      "eff_loop_sec": 3.833333,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 48,
+      "curve_counts": {
+        "streamed": 102,
+        "dense": 0,
+        "const": 6
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.47917,
+          2.195527
+        ],
+        [
+          0.95833,
+          1.968268
+        ],
+        [
+          1.4375,
+          0.841121
+        ],
+        [
+          1.91667,
+          0.558064
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.38333,
+          2.374193
+        ],
+        [
+          0.66667,
+          1.970968
+        ],
+        [
+          0.81667,
+          2.022581
+        ],
+        [
+          0.96667,
+          1.96129
+        ],
+        [
+          1.1,
+          1.693548
+        ],
+        [
+          1.33333,
+          1.03871
+        ],
+        [
+          1.61667,
+          0.558064
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -7.906452
+        ],
+        [
+          0.47917,
+          -7.906452
+        ],
+        [
+          0.95833,
+          -7.906452
+        ],
+        [
+          1.4375,
+          -7.906452
+        ],
+        [
+          1.91667,
+          -7.906452
+        ]
+      ],
+      "dx_per_loop_local": -2.548388,
+      "speed_if_parent_scale_1_u_per_s": 0.664797,
+      "speed_if_parent_scale_1_cells_per_s": 0.492442,
+      "speed_if_scaled_by_root_u_per_s": 0.206087,
+      "speed_if_scaled_by_root_cells_per_s": 0.152657
+    },
+    {
+      "label": "CherryNutZombie walk2W",
+      "clip_pid": 7062,
+      "clip_name": "walk2W",
+      "raw_dur_sec": 1.916667,
+      "state_speed": 0.5,
+      "eff_loop_sec": 3.833333,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 45,
+      "curve_counts": {
+        "streamed": 96,
+        "dense": 0,
+        "const": 6
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.47917,
+          2.195527
+        ],
+        [
+          0.95833,
+          1.968268
+        ],
+        [
+          1.4375,
+          0.841121
+        ],
+        [
+          1.91667,
+          0.558064
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          3.106452
+        ],
+        [
+          0.38333,
+          2.374193
+        ],
+        [
+          0.66667,
+          1.970968
+        ],
+        [
+          0.81667,
+          2.022581
+        ],
+        [
+          0.96667,
+          1.96129
+        ],
+        [
+          1.1,
+          1.693548
+        ],
+        [
+          1.33333,
+          1.03871
+        ],
+        [
+          1.61667,
+          0.558064
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -7.906452
+        ],
+        [
+          0.47917,
+          -7.906452
+        ],
+        [
+          0.95833,
+          -7.906452
+        ],
+        [
+          1.4375,
+          -7.906452
+        ],
+        [
+          1.91667,
+          -7.906452
+        ]
+      ],
+      "dx_per_loop_local": -2.548388,
+      "speed_if_parent_scale_1_u_per_s": 0.664797,
+      "speed_if_parent_scale_1_cells_per_s": 0.492442,
+      "speed_if_scaled_by_root_u_per_s": 0.206087,
+      "speed_if_scaled_by_root_cells_per_s": 0.152657
+    },
+    {
+      "label": "PolevaulterZombie run",
+      "clip_pid": 7425,
+      "clip_name": "Zombie_polevaulter_run",
+      "raw_dur_sec": 3.0,
+      "state_speed": 2.5,
+      "eff_loop_sec": 1.2,
+      "prefab_root_scale": 1.25,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 63,
+      "curve_counts": {
+        "streamed": 141,
+        "dense": 0,
+        "const": 6
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          1.9616
+        ],
+        [
+          0.75,
+          1.9001
+        ],
+        [
+          1.5,
+          1.7648
+        ],
+        [
+          2.25,
+          1.6295
+        ],
+        [
+          3.0,
+          1.568
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          1.9616
+        ],
+        [
+          3.0,
+          1.568
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          0.01
+        ],
+        [
+          0.75,
+          0.01
+        ],
+        [
+          1.5,
+          0.01
+        ],
+        [
+          2.25,
+          0.01
+        ],
+        [
+          3.0,
+          0.01
+        ]
+      ],
+      "dx_per_loop_local": -0.3936,
+      "speed_if_parent_scale_1_u_per_s": 0.328,
+      "speed_if_parent_scale_1_cells_per_s": 0.242963,
+      "speed_if_scaled_by_root_u_per_s": 0.41,
+      "speed_if_scaled_by_root_cells_per_s": 0.303704
+    },
+    {
+      "label": "PolevaulterZombie walk",
+      "clip_pid": 7426,
+      "clip_name": "Zombie_polevaulter_walk",
+      "raw_dur_sec": 3.333333,
+      "state_speed": 0.5,
+      "eff_loop_sec": 6.666667,
+      "prefab_root_scale": 1.25,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 57,
+      "curve_counts": {
+        "streamed": 127,
+        "dense": 0,
+        "const": 50
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          5.131
+        ],
+        [
+          0.83333,
+          4.903125
+        ],
+        [
+          1.66667,
+          4.8338
+        ],
+        [
+          2.5,
+          4.557656
+        ],
+        [
+          3.33333,
+          4.56
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          5.131
+        ],
+        [
+          0.35,
+          5.0848
+        ],
+        [
+          0.65,
+          4.9808
+        ],
+        [
+          1.01667,
+          4.8568
+        ],
+        [
+          1.3,
+          4.9272
+        ],
+        [
+          1.68333,
+          4.8288
+        ],
+        [
+          2.03333,
+          4.7128
+        ],
+        [
+          2.31667,
+          4.6152
+        ],
+        [
+          2.68333,
+          4.5264
+        ],
+        [
+          2.83333,
+          4.5344
+        ],
+        [
+          2.98333,
+          4.5592
+        ],
+        [
+          3.33333,
+          4.56
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          0.01
+        ],
+        [
+          0.83333,
+          0.01
+        ],
+        [
+          1.66667,
+          0.01
+        ],
+        [
+          2.5,
+          0.01
+        ],
+        [
+          3.33333,
+          0.01
+        ]
+      ],
+      "dx_per_loop_local": -0.571,
+      "speed_if_parent_scale_1_u_per_s": 0.08565,
+      "speed_if_parent_scale_1_cells_per_s": 0.063444,
+      "speed_if_scaled_by_root_u_per_s": 0.107063,
+      "speed_if_scaled_by_root_cells_per_s": 0.079306
+    },
+    {
+      "label": "PaperZombie walk",
+      "clip_pid": 7048,
+      "clip_name": "walk",
+      "raw_dur_sec": 2.0,
+      "state_speed": 0.4,
+      "eff_loop_sec": 5.0,
+      "prefab_root_scale": 0.26,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 60,
+      "curve_counts": {
+        "streamed": 138,
+        "dense": 0,
+        "const": 0
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          1.12
+        ],
+        [
+          0.5,
+          -0.351639
+        ],
+        [
+          1.0,
+          -0.94802
+        ],
+        [
+          1.5,
+          -2.143278
+        ],
+        [
+          2.0,
+          -2.125926
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          1.12
+        ],
+        [
+          0.16667,
+          1.003704
+        ],
+        [
+          0.35,
+          0.303704
+        ],
+        [
+          0.56667,
+          -0.566667
+        ],
+        [
+          0.78333,
+          -0.818518
+        ],
+        [
+          0.95,
+          -0.9
+        ],
+        [
+          1.16667,
+          -1.211111
+        ],
+        [
+          1.38333,
+          -1.837037
+        ],
+        [
+          1.61667,
+          -2.307407
+        ],
+        [
+          1.78333,
+          -2.125926
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -1.25
+        ],
+        [
+          0.5,
+          -1.25
+        ],
+        [
+          1.0,
+          -1.25
+        ],
+        [
+          1.5,
+          -1.25
+        ],
+        [
+          2.0,
+          -1.25
+        ]
+      ],
+      "dx_per_loop_local": -3.245926,
+      "speed_if_parent_scale_1_u_per_s": 0.649185,
+      "speed_if_parent_scale_1_cells_per_s": 0.480878,
+      "speed_if_scaled_by_root_u_per_s": 0.168788,
+      "speed_if_scaled_by_root_cells_per_s": 0.125028
+    },
+    {
+      "label": "PaperZombie walk2 enraged",
+      "clip_pid": 7049,
+      "clip_name": "walk2",
+      "raw_dur_sec": 2.016667,
+      "state_speed": 1.0,
+      "eff_loop_sec": 2.016667,
+      "prefab_root_scale": 0.26,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 60,
+      "curve_counts": {
+        "streamed": 155,
+        "dense": 0,
+        "const": 9
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          1.12
+        ],
+        [
+          0.50417,
+          -0.367978
+        ],
+        [
+          1.00833,
+          -0.957179
+        ],
+        [
+          1.5125,
+          -2.17259
+        ],
+        [
+          2.01667,
+          -2.125926
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          1.12
+        ],
+        [
+          0.16667,
+          1.003704
+        ],
+        [
+          0.35,
+          0.303704
+        ],
+        [
+          0.56667,
+          -0.566667
+        ],
+        [
+          0.78333,
+          -0.818518
+        ],
+        [
+          0.95,
+          -0.9
+        ],
+        [
+          1.16667,
+          -1.211111
+        ],
+        [
+          1.38333,
+          -1.837037
+        ],
+        [
+          1.61667,
+          -2.307407
+        ],
+        [
+          1.78333,
+          -2.125926
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          -1.25
+        ],
+        [
+          0.50417,
+          -1.25
+        ],
+        [
+          1.00833,
+          -1.25
+        ],
+        [
+          1.5125,
+          -1.25
+        ],
+        [
+          2.01667,
+          -1.25
+        ]
+      ],
+      "dx_per_loop_local": -3.245926,
+      "speed_if_parent_scale_1_u_per_s": 1.60955,
+      "speed_if_parent_scale_1_cells_per_s": 1.192259,
+      "speed_if_scaled_by_root_u_per_s": 0.418483,
+      "speed_if_scaled_by_root_cells_per_s": 0.309987
+    },
+    {
+      "label": "NormalZombie die",
+      "clip_pid": 7156,
+      "clip_name": "die",
+      "raw_dur_sec": 1.333333,
+      "state_speed": 1.0,
+      "eff_loop_sec": 1.333333,
+      "prefab_root_scale": 0.31,
+      "m_HasGenericRootTransform": false,
+      "root_pos_curve_idx": null,
+      "curve_counts": {
+        "streamed": 135,
+        "dense": 0,
+        "const": 0
+      }
+    },
+    {
+      "label": "PolevaulterZombie jump",
+      "clip_pid": 7424,
+      "clip_name": "Zombie_polevaulter_jump",
+      "raw_dur_sec": 3.5,
+      "state_speed": 2.0,
+      "eff_loop_sec": 1.75,
+      "prefab_root_scale": 1.25,
+      "m_HasGenericRootTransform": true,
+      "root_pos_curve_idx": 69,
+      "curve_counts": {
+        "streamed": 179,
+        "dense": 0,
+        "const": 0
+      },
+      "source_storage": "StreamedClip",
+      "x_samples": [
+        [
+          0.0,
+          4.1048
+        ],
+        [
+          0.875,
+          3.819425
+        ],
+        [
+          1.75,
+          3.1916
+        ],
+        [
+          2.625,
+          2.563775
+        ],
+        [
+          3.5,
+          2.2784
+        ]
+      ],
+      "x_keys_c3": [
+        [
+          0.0,
+          4.1048
+        ],
+        [
+          3.5,
+          2.2784
+        ]
+      ],
+      "y_samples": [
+        [
+          0.0,
+          0.008
+        ],
+        [
+          0.875,
+          0.008
+        ],
+        [
+          1.75,
+          0.008
+        ],
+        [
+          2.625,
+          0.008
+        ],
+        [
+          3.5,
+          0.008
+        ]
+      ],
+      "dx_per_loop_local": -1.8264,
+      "speed_if_parent_scale_1_u_per_s": 1.043657,
+      "speed_if_parent_scale_1_cells_per_s": 0.773079,
+      "speed_if_scaled_by_root_u_per_s": 1.304571,
+      "speed_if_scaled_by_root_cells_per_s": 0.966349
+    }
+  ]
+}

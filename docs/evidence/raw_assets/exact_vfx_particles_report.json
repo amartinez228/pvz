@@ -1,0 +1,907 @@
+{
+  "particle/prefabs/bombcloud": {
+    "root_pid": 42570,
+    "particle_systems": [
+      {
+        "node": "BombCloud/BombCloudSmall",
+        "pid": 143535,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 12.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "BombCloud/Text",
+        "pid": 144700,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 2.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "BombCloud",
+        "pid": 144713,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 7.0,
+        "start_size_scalar": 1.5,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/bombcloud_white": {
+    "root_pid": 42579,
+    "particle_systems": [
+      {
+        "node": "BombCloud_white/BombCloudSmall",
+        "pid": 143544,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 12.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "BombCloud_white/Text",
+        "pid": 144703,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 2.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "BombCloud_white",
+        "pid": 144722,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 7.0,
+        "start_size_scalar": 1.5,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/whitebombcloud": {
+    "root_pid": 60172,
+    "particle_systems": [
+      {
+        "node": "WhiteBombCloud/BombCloudSmall",
+        "pid": 143662,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "WhiteBombCloud/Text",
+        "pid": 144158,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 2.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "WhiteBombCloud",
+        "pid": 143834,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 3.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/bombcloud_sun": {
+    "root_pid": 79471,
+    "particle_systems": [
+      {
+        "node": "BombCloud_sun/BombCloudSmall",
+        "pid": 143961,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.25,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "BombCloud_sun",
+        "pid": 143793,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 3.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/sunbombcloud": {
+    "root_pid": 42576,
+    "particle_systems": [
+      {
+        "node": "SunBombCloud/BombCloudSmall",
+        "pid": 143541,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 12.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "SunBombCloud/Text",
+        "pid": 144701,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 2.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "SunBombCloud",
+        "pid": 144719,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 7.0,
+        "start_size_scalar": 1.5,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/bombcloud_vision_glow": {
+    "root_pid": 64920,
+    "particle_systems": [
+      {
+        "node": "BombCloud_vision_glow",
+        "pid": 144365,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 12,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 7.0,
+        "start_size_scalar": 0.6000000238418579,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/bombcloud_vision_light": {
+    "root_pid": 42580,
+    "particle_systems": [
+      {
+        "node": "BombCloud_vision_light/BombCloudSmall",
+        "pid": 143545,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 12.0,
+        "start_size_scalar": 0.75,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      },
+      {
+        "node": "BombCloud_vision_light/Text",
+        "pid": 144704,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 2.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "BombCloud_vision_light",
+        "pid": 144723,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 15,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 7.0,
+        "start_size_scalar": 1.5,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 9.999999747378752e-05
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/potaoexplode": {
+    "root_pid": 85571,
+    "particle_systems": [
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical1",
+        "pid": 144586,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical2",
+        "pid": 144886,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical3",
+        "pid": 143512,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical4",
+        "pid": 144801,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle/PotaoPartical5",
+        "pid": 143925,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode/PotaoParticle",
+        "pid": 144155,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 13.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      },
+      {
+        "node": "PotaoExplode",
+        "pid": 144060,
+        "length_sec": 0.8,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 1000,
+        "start_lifetime_scalar": 0.800000011920929,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 10.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": [
+      7936
+    ]
+  },
+  "particle/prefabs/potatorise": {
+    "root_pid": 67393,
+    "particle_systems": [
+      {
+        "node": "PotatoRise/PotatoRise1",
+        "pid": 144454,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 2,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 8.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 0.5
+      },
+      {
+        "node": "PotatoRise/PotatoRise2",
+        "pid": 143635,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 2,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 8.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 0.5
+      },
+      {
+        "node": "PotatoRise/PotatoRise3",
+        "pid": 144131,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 2,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 8.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 0.5
+      },
+      {
+        "node": "PotatoRise/PotatoRise4",
+        "pid": 144879,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 2,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 8.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 0.5
+      },
+      {
+        "node": "PotatoRise",
+        "pid": 144093,
+        "length_sec": 1.0,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 2,
+        "start_lifetime_scalar": 1.0,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 0.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 8.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 0.5
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/peasplat": {
+    "root_pid": 40186,
+    "particle_systems": [
+      {
+        "node": "PeaSplat",
+        "pid": 143618,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/cherrysplat": {
+    "root_pid": 40170,
+    "particle_systems": [
+      {
+        "node": "CherrySplat",
+        "pid": 143602,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/splat_sun": {
+    "root_pid": 38406,
+    "particle_systems": [
+      {
+        "node": "Splat_sun",
+        "pid": 144299,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/splat_white": {
+    "root_pid": 40169,
+    "particle_systems": [
+      {
+        "node": "Splat_white",
+        "pid": 143601,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/splat_white_big": {
+    "root_pid": 40183,
+    "particle_systems": [
+      {
+        "node": "Splat_white_big",
+        "pid": 143615,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 12,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 3.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/cherrynutpartical": {
+    "root_pid": 39283,
+    "particle_systems": [
+      {
+        "node": "CherryNutPartical",
+        "pid": 144048,
+        "length_sec": 0.7,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 8,
+        "start_lifetime_scalar": 0.699999988079071,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 10.0,
+        "start_size_scalar": 0.800000011920929,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Sprites-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/nutpartical": {
+    "root_pid": 39284,
+    "particle_systems": [
+      {
+        "node": "NutPartical",
+        "pid": 144049,
+        "length_sec": 0.7,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 8,
+        "start_lifetime_scalar": 0.699999988079071,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 10.0,
+        "start_size_scalar": 0.800000011920929,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/star": {
+    "root_pid": 40176,
+    "particle_systems": [
+      {
+        "node": "Star",
+        "pid": 143608,
+        "length_sec": 0.15,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.15000000596046448,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 2.0,
+        "start_size_scalar": 0.20000000298023224,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/starsplat": {
+    "root_pid": 40168,
+    "particle_systems": [
+      {
+        "node": "StarSplat",
+        "pid": 143600,
+        "length_sec": 0.5,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 6,
+        "start_lifetime_scalar": 0.5,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/dirt": {
+    "root_pid": 69563,
+    "particle_systems": [
+      {
+        "node": "Dirt",
+        "pid": 144463,
+        "length_sec": 0.1,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 8,
+        "start_lifetime_scalar": 0.30000001192092896,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 15.0,
+        "start_size_scalar": 1.0,
+        "rate_over_time": 100.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 4,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/dirtsplat": {
+    "root_pid": 78467,
+    "particle_systems": [
+      {
+        "node": "DirtSplat",
+        "pid": 144089,
+        "length_sec": 0.3,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 18,
+        "start_lifetime_scalar": 0.30000001192092896,
+        "start_lifetime_min": 5.0,
+        "start_speed_scalar": 5.0,
+        "start_size_scalar": 0.5,
+        "rate_over_time": 9999.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 0,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Default-ParticleSystem (pid=34)"
+    ],
+    "animator_pids": []
+  },
+  "particle/prefabs/health": {
+    "root_pid": 87194,
+    "particle_systems": [
+      {
+        "node": "Health",
+        "pid": 144572,
+        "length_sec": 0.75,
+        "sim_speed": 1.0,
+        "looping": false,
+        "max_particles": 3,
+        "start_lifetime_scalar": 0.75,
+        "start_lifetime_min": 0.5,
+        "start_speed_scalar": 2.0,
+        "start_size_scalar": 0.10000000149011612,
+        "rate_over_time": 1000.0,
+        "burst_count": 0,
+        "bursts_summary": [],
+        "shape_type": 18,
+        "shape_radius": 1.0
+      }
+    ],
+    "materials": [
+      "Sprite-Lit-Default (pid=2)"
+    ],
+    "animator_pids": []
+  }
+}

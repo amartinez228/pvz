@@ -1,0 +1,139 @@
+{
+  "source": "data.unity3d -> resources.assets -> TextAsset LawnStrings (path_id=4672)",
+  "total_plants_in_almanac": 762,
+  "base_5": [
+    {
+      "seedType": 0,
+      "name": "豌豆射手",
+      "introduce": "<color=#3D1400>一株植物，怎么能这么高效的产出如此多的豌豆并发射呢？豌豆射手说：“全靠努力工作，奉献自我，以及阳光和高纤维二氧化碳均衡搭配的健康早餐。”</color>",
+      "info": "豌豆射手发射豌豆来攻击僵尸，是你的第一道防线。\n\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>",
+      "cost": "花费：<color=red>100</color>\n冷却时间：<color=red>7.5秒</color>"
+    },
+    {
+      "seedType": 1,
+      "name": "向日葵",
+      "introduce": "<color=#3D1400>向日葵情不自禁的随着节拍摇摆。是什么节拍呢？嗨，是大地那唤醒生机的爵士节拍。这种频率的节拍，只有向日葵才能听到。</color>",
+      "info": "向日葵是生产额外阳光的关键，尽可能多的种植吧！\n\n<color=#3D1400>阳光产量：</color><color=red>25/25秒</color>\n<color=#3D1400>特点：</color><color=red>向日葵类植物出场4~7秒后首次生产</color>",
+      "cost": "花费：<color=red>50</color>\n冷却时间：<color=red>7.5秒</color>"
+    },
+    {
+      "seedType": 2,
+      "name": "樱桃炸弹",
+      "introduce": "<color=#3D1400>“我想要爆开。”樱桃一号说。“不，还是让我们炸开吧！”他弟弟樱桃二号说。经过激烈磋商，他们统一达成了“造成爆炸”这个说法。</color>",
+      "info": "樱桃炸弹可以造成爆炸，消灭周围的僵尸。\n\n<color=#3D1400>伤害：</color><color=red>1800（灰烬）</color>\n<color=#3D1400>范围：</color><color=red>3×3（半径1.5格的圆）</color>",
+      "cost": "花费：<color=red>150</color>\n冷却时间：<color=red>50秒</color>"
+    },
+    {
+      "seedType": 3,
+      "name": "坚果",
+      "introduce": "<color=#3D1400>“有人想知道经常被僵尸啃咬是什么感觉，”坚果说，“我比较钝感，只觉得麻麻的，就像是令人放松的背部按摩。”</color>",
+      "info": "坚果有坚硬的外壳，可以用于保护其他植物。\n\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>特点：</color><color=red>难度5以下能防止爆炸樱桃产生溅射，融合后保留该特点</color>",
+      "cost": "花费：<color=red>50</color>\n冷却时间：<color=red>30秒</color>"
+    },
+    {
+      "seedType": 4,
+      "name": "土豆雷",
+      "introduce": "<color=#3D1400>有人说土豆雷很懒，因为他把事情都留到最后。土豆雷不予反驳，他忙着思考投资策略呢。</color>",
+      "info": "土豆雷蕴藏着强大威力，但需要时间来武装自己。出土后，接触僵尸时造成爆炸。\n\n<color=#3D1400>伤害：</color><color=red>1800</color>\n<color=#3D1400>范围：</color><color=red>半径0.74格（限1行）</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：①</color><color=red>出场后，需要等待15~17秒才会出土（作为底座进行融合时，融合后的土豆雷类植物会继承已等待时间）</color>\n<color=#3D1400>②</color><color=red>出土后，接触僵尸时造成范围爆炸伤害</color>",
+      "cost": "花费：<color=red>25</color>\n冷却时间：<color=red>30秒</color>"
+    }
+  ],
+  "tier1_base5_fusions": [
+    {
+      "seedType": 1000,
+      "name": "豌豆向日葵",
+      "recipe": "向日葵+豌豆射手",
+      "info": "能生产阳光，并发射命中时获得阳光的子弹。\n\n<color=#3D1400>融合配方：</color><color=red>向日葵+豌豆射手</color>\n<color=#3D1400>阳光产量：</color><color=red>25/25秒</color>\n<color=#3D1400>伤害：</color><color=red>30/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>每第3发子弹，在命中目标时掉落5阳光</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​“其实背后的向日葵是我妹妹”豌豆向日葵对大家说 “我们从出生就在一起了，她喜欢产阳光，然后我就可以代表阳光消灭你” 不过大家都知道阳光开朗的豌豆哥哥是个不折不扣的妹控，毕竟所有想靠近他妹妹的僵尸都被阳光砸死了。”</color>"
+    },
+    {
+      "seedType": 1001,
+      "name": "樱桃射手",
+      "recipe": "豌豆射手+樱桃炸弹",
+      "info": "发射粉樱桃子弹的射手。\n\n<color=#3D1400>融合配方：</color><color=red>豌豆射手+樱桃炸弹</color>\n<color=#3D1400>伤害：</color><color=red>40/1.5秒</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​“我红温了？呸！你才红温，你全家都是红色的”樱桃射手讨厌别人对他的后脑勺开玩笑。不过大家后来就不这么说了——在吃了特制樱桃后，樱桃射手确实容易红温了，而且他真的会射樱桃子弹。”</color>"
+    },
+    {
+      "seedType": 1002,
+      "name": "阳光炸弹",
+      "recipe": "向日葵+樱桃炸弹",
+      "info": "释放炸到僵尸时产生阳光的樱桃爆炸。\n\n<color=#3D1400>融合配方：</color><color=red>向日葵+樱桃炸弹</color>\n<color=#3D1400>伤害：</color><color=red>1800（灰烬）</color>\n<color=#3D1400>特点：</color><color=red>每伤害一个僵尸，获得25阳光</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​“所以…很明显…我们是光之美少女对吧。”兴奋的向日葵俩姐妹正在努力按压自己兴奋的心情“这个世界在等着我们救赎呢”“来吧，把光芒洒向这片大地吧，我就要忍不住啦！” 激情再也压制不住，她们异口同声地喊出了“光！”</color>"
+    },
+    {
+      "seedType": 1003,
+      "name": "樱桃坚果",
+      "recipe": "坚果+樱桃炸弹",
+      "info": "喜爱樱桃爆炸的坚果。\n\n<color=#3D1400>融合配方：</color><color=red>坚果+樱桃炸弹</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>特点：①</color><color=red>免疫樱桃爆炸伤害。受到各类樱桃爆炸效果时回血200</color>\n<color=#3D1400>②</color><color=red>死亡时释放樱桃炸弹效果</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​“我听说有僵尸抱怨总是吃不到樱桃，你看，我不就来了？”憨憨的樱桃坚果摇了摇头上的叶子，并表示自己是纯正樱桃味。“不过先说好，下次有樱桃的时候要分我点哦，没关系，‘热情’点也能接受，毕竟我就是为此而生的呀”</color>"
+    },
+    {
+      "seedType": 1004,
+      "name": "坚果射手",
+      "recipe": "豌豆射手+坚果",
+      "info": "吐出可以穿透的滚地坚果。\n\n<color=#3D1400>融合配方：</color><color=red>豌豆射手+坚果</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>伤害：</color><color=red>20/1.5秒</color>\n<color=#3D1400>特点：</color><color=red>发射滚地坚果，无限穿透，但遇到上坡时消失</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​“不……不准说我长的丑，不然……等…等下喷你哦”坚果射手一直都在为自己“出众”的外貌所苦恼。不过他坚信植物的内在永远比外在重要。他虚心请教了保龄球坚果前辈，终于学会了…把子弹像保龄球一样滚出去的技巧。”</color>"
+    },
+    {
+      "seedType": 1006,
+      "name": "阳光坚果",
+      "recipe": "坚果+向日葵",
+      "info": "能生产阳光的坚果，每次破损都会额外获得阳光。\n\n<color=#3D1400>融合配方：</color><color=red>坚果+向日葵</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>阳光产量：</color><color=red>25/15秒</color>\n<color=#3D1400>特点：</color><color=red>血量首次低于某个损伤点（2/3倍韧性、1/3倍韧性）时，获得25阳光。死亡时获得50阳光</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​阳光坚果总是以天使自居，但他不知道的是植物们经常在他背后讨论“要是他再加几条黑线简直和蜜蜂一模一样。”</color>"
+    },
+    {
+      "seedType": 1007,
+      "name": "豌豆土豆雷",
+      "recipe": "豌豆射手+土豆雷",
+      "info": "发射土豆豌豆的土豆雷，出土前就可以发射。\n\n<color=#3D1400>融合配方：</color><color=red>豌豆射手+土豆雷</color>\n<color=#3D1400>伤害：</color><color=red>30/1.5秒</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：①</color><color=red>出场时返还50阳光。死亡时爆出一圈（36颗）土豆豌豆</color>\n<color=#3D1400>②</color><color=red>距离前方僵尸越近攻击间隔越短，最低0.5秒</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​豌豆土豆雷没有眼睛，不过他有自己独特的感应僵尸的方法。“我感觉到了……”豌豆土豆雷缓缓地说，“僵尸正在靠近。越来越近了，越来越近了……”豌豆土豆雷不知道是自己心跳越来越快了，还是发射速度越来越快了。更快了，更快了……最终，“砰”的一声，豌豆土豆雷化为了一束土豆味的烟花​。</color>"
+    },
+    {
+      "seedType": 1009,
+      "name": "阳光土豆雷",
+      "recipe": "土豆雷+向日葵",
+      "info": "生产阳光的土豆雷，爆炸时额外获得阳光。\n\n<color=#3D1400>融合配方：</color><color=red>土豆雷+向日葵</color>\n<color=#3D1400>阳光产量：</color><color=red>25/15秒</color>\n<color=#3D1400>伤害：</color><color=red>1800</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>出场时返还25阳光，死亡时获得50阳光</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>​平时阳光开朗，但接触后会暴露地雷系的本质。</color>"
+    },
+    {
+      "seedType": 1010,
+      "name": "土豆坚果",
+      "recipe": "坚果+土豆雷",
+      "info": "低矮的坚果，每次破损都会造成爆炸。\n\n<color=#3D1400>融合配方：</color><color=red>坚果+土豆雷</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>血量首次低于某个损伤点（2/3倍韧性、1/3倍韧性）时，造成500伤害的土豆雷爆炸。死亡时释放土豆雷爆炸</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>“如你所见，我既是土豆、也是坚果。”土豆坚果把半边身子埋进地下，像土豆那样吸收大地的能量，但是坚果坚硬的外壳让他的热量积攒在体内难以挥发，“我很感谢那些僵尸，他们帮我释放了多余的热量……”</color>"
+    },
+    {
+      "seedType": 1162,
+      "name": "樱桃土豆雷",
+      "recipe": "土豆雷+樱桃炸弹",
+      "info": "利用爆炸时的能量，在周围播种土豆雷并催熟。\n\n<color=#3D1400>融合配方：</color><color=red>土豆雷+樱桃炸弹</color>\n<color=#3D1400>伤害：</color><color=red>1800</color>\n<color=#3D1400>特性：</color><color=red>低矮</color>\n<color=#3D1400>特点：</color><color=red>无需出土，死亡或爆炸时在3×3范围内的每个格子生成1个只需5秒出土的土豆雷</color>",
+      "cost": "",
+      "introduce": "<color=#3D1400>樱桃土豆雷是一位一级厨师，他烹饪的“樱桃味土豆泥”和“土豆丝”在植物界广受好评。如果他没有食材了，他就会笑着说:“我去买吧。”</color>"
+    }
+  ],
+  "tier2_base5_fusions": [
+    {
+      "seedType": 905,
+      "name": "阳光帝果",
+      "recipe": "阳光坚果+坚果",
+      "info": "受击时将血量转化为阳光，可用于点击时回血，并生成巨型保龄球。\n\n<color=#3D1400>使用条件：</color><color=red>旅行模式</color>\n<color=#3D1400>融合配方：</color><color=red>阳光坚果+坚果</color>\n<color=#3D1400>韧性：</color><color=red>4000</color>\n<color=#3D1400>特点：①</color><color=red>受击时，免疫该伤害，固定受伤50并掉落15阳光</color>\n<color=#3D1400>②</color><color=red>点击会消耗500阳光，然后：\n·回复1倍韧性的血量\n·在前方生成1个巨型阳光坚果，停止点击1秒后滚动；若在其滚动前继续点击，则仅增幅其体型和伤害</color>\n<color=#3D1400>巨型阳光坚果：</color><color=red>直线滚动，伤害为600/0.02秒</color>\n<color=#3D1400>词条1：</color><color=red>无关痛痒：固定受伤减至10点；解锁亚种火焰帝果</color>\n<color=#3D1400>词条2：</color><color=red>妙手回春：点击消耗的阳光降低至200点</color>",
+      "cost": ""
+    },
+    {
+      "seedType": 1005,
+      "name": "超级樱桃射手",
+      "recipe": "樱桃射手+樱桃炸弹",
+      "info": "无惧樱桃爆炸。发射爆炸樱桃，产生小范围樱桃爆炸。\n\n<color=#3D1400>融合配方：</color><color=red>樱桃射手+樱桃炸弹</color>\n<color=#3D1400>伤害：</color><color=red>300/3秒</color>\n<color=#3D1400>特点：①</color><color=red>免疫樱桃爆炸伤害</color>\n<color=#3D1400>②</color><color=red>发射爆炸樱桃，造成半径1格无衰减溅射</color>\n<color=#3D1400>③</color><color=red>融合使用的樱桃炸弹卡牌冷却减少85%</color>",
+      "cost": ""
+    }
+  ]
+}

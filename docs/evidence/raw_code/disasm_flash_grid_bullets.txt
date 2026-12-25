@@ -1,0 +1,2139 @@
+; === Plant.FlashOnce (RVA 0x4F0180..0x4F01A0, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804f0180:	80 b9 19 02 00 00 00 	cmp    BYTE PTR [rcx+0x219],0x0
+   1804f0187:	75 0a                	jne    0x1804f0193
+   1804f0189:	c7 81 04 02 00 00 cd 	mov    DWORD PTR [rcx+0x204],0x3e4ccccd
+   1804f0190:	cc 4c 3e 
+   1804f0193:	c3                   	ret    
+   1804f0194:	cc                   	int3   
+   1804f0195:	cc                   	int3   
+   1804f0196:	cc                   	int3   
+   1804f0197:	cc                   	int3   
+   1804f0198:	cc                   	int3   
+   1804f0199:	cc                   	int3   
+   1804f019a:	cc                   	int3   
+   1804f019b:	cc                   	int3   
+   1804f019c:	cc                   	int3   
+   1804f019d:	cc                   	int3   
+   1804f019e:	cc                   	int3   
+   1804f019f:	cc                   	int3   
+
+; === Plant.FlashUpdate (RVA 0x4F01A0..0x4F0394, size 500 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804f01a0:	40 57                	rex push rdi
+   1804f01a2:	48 83 ec 40          	sub    rsp,0x40
+   1804f01a6:	33 d2                	xor    edx,edx
+   1804f01a8:	48 8b f9             	mov    rdi,rcx
+   1804f01ab:	e8 c0 ab 00 00       	call   0x1804fad70    ;; CALL Plant.get_Timers
+   1804f01b0:	48 85 c0             	test   rax,rax
+   1804f01b3:	0f 84 cf 01 00 00    	je     0x1804f0388
+   1804f01b9:	83 78 18 03          	cmp    DWORD PTR [rax+0x18],0x3
+   1804f01bd:	0f 86 cb 01 00 00    	jbe    0x1804f038e
+   1804f01c3:	f3 0f 10 40 2c       	movss  xmm0,DWORD PTR [rax+0x2c]
+   1804f01c8:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   1804f01cd:	0f 57 f6             	xorps  xmm6,xmm6
+   1804f01d0:	0f 2f c6             	comiss xmm0,xmm6
+   1804f01d3:	0f 87 86 01 00 00    	ja     0x1804f035f
+   1804f01d9:	0f 29 7c 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm7
+   1804f01de:	f3 0f 10 87 08 02 00 	movss  xmm0,DWORD PTR [rdi+0x208]
+   1804f01e5:	00 
+   1804f01e6:	0f 2f c6             	comiss xmm0,xmm6
+   1804f01e9:	0f 87 c7 00 00 00    	ja     0x1804f02b6
+   1804f01ef:	f3 0f 10 87 04 02 00 	movss  xmm0,DWORD PTR [rdi+0x204]
+   1804f01f6:	00 
+   1804f01f7:	0f 2f c6             	comiss xmm0,xmm6
+   1804f01fa:	0f 86 a6 00 00 00    	jbe    0x1804f02a6
+   1804f0200:	0f 2f 05 25 c9 70 02 	comiss xmm0,DWORD PTR [rip+0x270c925]        # 0x182bfcb2c    ;; f32=0.2
+   1804f0207:	77 1a                	ja     0x1804f0223
+   1804f0209:	0f 2f c6             	comiss xmm0,xmm6
+   1804f020c:	76 3e                	jbe    0x1804f024c
+   1804f020e:	0f 28 c8             	movaps xmm1,xmm0
+   1804f0211:	f3 0f 59 0d 67 c9 70 	mulss  xmm1,DWORD PTR [rip+0x270c967]        # 0x182bfcb80    ;; f32=15
+   1804f0218:	02 
+   1804f0219:	f3 0f 58 0d 27 c9 70 	addss  xmm1,DWORD PTR [rip+0x270c927]        # 0x182bfcb48    ;; f32=1
+   1804f0220:	02 
+   1804f0221:	eb 13                	jmp    0x1804f0236
+   1804f0223:	0f 28 c8             	movaps xmm1,xmm0
+   1804f0226:	f3 0f 59 0d a2 c9 70 	mulss  xmm1,DWORD PTR [rip+0x270c9a2]        # 0x182bfcbd0    ;; f32=-30
+   1804f022d:	02 
+   1804f022e:	f3 0f 58 0d 46 c9 70 	addss  xmm1,DWORD PTR [rip+0x270c946]        # 0x182bfcb7c    ;; f32=10
+   1804f0235:	02 
+   1804f0236:	4c 8b 07             	mov    r8,QWORD PTR [rdi]
+   1804f0239:	48 8b cf             	mov    rcx,rdi
+   1804f023c:	49 8b 80 c8 03 00 00 	mov    rax,QWORD PTR [r8+0x3c8]
+   1804f0243:	4d 8b 80 d0 03 00 00 	mov    r8,QWORD PTR [r8+0x3d0]
+   1804f024a:	ff d0                	call   rax
+   1804f024c:	f3 0f 10 bf 04 02 00 	movss  xmm7,DWORD PTR [rdi+0x204]
+   1804f0253:	00 
+   1804f0254:	33 c9                	xor    ecx,ecx
+   1804f0256:	e8 b5 d6 49 00       	call   0x18098d910    ;; CALL WalnutTetris.WalnutTetrisLevel.get_IsLevel
+   1804f025b:	33 c9                	xor    ecx,ecx
+   1804f025d:	84 c0                	test   al,al
+   1804f025f:	74 07                	je     0x1804f0268
+   1804f0261:	e8 0a cc 44 02       	call   0x18293ce70    ;; CALL UnityEngine.Time.get_fixedUnscaledDeltaTime
+   1804f0266:	eb 05                	jmp    0x1804f026d
+   1804f0268:	e8 a3 cb 44 02       	call   0x18293ce10    ;; CALL UnityEngine.Time.get_fixedDeltaTime
+   1804f026d:	f3 0f 5c f8          	subss  xmm7,xmm0
+   1804f0271:	0f 2f f7             	comiss xmm6,xmm7
+   1804f0274:	f3 0f 11 bf 04 02 00 	movss  DWORD PTR [rdi+0x204],xmm7
+   1804f027b:	00 
+   1804f027c:	72 28                	jb     0x1804f02a6
+   1804f027e:	4c 8b 07             	mov    r8,QWORD PTR [rdi]
+   1804f0281:	48 8b cf             	mov    rcx,rdi
+   1804f0284:	f3 0f 10 0d bc c8 70 	movss  xmm1,DWORD PTR [rip+0x270c8bc]        # 0x182bfcb48    ;; f32=1
+   1804f028b:	02 
+   1804f028c:	49 8b 80 c8 03 00 00 	mov    rax,QWORD PTR [r8+0x3c8]
+   1804f0293:	4d 8b 80 d0 03 00 00 	mov    r8,QWORD PTR [r8+0x3d0]
+   1804f029a:	ff d0                	call   rax
+   1804f029c:	c7 87 04 02 00 00 00 	mov    DWORD PTR [rdi+0x204],0x0
+   1804f02a3:	00 00 00 
+   1804f02a6:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   1804f02ab:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   1804f02b0:	48 83 c4 40          	add    rsp,0x40
+   1804f02b4:	5f                   	pop    rdi
+   1804f02b5:	c3                   	ret    
+   1804f02b6:	33 c9                	xor    ecx,ecx
+   1804f02b8:	48 89 5c 24 50       	mov    QWORD PTR [rsp+0x50],rbx
+   1804f02bd:	0f 28 f8             	movaps xmm7,xmm0
+   1804f02c0:	e8 4b d6 49 00       	call   0x18098d910    ;; CALL WalnutTetris.WalnutTetrisLevel.get_IsLevel
+   1804f02c5:	33 c9                	xor    ecx,ecx
+   1804f02c7:	84 c0                	test   al,al
+   1804f02c9:	74 07                	je     0x1804f02d2
+   1804f02cb:	e8 a0 cb 44 02       	call   0x18293ce70    ;; CALL UnityEngine.Time.get_fixedUnscaledDeltaTime
+   1804f02d0:	eb 05                	jmp    0x1804f02d7
+   1804f02d2:	e8 39 cb 44 02       	call   0x18293ce10    ;; CALL UnityEngine.Time.get_fixedDeltaTime
+   1804f02d7:	f3 0f 5c f8          	subss  xmm7,xmm0
+   1804f02db:	f3 0f 11 bf 08 02 00 	movss  DWORD PTR [rdi+0x208],xmm7
+   1804f02e2:	00 
+   1804f02e3:	f3 0f 59 3d 81 c9 70 	mulss  xmm7,DWORD PTR [rip+0x270c981]        # 0x182bfcc6c    ;; f32=4
+   1804f02ea:	02 
+   1804f02eb:	48 8b 1f             	mov    rbx,QWORD PTR [rdi]
+   1804f02ee:	f3 0f 59 3d 0a cb 70 	mulss  xmm7,DWORD PTR [rip+0x270cb0a]        # 0x182bfce00    ;; f32=3.14159
+   1804f02f5:	02 
+   1804f02f6:	0f 28 c7             	movaps xmm0,xmm7
+   1804f02f9:	e8 42 98 ed ff       	call   0x1803c9b40
+   1804f02fe:	f3 0f 59 05 a6 cd 70 	mulss  xmm0,DWORD PTR [rip+0x270cda6]        # 0x182bfd0ac    ;; f32=75
+   1804f0305:	02 
+   1804f0306:	b9 7d 00 00 00       	mov    ecx,0x7d
+   1804f030b:	4c 8b 83 d0 03 00 00 	mov    r8,QWORD PTR [rbx+0x3d0]
+   1804f0312:	f3 0f 2c c0          	cvttss2si eax,xmm0
+   1804f0316:	2b c8                	sub    ecx,eax
+   1804f0318:	48 8b 83 c8 03 00 00 	mov    rax,QWORD PTR [rbx+0x3c8]
+   1804f031f:	66 0f 6e c9          	movd   xmm1,ecx
+   1804f0323:	48 8b cf             	mov    rcx,rdi
+   1804f0326:	0f 5b c9             	cvtdq2ps xmm1,xmm1
+   1804f0329:	f3 0f 59 0d df c7 70 	mulss  xmm1,DWORD PTR [rip+0x270c7df]        # 0x182bfcb10    ;; f32=0.02
+   1804f0330:	02 
+   1804f0331:	ff d0                	call   rax
+   1804f0333:	0f 2f b7 08 02 00 00 	comiss xmm6,DWORD PTR [rdi+0x208]
+   1804f033a:	48 8b 5c 24 50       	mov    rbx,QWORD PTR [rsp+0x50]
+   1804f033f:	0f 82 61 ff ff ff    	jb     0x1804f02a6
+   1804f0345:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   1804f034a:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   1804f034f:	c7 87 08 02 00 00 00 	mov    DWORD PTR [rdi+0x208],0x0
+   1804f0356:	00 00 00 
+   1804f0359:	48 83 c4 40          	add    rsp,0x40
+   1804f035d:	5f                   	pop    rdi
+   1804f035e:	c3                   	ret    
+   1804f035f:	4c 8b 07             	mov    r8,QWORD PTR [rdi]
+   1804f0362:	48 8b cf             	mov    rcx,rdi
+   1804f0365:	f3 0f 10 0d ff c7 70 	movss  xmm1,DWORD PTR [rip+0x270c7ff]        # 0x182bfcb6c    ;; f32=3
+   1804f036c:	02 
+   1804f036d:	49 8b 80 c8 03 00 00 	mov    rax,QWORD PTR [r8+0x3c8]
+   1804f0374:	4d 8b 80 d0 03 00 00 	mov    r8,QWORD PTR [r8+0x3d0]
+   1804f037b:	ff d0                	call   rax
+   1804f037d:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   1804f0382:	48 83 c4 40          	add    rsp,0x40
+   1804f0386:	5f                   	pop    rdi
+   1804f0387:	c3                   	ret    
+   1804f0388:	e8 33 f9 e7 ff       	call   0x18036fcc0
+   1804f038d:	cc                   	int3   
+   1804f038e:	e8 1d f9 e7 ff       	call   0x18036fcb0
+   1804f0393:	cc                   	int3   
+
+; === Plant.SetBrightness (RVA 0x4F5150..0x4F51B6, size 102 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804f5150:	40 53                	rex push rbx
+   1804f5152:	48 83 ec 30          	sub    rsp,0x30
+   1804f5156:	80 3d db 53 3c 03 00 	cmp    BYTE PTR [rip+0x33c53db],0x0        # 0x1838ba538
+   1804f515d:	48 8b d9             	mov    rbx,rcx
+   1804f5160:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   1804f5165:	0f 28 f1             	movaps xmm6,xmm1
+   1804f5168:	75 13                	jne    0x1804f517d
+   1804f516a:	48 8d 0d b7 67 1d 03 	lea    rcx,[rip+0x31d67b7]        # 0x1836cb928    ;; mem64=0x2000C573
+   1804f5171:	e8 ea a8 e7 ff       	call   0x18036fa60
+   1804f5176:	c6 05 bb 53 3c 03 01 	mov    BYTE PTR [rip+0x33c53bb],0x1        # 0x1838ba538
+   1804f517d:	f3 0f 11 b3 60 01 00 	movss  DWORD PTR [rbx+0x160],xmm6
+   1804f5184:	00 
+   1804f5185:	48 8b 0d 9c 67 1d 03 	mov    rcx,QWORD PTR [rip+0x31d679c]        # 0x1836cb928    ;; mem64=0x2000C573
+   1804f518c:	48 8b 5b 50          	mov    rbx,QWORD PTR [rbx+0x50]
+   1804f5190:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1804f5197:	75 05                	jne    0x1804f519e
+   1804f5199:	e8 92 fa e2 ff       	call   0x180324c30
+   1804f519e:	45 33 c0             	xor    r8d,r8d
+   1804f51a1:	0f 28 ce             	movaps xmm1,xmm6
+   1804f51a4:	48 8b cb             	mov    rcx,rbx
+   1804f51a7:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   1804f51ac:	48 83 c4 30          	add    rsp,0x30
+   1804f51b0:	5b                   	pop    rbx
+   1804f51b1:	e9 ca 52 6b 00       	jmp    0x180baa480    ;; CALL Core.GameMaterial.SetBrightness
+
+; === Zombie.OnTakeDamage (RVA 0x744320..0x744662, size 834 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180744320:	40 57                	rex push rdi
+   180744322:	48 83 ec 60          	sub    rsp,0x60
+   180744326:	80 3d 0a 72 17 03 00 	cmp    BYTE PTR [rip+0x317720a],0x0        # 0x1838bb537
+   18074432d:	48 8b f9             	mov    rdi,rcx
+   180744330:	75 73                	jne    0x1807443a5
+   180744332:	48 8d 0d ff 75 f6 02 	lea    rcx,[rip+0x2f675ff]        # 0x1836ab938    ;; mem64=0x2000B1D3
+   180744339:	e8 22 b7 c2 ff       	call   0x18036fa60
+   18074433e:	48 8d 0d 73 52 f4 02 	lea    rcx,[rip+0x2f45273]        # 0x1836895b8    ;; mem64=0xC003FF77
+   180744345:	e8 16 b7 c2 ff       	call   0x18036fa60
+   18074434a:	48 8d 0d 5f d6 f4 02 	lea    rcx,[rip+0x2f4d65f]        # 0x1836919b0    ;; mem64=0xC00400C3
+   180744351:	e8 0a b7 c2 ff       	call   0x18036fa60
+   180744356:	48 8d 0d fb 05 f5 02 	lea    rcx,[rip+0x2f505fb]        # 0x183694958    ;; mem64=0x2001726D
+   18074435d:	e8 fe b6 c2 ff       	call   0x18036fa60
+   180744362:	48 8d 0d 87 05 f4 02 	lea    rcx,[rip+0x2f40587]        # 0x1836848f0    ;; mem64=0xC003CE99
+   180744369:	e8 f2 b6 c2 ff       	call   0x18036fa60
+   18074436e:	48 8d 0d 3b 06 f4 02 	lea    rcx,[rip+0x2f4063b]        # 0x1836849b0    ;; mem64=0xC003CE9B
+   180744375:	e8 e6 b6 c2 ff       	call   0x18036fa60
+   18074437a:	48 8d 0d df 4d f4 02 	lea    rcx,[rip+0x2f44ddf]        # 0x183689160    ;; mem64=0x2000E595
+   180744381:	e8 da b6 c2 ff       	call   0x18036fa60
+   180744386:	48 8d 0d b3 0d f6 02 	lea    rcx,[rip+0x2f60db3]        # 0x1836a5140    ;; mem64=0x600065F3
+   18074438d:	e8 ce b6 c2 ff       	call   0x18036fa60
+   180744392:	48 8d 0d d7 bb fa 02 	lea    rcx,[rip+0x2fabbd7]        # 0x1836eff70    ;; mem64=0x20015851
+   180744399:	e8 c2 b6 c2 ff       	call   0x18036fa60
+   18074439e:	c6 05 92 71 17 03 01 	mov    BYTE PTR [rip+0x3177192],0x1        # 0x1838bb537
+   1807443a5:	83 bf 44 02 00 00 00 	cmp    DWORD PTR [rdi+0x244],0x0
+   1807443ac:	48 89 5c 24 70       	mov    QWORD PTR [rsp+0x70],rbx
+   1807443b1:	0f 8e bf 00 00 00    	jle    0x180744476
+   1807443b7:	83 af 44 02 00 00 01 	sub    DWORD PTR [rdi+0x244],0x1
+   1807443be:	75 26                	jne    0x1807443e6
+   1807443c0:	48 8b 0d 99 4d f4 02 	mov    rcx,QWORD PTR [rip+0x2f44d99]        # 0x183689160    ;; mem64=0x2000E595
+   1807443c7:	48 8b 9f 58 02 00 00 	mov    rbx,QWORD PTR [rdi+0x258]
+   1807443ce:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1807443d5:	75 05                	jne    0x1807443dc
+   1807443d7:	e8 54 08 be ff       	call   0x180324c30
+   1807443dc:	33 d2                	xor    edx,edx
+   1807443de:	48 8b cb             	mov    rcx,rbx
+   1807443e1:	e8 8a d1 1e 02       	call   0x182931570    ;; CALL UnityEngine.Object.Destroy
+   1807443e6:	48 8b 05 4b 75 f6 02 	mov    rax,QWORD PTR [rip+0x2f6754b]        # 0x1836ab938    ;; mem64=0x2000B1D3
+   1807443ed:	48 8b 57 38          	mov    rdx,QWORD PTR [rdi+0x38]
+   1807443f1:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   1807443f8:	48 8b 19             	mov    rbx,QWORD PTR [rcx]
+   1807443fb:	48 85 d2             	test   rdx,rdx
+   1807443fe:	0f 84 58 02 00 00    	je     0x18074465c
+   180744404:	45 33 c0             	xor    r8d,r8d
+   180744407:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+   18074440c:	e8 5f c2 1f 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+   180744411:	f2 0f 10 18          	movsd  xmm3,QWORD PTR [rax]
+   180744415:	0f 57 c9             	xorps  xmm1,xmm1
+   180744418:	f3 0f 10 50 04       	movss  xmm2,DWORD PTR [rax+0x4]
+   18074441d:	f3 0f 58 d9          	addss  xmm3,xmm1
+   180744421:	f3 0f 10 60 08       	movss  xmm4,DWORD PTR [rax+0x8]
+   180744426:	f3 0f 58 e1          	addss  xmm4,xmm1
+   18074442a:	f3 0f 58 15 0a 87 4b 	addss  xmm2,DWORD PTR [rip+0x24b870a]        # 0x182bfcb3c    ;; f32=0.5
+   180744431:	02 
+   180744432:	48 85 db             	test   rbx,rbx
+   180744435:	0f 84 21 02 00 00    	je     0x18074465c
+   18074443b:	33 c9                	xor    ecx,ecx
+   18074443d:	0f 14 da             	unpcklps xmm3,xmm2
+   180744440:	48 89 4c 24 38       	mov    QWORD PTR [rsp+0x38],rcx
+   180744445:	48 8d 44 24 40       	lea    rax,[rsp+0x40]
+   18074444a:	88 4c 24 30          	mov    BYTE PTR [rsp+0x30],cl
+   18074444e:	41 b9 36 00 00 00    	mov    r9d,0x36
+   180744454:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+   180744459:	45 33 c0             	xor    r8d,r8d
+   18074445c:	89 4c 24 20          	mov    DWORD PTR [rsp+0x20],ecx
+   180744460:	33 d2                	xor    edx,edx
+   180744462:	48 8b cb             	mov    rcx,rbx
+   180744465:	f3 0f 11 64 24 48    	movss  DWORD PTR [rsp+0x48],xmm4
+   18074446b:	f2 0f 11 5c 24 40    	movsd  QWORD PTR [rsp+0x40],xmm3
+   180744471:	e8 3a f9 d0 ff       	call   0x180453db0    ;; CALL CreateItem.SetCoin
+   180744476:	48 8b 47 30          	mov    rax,QWORD PTR [rdi+0x30]
+   18074447a:	48 85 c0             	test   rax,rax
+   18074447d:	0f 84 d9 01 00 00    	je     0x18074465c
+   180744483:	48 8b 88 d0 02 00 00 	mov    rcx,QWORD PTR [rax+0x2d0]
+   18074448a:	48 85 c9             	test   rcx,rcx
+   18074448d:	0f 84 c9 01 00 00    	je     0x18074465c
+   180744493:	4c 8b 05 56 04 f4 02 	mov    r8,QWORD PTR [rip+0x2f40456]        # 0x1836848f0    ;; mem64=0xC003CE99
+   18074449a:	ba 02 00 00 00       	mov    edx,0x2
+   18074449f:	e8 3c 79 10 01       	call   0x18184bde0
+   1807444a4:	84 c0                	test   al,al
+   1807444a6:	0f 84 46 01 00 00    	je     0x1807445f2
+   1807444ac:	45 33 c0             	xor    r8d,r8d
+   1807444af:	ba 05 00 00 00       	mov    edx,0x5
+   1807444b4:	33 c9                	xor    ecx,ecx
+   1807444b6:	e8 85 14 1f 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+   1807444bb:	83 f8 01             	cmp    eax,0x1
+   1807444be:	0f 85 2e 01 00 00    	jne    0x1807445f2
+   1807444c4:	8b 97 dc 00 00 00    	mov    edx,DWORD PTR [rdi+0xdc]
+   1807444ca:	45 33 c0             	xor    r8d,r8d
+   1807444cd:	48 8b 4f 30          	mov    rcx,QWORD PTR [rdi+0x30]
+   1807444d1:	48 89 6c 24 78       	mov    QWORD PTR [rsp+0x78],rbp
+   1807444d6:	48 89 b4 24 80 00 00 	mov    QWORD PTR [rsp+0x80],rsi
+   1807444dd:	00 
+   1807444de:	e8 ed 01 18 00       	call   0x1808c46d0    ;; CALL Lawnf.GetPlantsByRow
+   1807444e3:	48 8b e8             	mov    rbp,rax
+   1807444e6:	48 8b 05 83 ba fa 02 	mov    rax,QWORD PTR [rip+0x2faba83]        # 0x1836eff70    ;; mem64=0x20015851
+   1807444ed:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   1807444f4:	75 0f                	jne    0x180744505
+   1807444f6:	48 8b c8             	mov    rcx,rax
+   1807444f9:	e8 32 07 be ff       	call   0x180324c30
+   1807444fe:	48 8b 05 6b ba fa 02 	mov    rax,QWORD PTR [rip+0x2faba6b]        # 0x1836eff70    ;; mem64=0x20015851
+   180744505:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   18074450c:	48 8b 71 18          	mov    rsi,QWORD PTR [rcx+0x18]
+   180744510:	48 85 f6             	test   rsi,rsi
+   180744513:	75 71                	jne    0x180744586
+   180744515:	39 b0 e0 00 00 00    	cmp    DWORD PTR [rax+0xe0],esi
+   18074451b:	75 0f                	jne    0x18074452c
+   18074451d:	48 8b c8             	mov    rcx,rax
+   180744520:	e8 0b 07 be ff       	call   0x180324c30
+   180744525:	48 8b 05 44 ba fa 02 	mov    rax,QWORD PTR [rip+0x2faba44]        # 0x1836eff70    ;; mem64=0x20015851
+   18074452c:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   180744533:	48 8b 0d 1e 04 f5 02 	mov    rcx,QWORD PTR [rip+0x2f5041e]        # 0x183694958    ;; mem64=0x2001726D
+   18074453a:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+   18074453d:	e8 ae 5d bd ff       	call   0x18031a2f0
+   180744542:	4c 8b 05 f7 0b f6 02 	mov    r8,QWORD PTR [rip+0x2f60bf7]        # 0x1836a5140    ;; mem64=0x600065F3
+   180744549:	45 33 c9             	xor    r9d,r9d
+   18074454c:	48 8b d3             	mov    rdx,rbx
+   18074454f:	48 8b c8             	mov    rcx,rax
+   180744552:	48 8b f0             	mov    rsi,rax
+   180744555:	e8 86 37 0d 01       	call   0x181817ce0
+   18074455a:	48 8b 05 0f ba fa 02 	mov    rax,QWORD PTR [rip+0x2faba0f]        # 0x1836eff70    ;; mem64=0x20015851
+   180744561:	48 8b d6             	mov    rdx,rsi
+   180744564:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   18074456b:	48 89 71 18          	mov    QWORD PTR [rcx+0x18],rsi
+   18074456f:	48 8b 05 fa b9 fa 02 	mov    rax,QWORD PTR [rip+0x2fab9fa]        # 0x1836eff70    ;; mem64=0x20015851
+   180744576:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   18074457d:	48 83 c1 18          	add    rcx,0x18
+   180744581:	e8 5a a8 c2 ff       	call   0x18036ede0
+   180744586:	4c 8b 05 23 d4 f4 02 	mov    r8,QWORD PTR [rip+0x2f4d423]        # 0x1836919b0    ;; mem64=0xC00400C3
+   18074458d:	48 8b d6             	mov    rdx,rsi
+   180744590:	48 8b cd             	mov    rcx,rbp
+   180744593:	e8 b8 27 54 00       	call   0x180c86d50
+   180744598:	48 8b 15 19 50 f4 02 	mov    rdx,QWORD PTR [rip+0x2f45019]        # 0x1836895b8    ;; mem64=0xC003FF77
+   18074459f:	48 8b c8             	mov    rcx,rax
+   1807445a2:	e8 b9 e5 53 00       	call   0x180c82b60
+   1807445a7:	48 8b 0d b2 4b f4 02 	mov    rcx,QWORD PTR [rip+0x2f44bb2]        # 0x183689160    ;; mem64=0x2000E595
+   1807445ae:	48 8b d8             	mov    rbx,rax
+   1807445b1:	48 8b b4 24 80 00 00 	mov    rsi,QWORD PTR [rsp+0x80]
+   1807445b8:	00 
+   1807445b9:	48 8b 6c 24 78       	mov    rbp,QWORD PTR [rsp+0x78]
+   1807445be:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1807445c5:	75 05                	jne    0x1807445cc
+   1807445c7:	e8 64 06 be ff       	call   0x180324c30
+   1807445cc:	45 33 c0             	xor    r8d,r8d
+   1807445cf:	33 d2                	xor    edx,edx
+   1807445d1:	48 8b cb             	mov    rcx,rbx
+   1807445d4:	e8 67 e7 1e 02       	call   0x182932d40    ;; CALL UnityEngine.Object.op_Inequality
+   1807445d9:	84 c0                	test   al,al
+   1807445db:	74 15                	je     0x1807445f2
+   1807445dd:	48 85 db             	test   rbx,rbx
+   1807445e0:	74 7a                	je     0x18074465c
+   1807445e2:	45 33 c0             	xor    r8d,r8d
+   1807445e5:	ba 01 00 00 00       	mov    edx,0x1
+   1807445ea:	48 8b cb             	mov    rcx,rbx
+   1807445ed:	e8 3e e9 da ff       	call   0x1804f2f30    ;; CALL Plant.RealTakeDamage
+   1807445f2:	83 bf 10 02 00 00 0a 	cmp    DWORD PTR [rdi+0x210],0xa
+   1807445f9:	7e 56                	jle    0x180744651
+   1807445fb:	48 8b 8f e0 01 00 00 	mov    rcx,QWORD PTR [rdi+0x1e0]
+   180744602:	48 85 c9             	test   rcx,rcx
+   180744605:	74 55                	je     0x18074465c
+   180744607:	4c 8b 05 e2 02 f4 02 	mov    r8,QWORD PTR [rip+0x2f402e2]        # 0x1836848f0    ;; mem64=0xC003CE99
+   18074460e:	ba 04 00 00 00       	mov    edx,0x4
+   180744613:	e8 c8 77 10 01       	call   0x18184bde0
+   180744618:	84 c0                	test   al,al
+   18074461a:	74 35                	je     0x180744651
+   18074461c:	48 8b 8f e0 01 00 00 	mov    rcx,QWORD PTR [rdi+0x1e0]
+   180744623:	48 85 c9             	test   rcx,rcx
+   180744626:	74 34                	je     0x18074465c
+   180744628:	4c 8b 05 81 03 f4 02 	mov    r8,QWORD PTR [rip+0x2f40381]        # 0x1836849b0    ;; mem64=0xC003CE9B
+   18074462f:	ba 04 00 00 00       	mov    edx,0x4
+   180744634:	e8 57 74 11 01       	call   0x18185ba90
+   180744639:	f3 0f 10 87 14 01 00 	movss  xmm0,DWORD PTR [rdi+0x114]
+   180744640:	00 
+   180744641:	f3 0f 58 05 f3 84 4b 	addss  xmm0,DWORD PTR [rip+0x24b84f3]        # 0x182bfcb3c    ;; f32=0.5
+   180744648:	02 
+   180744649:	f3 0f 11 87 14 01 00 	movss  DWORD PTR [rdi+0x114],xmm0
+   180744650:	00 
+   180744651:	48 8b 5c 24 70       	mov    rbx,QWORD PTR [rsp+0x70]
+   180744656:	48 83 c4 60          	add    rsp,0x60
+   18074465a:	5f                   	pop    rdi
+   18074465b:	c3                   	ret    
+   18074465c:	e8 5f b6 c2 ff       	call   0x18036fcc0
+   180744661:	cc                   	int3   
+
+; === Zombie.FlashUpdate (RVA 0x73FFC0..0x740075, size 181 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   18073ffc0:	40 53                	rex push rbx
+   18073ffc2:	48 83 ec 40          	sub    rsp,0x40
+   18073ffc6:	83 79 78 01          	cmp    DWORD PTR [rcx+0x78],0x1
+   18073ffca:	48 8b d9             	mov    rbx,rcx
+   18073ffcd:	44 0f 29 44 24 20    	movaps XMMWORD PTR [rsp+0x20],xmm8
+   18073ffd3:	44 0f 28 c1          	movaps xmm8,xmm1
+   18073ffd7:	0f 84 8c 00 00 00    	je     0x180740069
+   18073ffdd:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   18073ffe2:	f3 0f 10 81 20 02 00 	movss  xmm0,DWORD PTR [rcx+0x220]
+   18073ffe9:	00 
+   18073ffea:	0f 57 f6             	xorps  xmm6,xmm6
+   18073ffed:	0f 2f c6             	comiss xmm0,xmm6
+   18073fff0:	76 72                	jbe    0x180740064
+   18073fff2:	0f 28 c8             	movaps xmm1,xmm0
+   18073fff5:	0f 2f 0d 30 cb 4b 02 	comiss xmm1,DWORD PTR [rip+0x24bcb30]        # 0x182bfcb2c    ;; f32=0.2
+   18073fffc:	77 17                	ja     0x180740015
+   18073fffe:	0f 2f ce             	comiss xmm1,xmm6
+   180740001:	76 2a                	jbe    0x18074002d
+   180740003:	f3 0f 59 0d 75 cb 4b 	mulss  xmm1,DWORD PTR [rip+0x24bcb75]        # 0x182bfcb80    ;; f32=15
+   18074000a:	02 
+   18074000b:	f3 0f 58 0d 35 cb 4b 	addss  xmm1,DWORD PTR [rip+0x24bcb35]        # 0x182bfcb48    ;; f32=1
+   180740012:	02 
+   180740013:	eb 10                	jmp    0x180740025
+   180740015:	f3 0f 59 0d b3 cb 4b 	mulss  xmm1,DWORD PTR [rip+0x24bcbb3]        # 0x182bfcbd0    ;; f32=-30
+   18074001c:	02 
+   18074001d:	f3 0f 58 0d 57 cb 4b 	addss  xmm1,DWORD PTR [rip+0x24bcb57]        # 0x182bfcb7c    ;; f32=10
+   180740024:	02 
+   180740025:	45 33 c0             	xor    r8d,r8d
+   180740028:	e8 83 58 00 00       	call   0x1807458b0    ;; CALL Zombie.SetBrightness
+   18074002d:	f3 0f 10 83 20 02 00 	movss  xmm0,DWORD PTR [rbx+0x220]
+   180740034:	00 
+   180740035:	f3 41 0f 5c c0       	subss  xmm0,xmm8
+   18074003a:	0f 2f f0             	comiss xmm6,xmm0
+   18074003d:	f3 0f 11 83 20 02 00 	movss  DWORD PTR [rbx+0x220],xmm0
+   180740044:	00 
+   180740045:	72 1d                	jb     0x180740064
+   180740047:	f3 0f 10 0d f9 ca 4b 	movss  xmm1,DWORD PTR [rip+0x24bcaf9]        # 0x182bfcb48    ;; f32=1
+   18074004e:	02 
+   18074004f:	45 33 c0             	xor    r8d,r8d
+   180740052:	48 8b cb             	mov    rcx,rbx
+   180740055:	c7 83 20 02 00 00 00 	mov    DWORD PTR [rbx+0x220],0x0
+   18074005c:	00 00 00 
+   18074005f:	e8 4c 58 00 00       	call   0x1807458b0    ;; CALL Zombie.SetBrightness
+   180740064:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   180740069:	44 0f 28 44 24 20    	movaps xmm8,XMMWORD PTR [rsp+0x20]
+   18074006f:	48 83 c4 40          	add    rsp,0x40
+   180740073:	5b                   	pop    rbx
+   180740074:	c3                   	ret    
+
+; === Zombie.SetBrightness (RVA 0x7458B0..0x74590E, size 94 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1807458b0:	40 53                	rex push rbx
+   1807458b2:	48 83 ec 30          	sub    rsp,0x30
+   1807458b6:	80 3d 82 5c 17 03 00 	cmp    BYTE PTR [rip+0x3175c82],0x0        # 0x1838bb53f
+   1807458bd:	48 8b d9             	mov    rbx,rcx
+   1807458c0:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   1807458c5:	0f 28 f1             	movaps xmm6,xmm1
+   1807458c8:	75 13                	jne    0x1807458dd
+   1807458ca:	48 8d 0d 57 60 f8 02 	lea    rcx,[rip+0x2f86057]        # 0x1836cb928    ;; mem64=0x2000C573
+   1807458d1:	e8 8a a1 c2 ff       	call   0x18036fa60
+   1807458d6:	c6 05 62 5c 17 03 01 	mov    BYTE PTR [rip+0x3175c62],0x1        # 0x1838bb53f
+   1807458dd:	48 8b 0d 44 60 f8 02 	mov    rcx,QWORD PTR [rip+0x2f86044]        # 0x1836cb928    ;; mem64=0x2000C573
+   1807458e4:	48 8b 5b 50          	mov    rbx,QWORD PTR [rbx+0x50]
+   1807458e8:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1807458ef:	75 05                	jne    0x1807458f6
+   1807458f1:	e8 3a f3 bd ff       	call   0x180324c30
+   1807458f6:	45 33 c0             	xor    r8d,r8d
+   1807458f9:	0f 28 ce             	movaps xmm1,xmm6
+   1807458fc:	48 8b cb             	mov    rcx,rbx
+   1807458ff:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180745904:	48 83 c4 30          	add    rsp,0x30
+   180745908:	5b                   	pop    rbx
+   180745909:	e9 72 4b 46 00       	jmp    0x180baa480    ;; CALL Core.GameMaterial.SetBrightness
+
+; === FlashEffect.Main (RVA 0x3FB1F0..0x3FB200, size 16 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1803fb1f0:	c7 41 10 cd cc 4c 3e 	mov    DWORD PTR [rcx+0x10],0x3e4ccccd
+   1803fb1f7:	c3                   	ret    
+   1803fb1f8:	cc                   	int3   
+   1803fb1f9:	cc                   	int3   
+   1803fb1fa:	cc                   	int3   
+   1803fb1fb:	cc                   	int3   
+   1803fb1fc:	cc                   	int3   
+   1803fb1fd:	cc                   	int3   
+   1803fb1fe:	cc                   	int3   
+   1803fb1ff:	cc                   	int3   
+
+; === FlashEffect.OnFixedUpdate (RVA 0x3FB200..0x3FB2E4, size 228 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1803fb200:	40 53                	rex push rbx
+   1803fb202:	48 83 ec 40          	sub    rsp,0x40
+   1803fb206:	f3 0f 10 41 10       	movss  xmm0,DWORD PTR [rcx+0x10]
+   1803fb20b:	48 8b d9             	mov    rbx,rcx
+   1803fb20e:	0f 29 7c 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm7
+   1803fb213:	0f 57 ff             	xorps  xmm7,xmm7
+   1803fb216:	0f 2f c7             	comiss xmm0,xmm7
+   1803fb219:	0f 86 ba 00 00 00    	jbe    0x1803fb2d9
+   1803fb21f:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   1803fb224:	33 c9                	xor    ecx,ecx
+   1803fb226:	0f 28 f0             	movaps xmm6,xmm0
+   1803fb229:	e8 e2 1b 54 02       	call   0x18293ce10    ;; CALL UnityEngine.Time.get_fixedDeltaTime
+   1803fb22e:	f3 0f 5c f0          	subss  xmm6,xmm0
+   1803fb232:	0f 2f 35 f3 18 80 02 	comiss xmm6,DWORD PTR [rip+0x28018f3]        # 0x182bfcb2c    ;; f32=0.2
+   1803fb239:	f3 0f 11 73 10       	movss  DWORD PTR [rbx+0x10],xmm6
+   1803fb23e:	77 17                	ja     0x1803fb257
+   1803fb240:	0f 2f f7             	comiss xmm6,xmm7
+   1803fb243:	76 30                	jbe    0x1803fb275
+   1803fb245:	f3 0f 59 35 33 19 80 	mulss  xmm6,DWORD PTR [rip+0x2801933]        # 0x182bfcb80    ;; f32=15
+   1803fb24c:	02 
+   1803fb24d:	f3 0f 58 35 f3 18 80 	addss  xmm6,DWORD PTR [rip+0x28018f3]        # 0x182bfcb48    ;; f32=1
+   1803fb254:	02 
+   1803fb255:	eb 10                	jmp    0x1803fb267
+   1803fb257:	f3 0f 59 35 71 19 80 	mulss  xmm6,DWORD PTR [rip+0x2801971]        # 0x182bfcbd0    ;; f32=-30
+   1803fb25e:	02 
+   1803fb25f:	f3 0f 58 35 15 19 80 	addss  xmm6,DWORD PTR [rip+0x2801915]        # 0x182bfcb7c    ;; f32=10
+   1803fb266:	02 
+   1803fb267:	45 33 c0             	xor    r8d,r8d
+   1803fb26a:	0f 28 ce             	movaps xmm1,xmm6
+   1803fb26d:	48 8b cb             	mov    rcx,rbx
+   1803fb270:	e8 7b 00 00 00       	call   0x1803fb2f0    ;; CALL FlashEffect.SetBrightness
+   1803fb275:	0f 2f 7b 10          	comiss xmm7,DWORD PTR [rbx+0x10]
+   1803fb279:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   1803fb27e:	72 59                	jb     0x1803fb2d9
+   1803fb280:	80 3d 6a ec 4b 03 00 	cmp    BYTE PTR [rip+0x34bec6a],0x0        # 0x1838b9ef1    ;; mem64=0x0
+   1803fb287:	48 89 7c 24 50       	mov    QWORD PTR [rsp+0x50],rdi
+   1803fb28c:	75 13                	jne    0x1803fb2a1
+   1803fb28e:	48 8d 0d 93 06 2d 03 	lea    rcx,[rip+0x32d0693]        # 0x1836cb928    ;; mem64=0x2000C573
+   1803fb295:	e8 c6 47 f7 ff       	call   0x18036fa60
+   1803fb29a:	c6 05 50 ec 4b 03 01 	mov    BYTE PTR [rip+0x34bec50],0x1        # 0x1838b9ef1    ;; mem64=0x0
+   1803fb2a1:	48 8b 0d 80 06 2d 03 	mov    rcx,QWORD PTR [rip+0x32d0680]        # 0x1836cb928    ;; mem64=0x2000C573
+   1803fb2a8:	48 8b 7b 18          	mov    rdi,QWORD PTR [rbx+0x18]
+   1803fb2ac:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1803fb2b3:	75 05                	jne    0x1803fb2ba
+   1803fb2b5:	e8 76 99 f2 ff       	call   0x180324c30
+   1803fb2ba:	f3 0f 10 0d 86 18 80 	movss  xmm1,DWORD PTR [rip+0x2801886]        # 0x182bfcb48    ;; f32=1
+   1803fb2c1:	02 
+   1803fb2c2:	45 33 c0             	xor    r8d,r8d
+   1803fb2c5:	48 8b cf             	mov    rcx,rdi
+   1803fb2c8:	e8 b3 f1 7a 00       	call   0x180baa480    ;; CALL Core.GameMaterial.SetBrightness
+   1803fb2cd:	48 8b 7c 24 50       	mov    rdi,QWORD PTR [rsp+0x50]
+   1803fb2d2:	c7 43 10 00 00 00 00 	mov    DWORD PTR [rbx+0x10],0x0
+   1803fb2d9:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   1803fb2de:	48 83 c4 40          	add    rsp,0x40
+   1803fb2e2:	5b                   	pop    rbx
+   1803fb2e3:	c3                   	ret    
+
+; === FlashEffect.SetBrightness (RVA 0x3FB2F0..0x3FB34E, size 94 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1803fb2f0:	40 53                	rex push rbx
+   1803fb2f2:	48 83 ec 30          	sub    rsp,0x30
+   1803fb2f6:	80 3d f4 eb 4b 03 00 	cmp    BYTE PTR [rip+0x34bebf4],0x0        # 0x1838b9ef1    ;; mem64=0x0
+   1803fb2fd:	48 8b d9             	mov    rbx,rcx
+   1803fb300:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   1803fb305:	0f 28 f1             	movaps xmm6,xmm1
+   1803fb308:	75 13                	jne    0x1803fb31d
+   1803fb30a:	48 8d 0d 17 06 2d 03 	lea    rcx,[rip+0x32d0617]        # 0x1836cb928    ;; mem64=0x2000C573
+   1803fb311:	e8 4a 47 f7 ff       	call   0x18036fa60
+   1803fb316:	c6 05 d4 eb 4b 03 01 	mov    BYTE PTR [rip+0x34bebd4],0x1        # 0x1838b9ef1    ;; mem64=0x0
+   1803fb31d:	48 8b 0d 04 06 2d 03 	mov    rcx,QWORD PTR [rip+0x32d0604]        # 0x1836cb928    ;; mem64=0x2000C573
+   1803fb324:	48 8b 5b 18          	mov    rbx,QWORD PTR [rbx+0x18]
+   1803fb328:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1803fb32f:	75 05                	jne    0x1803fb336
+   1803fb331:	e8 fa 98 f2 ff       	call   0x180324c30
+   1803fb336:	45 33 c0             	xor    r8d,r8d
+   1803fb339:	0f 28 ce             	movaps xmm1,xmm6
+   1803fb33c:	48 8b cb             	mov    rcx,rbx
+   1803fb33f:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   1803fb344:	48 83 c4 30          	add    rsp,0x30
+   1803fb348:	5b                   	pop    rbx
+   1803fb349:	e9 32 f1 7a 00       	jmp    0x180baa480    ;; CALL Core.GameMaterial.SetBrightness
+
+; === Core.GameMaterial..cctor (RVA 0xBAAAC0..0xBAAC61, size 417 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180baaac0:	40 53                	rex push rbx
+   180baaac2:	48 83 ec 20          	sub    rsp,0x20
+   180baaac6:	80 3d a2 2b d1 02 00 	cmp    BYTE PTR [rip+0x2d12ba2],0x0        # 0x1838bd66f
+   180baaacd:	75 73                	jne    0x180baab42
+   180baaacf:	48 8d 0d 92 7c b2 02 	lea    rcx,[rip+0x2b27c92]        # 0x1836d2768    ;; mem64=0xC003B3BD
+   180baaad6:	e8 85 4f 7c ff       	call   0x18036fa60
+   180baaadb:	48 8d 0d 46 3c b4 02 	lea    rcx,[rip+0x2b43c46]        # 0x1836ee728    ;; mem64=0x20016963
+   180baaae2:	e8 79 4f 7c ff       	call   0x18036fa60
+   180baaae7:	48 8d 0d 3a 0e b2 02 	lea    rcx,[rip+0x2b20e3a]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baaaee:	e8 6d 4f 7c ff       	call   0x18036fa60
+   180baaaf3:	48 8d 0d 3e a5 ad 02 	lea    rcx,[rip+0x2ada53e]        # 0x183685038    ;; mem64=0xC0040929
+   180baaafa:	e8 61 4f 7c ff       	call   0x18036fa60
+   180baaaff:	48 8d 0d 62 91 b4 02 	lea    rcx,[rip+0x2b49162]        # 0x1836f3c68    ;; mem64=0x2000D841
+   180baab06:	e8 55 4f 7c ff       	call   0x18036fa60
+   180baab0b:	48 8d 0d ce fd ac 02 	lea    rcx,[rip+0x2acfdce]        # 0x18367a8e0    ;; mem64=0x2000DD71
+   180baab12:	e8 49 4f 7c ff       	call   0x18036fa60
+   180baab17:	48 8d 0d 9a eb b2 02 	lea    rcx,[rip+0x2b2eb9a]        # 0x1836d96b8    ;; mem64=0xC0040D77
+   180baab1e:	e8 3d 4f 7c ff       	call   0x18036fa60
+   180baab23:	48 8d 0d 66 fe ac 02 	lea    rcx,[rip+0x2acfe66]        # 0x18367a990    ;; STR[8577]='Shaders/UI/UIHighlight'
+   180baab2a:	e8 31 4f 7c ff       	call   0x18036fa60
+   180baab2f:	48 8d 0d da ff ac 02 	lea    rcx,[rip+0x2acffda]        # 0x18367ab10    ;; STR[8579]='Shaders/mt/'
+   180baab36:	e8 25 4f 7c ff       	call   0x18036fa60
+   180baab3b:	c6 05 2d 2b d1 02 01 	mov    BYTE PTR [rip+0x2d12b2d],0x1        # 0x1838bd66f
+   180baab42:	48 8b 0d df 3b b4 02 	mov    rcx,QWORD PTR [rip+0x2b43bdf]        # 0x1836ee728    ;; mem64=0x20016963
+   180baab49:	e8 a2 f7 76 ff       	call   0x18031a2f0
+   180baab4e:	48 8b 15 13 7c b2 02 	mov    rdx,QWORD PTR [rip+0x2b27c13]        # 0x1836d2768    ;; mem64=0xC003B3BD
+   180baab55:	48 8b c8             	mov    rcx,rax
+   180baab58:	48 8b d8             	mov    rbx,rax
+   180baab5b:	e8 70 c6 9b 00       	call   0x1815671d0
+   180baab60:	48 8b 0d c1 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20dc1]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baab67:	48 8b 91 b8 00 00 00 	mov    rdx,QWORD PTR [rcx+0xb8]
+   180baab6e:	48 89 1a             	mov    QWORD PTR [rdx],rbx
+   180baab71:	48 8b d3             	mov    rdx,rbx
+   180baab74:	48 8b 0d ad 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20dad]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baab7b:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180baab82:	e8 59 42 7c ff       	call   0x18036ede0
+   180baab87:	48 8b 0d da 90 b4 02 	mov    rcx,QWORD PTR [rip+0x2b490da]        # 0x1836f3c68    ;; mem64=0x2000D841
+   180baab8e:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baab95:	75 05                	jne    0x180baab9c
+   180baab97:	e8 94 a0 77 ff       	call   0x180324c30
+   180baab9c:	4c 8b 05 95 a4 ad 02 	mov    r8,QWORD PTR [rip+0x2ada495]        # 0x183685038    ;; mem64=0xC0040929
+   180baaba3:	b2 01                	mov    dl,0x1
+   180baaba5:	48 8b 0d 64 ff ac 02 	mov    rcx,QWORD PTR [rip+0x2acff64]        # 0x18367ab10    ;; STR[8579]='Shaders/mt/'
+   180baabac:	e8 bf 70 15 00       	call   0x180d01c70
+   180baabb1:	48 8b 0d 70 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20d70]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baabb8:	48 8b 91 b8 00 00 00 	mov    rdx,QWORD PTR [rcx+0xb8]
+   180baabbf:	48 89 02             	mov    QWORD PTR [rdx],rax
+   180baabc2:	48 8b d0             	mov    rdx,rax
+   180baabc5:	48 8b 0d 5c 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20d5c]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baabcc:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180baabd3:	e8 08 42 7c ff       	call   0x18036ede0
+   180baabd8:	48 8b 15 d9 ea b2 02 	mov    rdx,QWORD PTR [rip+0x2b2ead9]        # 0x1836d96b8    ;; mem64=0xC0040D77
+   180baabdf:	48 8b 0d aa fd ac 02 	mov    rcx,QWORD PTR [rip+0x2acfdaa]        # 0x18367a990    ;; STR[8577]='Shaders/UI/UIHighlight'
+   180baabe6:	e8 85 8a 1b 00       	call   0x180d63670
+   180baabeb:	48 8b 0d 36 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20d36]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baabf2:	48 8b 91 b8 00 00 00 	mov    rdx,QWORD PTR [rcx+0xb8]
+   180baabf9:	48 89 42 10          	mov    QWORD PTR [rdx+0x10],rax
+   180baabfd:	48 8b d0             	mov    rdx,rax
+   180baac00:	48 8b 0d 21 0d b2 02 	mov    rcx,QWORD PTR [rip+0x2b20d21]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baac07:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180baac0e:	48 83 c1 10          	add    rcx,0x10
+   180baac12:	e8 c9 41 7c ff       	call   0x18036ede0
+   180baac17:	48 8b 0d c2 fc ac 02 	mov    rcx,QWORD PTR [rip+0x2acfcc2]        # 0x18367a8e0    ;; mem64=0x2000DD71
+   180baac1e:	e8 cd f6 76 ff       	call   0x18031a2f0
+   180baac23:	33 d2                	xor    edx,edx
+   180baac25:	48 8b c8             	mov    rcx,rax
+   180baac28:	48 8b d8             	mov    rbx,rax
+   180baac2b:	e8 40 c0 d5 01       	call   0x182906c70    ;; CALL UnityEngine.MaterialPropertyBlock..ctor
+   180baac30:	48 8b 0d f1 0c b2 02 	mov    rcx,QWORD PTR [rip+0x2b20cf1]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baac37:	48 8b 91 b8 00 00 00 	mov    rdx,QWORD PTR [rcx+0xb8]
+   180baac3e:	48 89 5a 08          	mov    QWORD PTR [rdx+0x8],rbx
+   180baac42:	48 8b d3             	mov    rdx,rbx
+   180baac45:	48 8b 0d dc 0c b2 02 	mov    rcx,QWORD PTR [rip+0x2b20cdc]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baac4c:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180baac53:	48 83 c1 08          	add    rcx,0x8
+   180baac57:	48 83 c4 20          	add    rsp,0x20
+   180baac5b:	5b                   	pop    rbx
+   180baac5c:	e9 7f 41 7c ff       	jmp    0x18036ede0
+
+; === Core.GameMaterial.SetBrightness (RVA 0xBAA5F0..0xBAA662, size 114 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180baa5f0:	40 53                	rex push rbx
+   180baa5f2:	48 83 ec 30          	sub    rsp,0x30
+   180baa5f6:	80 3d 76 30 d1 02 00 	cmp    BYTE PTR [rip+0x2d13076],0x0        # 0x1838bd673
+   180baa5fd:	48 8b d9             	mov    rbx,rcx
+   180baa600:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   180baa605:	0f 28 f1             	movaps xmm6,xmm1
+   180baa608:	75 13                	jne    0x180baa61d
+   180baa60a:	48 8d 0d 7f d0 ad 02 	lea    rcx,[rip+0x2add07f]        # 0x183687690    ;; STR[11581]='_Brightness'
+   180baa611:	e8 4a 54 7c ff       	call   0x18036fa60
+   180baa616:	c6 05 56 30 d1 02 01 	mov    BYTE PTR [rip+0x2d13056],0x1        # 0x1838bd673
+   180baa61d:	48 85 db             	test   rbx,rbx
+   180baa620:	74 3a                	je     0x180baa65c
+   180baa622:	48 8b 13             	mov    rdx,QWORD PTR [rbx]
+   180baa625:	48 8b cb             	mov    rcx,rbx
+   180baa628:	48 8b 82 38 03 00 00 	mov    rax,QWORD PTR [rdx+0x338]
+   180baa62f:	48 8b 92 40 03 00 00 	mov    rdx,QWORD PTR [rdx+0x340]
+   180baa636:	ff d0                	call   rax
+   180baa638:	48 85 c0             	test   rax,rax
+   180baa63b:	74 1f                	je     0x180baa65c
+   180baa63d:	48 8b 15 4c d0 ad 02 	mov    rdx,QWORD PTR [rip+0x2add04c]        # 0x183687690    ;; STR[11581]='_Brightness'
+   180baa644:	45 33 c9             	xor    r9d,r9d
+   180baa647:	0f 28 d6             	movaps xmm2,xmm6
+   180baa64a:	48 8b c8             	mov    rcx,rax
+   180baa64d:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180baa652:	48 83 c4 30          	add    rsp,0x30
+   180baa656:	5b                   	pop    rbx
+   180baa657:	e9 44 d3 d5 01       	jmp    0x1829079a0    ;; CALL UnityEngine.Material.SetFloat
+   180baa65c:	e8 5f 56 7c ff       	call   0x18036fcc0
+   180baa661:	cc                   	int3   
+
+; === Core.GameMaterial.SetBrightness (RVA 0xBAA360..0xBAA47D, size 285 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180baa360:	40 53                	rex push rbx
+   180baa362:	48 83 ec 30          	sub    rsp,0x30
+   180baa366:	80 3d 09 33 d1 02 00 	cmp    BYTE PTR [rip+0x2d13309],0x0        # 0x1838bd676
+   180baa36d:	48 8b d9             	mov    rbx,rcx
+   180baa370:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   180baa375:	0f 28 f1             	movaps xmm6,xmm1
+   180baa378:	75 2b                	jne    0x180baa3a5
+   180baa37a:	48 8d 0d a7 15 b2 02 	lea    rcx,[rip+0x2b215a7]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa381:	e8 da 56 7c ff       	call   0x18036fa60
+   180baa386:	48 8d 0d d3 ed ad 02 	lea    rcx,[rip+0x2adedd3]        # 0x183689160    ;; mem64=0x2000E595
+   180baa38d:	e8 ce 56 7c ff       	call   0x18036fa60
+   180baa392:	48 8d 0d f7 d2 ad 02 	lea    rcx,[rip+0x2add2f7]        # 0x183687690    ;; STR[11581]='_Brightness'
+   180baa399:	e8 c2 56 7c ff       	call   0x18036fa60
+   180baa39e:	c6 05 d1 32 d1 02 01 	mov    BYTE PTR [rip+0x2d132d1],0x1        # 0x1838bd676
+   180baa3a5:	48 8b 0d b4 ed ad 02 	mov    rcx,QWORD PTR [rip+0x2adedb4]        # 0x183689160    ;; mem64=0x2000E595
+   180baa3ac:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baa3b3:	75 05                	jne    0x180baa3ba
+   180baa3b5:	e8 76 a8 77 ff       	call   0x180324c30
+   180baa3ba:	45 33 c0             	xor    r8d,r8d
+   180baa3bd:	33 d2                	xor    edx,edx
+   180baa3bf:	48 8b cb             	mov    rcx,rbx
+   180baa3c2:	e8 d9 87 d8 01       	call   0x182932ba0    ;; CALL UnityEngine.Object.op_Equality
+   180baa3c7:	84 c0                	test   al,al
+   180baa3c9:	0f 85 9d 00 00 00    	jne    0x180baa46c
+   180baa3cf:	f3 0f 10 05 71 27 05 	movss  xmm0,DWORD PTR [rip+0x2052771]        # 0x182bfcb48    ;; f32=1
+   180baa3d6:	02 
+   180baa3d7:	0f 2f c6             	comiss xmm0,xmm6
+   180baa3da:	77 0d                	ja     0x180baa3e9
+   180baa3dc:	f3 0f 10 05 88 28 05 	movss  xmm0,DWORD PTR [rip+0x2052888]        # 0x182bfcc6c    ;; f32=4
+   180baa3e3:	02 
+   180baa3e4:	0f 2f f0             	comiss xmm6,xmm0
+   180baa3e7:	76 03                	jbe    0x180baa3ec
+   180baa3e9:	0f 28 f0             	movaps xmm6,xmm0
+   180baa3ec:	48 8b 15 35 15 b2 02 	mov    rdx,QWORD PTR [rip+0x2b21535]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa3f3:	83 ba e0 00 00 00 00 	cmp    DWORD PTR [rdx+0xe0],0x0
+   180baa3fa:	75 0f                	jne    0x180baa40b
+   180baa3fc:	48 8b ca             	mov    rcx,rdx
+   180baa3ff:	e8 2c a8 77 ff       	call   0x180324c30
+   180baa404:	48 8b 15 1d 15 b2 02 	mov    rdx,QWORD PTR [rip+0x2b2151d]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa40b:	48 85 db             	test   rbx,rbx
+   180baa40e:	74 67                	je     0x180baa477
+   180baa410:	48 8b 92 b8 00 00 00 	mov    rdx,QWORD PTR [rdx+0xb8]
+   180baa417:	45 33 c0             	xor    r8d,r8d
+   180baa41a:	48 8b cb             	mov    rcx,rbx
+   180baa41d:	48 8b 52 08          	mov    rdx,QWORD PTR [rdx+0x8]
+   180baa421:	e8 fa 60 d6 01       	call   0x182910520    ;; CALL UnityEngine.Renderer.Internal_GetPropertyBlock | UnityEngine.Renderer.GetPropertyBlock
+   180baa426:	48 8b 05 fb 14 b2 02 	mov    rax,QWORD PTR [rip+0x2b214fb]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa42d:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   180baa434:	48 8b 49 08          	mov    rcx,QWORD PTR [rcx+0x8]
+   180baa438:	48 85 c9             	test   rcx,rcx
+   180baa43b:	74 3a                	je     0x180baa477
+   180baa43d:	48 8b 15 4c d2 ad 02 	mov    rdx,QWORD PTR [rip+0x2add24c]        # 0x183687690    ;; STR[11581]='_Brightness'
+   180baa444:	45 33 c9             	xor    r9d,r9d
+   180baa447:	0f 28 d6             	movaps xmm2,xmm6
+   180baa44a:	e8 f1 bc d5 01       	call   0x182906140    ;; CALL UnityEngine.MaterialPropertyBlock.SetFloat
+   180baa44f:	48 8b 05 d2 14 b2 02 	mov    rax,QWORD PTR [rip+0x2b214d2]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa456:	45 33 c0             	xor    r8d,r8d
+   180baa459:	48 8b cb             	mov    rcx,rbx
+   180baa45c:	48 8b 90 b8 00 00 00 	mov    rdx,QWORD PTR [rax+0xb8]
+   180baa463:	48 8b 52 08          	mov    rdx,QWORD PTR [rdx+0x8]
+   180baa467:	e8 24 62 d6 01       	call   0x182910690    ;; CALL UnityEngine.Renderer.Internal_SetPropertyBlock | UnityEngine.Renderer.SetPropertyBlock
+   180baa46c:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180baa471:	48 83 c4 30          	add    rsp,0x30
+   180baa475:	5b                   	pop    rbx
+   180baa476:	c3                   	ret    
+   180baa477:	e8 44 58 7c ff       	call   0x18036fcc0
+   180baa47c:	cc                   	int3   
+
+; === Core.GameMaterial.SetBrightness (RVA 0xBAA480..0xBAA5EC, size 364 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180baa480:	48 89 5c 24 08       	mov    QWORD PTR [rsp+0x8],rbx
+   180baa485:	57                   	push   rdi
+   180baa486:	48 83 ec 70          	sub    rsp,0x70
+   180baa48a:	0f 29 74 24 60       	movaps XMMWORD PTR [rsp+0x60],xmm6
+   180baa48f:	0f 28 f1             	movaps xmm6,xmm1
+   180baa492:	48 8b d9             	mov    rbx,rcx
+   180baa495:	80 3d db 31 d1 02 00 	cmp    BYTE PTR [rip+0x2d131db],0x0        # 0x1838bd677
+   180baa49c:	75 4f                	jne    0x180baa4ed
+   180baa49e:	48 8d 0d 33 60 b1 02 	lea    rcx,[rip+0x2b16033]        # 0x1836c04d8    ;; mem64=0xC003C4D5
+   180baa4a5:	e8 b6 55 7c ff       	call   0x18036fa60
+   180baa4aa:	48 8d 0d e7 60 b1 02 	lea    rcx,[rip+0x2b160e7]        # 0x1836c0598    ;; mem64=0xC003C4D7
+   180baa4b1:	e8 aa 55 7c ff       	call   0x18036fa60
+   180baa4b6:	48 8d 0d a3 61 b1 02 	lea    rcx,[rip+0x2b161a3]        # 0x1836c0660    ;; mem64=0xC003C4D9
+   180baa4bd:	e8 9e 55 7c ff       	call   0x18036fa60
+   180baa4c2:	48 8d 0d 5f 14 b2 02 	lea    rcx,[rip+0x2b2145f]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa4c9:	e8 92 55 7c ff       	call   0x18036fa60
+   180baa4ce:	48 8d 0d 93 b7 ae 02 	lea    rcx,[rip+0x2aeb793]        # 0x183695c68    ;; mem64=0xC003E3F5
+   180baa4d5:	e8 86 55 7c ff       	call   0x18036fa60
+   180baa4da:	48 8d 0d 7f ec ad 02 	lea    rcx,[rip+0x2adec7f]        # 0x183689160    ;; mem64=0x2000E595
+   180baa4e1:	e8 7a 55 7c ff       	call   0x18036fa60
+   180baa4e6:	c6 05 8a 31 d1 02 01 	mov    BYTE PTR [rip+0x2d1318a],0x1        # 0x1838bd677
+   180baa4ed:	0f 57 c0             	xorps  xmm0,xmm0
+   180baa4f0:	33 c0                	xor    eax,eax
+   180baa4f2:	0f 11 44 24 40       	movups XMMWORD PTR [rsp+0x40],xmm0
+   180baa4f7:	48 89 44 24 50       	mov    QWORD PTR [rsp+0x50],rax
+   180baa4fc:	48 85 db             	test   rbx,rbx
+   180baa4ff:	0f 84 ce 00 00 00    	je     0x180baa5d3
+   180baa505:	4c 8b 05 5c b7 ae 02 	mov    r8,QWORD PTR [rip+0x2aeb75c]        # 0x183695c68    ;; mem64=0xC003E3F5
+   180baa50c:	48 8b d3             	mov    rdx,rbx
+   180baa50f:	48 8d 4c 24 28       	lea    rcx,[rsp+0x28]
+   180baa514:	e8 57 9c d3 00       	call   0x1818e4170
+   180baa519:	0f 10 44 24 28       	movups xmm0,XMMWORD PTR [rsp+0x28]
+   180baa51e:	0f 11 44 24 40       	movups XMMWORD PTR [rsp+0x40],xmm0
+   180baa523:	f2 0f 10 4c 24 38    	movsd  xmm1,QWORD PTR [rsp+0x38]
+   180baa529:	f2 0f 11 4c 24 50    	movsd  QWORD PTR [rsp+0x50],xmm1
+   180baa52f:	48 c7 44 24 28 00 00 	mov    QWORD PTR [rsp+0x28],0x0
+   180baa536:	00 00 
+   180baa538:	48 8d 5c 24 40       	lea    rbx,[rsp+0x40]
+   180baa53d:	48 89 5c 24 30       	mov    QWORD PTR [rsp+0x30],rbx
+   180baa542:	48 8b 15 4f 60 b1 02 	mov    rdx,QWORD PTR [rip+0x2b1604f]        # 0x1836c0598    ;; mem64=0xC003C4D7
+   180baa549:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+   180baa54e:	e8 2d 23 ac 00       	call   0x18166c880
+   180baa553:	84 c0                	test   al,al
+   180baa555:	74 50                	je     0x180baa5a7
+   180baa557:	48 8b 7c 24 50       	mov    rdi,QWORD PTR [rsp+0x50]
+   180baa55c:	48 8b 0d fd eb ad 02 	mov    rcx,QWORD PTR [rip+0x2adebfd]        # 0x183689160    ;; mem64=0x2000E595
+   180baa563:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baa56a:	75 05                	jne    0x180baa571
+   180baa56c:	e8 bf a6 77 ff       	call   0x180324c30
+   180baa571:	45 33 c0             	xor    r8d,r8d
+   180baa574:	33 d2                	xor    edx,edx
+   180baa576:	48 8b cf             	mov    rcx,rdi
+   180baa579:	e8 c2 87 d8 01       	call   0x182932d40    ;; CALL UnityEngine.Object.op_Inequality
+   180baa57e:	84 c0                	test   al,al
+   180baa580:	74 c0                	je     0x180baa542
+   180baa582:	48 8b 0d 9f 13 b2 02 	mov    rcx,QWORD PTR [rip+0x2b2139f]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa589:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baa590:	75 05                	jne    0x180baa597
+   180baa592:	e8 99 a6 77 ff       	call   0x180324c30
+   180baa597:	45 33 c0             	xor    r8d,r8d
+   180baa59a:	0f 28 ce             	movaps xmm1,xmm6
+   180baa59d:	48 8b cf             	mov    rcx,rdi
+   180baa5a0:	e8 bb fd ff ff       	call   0x180baa360    ;; CALL Core.GameMaterial.SetBrightness
+   180baa5a5:	eb 9b                	jmp    0x180baa542
+   180baa5a7:	48 8b 15 2a 5f b1 02 	mov    rdx,QWORD PTR [rip+0x2b15f2a]        # 0x1836c04d8    ;; mem64=0xC003C4D5
+   180baa5ae:	48 8b cb             	mov    rcx,rbx
+   180baa5b1:	e8 ea d3 84 ff       	call   0x1803f79a0    ;; CALL WaitForUpdate+MainThreadAwaiter.GetResult | WaitForUpdate+<CoroutineWrapper>d__4.System.IDisposable.Dispose
+   180baa5b6:	eb 1b                	jmp    0x180baa5d3
+   180baa5b8:	48 8b 15 19 5f b1 02 	mov    rdx,QWORD PTR [rip+0x2b15f19]        # 0x1836c04d8    ;; mem64=0xC003C4D5
+   180baa5bf:	48 8b 4c 24 30       	mov    rcx,QWORD PTR [rsp+0x30]
+   180baa5c4:	e8 d7 d3 84 ff       	call   0x1803f79a0    ;; CALL WaitForUpdate+MainThreadAwaiter.GetResult | WaitForUpdate+<CoroutineWrapper>d__4.System.IDisposable.Dispose
+   180baa5c9:	48 8b 4c 24 28       	mov    rcx,QWORD PTR [rsp+0x28]
+   180baa5ce:	48 85 c9             	test   rcx,rcx
+   180baa5d1:	75 13                	jne    0x180baa5e6
+   180baa5d3:	48 8b 9c 24 80 00 00 	mov    rbx,QWORD PTR [rsp+0x80]
+   180baa5da:	00 
+   180baa5db:	0f 28 74 24 60       	movaps xmm6,XMMWORD PTR [rsp+0x60]
+   180baa5e0:	48 83 c4 70          	add    rsp,0x70
+   180baa5e4:	5f                   	pop    rdi
+   180baa5e5:	c3                   	ret    
+   180baa5e6:	e8 65 57 7c ff       	call   0x18036fd50
+   180baa5eb:	cc                   	int3   
+
+; === Core.GameMaterial.SetBrightness (RVA 0xBAA280..0xBAA35E, size 222 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180baa280:	40 56                	rex push rsi
+   180baa282:	48 83 ec 30          	sub    rsp,0x30
+   180baa286:	80 3d eb 33 d1 02 00 	cmp    BYTE PTR [rip+0x2d133eb],0x0        # 0x1838bd678
+   180baa28d:	48 8b f1             	mov    rsi,rcx
+   180baa290:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   180baa295:	0f 28 f1             	movaps xmm6,xmm1
+   180baa298:	75 1f                	jne    0x180baa2b9
+   180baa29a:	48 8d 0d 87 16 b2 02 	lea    rcx,[rip+0x2b21687]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa2a1:	e8 ba 57 7c ff       	call   0x18036fa60
+   180baa2a6:	48 8d 0d b3 ee ad 02 	lea    rcx,[rip+0x2adeeb3]        # 0x183689160    ;; mem64=0x2000E595
+   180baa2ad:	e8 ae 57 7c ff       	call   0x18036fa60
+   180baa2b2:	c6 05 bf 33 d1 02 01 	mov    BYTE PTR [rip+0x2d133bf],0x1        # 0x1838bd678
+   180baa2b9:	48 85 f6             	test   rsi,rsi
+   180baa2bc:	0f 84 8b 00 00 00    	je     0x180baa34d
+   180baa2c2:	48 89 5c 24 40       	mov    QWORD PTR [rsp+0x40],rbx
+   180baa2c7:	48 89 7c 24 50       	mov    QWORD PTR [rsp+0x50],rdi
+   180baa2cc:	33 db                	xor    ebx,ebx
+   180baa2ce:	48 89 6c 24 48       	mov    QWORD PTR [rsp+0x48],rbp
+   180baa2d3:	48 8d 7e 20          	lea    rdi,[rsi+0x20]
+   180baa2d7:	8b c3                	mov    eax,ebx
+   180baa2d9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+   180baa2e0:	3b 5e 18             	cmp    ebx,DWORD PTR [rsi+0x18]
+   180baa2e3:	7d 59                	jge    0x180baa33e
+   180baa2e5:	3b 5e 18             	cmp    ebx,DWORD PTR [rsi+0x18]
+   180baa2e8:	73 6e                	jae    0x180baa358
+   180baa2ea:	48 8b 0d 6f ee ad 02 	mov    rcx,QWORD PTR [rip+0x2adee6f]        # 0x183689160    ;; mem64=0x2000E595
+   180baa2f1:	48 8b 2f             	mov    rbp,QWORD PTR [rdi]
+   180baa2f4:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baa2fb:	75 05                	jne    0x180baa302
+   180baa2fd:	e8 2e a9 77 ff       	call   0x180324c30
+   180baa302:	45 33 c0             	xor    r8d,r8d
+   180baa305:	33 d2                	xor    edx,edx
+   180baa307:	48 8b cd             	mov    rcx,rbp
+   180baa30a:	e8 31 8a d8 01       	call   0x182932d40    ;; CALL UnityEngine.Object.op_Inequality
+   180baa30f:	84 c0                	test   al,al
+   180baa311:	74 23                	je     0x180baa336
+   180baa313:	48 8b 0d 0e 16 b2 02 	mov    rcx,QWORD PTR [rip+0x2b2160e]        # 0x1836cb928    ;; mem64=0x2000C573
+   180baa31a:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180baa321:	75 05                	jne    0x180baa328
+   180baa323:	e8 08 a9 77 ff       	call   0x180324c30
+   180baa328:	45 33 c0             	xor    r8d,r8d
+   180baa32b:	0f 28 ce             	movaps xmm1,xmm6
+   180baa32e:	48 8b cd             	mov    rcx,rbp
+   180baa331:	e8 2a 00 00 00       	call   0x180baa360    ;; CALL Core.GameMaterial.SetBrightness
+   180baa336:	ff c3                	inc    ebx
+   180baa338:	48 83 c7 08          	add    rdi,0x8
+   180baa33c:	eb 99                	jmp    0x180baa2d7
+   180baa33e:	48 8b 6c 24 48       	mov    rbp,QWORD PTR [rsp+0x48]
+   180baa343:	48 8b 5c 24 40       	mov    rbx,QWORD PTR [rsp+0x40]
+   180baa348:	48 8b 7c 24 50       	mov    rdi,QWORD PTR [rsp+0x50]
+   180baa34d:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180baa352:	48 83 c4 30          	add    rsp,0x30
+   180baa356:	5e                   	pop    rsi
+   180baa357:	c3                   	ret    
+   180baa358:	e8 53 59 7c ff       	call   0x18036fcb0
+   180baa35d:	cc                   	int3   
+
+; === Board.SetBoundaries (RVA 0x4865C0..0x4866EF, size 303 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804865c0:	40 53                	rex push rbx
+   1804865c2:	48 83 ec 20          	sub    rsp,0x20
+   1804865c6:	80 3d f0 3c 43 03 00 	cmp    BYTE PTR [rip+0x3433cf0],0x0        # 0x1838ba2bd
+   1804865cd:	48 8b d9             	mov    rbx,rcx
+   1804865d0:	75 13                	jne    0x1804865e5
+   1804865d2:	48 8d 0d 87 b9 1f 03 	lea    rcx,[rip+0x31fb987]        # 0x183681f60    ;; mem64=0x2000E155
+   1804865d9:	e8 82 94 ee ff       	call   0x18036fa60
+   1804865de:	c6 05 d8 3c 43 03 01 	mov    BYTE PTR [rip+0x3433cd8],0x1        # 0x1838ba2bd
+   1804865e5:	48 8b 05 74 b9 1f 03 	mov    rax,QWORD PTR [rip+0x31fb974]        # 0x183681f60    ;; mem64=0x2000E155
+   1804865ec:	48 8b 90 b8 00 00 00 	mov    rdx,QWORD PTR [rax+0xb8]
+   1804865f3:	48 8b 0a             	mov    rcx,QWORD PTR [rdx]
+   1804865f6:	48 85 c9             	test   rcx,rcx
+   1804865f9:	0f 84 ea 00 00 00    	je     0x1804866e9
+   1804865ff:	8b 93 54 01 00 00    	mov    edx,DWORD PTR [rbx+0x154]
+   180486605:	45 33 c0             	xor    r8d,r8d
+   180486608:	ff ca                	dec    edx
+   18048660a:	e8 61 1e 31 00       	call   0x180798470    ;; CALL Mouse.GetBoxXFromColumn
+   18048660f:	f3 0f 58 05 e9 68 77 	addss  xmm0,DWORD PTR [rip+0x27768e9]        # 0x182bfcf00    ;; f32=2.35
+   180486616:	02 
+   180486617:	c7 83 dc 00 00 00 00 	mov    DWORD PTR [rbx+0xdc],0x40d00000
+   18048661e:	00 d0 40 
+   180486621:	c7 83 e8 00 00 00 00 	mov    DWORD PTR [rbx+0xe8],0xc1200000
+   180486628:	00 20 c1 
+   18048662b:	f3 0f 11 83 d8 00 00 	movss  DWORD PTR [rbx+0xd8],xmm0
+   180486632:	00 
+   180486633:	48 8b 05 26 b9 1f 03 	mov    rax,QWORD PTR [rip+0x31fb926]        # 0x183681f60    ;; mem64=0x2000E155
+   18048663a:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   180486641:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+   180486644:	48 85 c9             	test   rcx,rcx
+   180486647:	0f 84 9c 00 00 00    	je     0x1804866e9
+   18048664d:	8b 93 54 01 00 00    	mov    edx,DWORD PTR [rbx+0x154]
+   180486653:	45 33 c0             	xor    r8d,r8d
+   180486656:	ff ca                	dec    edx
+   180486658:	e8 13 1e 31 00       	call   0x180798470    ;; CALL Mouse.GetBoxXFromColumn
+   18048665d:	f3 0f 58 05 9b 68 77 	addss  xmm0,DWORD PTR [rip+0x277689b]        # 0x182bfcf00    ;; f32=2.35
+   180486664:	02 
+   180486665:	f3 0f 11 83 e4 00 00 	movss  DWORD PTR [rbx+0xe4],xmm0
+   18048666c:	00 
+   18048666d:	48 8b 05 ec b8 1f 03 	mov    rax,QWORD PTR [rip+0x31fb8ec]        # 0x183681f60    ;; mem64=0x2000E155
+   180486674:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   18048667b:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+   18048667e:	48 85 c9             	test   rcx,rcx
+   180486681:	74 66                	je     0x1804866e9
+   180486683:	8b 93 50 01 00 00    	mov    edx,DWORD PTR [rbx+0x150]
+   180486689:	45 33 c0             	xor    r8d,r8d
+   18048668c:	ff ca                	dec    edx
+   18048668e:	e8 fd 1d 31 00       	call   0x180798490    ;; CALL Mouse.GetBoxYFromRow
+   180486693:	f3 0f 5c 05 a5 64 77 	subss  xmm0,DWORD PTR [rip+0x27764a5]        # 0x182bfcb40    ;; f32=0.6
+   18048669a:	02 
+   18048669b:	f3 0f 11 83 e0 00 00 	movss  DWORD PTR [rbx+0xe0],xmm0
+   1804866a2:	00 
+   1804866a3:	48 8b 05 b6 b8 1f 03 	mov    rax,QWORD PTR [rip+0x31fb8b6]        # 0x183681f60    ;; mem64=0x2000E155
+   1804866aa:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   1804866b1:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+   1804866b4:	48 85 c9             	test   rcx,rcx
+   1804866b7:	74 30                	je     0x1804866e9
+   1804866b9:	8b 93 54 01 00 00    	mov    edx,DWORD PTR [rbx+0x154]
+   1804866bf:	45 33 c0             	xor    r8d,r8d
+   1804866c2:	ff ca                	dec    edx
+   1804866c4:	e8 a7 1d 31 00       	call   0x180798470    ;; CALL Mouse.GetBoxXFromColumn
+   1804866c9:	f3 0f 58 05 9b 65 77 	addss  xmm0,DWORD PTR [rip+0x277659b]        # 0x182bfcc6c    ;; f32=4
+   1804866d0:	02 
+   1804866d1:	c7 83 f0 00 00 00 00 	mov    DWORD PTR [rbx+0xf0],0xc1200000
+   1804866d8:	00 20 c1 
+   1804866db:	f3 0f 11 83 ec 00 00 	movss  DWORD PTR [rbx+0xec],xmm0
+   1804866e2:	00 
+   1804866e3:	48 83 c4 20          	add    rsp,0x20
+   1804866e7:	5b                   	pop    rbx
+   1804866e8:	c3                   	ret    
+   1804866e9:	e8 d2 95 ee ff       	call   0x18036fcc0
+   1804866ee:	cc                   	int3   
+
+; === GridSystem.get_ColumnCount (RVA 0x4796D0..0x4796F1, size 33 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804796d0:	48 83 ec 28          	sub    rsp,0x28
+   1804796d4:	48 8b 49 20          	mov    rcx,QWORD PTR [rcx+0x20]
+   1804796d8:	48 85 c9             	test   rcx,rcx
+   1804796db:	74 0e                	je     0x1804796eb
+   1804796dd:	45 33 c0             	xor    r8d,r8d
+   1804796e0:	33 d2                	xor    edx,edx
+   1804796e2:	48 83 c4 28          	add    rsp,0x28
+   1804796e6:	e9 15 95 7e 01       	jmp    0x181c62c00    ;; CALL System.Array.GetLength
+   1804796eb:	e8 d0 65 ef ff       	call   0x18036fcc0
+   1804796f0:	cc                   	int3   
+
+; === GridSystem.get_RowCount (RVA 0x479920..0x479944, size 36 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180479920:	48 83 ec 28          	sub    rsp,0x28
+   180479924:	48 8b 49 20          	mov    rcx,QWORD PTR [rcx+0x20]
+   180479928:	48 85 c9             	test   rcx,rcx
+   18047992b:	74 11                	je     0x18047993e
+   18047992d:	45 33 c0             	xor    r8d,r8d
+   180479930:	ba 01 00 00 00       	mov    edx,0x1
+   180479935:	48 83 c4 28          	add    rsp,0x28
+   180479939:	e9 c2 92 7e 01       	jmp    0x181c62c00    ;; CALL System.Array.GetLength
+   18047993e:	e8 7d 63 ef ff       	call   0x18036fcc0
+   180479943:	cc                   	int3   
+
+; === GridSystem.get_ColumnWidth (RVA 0x479700..0x479732, size 50 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180479700:	48 83 ec 38          	sub    rsp,0x38
+   180479704:	33 d2                	xor    edx,edx
+   180479706:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   18047970b:	33 c9                	xor    ecx,ecx
+   18047970d:	e8 5e 91 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   180479712:	33 d2                	xor    edx,edx
+   180479714:	b9 ff ff ff ff       	mov    ecx,0xffffffff
+   180479719:	0f 28 f0             	movaps xmm6,xmm0
+   18047971c:	e8 4f 91 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   180479721:	f3 0f 5c f0          	subss  xmm6,xmm0
+   180479725:	0f 28 c6             	movaps xmm0,xmm6
+   180479728:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   18047972d:	48 83 c4 38          	add    rsp,0x38
+   180479731:	c3                   	ret    
+
+; === GridSystem.get_GridMinX (RVA 0x479830..0x479867, size 55 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180479830:	48 83 ec 38          	sub    rsp,0x38
+   180479834:	33 d2                	xor    edx,edx
+   180479836:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   18047983b:	33 c9                	xor    ecx,ecx
+   18047983d:	e8 2e 90 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   180479842:	33 d2                	xor    edx,edx
+   180479844:	b9 ff ff ff ff       	mov    ecx,0xffffffff
+   180479849:	0f 28 f0             	movaps xmm6,xmm0
+   18047984c:	e8 1f 90 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   180479851:	f3 0f 58 c6          	addss  xmm0,xmm6
+   180479855:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   18047985a:	f3 0f 59 05 da 32 78 	mulss  xmm0,DWORD PTR [rip+0x27832da]        # 0x182bfcb3c    ;; f32=0.5
+   180479861:	02 
+   180479862:	48 83 c4 38          	add    rsp,0x38
+   180479866:	c3                   	ret    
+
+; === GridSystem.get_GridMaxX (RVA 0x479740..0x4797A7, size 103 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180479740:	40 53                	rex push rbx
+   180479742:	48 83 ec 30          	sub    rsp,0x30
+   180479746:	48 8b d9             	mov    rbx,rcx
+   180479749:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   18047974e:	48 8b 49 20          	mov    rcx,QWORD PTR [rcx+0x20]
+   180479752:	48 85 c9             	test   rcx,rcx
+   180479755:	74 4a                	je     0x1804797a1
+   180479757:	45 33 c0             	xor    r8d,r8d
+   18047975a:	33 d2                	xor    edx,edx
+   18047975c:	e8 9f 94 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   180479761:	33 d2                	xor    edx,edx
+   180479763:	8b c8                	mov    ecx,eax
+   180479765:	e8 06 91 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   18047976a:	48 8b 4b 20          	mov    rcx,QWORD PTR [rbx+0x20]
+   18047976e:	0f 28 f0             	movaps xmm6,xmm0
+   180479771:	48 85 c9             	test   rcx,rcx
+   180479774:	74 2b                	je     0x1804797a1
+   180479776:	45 33 c0             	xor    r8d,r8d
+   180479779:	33 d2                	xor    edx,edx
+   18047977b:	e8 80 94 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   180479780:	33 d2                	xor    edx,edx
+   180479782:	8d 48 ff             	lea    ecx,[rax-0x1]
+   180479785:	e8 e6 90 44 00       	call   0x1808c2870    ;; CALL Lawnf.GetBoxXFromColumn
+   18047978a:	f3 0f 58 c6          	addss  xmm0,xmm6
+   18047978e:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180479793:	f3 0f 59 05 a1 33 78 	mulss  xmm0,DWORD PTR [rip+0x27833a1]        # 0x182bfcb3c    ;; f32=0.5
+   18047979a:	02 
+   18047979b:	48 83 c4 30          	add    rsp,0x30
+   18047979f:	5b                   	pop    rbx
+   1804797a0:	c3                   	ret    
+   1804797a1:	e8 1a 65 ef ff       	call   0x18036fcc0
+   1804797a6:	cc                   	int3   
+
+; === GridSystem.get_GridMinY (RVA 0x479870..0x479920, size 176 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180479870:	48 89 5c 24 08       	mov    QWORD PTR [rsp+0x8],rbx
+   180479875:	57                   	push   rdi
+   180479876:	48 83 ec 30          	sub    rsp,0x30
+   18047987a:	48 8b d9             	mov    rbx,rcx
+   18047987d:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   180479882:	48 8b 49 20          	mov    rcx,QWORD PTR [rcx+0x20]
+   180479886:	48 85 c9             	test   rcx,rcx
+   180479889:	0f 84 8b 00 00 00    	je     0x18047991a
+   18047988f:	45 33 c0             	xor    r8d,r8d
+   180479892:	ba 01 00 00 00       	mov    edx,0x1
+   180479897:	e8 64 93 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   18047989c:	48 8b 4b 20          	mov    rcx,QWORD PTR [rbx+0x20]
+   1804798a0:	8b f8                	mov    edi,eax
+   1804798a2:	48 85 c9             	test   rcx,rcx
+   1804798a5:	74 73                	je     0x18047991a
+   1804798a7:	45 33 c0             	xor    r8d,r8d
+   1804798aa:	ba 01 00 00 00       	mov    edx,0x1
+   1804798af:	e8 4c 93 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   1804798b4:	45 33 c0             	xor    r8d,r8d
+   1804798b7:	8b d0                	mov    edx,eax
+   1804798b9:	8b cf                	mov    ecx,edi
+   1804798bb:	e8 d0 8f 44 00       	call   0x1808c2890    ;; CALL Lawnf.GetBoxYFromRow
+   1804798c0:	48 8b 4b 20          	mov    rcx,QWORD PTR [rbx+0x20]
+   1804798c4:	0f 28 f0             	movaps xmm6,xmm0
+   1804798c7:	48 85 c9             	test   rcx,rcx
+   1804798ca:	74 4e                	je     0x18047991a
+   1804798cc:	45 33 c0             	xor    r8d,r8d
+   1804798cf:	ba 01 00 00 00       	mov    edx,0x1
+   1804798d4:	e8 27 93 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   1804798d9:	48 8b 4b 20          	mov    rcx,QWORD PTR [rbx+0x20]
+   1804798dd:	8b f8                	mov    edi,eax
+   1804798df:	48 85 c9             	test   rcx,rcx
+   1804798e2:	74 36                	je     0x18047991a
+   1804798e4:	45 33 c0             	xor    r8d,r8d
+   1804798e7:	ba 01 00 00 00       	mov    edx,0x1
+   1804798ec:	e8 0f 93 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   1804798f1:	8d 4f ff             	lea    ecx,[rdi-0x1]
+   1804798f4:	45 33 c0             	xor    r8d,r8d
+   1804798f7:	8b d0                	mov    edx,eax
+   1804798f9:	e8 92 8f 44 00       	call   0x1808c2890    ;; CALL Lawnf.GetBoxYFromRow
+   1804798fe:	48 8b 5c 24 40       	mov    rbx,QWORD PTR [rsp+0x40]
+   180479903:	f3 0f 58 c6          	addss  xmm0,xmm6
+   180479907:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   18047990c:	f3 0f 59 05 28 32 78 	mulss  xmm0,DWORD PTR [rip+0x2783228]        # 0x182bfcb3c    ;; f32=0.5
+   180479913:	02 
+   180479914:	48 83 c4 30          	add    rsp,0x30
+   180479918:	5f                   	pop    rdi
+   180479919:	c3                   	ret    
+   18047991a:	e8 a1 63 ef ff       	call   0x18036fcc0
+   18047991f:	cc                   	int3   
+
+; === GridSystem.get_GridMaxY (RVA 0x4797B0..0x479825, size 117 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804797b0:	40 53                	rex push rbx
+   1804797b2:	48 83 ec 30          	sub    rsp,0x30
+   1804797b6:	48 8b d9             	mov    rbx,rcx
+   1804797b9:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   1804797be:	48 8b 49 20          	mov    rcx,QWORD PTR [rcx+0x20]
+   1804797c2:	48 85 c9             	test   rcx,rcx
+   1804797c5:	74 58                	je     0x18047981f
+   1804797c7:	45 33 c0             	xor    r8d,r8d
+   1804797ca:	ba 01 00 00 00       	mov    edx,0x1
+   1804797cf:	e8 2c 94 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   1804797d4:	45 33 c0             	xor    r8d,r8d
+   1804797d7:	8b d0                	mov    edx,eax
+   1804797d9:	33 c9                	xor    ecx,ecx
+   1804797db:	e8 b0 90 44 00       	call   0x1808c2890    ;; CALL Lawnf.GetBoxYFromRow
+   1804797e0:	48 8b 4b 20          	mov    rcx,QWORD PTR [rbx+0x20]
+   1804797e4:	0f 28 f0             	movaps xmm6,xmm0
+   1804797e7:	48 85 c9             	test   rcx,rcx
+   1804797ea:	74 33                	je     0x18047981f
+   1804797ec:	45 33 c0             	xor    r8d,r8d
+   1804797ef:	ba 01 00 00 00       	mov    edx,0x1
+   1804797f4:	e8 07 94 7e 01       	call   0x181c62c00    ;; CALL System.Array.GetLength
+   1804797f9:	45 33 c0             	xor    r8d,r8d
+   1804797fc:	8b d0                	mov    edx,eax
+   1804797fe:	b9 ff ff ff ff       	mov    ecx,0xffffffff
+   180479803:	e8 88 90 44 00       	call   0x1808c2890    ;; CALL Lawnf.GetBoxYFromRow
+   180479808:	f3 0f 58 c6          	addss  xmm0,xmm6
+   18047980c:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180479811:	f3 0f 59 05 23 33 78 	mulss  xmm0,DWORD PTR [rip+0x2783323]        # 0x182bfcb3c    ;; f32=0.5
+   180479818:	02 
+   180479819:	48 83 c4 30          	add    rsp,0x30
+   18047981d:	5b                   	pop    rbx
+   18047981e:	c3                   	ret    
+   18047981f:	e8 9c 64 ef ff       	call   0x18036fcc0
+   180479824:	cc                   	int3   
+
+; === Mouse.GetBoxXFromColumn (RVA 0x798470..0x798490, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180798470:	66 0f 6e c2          	movd   xmm0,edx
+   180798474:	0f 5b c0             	cvtdq2ps xmm0,xmm0
+   180798477:	f3 0f 59 05 89 4e 46 	mulss  xmm0,DWORD PTR [rip+0x2464e89]        # 0x182bfd308    ;; f32=1.35
+   18079847e:	02 
+   18079847f:	f3 0f 5c 05 35 52 46 	subss  xmm0,DWORD PTR [rip+0x2465235]        # 0x182bfd6bc    ;; f32=4.8
+   180798486:	02 
+   180798487:	c3                   	ret    
+   180798488:	cc                   	int3   
+   180798489:	cc                   	int3   
+   18079848a:	cc                   	int3   
+   18079848b:	cc                   	int3   
+   18079848c:	cc                   	int3   
+   18079848d:	cc                   	int3   
+   18079848e:	cc                   	int3   
+   18079848f:	cc                   	int3   
+
+; === Mouse.GetBoxYFromRow (RVA 0x798490..0x7984E9, size 89 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180798490:	48 83 ec 28          	sub    rsp,0x28
+   180798494:	48 8b 81 a0 00 00 00 	mov    rax,QWORD PTR [rcx+0xa0]
+   18079849b:	48 85 c0             	test   rax,rax
+   18079849e:	74 43                	je     0x1807984e3
+   1807984a0:	66 0f 6e ca          	movd   xmm1,edx
+   1807984a4:	0f 5b c9             	cvtdq2ps xmm1,xmm1
+   1807984a7:	80 b8 68 02 00 00 00 	cmp    BYTE PTR [rax+0x268],0x0
+   1807984ae:	f3 0f 10 05 d2 4d 46 	movss  xmm0,DWORD PTR [rip+0x2464dd2]        # 0x182bfd288    ;; f32=2.3
+   1807984b5:	02 
+   1807984b6:	75 1a                	jne    0x1807984d2
+   1807984b8:	83 b8 50 01 00 00 06 	cmp    DWORD PTR [rax+0x150],0x6
+   1807984bf:	74 11                	je     0x1807984d2
+   1807984c1:	f3 0f 59 0d 93 47 46 	mulss  xmm1,DWORD PTR [rip+0x2464793]        # 0x182bfcc5c    ;; f32=1.67
+   1807984c8:	02 
+   1807984c9:	f3 0f 5c c1          	subss  xmm0,xmm1
+   1807984cd:	48 83 c4 28          	add    rsp,0x28
+   1807984d1:	c3                   	ret    
+   1807984d2:	f3 0f 59 0d de 51 46 	mulss  xmm1,DWORD PTR [rip+0x24651de]        # 0x182bfd6b8    ;; f32=1.45
+   1807984d9:	02 
+   1807984da:	f3 0f 5c c1          	subss  xmm0,xmm1
+   1807984de:	48 83 c4 28          	add    rsp,0x28
+   1807984e2:	c3                   	ret    
+   1807984e3:	e8 d8 77 bd ff       	call   0x18036fcc0
+   1807984e8:	cc                   	int3   
+
+; === Mouse.GetColumnFromX (RVA 0x7984F0..0x798578, size 136 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1807984f0:	48 83 ec 38          	sub    rsp,0x38
+   1807984f4:	80 3d 31 32 12 03 00 	cmp    BYTE PTR [rip+0x3123231],0x0        # 0x1838bb72c
+   1807984fb:	0f 29 74 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm6
+   180798500:	0f 28 f1             	movaps xmm6,xmm1
+   180798503:	75 13                	jne    0x180798518
+   180798505:	48 8d 0d ec 1f f0 02 	lea    rcx,[rip+0x2f01fec]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   18079850c:	e8 4f 75 bd ff       	call   0x18036fa60
+   180798511:	c6 05 14 32 12 03 01 	mov    BYTE PTR [rip+0x3123214],0x1        # 0x1838bb72c
+   180798518:	f3 0f 10 05 a4 51 46 	movss  xmm0,DWORD PTR [rip+0x24651a4]        # 0x182bfd6c4    ;; f32=-5.6
+   18079851f:	02 
+   180798520:	0f 2f c6             	comiss xmm0,xmm6
+   180798523:	77 41                	ja     0x180798566
+   180798525:	48 8b 05 cc 1f f0 02 	mov    rax,QWORD PTR [rip+0x2f01fcc]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   18079852c:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   180798533:	48 8b 01             	mov    rax,QWORD PTR [rcx]
+   180798536:	48 85 c0             	test   rax,rax
+   180798539:	74 37                	je     0x180798572
+   18079853b:	f3 0f 58 35 7d 51 46 	addss  xmm6,DWORD PTR [rip+0x246517d]        # 0x182bfd6c0    ;; f32=5.6
+   180798542:	02 
+   180798543:	8b 88 54 01 00 00    	mov    ecx,DWORD PTR [rax+0x154]
+   180798549:	ff c9                	dec    ecx
+   18079854b:	f3 0f 5e 35 b5 4d 46 	divss  xmm6,DWORD PTR [rip+0x2464db5]        # 0x182bfd308    ;; f32=1.35
+   180798552:	02 
+   180798553:	f3 0f 2c c6          	cvttss2si eax,xmm6
+   180798557:	3b c1                	cmp    eax,ecx
+   180798559:	0f 4d c1             	cmovge eax,ecx
+   18079855c:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   180798561:	48 83 c4 38          	add    rsp,0x38
+   180798565:	c3                   	ret    
+   180798566:	0f 28 74 24 20       	movaps xmm6,XMMWORD PTR [rsp+0x20]
+   18079856b:	33 c0                	xor    eax,eax
+   18079856d:	48 83 c4 38          	add    rsp,0x38
+   180798571:	c3                   	ret    
+   180798572:	e8 49 77 bd ff       	call   0x18036fcc0
+   180798577:	cc                   	int3   
+
+; === Mouse.GetRowFromY (RVA 0x798ED0..0x798FF4, size 292 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180798ed0:	48 83 ec 48          	sub    rsp,0x48
+   180798ed4:	80 3d 52 28 12 03 00 	cmp    BYTE PTR [rip+0x3122852],0x0        # 0x1838bb72d
+   180798edb:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   180798ee0:	0f 28 f2             	movaps xmm6,xmm2
+   180798ee3:	0f 29 7c 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm7
+   180798ee8:	0f 28 f9             	movaps xmm7,xmm1
+   180798eeb:	75 13                	jne    0x180798f00
+   180798eed:	48 8d 0d 04 16 f0 02 	lea    rcx,[rip+0x2f01604]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   180798ef4:	e8 67 6b bd ff       	call   0x18036fa60
+   180798ef9:	c6 05 2d 28 12 03 01 	mov    BYTE PTR [rip+0x312282d],0x1        # 0x1838bb72d
+   180798f00:	48 8b 15 f1 15 f0 02 	mov    rdx,QWORD PTR [rip+0x2f015f1]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   180798f07:	48 8b 82 b8 00 00 00 	mov    rax,QWORD PTR [rdx+0xb8]
+   180798f0e:	48 8b 08             	mov    rcx,QWORD PTR [rax]
+   180798f11:	48 85 c9             	test   rcx,rcx
+   180798f14:	0f 84 d4 00 00 00    	je     0x180798fee
+   180798f1a:	80 b9 68 02 00 00 00 	cmp    BYTE PTR [rcx+0x268],0x0
+   180798f21:	75 2e                	jne    0x180798f51
+   180798f23:	f3 0f 10 05 7d 44 46 	movss  xmm0,DWORD PTR [rip+0x246447d]        # 0x182bfd3a8    ;; f32=3.7
+   180798f2a:	02 
+   180798f2b:	0f 2f f0             	comiss xmm6,xmm0
+   180798f2e:	0f 87 a9 00 00 00    	ja     0x180798fdd
+   180798f34:	83 b9 50 01 00 00 06 	cmp    DWORD PTR [rcx+0x150],0x6
+   180798f3b:	f3 0f 5c c6          	subss  xmm0,xmm6
+   180798f3f:	8b 89 50 01 00 00    	mov    ecx,DWORD PTR [rcx+0x150]
+   180798f45:	74 32                	je     0x180798f79
+   180798f47:	f3 0f 5e 05 0d 3d 46 	divss  xmm0,DWORD PTR [rip+0x2463d0d]        # 0x182bfcc5c    ;; f32=1.67
+   180798f4e:	02 
+   180798f4f:	eb 30                	jmp    0x180798f81
+   180798f51:	f3 0f 10 05 fb 3b 46 	movss  xmm0,DWORD PTR [rip+0x2463bfb]        # 0x182bfcb54    ;; f32=1.5
+   180798f58:	02 
+   180798f59:	0f 2f c7             	comiss xmm0,xmm7
+   180798f5c:	73 3d                	jae    0x180798f9b
+   180798f5e:	0f 2f 35 43 44 46 02 	comiss xmm6,DWORD PTR [rip+0x2464443]        # 0x182bfd3a8    ;; f32=3.7
+   180798f65:	77 76                	ja     0x180798fdd
+   180798f67:	f3 0f 10 05 fd 3c 46 	movss  xmm0,DWORD PTR [rip+0x2463cfd]        # 0x182bfcc6c    ;; f32=4
+   180798f6e:	02 
+   180798f6f:	8b 89 50 01 00 00    	mov    ecx,DWORD PTR [rcx+0x150]
+   180798f75:	f3 0f 5c c6          	subss  xmm0,xmm6
+   180798f79:	f3 0f 5e 05 37 47 46 	divss  xmm0,DWORD PTR [rip+0x2464737]        # 0x182bfd6b8    ;; f32=1.45
+   180798f80:	02 
+   180798f81:	ff c9                	dec    ecx
+   180798f83:	f3 0f 2c c0          	cvttss2si eax,xmm0
+   180798f87:	3b c1                	cmp    eax,ecx
+   180798f89:	0f 4d c1             	cmovge eax,ecx
+   180798f8c:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   180798f91:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   180798f96:	48 83 c4 48          	add    rsp,0x48
+   180798f9a:	c3                   	ret    
+   180798f9b:	f3 0f 59 3d 1d 40 46 	mulss  xmm7,DWORD PTR [rip+0x246401d]        # 0x182bfcfc0    ;; f32=0.22
+   180798fa2:	02 
+   180798fa3:	f3 0f 10 05 ad 3c 46 	movss  xmm0,DWORD PTR [rip+0x2463cad]        # 0x182bfcc58    ;; f32=1.6
+   180798faa:	02 
+   180798fab:	f3 0f 5c f7          	subss  xmm6,xmm7
+   180798faf:	f3 0f 5c 35 85 3b 46 	subss  xmm6,DWORD PTR [rip+0x2463b85]        # 0x182bfcb3c    ;; f32=0.5
+   180798fb6:	02 
+   180798fb7:	0f 2f f0             	comiss xmm6,xmm0
+   180798fba:	77 21                	ja     0x180798fdd
+   180798fbc:	f3 0f 5c c6          	subss  xmm0,xmm6
+   180798fc0:	f3 0f 5e 05 98 3e 46 	divss  xmm0,DWORD PTR [rip+0x2463e98]        # 0x182bfce60    ;; f32=1.4
+   180798fc7:	02 
+   180798fc8:	f3 0f 2c c0          	cvttss2si eax,xmm0
+   180798fcc:	ff c0                	inc    eax
+   180798fce:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   180798fd3:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   180798fd8:	48 83 c4 48          	add    rsp,0x48
+   180798fdc:	c3                   	ret    
+   180798fdd:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   180798fe2:	33 c0                	xor    eax,eax
+   180798fe4:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   180798fe9:	48 83 c4 48          	add    rsp,0x48
+   180798fed:	c3                   	ret    
+   180798fee:	e8 cd 6c bd ff       	call   0x18036fcc0
+   180798ff3:	cc                   	int3   
+
+; === Lawnf.GetBoxXFromColumn (RVA 0x8C2870..0x8C2890, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1808c2870:	66 0f 6e c1          	movd   xmm0,ecx
+   1808c2874:	0f 5b c0             	cvtdq2ps xmm0,xmm0
+   1808c2877:	f3 0f 59 05 89 aa 33 	mulss  xmm0,DWORD PTR [rip+0x233aa89]        # 0x182bfd308    ;; f32=1.35
+   1808c287e:	02 
+   1808c287f:	f3 0f 5c 05 35 ae 33 	subss  xmm0,DWORD PTR [rip+0x233ae35]        # 0x182bfd6bc    ;; f32=4.8
+   1808c2886:	02 
+   1808c2887:	c3                   	ret    
+   1808c2888:	cc                   	int3   
+   1808c2889:	cc                   	int3   
+   1808c288a:	cc                   	int3   
+   1808c288b:	cc                   	int3   
+   1808c288c:	cc                   	int3   
+   1808c288d:	cc                   	int3   
+   1808c288e:	cc                   	int3   
+   1808c288f:	cc                   	int3   
+
+; === Lawnf.GetBoxYFromRow (RVA 0x8C2890..0x8C28C0, size 48 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1808c2890:	f3 0f 10 05 f0 a9 33 	movss  xmm0,DWORD PTR [rip+0x233a9f0]        # 0x182bfd288    ;; f32=2.3
+   1808c2897:	02 
+   1808c2898:	66 0f 6e c9          	movd   xmm1,ecx
+   1808c289c:	0f 5b c9             	cvtdq2ps xmm1,xmm1
+   1808c289f:	83 fa 06             	cmp    edx,0x6
+   1808c28a2:	74 0d                	je     0x1808c28b1
+   1808c28a4:	f3 0f 59 0d b0 a3 33 	mulss  xmm1,DWORD PTR [rip+0x233a3b0]        # 0x182bfcc5c    ;; f32=1.67
+   1808c28ab:	02 
+   1808c28ac:	f3 0f 5c c1          	subss  xmm0,xmm1
+   1808c28b0:	c3                   	ret    
+   1808c28b1:	f3 0f 59 0d ff ad 33 	mulss  xmm1,DWORD PTR [rip+0x233adff]        # 0x182bfd6b8    ;; f32=1.45
+   1808c28b8:	02 
+   1808c28b9:	f3 0f 5c c1          	subss  xmm0,xmm1
+   1808c28bd:	c3                   	ret    
+   1808c28be:	cc                   	int3   
+   1808c28bf:	cc                   	int3   
+
+; === Lawnf.GetColumnFromX (RVA 0x8C2BA0..0x8C2BC0, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1808c2ba0:	f3 0f 58 05 18 ab 33 	addss  xmm0,DWORD PTR [rip+0x233ab18]        # 0x182bfd6c0    ;; f32=5.6
+   1808c2ba7:	02 
+   1808c2ba8:	f3 0f 5e 05 58 a7 33 	divss  xmm0,DWORD PTR [rip+0x233a758]        # 0x182bfd308    ;; f32=1.35
+   1808c2baf:	02 
+   1808c2bb0:	f3 0f 2c c0          	cvttss2si eax,xmm0
+   1808c2bb4:	c3                   	ret    
+   1808c2bb5:	cc                   	int3   
+   1808c2bb6:	cc                   	int3   
+   1808c2bb7:	cc                   	int3   
+   1808c2bb8:	cc                   	int3   
+   1808c2bb9:	cc                   	int3   
+   1808c2bba:	cc                   	int3   
+   1808c2bbb:	cc                   	int3   
+   1808c2bbc:	cc                   	int3   
+   1808c2bbd:	cc                   	int3   
+   1808c2bbe:	cc                   	int3   
+   1808c2bbf:	cc                   	int3   
+
+; === Lawnf.GetRowFromY (RVA 0x8C6290..0x8C62B0, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1808c6290:	f3 0f 10 0d 10 71 33 	movss  xmm1,DWORD PTR [rip+0x2337110]        # 0x182bfd3a8    ;; f32=3.7
+   1808c6297:	02 
+   1808c6298:	f3 0f 5c c8          	subss  xmm1,xmm0
+   1808c629c:	f3 0f 5e 0d b8 69 33 	divss  xmm1,DWORD PTR [rip+0x23369b8]        # 0x182bfcc5c    ;; f32=1.67
+   1808c62a3:	02 
+   1808c62a4:	f3 0f 2c c1          	cvttss2si eax,xmm1
+   1808c62a8:	c3                   	ret    
+   1808c62a9:	cc                   	int3   
+   1808c62aa:	cc                   	int3   
+   1808c62ab:	cc                   	int3   
+   1808c62ac:	cc                   	int3   
+   1808c62ad:	cc                   	int3   
+   1808c62ae:	cc                   	int3   
+   1808c62af:	cc                   	int3   
+
+; === Lawnf.GetPlantPosition (RVA 0x8C40D0..0x8C429B, size 459 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1808c40d0:	48 89 5c 24 18       	mov    QWORD PTR [rsp+0x18],rbx
+   1808c40d5:	57                   	push   rdi
+   1808c40d6:	41 56                	push   r14
+   1808c40d8:	41 57                	push   r15
+   1808c40da:	48 83 ec 40          	sub    rsp,0x40
+   1808c40de:	80 3d 83 7e ff 02 00 	cmp    BYTE PTR [rip+0x2ff7e83],0x0        # 0x1838bbf68
+   1808c40e5:	45 8b f9             	mov    r15d,r9d
+   1808c40e8:	45 8b f0             	mov    r14d,r8d
+   1808c40eb:	8b fa                	mov    edi,edx
+   1808c40ed:	48 8b d9             	mov    rbx,rcx
+   1808c40f0:	75 13                	jne    0x1808c4105
+   1808c40f2:	48 8d 0d 67 de db 02 	lea    rcx,[rip+0x2dbde67]        # 0x183681f60    ;; mem64=0x2000E155
+   1808c40f9:	e8 62 b9 aa ff       	call   0x18036fa60
+   1808c40fe:	c6 05 63 7e ff 02 01 	mov    BYTE PTR [rip+0x2ff7e63],0x1        # 0x1838bbf68
+   1808c4105:	48 8b 05 54 de db 02 	mov    rax,QWORD PTR [rip+0x2dbde54]        # 0x183681f60    ;; mem64=0x2000E155
+   1808c410c:	48 89 6c 24 60       	mov    QWORD PTR [rsp+0x60],rbp
+   1808c4111:	48 89 74 24 68       	mov    QWORD PTR [rsp+0x68],rsi
+   1808c4116:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   1808c411b:	4c 8b 90 b8 00 00 00 	mov    r10,QWORD PTR [rax+0xb8]
+   1808c4122:	0f 29 7c 24 20       	movaps XMMWORD PTR [rsp+0x20],xmm7
+   1808c4127:	49 8b 0a             	mov    rcx,QWORD PTR [r10]
+   1808c412a:	48 85 c9             	test   rcx,rcx
+   1808c412d:	0f 84 62 01 00 00    	je     0x1808c4295
+   1808c4133:	45 33 c0             	xor    r8d,r8d
+   1808c4136:	8b d7                	mov    edx,edi
+   1808c4138:	e8 33 43 ed ff       	call   0x180798470    ;; CALL Mouse.GetBoxXFromColumn
+   1808c413d:	48 8b 05 1c de db 02 	mov    rax,QWORD PTR [rip+0x2dbde1c]        # 0x183681f60    ;; mem64=0x2000E155
+   1808c4144:	0f 28 f8             	movaps xmm7,xmm0
+   1808c4147:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   1808c414e:	48 8b 09             	mov    rcx,QWORD PTR [rcx]
+   1808c4151:	48 85 c9             	test   rcx,rcx
+   1808c4154:	0f 84 3b 01 00 00    	je     0x1808c4295
+   1808c415a:	45 33 c9             	xor    r9d,r9d
+   1808c415d:	45 8b c6             	mov    r8d,r14d
+   1808c4160:	0f 28 c8             	movaps xmm1,xmm0
+   1808c4163:	e8 18 44 ed ff       	call   0x180798580    ;; CALL Mouse.GetLandY
+   1808c4168:	0f 28 f0             	movaps xmm6,xmm0
+   1808c416b:	f3 0f 58 35 c1 89 33 	addss  xmm6,DWORD PTR [rip+0x23389c1]        # 0x182bfcb34    ;; f32=0.3
+   1808c4172:	02 
+   1808c4173:	48 85 db             	test   rbx,rbx
+   1808c4176:	0f 84 19 01 00 00    	je     0x1808c4295
+   1808c417c:	80 bb 68 02 00 00 00 	cmp    BYTE PTR [rbx+0x268],0x0
+   1808c4183:	74 1b                	je     0x1808c41a0
+   1808c4185:	83 ff 05             	cmp    edi,0x5
+   1808c4188:	7d 16                	jge    0x1808c41a0
+   1808c418a:	33 d2                	xor    edx,edx
+   1808c418c:	41 8b cf             	mov    ecx,r15d
+   1808c418f:	e8 3c 55 09 00       	call   0x1809596d0    ;; CALL TypeMgr.DoubleBoxPlants
+   1808c4194:	84 c0                	test   al,al
+   1808c4196:	74 08                	je     0x1808c41a0
+   1808c4198:	f3 0f 58 35 84 89 33 	addss  xmm6,DWORD PTR [rip+0x2338984]        # 0x182bfcb24    ;; f32=0.1
+   1808c419f:	02 
+   1808c41a0:	85 ff                	test   edi,edi
+   1808c41a2:	78 1e                	js     0x1808c41c2
+   1808c41a4:	3b bb 54 01 00 00    	cmp    edi,DWORD PTR [rbx+0x154]
+   1808c41aa:	7d 16                	jge    0x1808c41c2
+   1808c41ac:	45 85 f6             	test   r14d,r14d
+   1808c41af:	78 11                	js     0x1808c41c2
+   1808c41b1:	33 f6                	xor    esi,esi
+   1808c41b3:	44 3b b3 50 01 00 00 	cmp    r14d,DWORD PTR [rbx+0x150]
+   1808c41ba:	8b ee                	mov    ebp,esi
+   1808c41bc:	40 0f 9c c5          	setl   bpl
+   1808c41c0:	eb 04                	jmp    0x1808c41c6
+   1808c41c2:	33 f6                	xor    esi,esi
+   1808c41c4:	8b ee                	mov    ebp,esi
+   1808c41c6:	33 d2                	xor    edx,edx
+   1808c41c8:	41 8b cf             	mov    ecx,r15d
+   1808c41cb:	e8 10 64 09 00       	call   0x18095a5e0    ;; CALL TypeMgr.IsPot
+   1808c41d0:	84 c0                	test   al,al
+   1808c41d2:	75 3a                	jne    0x1808c420e
+   1808c41d4:	85 ed                	test   ebp,ebp
+   1808c41d6:	74 3e                	je     0x1808c4216
+   1808c41d8:	48 8b 4b 60          	mov    rcx,QWORD PTR [rbx+0x60]
+   1808c41dc:	48 85 c9             	test   rcx,rcx
+   1808c41df:	0f 84 b0 00 00 00    	je     0x1808c4295
+   1808c41e5:	45 33 c9             	xor    r9d,r9d
+   1808c41e8:	45 8b c6             	mov    r8d,r14d
+   1808c41eb:	8b d7                	mov    edx,edi
+   1808c41ed:	e8 be 4d bb ff       	call   0x180478fb0    ;; CALL GridSystem.HasPot
+   1808c41f2:	84 c0                	test   al,al
+   1808c41f4:	74 20                	je     0x1808c4216
+   1808c41f6:	41 8d 87 05 ff ff ff 	lea    eax,[r15-0xfb]
+   1808c41fd:	a9 fb ff ff ff       	test   eax,0xfffffffb
+   1808c4202:	74 12                	je     0x1808c4216
+   1808c4204:	f3 0f 58 35 18 89 33 	addss  xmm6,DWORD PTR [rip+0x2338918]        # 0x182bfcb24    ;; f32=0.1
+   1808c420b:	02 
+   1808c420c:	eb 08                	jmp    0x1808c4216
+   1808c420e:	f3 0f 58 35 a6 89 33 	addss  xmm6,DWORD PTR [rip+0x23389a6]        # 0x182bfcbbc    ;; f32=-0.3
+   1808c4215:	02 
+   1808c4216:	f3 0f 10 9c 24 80 00 	movss  xmm3,DWORD PTR [rsp+0x80]
+   1808c421d:	00 00 
+   1808c421f:	0f 57 d2             	xorps  xmm2,xmm2
+   1808c4222:	f3 0f 10 a4 24 84 00 	movss  xmm4,DWORD PTR [rsp+0x84]
+   1808c4229:	00 00 
+   1808c422b:	0f 28 c3             	movaps xmm0,xmm3
+   1808c422e:	0f 28 cc             	movaps xmm1,xmm4
+   1808c4231:	f3 0f 5c c2          	subss  xmm0,xmm2
+   1808c4235:	f3 0f 5c ca          	subss  xmm1,xmm2
+   1808c4239:	f3 0f 59 c0          	mulss  xmm0,xmm0
+   1808c423d:	f3 0f 59 c9          	mulss  xmm1,xmm1
+   1808c4241:	f3 0f 58 c8          	addss  xmm1,xmm0
+   1808c4245:	f3 0f 10 05 e3 89 33 	movss  xmm0,DWORD PTR [rip+0x23389e3]        # 0x182bfcc30    ;; f32=1e-10
+   1808c424c:	02 
+   1808c424d:	0f 2f c1             	comiss xmm0,xmm1
+   1808c4250:	40 0f 97 c6          	seta   sil
+   1808c4254:	85 f6                	test   esi,esi
+   1808c4256:	75 12                	jne    0x1808c426a
+   1808c4258:	0f 28 fb             	movaps xmm7,xmm3
+   1808c425b:	0f 28 f4             	movaps xmm6,xmm4
+   1808c425e:	f3 0f 5c 35 ce 88 33 	subss  xmm6,DWORD PTR [rip+0x23388ce]        # 0x182bfcb34    ;; f32=0.3
+   1808c4265:	02 
+   1808c4266:	f3 0f 5c fa          	subss  xmm7,xmm2
+   1808c426a:	48 8b 74 24 68       	mov    rsi,QWORD PTR [rsp+0x68]
+   1808c426f:	48 8b 6c 24 60       	mov    rbp,QWORD PTR [rsp+0x60]
+   1808c4274:	48 8b 5c 24 70       	mov    rbx,QWORD PTR [rsp+0x70]
+   1808c4279:	0f 14 fe             	unpcklps xmm7,xmm6
+   1808c427c:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   1808c4281:	66 48 0f 7e f8       	movq   rax,xmm7
+   1808c4286:	0f 28 7c 24 20       	movaps xmm7,XMMWORD PTR [rsp+0x20]
+   1808c428b:	48 83 c4 40          	add    rsp,0x40
+   1808c428f:	41 5f                	pop    r15
+   1808c4291:	41 5e                	pop    r14
+   1808c4293:	5f                   	pop    rdi
+   1808c4294:	c3                   	ret    
+   1808c4295:	e8 26 ba aa ff       	call   0x18036fcc0
+   1808c429a:	cc                   	int3   
+
+; === CreateBullet.SetBullet (RVA 0x4536D0..0x4538FA, size 554 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   1804536d0:	48 89 6c 24 18       	mov    QWORD PTR [rsp+0x18],rbp
+   1804536d5:	56                   	push   rsi
+   1804536d6:	48 81 ec 80 00 00 00 	sub    rsp,0x80
+   1804536dd:	80 3d fa 6a 46 03 00 	cmp    BYTE PTR [rip+0x3466afa],0x0        # 0x1838ba1de
+   1804536e4:	41 8b f1             	mov    esi,r9d
+   1804536e7:	0f 29 74 24 70       	movaps XMMWORD PTR [rsp+0x70],xmm6
+   1804536ec:	48 8b e9             	mov    rbp,rcx
+   1804536ef:	0f 29 7c 24 60       	movaps XMMWORD PTR [rsp+0x60],xmm7
+   1804536f4:	0f 28 f1             	movaps xmm6,xmm1
+   1804536f7:	0f 28 fa             	movaps xmm7,xmm2
+   1804536fa:	75 2b                	jne    0x180453727
+   1804536fc:	48 8d 0d 75 a5 24 03 	lea    rcx,[rip+0x324a575]        # 0x18369dc78    ;; mem64=0x2000A763
+   180453703:	e8 58 c3 f1 ff       	call   0x18036fa60
+   180453708:	48 8d 0d 61 de 25 03 	lea    rcx,[rip+0x325de61]        # 0x1836b1570    ;; mem64=0xC003AF1B
+   18045370f:	e8 4c c3 f1 ff       	call   0x18036fa60
+   180453714:	48 8d 0d 95 99 22 03 	lea    rcx,[rip+0x3229995]        # 0x18367d0b0    ;; mem64=0xC003EEA9
+   18045371b:	e8 40 c3 f1 ff       	call   0x18036fa60
+   180453720:	c6 05 b7 6a 46 03 01 	mov    BYTE PTR [rip+0x3466ab7],0x1        # 0x1838ba1de
+   180453727:	48 8b 05 4a a5 24 03 	mov    rax,QWORD PTR [rip+0x324a54a]        # 0x18369dc78    ;; mem64=0x2000A763
+   18045372e:	48 c7 44 24 20 00 00 	mov    QWORD PTR [rsp+0x20],0x0
+   180453735:	00 00 
+   180453737:	48 89 9c 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rbx
+   18045373e:	00 
+   18045373f:	48 89 bc 24 98 00 00 	mov    QWORD PTR [rsp+0x98],rdi
+   180453746:	00 
+   180453747:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   18045374e:	44 0f 29 44 24 50    	movaps XMMWORD PTR [rsp+0x50],xmm8
+   180453754:	48 8b 01             	mov    rax,QWORD PTR [rcx]
+   180453757:	48 85 c0             	test   rax,rax
+   18045375a:	0f 84 94 01 00 00    	je     0x1804538f4
+   180453760:	48 8b 48 20          	mov    rcx,QWORD PTR [rax+0x20]
+   180453764:	48 85 c9             	test   rcx,rcx
+   180453767:	0f 84 87 01 00 00    	je     0x1804538f4
+   18045376d:	4c 8b 0d fc dd 25 03 	mov    r9,QWORD PTR [rip+0x325ddfc]        # 0x1836b1570    ;; mem64=0xC003AF1B
+   180453774:	4c 8d 44 24 20       	lea    r8,[rsp+0x20]
+   180453779:	8b 94 24 b0 00 00 00 	mov    edx,DWORD PTR [rsp+0xb0]
+   180453780:	e8 0b d3 14 01       	call   0x1815a0a90
+   180453785:	84 c0                	test   al,al
+   180453787:	0f 84 63 01 00 00    	je     0x1804538f0
+   18045378d:	48 8b 4c 24 20       	mov    rcx,QWORD PTR [rsp+0x20]
+   180453792:	48 85 c9             	test   rcx,rcx
+   180453795:	0f 84 59 01 00 00    	je     0x1804538f4
+   18045379b:	48 8b 15 0e 99 22 03 	mov    rdx,QWORD PTR [rip+0x322990e]        # 0x18367d0b0    ;; mem64=0xC003EEA9
+   1804537a2:	e8 29 1b a7 00       	call   0x180ec52d0
+   1804537a7:	48 8b d8             	mov    rbx,rax
+   1804537aa:	48 85 c0             	test   rax,rax
+   1804537ad:	0f 84 41 01 00 00    	je     0x1804538f4
+   1804537b3:	33 d2                	xor    edx,edx
+   1804537b5:	48 8b c8             	mov    rcx,rax
+   1804537b8:	e8 43 b3 71 00       	call   0x180b6eb00    ;; CALL Bullet.BeginEventLifetime
+   1804537bd:	33 d2                	xor    edx,edx
+   1804537bf:	48 8b cb             	mov    rcx,rbx
+   1804537c2:	e8 d9 71 4d 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+   1804537c7:	80 3d e3 67 46 03 00 	cmp    BYTE PTR [rip+0x34667e3],0x0        # 0x1838b9fb1    ;; mem64=0x0
+   1804537ce:	48 8b f8             	mov    rdi,rax
+   1804537d1:	45 0f 57 c0          	xorps  xmm8,xmm8
+   1804537d5:	75 13                	jne    0x1804537ea
+   1804537d7:	48 8d 0d 72 55 24 03 	lea    rcx,[rip+0x3245572]        # 0x183698d50    ;; mem64=0x2000EEAD
+   1804537de:	e8 7d c2 f1 ff       	call   0x18036fa60
+   1804537e3:	c6 05 c7 67 46 03 01 	mov    BYTE PTR [rip+0x34667c7],0x1        # 0x1838b9fb1    ;; mem64=0x0
+   1804537ea:	48 8b 0d 5f 55 24 03 	mov    rcx,QWORD PTR [rip+0x324555f]        # 0x183698d50    ;; mem64=0x2000EEAD
+   1804537f1:	48 8b 81 b8 00 00 00 	mov    rax,QWORD PTR [rcx+0xb8]
+   1804537f8:	48 85 ff             	test   rdi,rdi
+   1804537fb:	0f 84 f3 00 00 00    	je     0x1804538f4
+   180453801:	0f 10 00             	movups xmm0,XMMWORD PTR [rax]
+   180453804:	45 33 c9             	xor    r9d,r9d
+   180453807:	4c 8d 44 24 40       	lea    r8,[rsp+0x40]
+   18045380c:	0f 28 ce             	movaps xmm1,xmm6
+   18045380f:	f3 44 0f 11 44 24 38 	movss  DWORD PTR [rsp+0x38],xmm8
+   180453816:	0f 14 cf             	unpcklps xmm1,xmm7
+   180453819:	48 8d 54 24 30       	lea    rdx,[rsp+0x30]
+   18045381e:	48 8b cf             	mov    rcx,rdi
+   180453821:	0f 29 44 24 40       	movaps XMMWORD PTR [rsp+0x40],xmm0
+   180453826:	f2 0f 11 4c 24 30    	movsd  QWORD PTR [rsp+0x30],xmm1
+   18045382c:	e8 af c0 4e 02       	call   0x18293f8e0    ;; CALL UnityEngine.Transform.SetPositionAndRotation
+   180453831:	48 8b 4b 38          	mov    rcx,QWORD PTR [rbx+0x38]
+   180453835:	48 85 c9             	test   rcx,rcx
+   180453838:	0f 84 b6 00 00 00    	je     0x1804538f4
+   18045383e:	0f 28 c6             	movaps xmm0,xmm6
+   180453841:	45 33 c0             	xor    r8d,r8d
+   180453844:	0f 14 c7             	unpcklps xmm0,xmm7
+   180453847:	66 48 0f 7e c2       	movq   rdx,xmm0
+   18045384c:	e8 4f 8e 53 02       	call   0x18298c6a0    ;; CALL UnityEngine.Rigidbody2D.set_position
+   180453851:	8b 94 24 b8 00 00 00 	mov    edx,DWORD PTR [rsp+0xb8]
+   180453858:	45 33 c0             	xor    r8d,r8d
+   18045385b:	48 8b cb             	mov    rcx,rbx
+   18045385e:	89 b3 c0 00 00 00    	mov    DWORD PTR [rbx+0xc0],esi
+   180453864:	e8 47 0b 72 00       	call   0x180b743b0    ;; CALL Bullet.set_MoveWay
+   180453869:	0f b6 84 24 c0 00 00 	movzx  eax,BYTE PTR [rsp+0xc0]
+   180453870:	00 
+   180453871:	45 33 c0             	xor    r8d,r8d
+   180453874:	48 8b d3             	mov    rdx,rbx
+   180453877:	89 83 e8 00 00 00    	mov    DWORD PTR [rbx+0xe8],eax
+   18045387d:	48 8b cd             	mov    rcx,rbp
+   180453880:	e8 ab f9 ff ff       	call   0x180453230    ;; CALL CreateBullet.AddToList
+   180453885:	83 bc 24 b8 00 00 00 	cmp    DWORD PTR [rsp+0xb8],0x9
+   18045388c:	09 
+   18045388d:	b8 0b 00 00 00       	mov    eax,0xb
+   180453892:	48 8b d3             	mov    rdx,rbx
+   180453895:	48 8b cd             	mov    rcx,rbp
+   180453898:	0f 44 f0             	cmove  esi,eax
+   18045389b:	45 33 c9             	xor    r9d,r9d
+   18045389e:	44 8b c6             	mov    r8d,esi
+   1804538a1:	e8 5a 00 00 00       	call   0x180453900    ;; CALL CreateBullet.SetLayer
+   1804538a6:	48 8b 13             	mov    rdx,QWORD PTR [rbx]
+   1804538a9:	48 8b cb             	mov    rcx,rbx
+   1804538ac:	48 8b 82 d8 01 00 00 	mov    rax,QWORD PTR [rdx+0x1d8]
+   1804538b3:	48 8b 92 e0 01 00 00 	mov    rdx,QWORD PTR [rdx+0x1e0]
+   1804538ba:	ff d0                	call   rax
+   1804538bc:	48 8b c3             	mov    rax,rbx
+   1804538bf:	44 0f 28 44 24 50    	movaps xmm8,XMMWORD PTR [rsp+0x50]
+   1804538c5:	48 8b bc 24 98 00 00 	mov    rdi,QWORD PTR [rsp+0x98]
+   1804538cc:	00 
+   1804538cd:	48 8b 9c 24 90 00 00 	mov    rbx,QWORD PTR [rsp+0x90]
+   1804538d4:	00 
+   1804538d5:	48 8b ac 24 a0 00 00 	mov    rbp,QWORD PTR [rsp+0xa0]
+   1804538dc:	00 
+   1804538dd:	0f 28 74 24 70       	movaps xmm6,XMMWORD PTR [rsp+0x70]
+   1804538e2:	0f 28 7c 24 60       	movaps xmm7,XMMWORD PTR [rsp+0x60]
+   1804538e7:	48 81 c4 80 00 00 00 	add    rsp,0x80
+   1804538ee:	5e                   	pop    rsi
+   1804538ef:	c3                   	ret    
+   1804538f0:	33 c0                	xor    eax,eax
+   1804538f2:	eb cb                	jmp    0x1804538bf
+   1804538f4:	e8 c7 c3 f1 ff       	call   0x18036fcc0
+   1804538f9:	cc                   	int3   
+
+; === Bullet.InitData (RVA 0xB71630..0xB71A62, size 1074 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180b71630:	48 89 5c 24 10       	mov    QWORD PTR [rsp+0x10],rbx
+   180b71635:	57                   	push   rdi
+   180b71636:	48 83 ec 20          	sub    rsp,0x20
+   180b7163a:	80 3d c2 be d4 02 00 	cmp    BYTE PTR [rip+0x2d4bec2],0x0        # 0x1838bd503
+   180b71641:	48 8b d9             	mov    rbx,rcx
+   180b71644:	75 4f                	jne    0x180b71695
+   180b71646:	48 8d 0d ab 8e b2 02 	lea    rcx,[rip+0x2b28eab]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   180b7164d:	e8 0e e4 7f ff       	call   0x18036fa60
+   180b71652:	48 8d 0d 4f 28 b8 02 	lea    rcx,[rip+0x2b8284f]        # 0x1836f3ea8    ;; mem64=0x2000D857
+   180b71659:	e8 02 e4 7f ff       	call   0x18036fa60
+   180b7165e:	48 8d 0d fb 7a b1 02 	lea    rcx,[rip+0x2b17afb]        # 0x183689160    ;; mem64=0x2000E595
+   180b71665:	e8 f6 e3 7f ff       	call   0x18036fa60
+   180b7166a:	48 8d 0d ef 0d b1 02 	lea    rcx,[rip+0x2b10def]        # 0x183682460    ;; mem64=0x20009815
+   180b71671:	e8 ea e3 7f ff       	call   0x18036fa60
+   180b71676:	48 8d 0d db 35 b4 02 	lea    rcx,[rip+0x2b435db]        # 0x1836b4c58    ;; STR[7070]='Plant'
+   180b7167d:	e8 de e3 7f ff       	call   0x18036fa60
+   180b71682:	48 8d 0d 1f 7e b4 02 	lea    rcx,[rip+0x2b47e1f]        # 0x1836b94a8    ;; STR[12626]='bullet11'
+   180b71689:	e8 d2 e3 7f ff       	call   0x18036fa60
+   180b7168e:	c6 05 6e be d4 02 01 	mov    BYTE PTR [rip+0x2d4be6e],0x1        # 0x1838bd503
+   180b71695:	33 ff                	xor    edi,edi
+   180b71697:	48 89 74 24 30       	mov    QWORD PTR [rsp+0x30],rsi
+   180b7169c:	48 8d 8b 90 00 00 00 	lea    rcx,[rbx+0x90]
+   180b716a3:	89 bb f4 00 00 00    	mov    DWORD PTR [rbx+0xf4],edi
+   180b716a9:	33 d2                	xor    edx,edx
+   180b716ab:	89 bb 38 01 00 00    	mov    DWORD PTR [rbx+0x138],edi
+   180b716b1:	89 bb fc 00 00 00    	mov    DWORD PTR [rbx+0xfc],edi
+   180b716b7:	48 89 bb 90 00 00 00 	mov    QWORD PTR [rbx+0x90],rdi
+   180b716be:	c6 83 05 01 00 00 00 	mov    BYTE PTR [rbx+0x105],0x0
+   180b716c5:	e8 16 d7 7f ff       	call   0x18036ede0
+   180b716ca:	48 8d 8b 98 00 00 00 	lea    rcx,[rbx+0x98]
+   180b716d1:	48 89 bb 98 00 00 00 	mov    QWORD PTR [rbx+0x98],rdi
+   180b716d8:	33 d2                	xor    edx,edx
+   180b716da:	e8 01 d7 7f ff       	call   0x18036ede0
+   180b716df:	48 8d 8b 88 00 00 00 	lea    rcx,[rbx+0x88]
+   180b716e6:	c7 83 a0 00 00 00 ff 	mov    DWORD PTR [rbx+0xa0],0xffffffff
+   180b716ed:	ff ff ff 
+   180b716f0:	33 d2                	xor    edx,edx
+   180b716f2:	40 88 bb c4 00 00 00 	mov    BYTE PTR [rbx+0xc4],dil
+   180b716f9:	89 bb b4 00 00 00    	mov    DWORD PTR [rbx+0xb4],edi
+   180b716ff:	48 89 bb 88 00 00 00 	mov    QWORD PTR [rbx+0x88],rdi
+   180b71706:	e8 d5 d6 7f ff       	call   0x18036ede0
+   180b7170b:	48 8d 4b 78          	lea    rcx,[rbx+0x78]
+   180b7170f:	48 89 7b 78          	mov    QWORD PTR [rbx+0x78],rdi
+   180b71713:	33 d2                	xor    edx,edx
+   180b71715:	e8 c6 d6 7f ff       	call   0x18036ede0
+   180b7171a:	48 8d 4b 70          	lea    rcx,[rbx+0x70]
+   180b7171e:	48 89 7b 70          	mov    QWORD PTR [rbx+0x70],rdi
+   180b71722:	33 d2                	xor    edx,edx
+   180b71724:	e8 b7 d6 7f ff       	call   0x18036ede0
+   180b71729:	48 8d 8b a8 00 00 00 	lea    rcx,[rbx+0xa8]
+   180b71730:	48 89 bb a8 00 00 00 	mov    QWORD PTR [rbx+0xa8],rdi
+   180b71737:	33 d2                	xor    edx,edx
+   180b71739:	e8 a2 d6 7f ff       	call   0x18036ede0
+   180b7173e:	48 8d 8b 80 00 00 00 	lea    rcx,[rbx+0x80]
+   180b71745:	48 89 bb 80 00 00 00 	mov    QWORD PTR [rbx+0x80],rdi
+   180b7174c:	33 d2                	xor    edx,edx
+   180b7174e:	e8 8d d6 7f ff       	call   0x18036ede0
+   180b71753:	48 8b 4b 38          	mov    rcx,QWORD PTR [rbx+0x38]
+   180b71757:	0f 57 c9             	xorps  xmm1,xmm1
+   180b7175a:	c7 83 28 01 00 00 00 	mov    DWORD PTR [rbx+0x128],0x40a00000
+   180b71761:	00 a0 40 
+   180b71764:	89 bb 34 01 00 00    	mov    DWORD PTR [rbx+0x134],edi
+   180b7176a:	89 bb b0 00 00 00    	mov    DWORD PTR [rbx+0xb0],edi
+   180b71770:	c7 83 2c 01 00 00 00 	mov    DWORD PTR [rbx+0x12c],0x40c00000
+   180b71777:	00 c0 40 
+   180b7177a:	c7 83 3c 01 00 00 9a 	mov    DWORD PTR [rbx+0x13c],0x3e99999a
+   180b71781:	99 99 3e 
+   180b71784:	89 bb ec 00 00 00    	mov    DWORD PTR [rbx+0xec],edi
+   180b7178a:	c7 83 f0 00 00 00 01 	mov    DWORD PTR [rbx+0xf0],0x1
+   180b71791:	00 00 00 
+   180b71794:	40 88 bb 40 01 00 00 	mov    BYTE PTR [rbx+0x140],dil
+   180b7179b:	66 89 bb 03 01 00 00 	mov    WORD PTR [rbx+0x103],di
+   180b717a2:	66 89 bb 00 01 00 00 	mov    WORD PTR [rbx+0x100],di
+   180b717a9:	40 88 bb 02 01 00 00 	mov    BYTE PTR [rbx+0x102],dil
+   180b717b0:	48 85 c9             	test   rcx,rcx
+   180b717b3:	0f 84 9d 02 00 00    	je     0x180b71a56
+   180b717b9:	0f 57 c0             	xorps  xmm0,xmm0
+   180b717bc:	45 33 c0             	xor    r8d,r8d
+   180b717bf:	0f 14 c1             	unpcklps xmm0,xmm1
+   180b717c2:	66 48 0f 7e c2       	movq   rdx,xmm0
+   180b717c7:	e8 54 b0 e1 01       	call   0x18298c820    ;; CALL UnityEngine.Rigidbody2D.set_velocity
+   180b717cc:	48 8b 4b 40          	mov    rcx,QWORD PTR [rbx+0x40]
+   180b717d0:	48 85 c9             	test   rcx,rcx
+   180b717d3:	0f 84 7d 02 00 00    	je     0x180b71a56
+   180b717d9:	45 33 c0             	xor    r8d,r8d
+   180b717dc:	b2 01                	mov    dl,0x1
+   180b717de:	e8 7d 86 db 01       	call   0x182929e60    ;; CALL UnityEngine.Behaviour.set_enabled
+   180b717e3:	89 bb 10 01 00 00    	mov    DWORD PTR [rbx+0x110],edi
+   180b717e9:	40 38 3d bd 87 d4 02 	cmp    BYTE PTR [rip+0x2d487bd],dil        # 0x1838b9fad    ;; mem64=0x0
+   180b717f0:	75 13                	jne    0x180b71805
+   180b717f2:	48 8d 0d f7 4f b6 02 	lea    rcx,[rip+0x2b64ff7]        # 0x1836d67f0    ;; mem64=0x200115ED
+   180b717f9:	e8 62 e2 7f ff       	call   0x18036fa60
+   180b717fe:	c6 05 a8 87 d4 02 01 	mov    BYTE PTR [rip+0x2d487a8],0x1        # 0x1838b9fad    ;; mem64=0x0
+   180b71805:	48 8b 05 e4 4f b6 02 	mov    rax,QWORD PTR [rip+0x2b64fe4]        # 0x1836d67f0    ;; mem64=0x200115ED
+   180b7180c:	48 8b 90 b8 00 00 00 	mov    rdx,QWORD PTR [rax+0xb8]
+   180b71813:	f3 0f 10 02          	movss  xmm0,DWORD PTR [rdx]
+   180b71817:	f3 0f 10 4a 04       	movss  xmm1,DWORD PTR [rdx+0x4]
+   180b7181c:	f3 0f 11 83 14 01 00 	movss  DWORD PTR [rbx+0x114],xmm0
+   180b71823:	00 
+   180b71824:	f3 0f 11 8b 18 01 00 	movss  DWORD PTR [rbx+0x118],xmm1
+   180b7182b:	00 
+   180b7182c:	40 38 3d 7a 87 d4 02 	cmp    BYTE PTR [rip+0x2d4877a],dil        # 0x1838b9fad    ;; mem64=0x0
+   180b71833:	75 13                	jne    0x180b71848
+   180b71835:	48 8d 0d b4 4f b6 02 	lea    rcx,[rip+0x2b64fb4]        # 0x1836d67f0    ;; mem64=0x200115ED
+   180b7183c:	e8 1f e2 7f ff       	call   0x18036fa60
+   180b71841:	c6 05 65 87 d4 02 01 	mov    BYTE PTR [rip+0x2d48765],0x1        # 0x1838b9fad    ;; mem64=0x0
+   180b71848:	48 8b 05 a1 4f b6 02 	mov    rax,QWORD PTR [rip+0x2b64fa1]        # 0x1836d67f0    ;; mem64=0x200115ED
+   180b7184f:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   180b71856:	f3 0f 10 01          	movss  xmm0,DWORD PTR [rcx]
+   180b7185a:	f3 0f 10 49 04       	movss  xmm1,DWORD PTR [rcx+0x4]
+   180b7185f:	f3 0f 11 83 1c 01 00 	movss  DWORD PTR [rbx+0x11c],xmm0
+   180b71866:	00 
+   180b71867:	f3 0f 11 8b 20 01 00 	movss  DWORD PTR [rbx+0x120],xmm1
+   180b7186e:	00 
+   180b7186f:	48 89 bb d8 00 00 00 	mov    QWORD PTR [rbx+0xd8],rdi
+   180b71876:	c7 83 24 01 00 00 00 	mov    DWORD PTR [rbx+0x124],0x40c00000
+   180b7187d:	00 c0 40 
+   180b71880:	33 d2                	xor    edx,edx
+   180b71882:	48 8b cb             	mov    rcx,rbx
+   180b71885:	83 bb e8 00 00 00 01 	cmp    DWORD PTR [rbx+0xe8],0x1
+   180b7188c:	0f 84 d7 00 00 00    	je     0x180b71969
+   180b71892:	e8 c9 90 db 01       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+   180b71897:	48 8b 0d 0a 26 b8 02 	mov    rcx,QWORD PTR [rip+0x2b8260a]        # 0x1836f3ea8    ;; mem64=0x2000D857
+   180b7189e:	33 d2                	xor    edx,edx
+   180b718a0:	48 8b f8             	mov    rdi,rax
+   180b718a3:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180b718aa:	8b 49 18             	mov    ecx,DWORD PTR [rcx+0x18]
+   180b718ad:	e8 ee e0 db 01       	call   0x18292f9a0    ;; CALL UnityEngine.UIElements.EasingFunction.op_Implicit | UnityEngine.LayerMask.op_Implicit
+   180b718b2:	48 85 ff             	test   rdi,rdi
+   180b718b5:	0f 84 9b 01 00 00    	je     0x180b71a56
+   180b718bb:	45 33 c0             	xor    r8d,r8d
+   180b718be:	8b d0                	mov    edx,eax
+   180b718c0:	48 8b cf             	mov    rcx,rdi
+   180b718c3:	e8 f8 d3 db 01       	call   0x18292ecc0    ;; CALL UnityEngine.GameObject.set_layer
+   180b718c8:	48 8b 05 29 8c b2 02 	mov    rax,QWORD PTR [rip+0x2b28c29]        # 0x18369a4f8    ;; mem64=0x2000A54B
+   180b718cf:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   180b718d6:	48 8b 01             	mov    rax,QWORD PTR [rcx]
+   180b718d9:	48 85 c0             	test   rax,rax
+   180b718dc:	0f 84 74 01 00 00    	je     0x180b71a56
+   180b718e2:	80 b8 50 02 00 00 00 	cmp    BYTE PTR [rax+0x250],0x0
+   180b718e9:	0f 84 b0 00 00 00    	je     0x180b7199f
+   180b718ef:	8b 43 54             	mov    eax,DWORD PTR [rbx+0x54]
+   180b718f2:	85 c0                	test   eax,eax
+   180b718f4:	74 09                	je     0x180b718ff
+   180b718f6:	83 f8 09             	cmp    eax,0x9
+   180b718f9:	0f 85 a0 00 00 00    	jne    0x180b7199f
+   180b718ff:	48 8b 0d 5a 0b b1 02 	mov    rcx,QWORD PTR [rip+0x2b10b5a]        # 0x183682460    ;; mem64=0x20009815
+   180b71906:	ba 01 00 00 00       	mov    edx,0x1
+   180b7190b:	48 8b 73 38          	mov    rsi,QWORD PTR [rbx+0x38]
+   180b7190f:	e8 4c d5 7f ff       	call   0x18036ee60
+   180b71914:	48 8b f8             	mov    rdi,rax
+   180b71917:	48 85 c0             	test   rax,rax
+   180b7191a:	0f 84 36 01 00 00    	je     0x180b71a56
+   180b71920:	83 78 18 00          	cmp    DWORD PTR [rax+0x18],0x0
+   180b71924:	48 8b 15 2d 33 b4 02 	mov    rdx,QWORD PTR [rip+0x2b4332d]        # 0x1836b4c58    ;; STR[7070]='Plant'
+   180b7192b:	0f 86 2b 01 00 00    	jbe    0x180b71a5c
+   180b71931:	48 8d 48 20          	lea    rcx,[rax+0x20]
+   180b71935:	48 89 50 20          	mov    QWORD PTR [rax+0x20],rdx
+   180b71939:	e8 a2 d4 7f ff       	call   0x18036ede0
+   180b7193e:	33 d2                	xor    edx,edx
+   180b71940:	48 8b cf             	mov    rcx,rdi
+   180b71943:	e8 28 df db 01       	call   0x18292f870    ;; CALL UnityEngine.LayerMask.GetMask
+   180b71948:	33 d2                	xor    edx,edx
+   180b7194a:	8b c8                	mov    ecx,eax
+   180b7194c:	e8 4f e0 db 01       	call   0x18292f9a0    ;; CALL UnityEngine.UIElements.EasingFunction.op_Implicit | UnityEngine.LayerMask.op_Implicit
+   180b71951:	48 85 f6             	test   rsi,rsi
+   180b71954:	0f 84 fc 00 00 00    	je     0x180b71a56
+   180b7195a:	45 33 c0             	xor    r8d,r8d
+   180b7195d:	8b d0                	mov    edx,eax
+   180b7195f:	48 8b ce             	mov    rcx,rsi
+   180b71962:	e8 19 ac e1 01       	call   0x18298c580    ;; CALL UnityEngine.Rigidbody2D.set_includeLayers
+   180b71967:	eb 36                	jmp    0x180b7199f
+   180b71969:	e8 f2 8f db 01       	call   0x18292a960    ;; CALL UnityEngine.Component.get_gameObject
+   180b7196e:	48 8b 0d 33 25 b8 02 	mov    rcx,QWORD PTR [rip+0x2b82533]        # 0x1836f3ea8    ;; mem64=0x2000D857
+   180b71975:	33 d2                	xor    edx,edx
+   180b71977:	48 8b f8             	mov    rdi,rax
+   180b7197a:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   180b71981:	8b 49 1c             	mov    ecx,DWORD PTR [rcx+0x1c]
+   180b71984:	e8 17 e0 db 01       	call   0x18292f9a0    ;; CALL UnityEngine.UIElements.EasingFunction.op_Implicit | UnityEngine.LayerMask.op_Implicit
+   180b71989:	48 85 ff             	test   rdi,rdi
+   180b7198c:	0f 84 c4 00 00 00    	je     0x180b71a56
+   180b71992:	45 33 c0             	xor    r8d,r8d
+   180b71995:	8b d0                	mov    edx,eax
+   180b71997:	48 8b cf             	mov    rcx,rdi
+   180b7199a:	e8 21 d3 db 01       	call   0x18292ecc0    ;; CALL UnityEngine.GameObject.set_layer
+   180b7199f:	8b 83 c8 00 00 00    	mov    eax,DWORD PTR [rbx+0xc8]
+   180b719a5:	83 f8 05             	cmp    eax,0x5
+   180b719a8:	7e 0a                	jle    0x180b719b4
+   180b719aa:	83 f8 0c             	cmp    eax,0xc
+   180b719ad:	74 0f                	je     0x180b719be
+   180b719af:	83 f8 10             	cmp    eax,0x10
+   180b719b2:	eb 08                	jmp    0x180b719bc
+   180b719b4:	83 c0 fd             	add    eax,0xfffffffd
+   180b719b7:	a9 fd ff ff ff       	test   eax,0xfffffffd
+   180b719bc:	75 1c                	jne    0x180b719da
+   180b719be:	48 8b 4b 28          	mov    rcx,QWORD PTR [rbx+0x28]
+   180b719c2:	48 85 c9             	test   rcx,rcx
+   180b719c5:	0f 84 8b 00 00 00    	je     0x180b71a56
+   180b719cb:	48 8b 15 d6 7a b4 02 	mov    rdx,QWORD PTR [rip+0x2b47ad6]        # 0x1836b94a8    ;; STR[12626]='bullet11'
+   180b719d2:	45 33 c0             	xor    r8d,r8d
+   180b719d5:	e8 e6 59 df 01       	call   0x1829673c0    ;; CALL UnityEngine.Rendering.SortingGroup.set_sortingLayerName
+   180b719da:	48 8b 0d 7f 77 b1 02 	mov    rcx,QWORD PTR [rip+0x2b1777f]        # 0x183689160    ;; mem64=0x2000E595
+   180b719e1:	48 8b 7b 30          	mov    rdi,QWORD PTR [rbx+0x30]
+   180b719e5:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180b719ec:	75 05                	jne    0x180b719f3
+   180b719ee:	e8 3d 32 7b ff       	call   0x180324c30
+   180b719f3:	45 33 c0             	xor    r8d,r8d
+   180b719f6:	33 d2                	xor    edx,edx
+   180b719f8:	48 8b cf             	mov    rcx,rdi
+   180b719fb:	e8 40 13 dc 01       	call   0x182932d40    ;; CALL UnityEngine.Object.op_Inequality
+   180b71a00:	84 c0                	test   al,al
+   180b71a02:	74 1c                	je     0x180b71a20
+   180b71a04:	48 8b 4b 68          	mov    rcx,QWORD PTR [rbx+0x68]
+   180b71a08:	48 85 c9             	test   rcx,rcx
+   180b71a0b:	74 49                	je     0x180b71a56
+   180b71a0d:	48 8b 11             	mov    rdx,QWORD PTR [rcx]
+   180b71a10:	48 8b 82 98 01 00 00 	mov    rax,QWORD PTR [rdx+0x198]
+   180b71a17:	48 8b 92 a0 01 00 00 	mov    rdx,QWORD PTR [rdx+0x1a0]
+   180b71a1e:	ff d0                	call   rax
+   180b71a20:	48 8b 43 20          	mov    rax,QWORD PTR [rbx+0x20]
+   180b71a24:	48 85 c0             	test   rax,rax
+   180b71a27:	74 2d                	je     0x180b71a56
+   180b71a29:	80 b8 5e 02 00 00 00 	cmp    BYTE PTR [rax+0x25e],0x0
+   180b71a30:	74 14                	je     0x180b71a46
+   180b71a32:	f3 0f 10 83 28 01 00 	movss  xmm0,DWORD PTR [rbx+0x128]
+   180b71a39:	00 
+   180b71a3a:	f3 0f 58 c0          	addss  xmm0,xmm0
+   180b71a3e:	f3 0f 11 83 28 01 00 	movss  DWORD PTR [rbx+0x128],xmm0
+   180b71a45:	00 
+   180b71a46:	48 8b 74 24 30       	mov    rsi,QWORD PTR [rsp+0x30]
+   180b71a4b:	48 8b 5c 24 38       	mov    rbx,QWORD PTR [rsp+0x38]
+   180b71a50:	48 83 c4 20          	add    rsp,0x20
+   180b71a54:	5f                   	pop    rdi
+   180b71a55:	c3                   	ret    
+   180b71a56:	e8 65 e2 7f ff       	call   0x18036fcc0
+   180b71a5b:	cc                   	int3   
+   180b71a5c:	e8 4f e2 7f ff       	call   0x18036fcb0
+   180b71a61:	cc                   	int3   
+
+; === Bullet.RightUpdate (RVA 0xB72D30..0xB72D50, size 32 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180b72d30:	8b 81 2c 01 00 00    	mov    eax,DWORD PTR [rcx+0x12c]
+   180b72d36:	89 81 14 01 00 00    	mov    DWORD PTR [rcx+0x114],eax
+   180b72d3c:	c7 81 18 01 00 00 00 	mov    DWORD PTR [rcx+0x118],0x0
+   180b72d43:	00 00 00 
+   180b72d46:	c3                   	ret    
+   180b72d47:	cc                   	int3   
+   180b72d48:	cc                   	int3   
+   180b72d49:	cc                   	int3   
+   180b72d4a:	cc                   	int3   
+   180b72d4b:	cc                   	int3   
+   180b72d4c:	cc                   	int3   
+   180b72d4d:	cc                   	int3   
+   180b72d4e:	cc                   	int3   
+   180b72d4f:	cc                   	int3   
+
+; === Bullet.Tick (RVA 0xB73E40..0xB73F64, size 292 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180b73e40:	48 89 5c 24 08       	mov    QWORD PTR [rsp+0x8],rbx
+   180b73e45:	57                   	push   rdi
+   180b73e46:	48 83 ec 40          	sub    rsp,0x40
+   180b73e4a:	80 3d b6 96 d4 02 00 	cmp    BYTE PTR [rip+0x2d496b6],0x0        # 0x1838bd507
+   180b73e51:	48 8b d9             	mov    rbx,rcx
+   180b73e54:	0f 29 74 24 30       	movaps XMMWORD PTR [rsp+0x30],xmm6
+   180b73e59:	0f 28 f1             	movaps xmm6,xmm1
+   180b73e5c:	75 13                	jne    0x180b73e71
+   180b73e5e:	48 8d 0d fb 52 b1 02 	lea    rcx,[rip+0x2b152fb]        # 0x183689160    ;; mem64=0x2000E595
+   180b73e65:	e8 f6 bb 7f ff       	call   0x18036fa60
+   180b73e6a:	c6 05 96 96 d4 02 01 	mov    BYTE PTR [rip+0x2d49696],0x1        # 0x1838bd507
+   180b73e71:	83 bb c8 00 00 00 0b 	cmp    DWORD PTR [rbx+0xc8],0xb
+   180b73e78:	74 10                	je     0x180b73e8a
+   180b73e7a:	f3 0f 58 b3 34 01 00 	addss  xmm6,DWORD PTR [rbx+0x134]
+   180b73e81:	00 
+   180b73e82:	f3 0f 11 b3 34 01 00 	movss  DWORD PTR [rbx+0x134],xmm6
+   180b73e89:	00 
+   180b73e8a:	f3 0f 10 83 34 01 00 	movss  xmm0,DWORD PTR [rbx+0x134]
+   180b73e91:	00 
+   180b73e92:	0f 2f 05 9f 8e 08 02 	comiss xmm0,DWORD PTR [rip+0x2088e9f]        # 0x182bfcd38    ;; f32=0.75
+   180b73e99:	76 09                	jbe    0x180b73ea4
+   180b73e9b:	83 bb c8 00 00 00 01 	cmp    DWORD PTR [rbx+0xc8],0x1
+   180b73ea2:	74 09                	je     0x180b73ead
+   180b73ea4:	0f 2f 05 d9 8c 08 02 	comiss xmm0,DWORD PTR [rip+0x2088cd9]        # 0x182bfcb84    ;; f32=20
+   180b73eab:	76 0a                	jbe    0x180b73eb7
+   180b73ead:	33 d2                	xor    edx,edx
+   180b73eaf:	48 8b cb             	mov    rcx,rbx
+   180b73eb2:	e8 39 bd ff ff       	call   0x180b6fbf0    ;; CALL Bullet.Die
+   180b73eb7:	48 8b 0d a2 52 b1 02 	mov    rcx,QWORD PTR [rip+0x2b152a2]        # 0x183689160    ;; mem64=0x2000E595
+   180b73ebe:	48 8b 7b 30          	mov    rdi,QWORD PTR [rbx+0x30]
+   180b73ec2:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   180b73ec9:	75 05                	jne    0x180b73ed0
+   180b73ecb:	e8 60 0d 7b ff       	call   0x180324c30
+   180b73ed0:	45 33 c0             	xor    r8d,r8d
+   180b73ed3:	33 d2                	xor    edx,edx
+   180b73ed5:	48 8b cf             	mov    rcx,rdi
+   180b73ed8:	e8 63 ee db 01       	call   0x182932d40    ;; CALL UnityEngine.Object.op_Inequality
+   180b73edd:	84 c0                	test   al,al
+   180b73edf:	74 1c                	je     0x180b73efd
+   180b73ee1:	48 8b 4b 68          	mov    rcx,QWORD PTR [rbx+0x68]
+   180b73ee5:	48 85 c9             	test   rcx,rcx
+   180b73ee8:	74 74                	je     0x180b73f5e
+   180b73eea:	48 8b 11             	mov    rdx,QWORD PTR [rcx]
+   180b73eed:	48 8b 82 98 01 00 00 	mov    rax,QWORD PTR [rdx+0x198]
+   180b73ef4:	48 8b 92 a0 01 00 00 	mov    rdx,QWORD PTR [rdx+0x1a0]
+   180b73efb:	ff d0                	call   rax
+   180b73efd:	83 bb c8 00 00 00 09 	cmp    DWORD PTR [rbx+0xc8],0x9
+   180b73f04:	74 48                	je     0x180b73f4e
+   180b73f06:	33 d2                	xor    edx,edx
+   180b73f08:	48 8b cb             	mov    rcx,rbx
+   180b73f0b:	e8 90 6a db 01       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+   180b73f10:	48 85 c0             	test   rax,rax
+   180b73f13:	74 49                	je     0x180b73f5e
+   180b73f15:	45 33 c0             	xor    r8d,r8d
+   180b73f18:	48 8d 4c 24 20       	lea    rcx,[rsp+0x20]
+   180b73f1d:	48 8b d0             	mov    rdx,rax
+   180b73f20:	e8 4b c7 dc 01       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+   180b73f25:	f2 0f 10 00          	movsd  xmm0,QWORD PTR [rax]
+   180b73f29:	0f 28 c8             	movaps xmm1,xmm0
+   180b73f2c:	0f c6 c9 55          	shufps xmm1,xmm1,0x55
+   180b73f30:	4c 8b 03             	mov    r8,QWORD PTR [rbx]
+   180b73f33:	48 8b cb             	mov    rcx,rbx
+   180b73f36:	0f 14 c1             	unpcklps xmm0,xmm1
+   180b73f39:	66 48 0f 7e c2       	movq   rdx,xmm0
+   180b73f3e:	49 8b 80 48 02 00 00 	mov    rax,QWORD PTR [r8+0x248]
+   180b73f45:	4d 8b 80 50 02 00 00 	mov    r8,QWORD PTR [r8+0x250]
+   180b73f4c:	ff d0                	call   rax
+   180b73f4e:	48 8b 5c 24 50       	mov    rbx,QWORD PTR [rsp+0x50]
+   180b73f53:	0f 28 74 24 30       	movaps xmm6,XMMWORD PTR [rsp+0x30]
+   180b73f58:	48 83 c4 40          	add    rsp,0x40
+   180b73f5c:	5f                   	pop    rdi
+   180b73f5d:	c3                   	ret    
+   180b73f5e:	e8 5d bd 7f ff       	call   0x18036fcc0
+   180b73f63:	cc                   	int3   
+
+; === Bullet..ctor (RVA 0xB741D0..0xB7424D, size 125 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   180b741d0:	48 89 5c 24 08       	mov    QWORD PTR [rsp+0x8],rbx
+   180b741d5:	57                   	push   rdi
+   180b741d6:	48 83 ec 20          	sub    rsp,0x20
+   180b741da:	80 3d 41 93 d4 02 00 	cmp    BYTE PTR [rip+0x2d49341],0x0        # 0x1838bd522
+   180b741e1:	48 8b f9             	mov    rdi,rcx
+   180b741e4:	75 1f                	jne    0x180b74205
+   180b741e6:	48 8d 0d ab 90 b4 02 	lea    rcx,[rip+0x2b490ab]        # 0x1836bd298    ;; mem64=0xC003D6DF
+   180b741ed:	e8 6e b8 7f ff       	call   0x18036fa60
+   180b741f2:	48 8d 0d af ee b4 02 	lea    rcx,[rip+0x2b4eeaf]        # 0x1836c30a8    ;; mem64=0x20017BE7
+   180b741f9:	e8 62 b8 7f ff       	call   0x18036fa60
+   180b741fe:	c6 05 1d 93 d4 02 01 	mov    BYTE PTR [rip+0x2d4931d],0x1        # 0x1838bd522
+   180b74205:	48 8b 0d 9c ee b4 02 	mov    rcx,QWORD PTR [rip+0x2b4ee9c]        # 0x1836c30a8    ;; mem64=0x20017BE7
+   180b7420c:	e8 df 60 7a ff       	call   0x18031a2f0
+   180b74211:	48 8b 15 80 90 b4 02 	mov    rdx,QWORD PTR [rip+0x2b49080]        # 0x1836bd298    ;; mem64=0xC003D6DF
+   180b74218:	48 8b c8             	mov    rcx,rax
+   180b7421b:	48 8b d8             	mov    rbx,rax
+   180b7421e:	e8 0d d3 c4 00       	call   0x1817c1530
+   180b74223:	48 8d 8f d0 00 00 00 	lea    rcx,[rdi+0xd0]
+   180b7422a:	48 89 9f d0 00 00 00 	mov    QWORD PTR [rdi+0xd0],rbx
+   180b74231:	48 8b d3             	mov    rdx,rbx
+   180b74234:	e8 a7 ab 7f ff       	call   0x18036ede0
+   180b74239:	33 d2                	xor    edx,edx
+   180b7423b:	48 8b cf             	mov    rcx,rdi
+   180b7423e:	48 8b 5c 24 30       	mov    rbx,QWORD PTR [rsp+0x30]
+   180b74243:	48 83 c4 20          	add    rsp,0x20
+   180b74247:	5f                   	pop    rdi
+   180b74248:	e9 43 5b db 01       	jmp    0x182929d90    ;; CALL UnityEngine.Behaviour..ctor | UnityEngine.Component..ctor
+
+; === Bullet_pea.HitZombie (RVA 0x42E480..0x42E5BA, size 314 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   18042e480:	48 89 5c 24 10       	mov    QWORD PTR [rsp+0x10],rbx
+   18042e485:	57                   	push   rdi
+   18042e486:	48 83 ec 50          	sub    rsp,0x50
+   18042e48a:	80 3d f6 bb 48 03 00 	cmp    BYTE PTR [rip+0x348bbf6],0x0        # 0x1838ba087
+   18042e491:	48 8b fa             	mov    rdi,rdx
+   18042e494:	48 8b d9             	mov    rbx,rcx
+   18042e497:	75 13                	jne    0x18042e4ac
+   18042e499:	48 8d 0d 78 fe 25 03 	lea    rcx,[rip+0x325fe78]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042e4a0:	e8 bb 15 f4 ff       	call   0x18036fa60
+   18042e4a5:	c6 05 db bb 48 03 01 	mov    BYTE PTR [rip+0x348bbdb],0x1        # 0x1838ba087
+   18042e4ac:	48 89 74 24 60       	mov    QWORD PTR [rsp+0x60],rsi
+   18042e4b1:	48 85 ff             	test   rdi,rdi
+   18042e4b4:	0f 84 fa 00 00 00    	je     0x18042e5b4
+   18042e4ba:	83 bb c8 00 00 00 07 	cmp    DWORD PTR [rbx+0xc8],0x7
+   18042e4c1:	4c 8b c3             	mov    r8,rbx
+   18042e4c4:	48 8b 07             	mov    rax,QWORD PTR [rdi]
+   18042e4c7:	48 8b cf             	mov    rcx,rdi
+   18042e4ca:	8b 93 e4 00 00 00    	mov    edx,DWORD PTR [rbx+0xe4]
+   18042e4d0:	4c 8b 90 28 02 00 00 	mov    r10,QWORD PTR [rax+0x228]
+   18042e4d7:	48 8b 80 30 02 00 00 	mov    rax,QWORD PTR [rax+0x230]
+   18042e4de:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+   18042e4e3:	8b 83 a0 00 00 00    	mov    eax,DWORD PTR [rbx+0xa0]
+   18042e4e9:	c6 44 24 28 00       	mov    BYTE PTR [rsp+0x28],0x0
+   18042e4ee:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+   18042e4f2:	74 05                	je     0x18042e4f9
+   18042e4f4:	45 33 c9             	xor    r9d,r9d
+   18042e4f7:	eb 06                	jmp    0x18042e4ff
+   18042e4f9:	41 b9 04 00 00 00    	mov    r9d,0x4
+   18042e4ff:	41 ff d2             	call   r10
+   18042e502:	48 8b 05 0f fe 25 03 	mov    rax,QWORD PTR [rip+0x325fe0f]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042e509:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   18042e510:	75 0f                	jne    0x18042e521
+   18042e512:	48 8b c8             	mov    rcx,rax
+   18042e515:	e8 16 67 ef ff       	call   0x180324c30
+   18042e51a:	48 8b 05 f7 fd 25 03 	mov    rax,QWORD PTR [rip+0x325fdf7]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042e521:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   18042e528:	33 d2                	xor    edx,edx
+   18042e52a:	48 8b cb             	mov    rcx,rbx
+   18042e52d:	48 8b 30             	mov    rsi,QWORD PTR [rax]
+   18042e530:	e8 6b c4 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+   18042e535:	48 85 c0             	test   rax,rax
+   18042e538:	74 7a                	je     0x18042e5b4
+   18042e53a:	45 33 c0             	xor    r8d,r8d
+   18042e53d:	48 8d 4c 24 40       	lea    rcx,[rsp+0x40]
+   18042e542:	48 8b d0             	mov    rdx,rax
+   18042e545:	e8 26 21 51 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+   18042e54a:	f2 0f 10 10          	movsd  xmm2,QWORD PTR [rax]
+   18042e54e:	0f 28 ca             	movaps xmm1,xmm2
+   18042e551:	0f c6 c9 55          	shufps xmm1,xmm1,0x55
+   18042e555:	48 85 f6             	test   rsi,rsi
+   18042e558:	74 5a                	je     0x18042e5b4
+   18042e55a:	44 8b 8f dc 00 00 00 	mov    r9d,DWORD PTR [rdi+0xdc]
+   18042e561:	0f 57 c0             	xorps  xmm0,xmm0
+   18042e564:	48 c7 44 24 30 00 00 	mov    QWORD PTR [rsp+0x30],0x0
+   18042e56b:	00 00 
+   18042e56d:	33 d2                	xor    edx,edx
+   18042e56f:	f3 0f 11 44 24 28    	movss  DWORD PTR [rsp+0x28],xmm0
+   18042e575:	48 8b ce             	mov    rcx,rsi
+   18042e578:	0f 28 c2             	movaps xmm0,xmm2
+   18042e57b:	c6 44 24 20 01       	mov    BYTE PTR [rsp+0x20],0x1
+   18042e580:	0f 14 c1             	unpcklps xmm0,xmm1
+   18042e583:	66 49 0f 7e c0       	movq   r8,xmm0
+   18042e588:	e8 13 12 0b 00       	call   0x1804df7a0    ;; CALL ParticleManager.SetParticle
+   18042e58d:	45 33 c0             	xor    r8d,r8d
+   18042e590:	48 8b d7             	mov    rdx,rdi
+   18042e593:	48 8b cb             	mov    rcx,rbx
+   18042e596:	e8 05 40 74 00       	call   0x180b725a0    ;; CALL Bullet.PlaySound
+   18042e59b:	33 d2                	xor    edx,edx
+   18042e59d:	48 8b cb             	mov    rcx,rbx
+   18042e5a0:	48 8b 74 24 60       	mov    rsi,QWORD PTR [rsp+0x60]
+   18042e5a5:	48 8b 5c 24 68       	mov    rbx,QWORD PTR [rsp+0x68]
+   18042e5aa:	48 83 c4 50          	add    rsp,0x50
+   18042e5ae:	5f                   	pop    rdi
+   18042e5af:	e9 3c 16 74 00       	jmp    0x180b6fbf0    ;; CALL Bullet.Die
+   18042e5b4:	e8 07 17 f4 ff       	call   0x18036fcc0
+   18042e5b9:	cc                   	int3   
+
+; === Bullet_nut.HitZombie (RVA 0x42CBB0..0x42CCF7, size 327 bytes) ===
+c:\Users\Adria\Desktop\pvz-remake\PC_PVZ-Fusion-4.2\GameAssembly.dll:     file format pei-x86-64
+   18042cbb0:	48 89 5c 24 10       	mov    QWORD PTR [rsp+0x10],rbx
+   18042cbb5:	57                   	push   rdi
+   18042cbb6:	48 81 ec 80 00 00 00 	sub    rsp,0x80
+   18042cbbd:	80 3d bf d4 48 03 00 	cmp    BYTE PTR [rip+0x348d4bf],0x0        # 0x1838ba083
+   18042cbc4:	48 8b fa             	mov    rdi,rdx
+   18042cbc7:	48 8b d9             	mov    rbx,rcx
+   18042cbca:	75 13                	jne    0x18042cbdf
+   18042cbcc:	48 8d 0d 45 17 26 03 	lea    rcx,[rip+0x3261745]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042cbd3:	e8 88 2e f4 ff       	call   0x18036fa60
+   18042cbd8:	c6 05 a4 d4 48 03 01 	mov    BYTE PTR [rip+0x348d4a4],0x1        # 0x1838ba083
+   18042cbdf:	48 89 b4 24 90 00 00 	mov    QWORD PTR [rsp+0x90],rsi
+   18042cbe6:	00 
+   18042cbe7:	48 85 ff             	test   rdi,rdi
+   18042cbea:	0f 84 01 01 00 00    	je     0x18042ccf1
+   18042cbf0:	48 8b 07             	mov    rax,QWORD PTR [rdi]
+   18042cbf3:	45 33 c9             	xor    r9d,r9d
+   18042cbf6:	8b 93 e4 00 00 00    	mov    edx,DWORD PTR [rbx+0xe4]
+   18042cbfc:	4c 8b c3             	mov    r8,rbx
+   18042cbff:	48 8b cf             	mov    rcx,rdi
+   18042cc02:	4c 8b 90 28 02 00 00 	mov    r10,QWORD PTR [rax+0x228]
+   18042cc09:	48 8b 80 30 02 00 00 	mov    rax,QWORD PTR [rax+0x230]
+   18042cc10:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+   18042cc15:	8b 83 a0 00 00 00    	mov    eax,DWORD PTR [rbx+0xa0]
+   18042cc1b:	c6 44 24 28 00       	mov    BYTE PTR [rsp+0x28],0x0
+   18042cc20:	89 44 24 20          	mov    DWORD PTR [rsp+0x20],eax
+   18042cc24:	41 ff d2             	call   r10
+   18042cc27:	48 8b 05 ea 16 26 03 	mov    rax,QWORD PTR [rip+0x32616ea]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042cc2e:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   18042cc35:	75 0f                	jne    0x18042cc46
+   18042cc37:	48 8b c8             	mov    rcx,rax
+   18042cc3a:	e8 f1 7f ef ff       	call   0x180324c30
+   18042cc3f:	48 8b 05 d2 16 26 03 	mov    rax,QWORD PTR [rip+0x32616d2]        # 0x18368e318    ;; mem64=0x2000E81F
+   18042cc46:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   18042cc4d:	33 d2                	xor    edx,edx
+   18042cc4f:	48 8b cb             	mov    rcx,rbx
+   18042cc52:	48 8b 30             	mov    rsi,QWORD PTR [rax]
+   18042cc55:	e8 46 dd 4f 02       	call   0x18292a9a0    ;; CALL UnityEngine.Component.get_transform
+   18042cc5a:	48 85 c0             	test   rax,rax
+   18042cc5d:	0f 84 8e 00 00 00    	je     0x18042ccf1
+   18042cc63:	45 33 c0             	xor    r8d,r8d
+   18042cc66:	48 8d 4c 24 50       	lea    rcx,[rsp+0x50]
+   18042cc6b:	48 8b d0             	mov    rdx,rax
+   18042cc6e:	e8 fd 39 51 02       	call   0x182940670    ;; CALL UnityEngine.Transform.get_position
+   18042cc73:	33 c9                	xor    ecx,ecx
+   18042cc75:	0f 57 c0             	xorps  xmm0,xmm0
+   18042cc78:	48 85 f6             	test   rsi,rsi
+   18042cc7b:	74 74                	je     0x18042ccf1
+   18042cc7d:	44 8b 8b c0 00 00 00 	mov    r9d,DWORD PTR [rbx+0xc0]
+   18042cc84:	4c 8d 44 24 40       	lea    r8,[rsp+0x40]
+   18042cc89:	0f 29 44 24 60       	movaps XMMWORD PTR [rsp+0x60],xmm0
+   18042cc8e:	ba 07 00 00 00       	mov    edx,0x7
+   18042cc93:	f2 0f 10 00          	movsd  xmm0,QWORD PTR [rax]
+   18042cc97:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+   18042cc9a:	89 44 24 48          	mov    DWORD PTR [rsp+0x48],eax
+   18042cc9e:	33 c0                	xor    eax,eax
+   18042cca0:	48 89 44 24 38       	mov    QWORD PTR [rsp+0x38],rax
+   18042cca5:	48 89 44 24 30       	mov    QWORD PTR [rsp+0x30],rax
+   18042ccaa:	48 8d 44 24 60       	lea    rax,[rsp+0x60]
+   18042ccaf:	89 4c 24 70          	mov    DWORD PTR [rsp+0x70],ecx
+   18042ccb3:	48 8b ce             	mov    rcx,rsi
+   18042ccb6:	48 89 44 24 28       	mov    QWORD PTR [rsp+0x28],rax
+   18042ccbb:	c6 44 24 20 01       	mov    BYTE PTR [rsp+0x20],0x1
+   18042ccc0:	f2 0f 11 44 24 40    	movsd  QWORD PTR [rsp+0x40],xmm0
+   18042ccc6:	e8 b5 2b 0b 00       	call   0x1804df880    ;; CALL ParticleManager.Spawn
+   18042cccb:	45 33 c0             	xor    r8d,r8d
+   18042ccce:	48 8b d7             	mov    rdx,rdi
+   18042ccd1:	48 8b cb             	mov    rcx,rbx
+   18042ccd4:	48 8b b4 24 90 00 00 	mov    rsi,QWORD PTR [rsp+0x90]
+   18042ccdb:	00 
+   18042ccdc:	48 8b 9c 24 98 00 00 	mov    rbx,QWORD PTR [rsp+0x98]
+   18042cce3:	00 
+   18042cce4:	48 81 c4 80 00 00 00 	add    rsp,0x80
+   18042cceb:	5f                   	pop    rdi
+   18042ccec:	e9 af 58 74 00       	jmp    0x180b725a0    ;; CALL Bullet.PlaySound
+   18042ccf1:	e8 ca 2f f4 ff       	call   0x18036fcc0
+   18042ccf6:	cc                   	int3   

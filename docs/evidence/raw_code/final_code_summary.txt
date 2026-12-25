@@ -1,0 +1,1178 @@
+=== 0. ENUMS ===
+-- Plant+DieReason --
+  0 = Default
+  1 = ByWheat
+  2 = ByMix
+  3 = ByDisMix
+  4 = ByLevelUp
+  5 = BySteal
+  6 = ByBejeweled
+  7 = ByShovel
+  8 = BySelf
+  9 = ByFreeze
+  10 = Hid
+  11 = CrashInWater
+  12 = Crash
+  13 = Wheel
+-- LevelType --
+  -1 = Nothing
+  0 = Advanture
+  1 = Challenge
+  2 = IZ
+  3 = Survival
+  4 = Explore
+  5 = TravelAdvanture
+  6 = SkinLevel
+  7 = AbyssRealm
+  8 = NewAdvanture
+  9 = TowerLevel
+  10 = StarAdvanture
+  11 = CustomLevel
+-- SceneType --
+  0 = Day
+  1 = Night
+  2 = Pool
+  3 = NightPool
+  4 = Roof
+  5 = NightRoof
+  6 = Day_6
+  7 = Night_6
+  8 = SuperDay
+  9 = SuperPool
+  10 = Travel_roof
+  11 = Test_green
+  12 = Travel_roof_dusk
+  13 = Travel_roof_night
+  14 = MidDay
+  15 = BilliardBallDay
+  16 = BilliardBallMidDay
+  17 = PVPScaryPot
+  18 = Snow
+  19 = Chess
+  20 = Snow_6
+  21 = ReversalPool
+  22 = BigPool
+  23 = Roof_Pool
+  24 = River
+  25 = IZDay
+  26 = SnowPool
+  27 = LongMap
+  28 = TreasureBeach
+  29 = MidMap
+  30 = LavaBeach
+  31 = NormalBeach
+  32 = SnowPool_night
+  33 = RoofPool_dusk
+  34 = RoofPool_night
+  35 = Day_bubble
+  36 = AutoChess
+  37 = LavaPool
+  38 = PVPRandom
+  39 = LongMap_rhy
+  40 = NightSnow
+  41 = ShootingDay
+  42 = NightWinter
+  43 = Desert
+  44 = ClassicTowerLawn
+  45 = ClassicTowerLawn2
+  46 = Swamp
+-- ZombieKind --
+  -1 = None
+  0 = Normal
+  1 = Plant
+  2 = Ultimate
+  3 = Evolved
+-- TreasureDifficulty --
+  0 = Normal
+  1 = Hard
+  2 = Hell
+  3 = Upgrade
+  4 = Fate
+-- Zombie+FirstArmorType --
+  0 = Nothing
+  1 = Cone
+  2 = Bucket
+  3 = Doll
+  4 = FootballHelmet
+  5 = WallNut
+  6 = TallNut
+  7 = TallNutFootball
+  8 = BucketNut
+  9 = Balloon
+  10 = IronBalloon
+-- Zombie+SecondArmorType --
+  0 = Nothing
+  1 = Door
+  2 = Paper
+  3 = Ladder
+  4 = SnowShield
+  5 = Protal
+  6 = RedLadder
+-- TravelDifficulty --
+  0 = Normal
+  1 = Hell
+  2 = Curse
+  3 = Invest
+-- ZombieKind --
+  -1 = None
+  0 = Normal
+  1 = Plant
+  2 = Ultimate
+  3 = Evolved
+-- TravelRogueDifficulty --
+  0 = Easy
+  1 = Normal
+  2 = Hard
+
+=== 1. CLASS SCHEMAS ===
+=== TYPE [846] Board ===
+  -- FIELDS --
+    [  +0x20] GameLevel.BoardVictory boardVicotry
+    [  +0x28] GameLevel.BoardConfig config
+    [  +0x30] BoardSpawner boardSpawner
+    [  +0x38] BoardData boardData
+    [  +0x40] BoardEntity boardEntity
+    [  +0x48] BoardAction boardAction
+    [  +0x50] BoardLayer boardLayer
+    [  +0x58] BoardStatistics boardStatistics
+    [  +0x60] GridSystem gridSystem
+    [  +0x68] IBoardEnvironment boardEnvironment
+    [   +0x0] Board Instance
+    [  +0x70] System.Collections.Generic.List<Zombie> zombieArray
+    [  +0x78] System.Collections.Generic.List<Zombie> zombieHead
+    [  +0x80] System.Collections.Generic.Dictionary<ZombieType, System.Collections.Generic.List<Zombie>> zombieHeads
+    [  +0x88] System.Collections.Generic.List<Obstacle> zombieBalls
+    [  +0x90] System.Collections.Generic.List<GridItem> griditemArray
+    [  +0x98] System.Collections.Generic.List<Mower> mowerArray
+    [  +0xA0] FireLine[] fireLineArray
+    [  +0xA8] UnityEngine.GameObject fog
+    [  +0xB0] System.Collections.Generic.List<IceRoad> iceRoads
+    [  +0xB8] System.Collections.Generic.List<BlackHole> blackHoles
+    [  +0xC0] MiniPet pet
+    [  +0xC8] BoxType[] roadType
+    [  +0xD0] System.Collections.Generic.List<PlantType> seedPool
+    [  +0xD8] float plantMaxVisionX
+    [  +0xDC] float boardMaxY
+    [  +0xE0] float boardMinY
+    [  +0xE4] float boardMaxX
+    [  +0xE8] float boardMinX
+    [  +0xEC] float zombieMaxX
+    [  +0xF0] float zombieMinX
+    [  +0xF8] System.Collections.Generic.List<JigSawData> jigSawDatas
+    [ +0x100] int maxSun
+    [ +0x104] int maxMoney
+    [ +0x108] float sunEfficiency
+    [ +0x10C] float moneyEfficiency
+    [ +0x110] int theSun
+    [ +0x114] int extraSun
+    [ +0x118] int theMoney
+    [ +0x11C] int enermyCount
+    [ +0x120] int theTotalNumOfZombie
+    [ +0x124] int theTotalNumOfCoin
+    [ +0x128] int theTotalNumOfPlant
+    [ +0x12C] int plantedCount
+    [ +0x130] int theCurrentPlantCount
+    [ +0x134] int theLimPlantCount
+    [ +0x138] int theWave
+    [ +0x13C] int theMaxWave
+    [ +0x140] int theSurvivalMaxRound
+    [ +0x144] int theCurrentSurvivalRound
+    [ +0x148] int currentBulletNum
+    [ +0x14C] int musicType
+    [ +0x150] int rowNum
+    [ +0x154] int columnNum
+    [ +0x158] int savedID
+    [ +0x15C] int cannonNutCount
+    [ +0x160] int cardCountLimit
+    [ +0x164] float thePoints
+    [ +0x168] float currentRoundPoint
+    [ +0x16C] float zombieTotalHealth
+    [ +0x170] float zombieCurrentWaveHealth
+    [ +0x174] float zombieSpawnHealth
+    [ +0x178] float zombieHealthUpdater
+    [ +0x17C] float holdOnTime
+    [ +0x180] float iceDoomFreezeTime
+    [ +0x184] float bulletStrikeP
+    [ +0x188] float bulletStrikeMultiplier
+    [ +0x18C] float timeUntilNextWave
+    [ +0x190] bool eventWaveCountdownPaused
+    [ +0x194] float happyRandomCardTimer
+    [ +0x198] float happyRecoverTimer
+    [ +0x19C] float punishTime
+    [ +0x1A0] float bigStarPassiveCountDown
+    [ +0x1A4] float solarCountDown
+    [ +0x1A8] float solarMaxTime
+    [ +0x1AC] float bigStarPassiveMaxTime
+    [ +0x1B0] float bigStarActiveCountDown
+    [ +0x1B4] float bigStarActiveMaxTime
+    [ +0x1B8] float ultimateStarCountDown
+    [ +0x1BC] float ultimateStarMaxTime
+    [ +0x1C0] float lastRandomBuffTime
+    [ +0x1C4] float randomPresentTime
+    [ +0x1C8] bool isEveStart
+    [ +0x1C9] bool isEveStarted
+    [ +0x1CA] bool isAutoEve
+    [ +0x1CB] bool evebalance
+    [ +0x1CC] bool over
+    [ +0x1CD] bool freeCD
+    [ +0x1CE] bool droppedGardenPlant
+    [ +0x1CF] bool cardBank
+    [ +0x1D0] int showPlantHealth
+    [ +0x1D4] bool showZombieHealth
+    [ +0x1D5] bool showBulletDamage
+    [ +0x1D6] bool fallSun
+    [ +0x1D7] bool happyRandomCard
+    [ +0x1D8] bool boss2
+    [ +0x1D9] bool goldHypnoAward
+    [ +0x1DA] bool fakeTrophy
+    [ +0x1DC] int goldFlagSerial
+    [ +0x1E0] int goldLeaderSeenSerial
+    [ +0x1E4] int goldNormalTarget
+    [ +0x1E8] int goldSpTarget
+    [ +0x1EC] int goldNormalConsumedSerial
+    [ +0x1F0] int goldSpConsumedSerial
+    [ +0x1F8] System.Collections.Generic.List<UnityEngine.Transform> plane
+    [ +0x200] System.Collections.Generic.List<UnityEngine.Transform> planeRoof
+    [ +0x208] System.Collections.Generic.Dictionary<ZombieType, int> enermyCountDic
+    [ +0x210] System.Collections.Generic.Dictionary<string, object> somethings
+    [ +0x218] Plant maxShieldPlant
+    [ +0x220] Plant controledPlant
+    [ +0x228] UnityEngine.GameObject background
+    [ +0x230] BrainManager brainManager
+    [ +0x238] DamageReporter damageReporter
+    [ +0x240] Board+BoardTag boardTag
+    [ +0x2A0] BoardGame boardGame
+    [ +0x2A4] SceneType sceneType
+    [ +0x2A8] float theFallingSunCountDown
+    [ +0x2AC] float hugeWaveCountDown
+    [ +0x2B0] bool isHugeWave
+    [ +0x2B4] int nextWaveButtonWave
+    [ +0x2B8] bool nextWaveRequested
+    [ +0x2B9] bool autoNextWaveEnabled
+    [ +0x2BA] bool autoNextWaveForced
+    [ +0x2BC] float eveCountDown
+    [ +0x2C0] float eveCurrentTime
+    [ +0x2C4] float randomDataUpdateTimer
+    [ +0x2C8] float zombieDefenseMultiplier
+    [ +0x2D0] System.Collections.Generic.HashSet<EveZombieBuff> eveZombieBuffs
+    [ +0x2D8] int maxMatchCount
+    [ +0x2DC] int matchCount
+    [ +0x2E0] int lockedDifficulty
+    [ +0x2E8] UnityEngine.Transform UIParent
+    [ +0x2F0] Zombie insteadMachineNut
+    [ +0x2F8] int bigDrownCount
+    [ +0x2FC] float eventLastMapChangeTime
+    [ +0x300] UnityEngine.Events.UnityEvent DieEvent
+  -- METHODS --
+    [    0x47f4e0] void Awake()  // mid=4457
+    [    0x48ea50] void Start()  // mid=4458
+    [    0x48ddb0] void SetVictoryCondition()  // mid=4459
+    [    0x482210] void GetJigsawFromList()  // mid=4460
+    [    0x4860d0] void SaveJiasawToList()  // mid=4461
+    [    0x490720] void Update()  // mid=4462
+    [    0x48b240] void SetSun(int count)  // mid=4463
+    [    0x490dc0] void UseSun(float count)  // mid=4464
+    [    0x482c10] void GetSun(float count, bool save)  // mid=4465
+    [    0x485480] void OnGetSun()  // mid=4466
+    [    0x487220] void SetMoney(int value)  // mid=4467
+    [    0x490d90] void UseMoney(int value)  // mid=4468
+    [    0x4823f0] void GetMoney(float count)  // mid=4469
+    [    0x482940] void GetPoint(float count, bool killZombie, bool hasEffect, System.Nullable<UnityEngine.Vector2> effectPosition, bool applyBonuses)  // mid=4470
+    [    0x485f20] bool QueueGoldCurse(bool sp)  // mid=4471
+    [    0x485660] void OnNaturalGoldLeader(Zombie leader)  // mid=4472
+    [    0x47f360] void ApplyGoldCurseReward(Zombie target, int points)  // mid=4473
+    [    0x48e2f0] System.Collections.IEnumerator ShowPointEffect(float count, UnityEngine.Vector2 position)  // mid=4474
+    [    0x484280] void MoveControlPlant(int index)  // mid=4475
+    [    0x47fd60] void ControledPlantUpdate()  // mid=4476
+    [    0x48e0e0] void ShowPlantHealth()  // mid=4477
+    [    0x48e390] void ShowZombieHealth()  // mid=4478
+    [    0x48e5f0] System.Collections.IEnumerator SmoothlyChangeMap(SceneType sceneType)  // mid=4479
+    [    0x47f990] void ChangeMap(UnityEngine.GameObject map)  // mid=4480
+    [    0x4824d0] void GetPlane()  // mid=4481
+    [    0x4865c0] void SetBoundaries()  // mid=4482
+    [    0x48b850] void SetUniqueLevel()  // mid=4483
+    [    0x487230] void SetPrePlants()  // mid=4484
+    [    0x486c00] void SetFreezedPlant()  // mid=4485
+    [    0x486df0] void SetGrave()  // mid=4486
+    [    0x483330] void InitIZSettings()  // mid=4487
+    [    0x481de0] void EveUpdate()  // mid=4488
+    [    0x48ae80] void SetRandomZombies(float t)  // mid=4489
+    [    0x48fa50] bool WheatLimit(PlantType plantType)  // mid=4490
+    [    0x4866f0] Plant SetEvePlants(int theColumn, int theRow, bool fromWheat)  // mid=4491
+    [    0x483c70] void LevelUpdate()  // mid=4492
+    [    0x483970] void LevelUpUpdate()  // mid=4493
+    [    0x485f60] void RefreshHappyRandomCards()  // mid=4494
+    [    0x482100] void GetHappyRandomCard()  // mid=4495
+    [    0x48e5a0] void SinglePresentUpdate()  // mid=4496
+    [    0x4806e0] void CreateRandomPresent()  // mid=4497
+    [    0x490280] void UpdateZombieHealth()  // mid=4498
+    [    0x48ed50] void SunUpdate()  // mid=4499
+    [    0x486370] void SeedRainUpdate()  // mid=4500
+    [    0x483770] void InitSeedPool()  // mid=4501
+    [    0x491600] bool get_AutoNextWaveForced()  // mid=4502
+    [    0x4915b0] bool get_AutoNextWaveEnabled()  // mid=4503
+    [    0x48f8c0] void ToggleAutoNextWave()  // mid=4504
+    [    0x491650] bool get_CanStartNextWave()  // mid=4505
+    [    0x48ea00] void StartNextWave()  // mid=4506
+    [    0x4860b0] void RequestNextWave()  // mid=4507
+    [    0x4844b0] void NewZombieUpdate()  // mid=4508
+    [    0x48f230] void SupplyGrave()  // mid=4509
+    [    0x482fa0] void HammerSummonZombie()  // mid=4510
+    [    0x48f510] void SurvivalPunish()  // mid=4511
+    [    0x487050] void SetHealthInTravel(Zombie z)  // mid=4512
+    [    0x47fb60] System.Collections.IEnumerator CheckZombieNum()  // mid=4513
+    [    0x481650] void EnterNextRound()  // mid=4514
+    [    0x48fa40] void Travel()  // mid=4515
+    [    0x48deb0] void ShowChoice(int round)  // mid=4516
+    [    0x48f990] void TravelNextRound()  // mid=4517
+    [    0x48e670] void StartNextRound()  // mid=4518
+    [    0x47fbd0] void ClearTheBoard()  // mid=4519
+    [    0x48b4b0] void SetSuperTorch()  // mid=4520
+    [    0x48b250] void SetSuperKelp()  // mid=4521
+    [    0x48f7f0] void TempAddLightLevel(float time)  // mid=4522
+    [    0x47f1b0] void AddLightLevel(int level)  // mid=4523
+    [    0x484070] void MeteoriteUpdate()  // mid=4524
+    [    0x4809f0] void CreateSolar()  // mid=4525
+    [    0x480370] void CreateLunar()  // mid=4526
+    [    0x4859c0] void PassiveCreateMeteorite()  // mid=4527
+    [    0x47ef80] void ActiveCreateMeteorite()  // mid=4528
+    [    0x480590] BigStar CreatePassiveMateorite()  // mid=4529
+    [    0x480220] BigStar CreateActiveMateorite()  // mid=4530
+    [    0x485c80] void PassiveUltimateMeteorite()  // mid=4531
+    [    0x480d40] void CreateUltimateMateorite2()  // mid=4532
+    [    0x480e80] void CreateUltimateMateorite()  // mid=4533
+    [    0x481370] void EnableTravelBuff(bool add, bool zombie)  // mid=4534
+    [    0x4858a0] void OnPlantCreate(Plant plant)  // mid=4535
+    [    0x3f79a0] void OnPlantDie(Plant plant, Plant+DieReason plantDieReason)  // mid=4536
+    [    0x4901e0] void UpdateRandomData(bool showText)  // mid=4537
+    [    0x4832b0] void HugeWaveEvent(int currentWave)  // mid=4538
+    [    0x48b060] void SetRedLine(int theColumn)  // mid=4539
+    [    0x482090] BoxType GetBoxType(int theColumn, int theRow)  // mid=4540
+    [    0x48fd20] void UpdateBox(int theColumn, int theRow)  // mid=4541
+    [    0x4853e0] void OnDestroy()  // mid=4542
+    [    0x480fc0] void Die()  // mid=4543
+    [    0x490e70] void .ctor()  // mid=4544
+    [    0x48fbd0] void <SetVictoryCondition>b__137_0()  // mid=4545
+    [    0x48fa50] bool <SetEvePlants>b__170_0(PlantType p)  // mid=4546
+    [    0x48fc50] void <StartNextRound>b__200_0()  // mid=4547
+
+=== TYPE [3086] InitZombieList ===
+  -- FIELDS --
+    [   +0x0] int multiplier
+    [   +0x4] int theMaxWave
+    [   +0x8] System.Collections.Generic.List<System.Collections.Generic.List<ZombieSpawnData>> zombieList
+    [  +0x10] System.Collections.Generic.HashSet<ZombieType> zombieTypeList
+    [  +0x18] System.Collections.Generic.HashSet<ZombieType> zombieToSpawns
+    [  +0x20] int zombiePoint
+    [  +0x28] System.Collections.Generic.List<ZombieType> zombieInLandNormal
+    [  +0x30] System.Collections.Generic.List<ZombieType> zombieInLandHard
+    [  +0x38] System.Collections.Generic.List<ZombieType> zombieInPoolNormal
+    [  +0x40] System.Collections.Generic.List<ZombieType> zombieInPoolHard
+    [  +0x48] System.Collections.Generic.List<ZombieType> zombieInTravel_water
+    [  +0x50] System.Collections.Generic.List<ZombieType> zombieInTravel_snow
+    [  +0x58] System.Collections.Generic.List<ZombieType> zombieInTravel_land
+    [  +0x60] System.Collections.Generic.List<ZombieType> allowAllzombies
+  -- METHODS --
+    [    0x8b5a00] void InitZombie(LevelType theLevelType, int theLevelNumber, SceneType sceneType, int theSurvivalRound)  // mid=17075
+    [    0x8bd800] void UltimateBoss(int currentWave)  // mid=17076
+    [    0x8bd700] void TryAddBoss(ZombieType zombieType, int currentWave, int minWave)  // mid=17077
+    [    0x8ba800] bool ShootingLimit(ZombieType theZombieType, int wave)  // mid=17078
+    [    0x8bd9d0] bool WheatProtectionLimit(ZombieType theZombieType, int wave)  // mid=17079
+    [    0x8a82d0] int AddZombieToList(ZombieType zombieType, int wave)  // mid=17080
+    [    0x8b4da0] int GetPoint(ZombieType zombieType)  // mid=17081
+    [    0x8bb3b0] void SurvivalZombieTypeSpawn(int theLevelNumber, int theRound, SceneType sceneType)  // mid=17082
+    [    0x8b8410] void SetTravelZombie(int theLevel, int theRound, SceneType sceneType)  // mid=17083
+    [    0x8bbd10] void TravelLandGroup(int group)  // mid=17084
+    [    0x8bd1f0] void TravelWaterGroup(int group)  // mid=17085
+    [    0x8a8650] void AdvantureZombieTypeSpawn(int theLevelNumber)  // mid=17086
+    [    0x8b8230] void SetAllowZombieTypeSpawn(LevelType theLevelType, int theLevelNumber)  // mid=17087
+    [    0x8b7190] void NewAdvSpawner(int theLevelNumber)  // mid=17088
+    [    0x8ba850] void SkinLevelSpawner(int theLevelNumber)  // mid=17089
+    [    0x8ac0f0] void AllowZombies(System.Collections.Generic.List<ZombieType> zombieTypes)  // mid=17090
+    [    0x8ac2a0] void ChallengeSpawner(int theLevelNumber)  // mid=17091
+    [    0x8b5010] System.Collections.Generic.List<ZombieType> GetRandomZombiesFromLandNormal()  // mid=17092
+    [    0x8b4e20] System.Collections.Generic.List<ZombieType> GetRandomZombiesFromLandHard()  // mid=17093
+    [    0x8b53c0] System.Collections.Generic.List<ZombieType> GetRandomZombiesFromPoolNormal()  // mid=17094
+    [    0x8b51d0] System.Collections.Generic.List<ZombieType> GetRandomZombiesFromPoolHard()  // mid=17095
+    [    0x8b5760] System.Collections.Generic.List<ZombieType> GetTravelZombieWater()  // mid=17096
+    [    0x8b5580] System.Collections.Generic.List<ZombieType> GetTravelZombieLand()  // mid=17097
+    [    0x8b7830] ZombieType PickZombie(SpawnZombieConfig config, int wave)  // mid=17098
+    [    0x8b5920] void InitList()  // mid=17099
+    [    0x8b6e60] void LandNormal()  // mid=17100
+    [    0x8b6ce0] void LandHard()  // mid=17101
+    [    0x8bb010] void SnowHard()  // mid=17102
+    [    0x8b7e80] void PoolNormal()  // mid=17103
+    [    0x8b7d00] void PoolHard()  // mid=17104
+    [    0x8b81b0] void RoofHard()  // mid=17105
+    [    0x8bd3d0] void TravelWater()  // mid=17106
+    [    0x8bcdc0] void TravelUltimate(int count)  // mid=17107
+    [    0x8bcc40] void TravelLand()  // mid=17108
+    [    0x8ab8a0] void AllowNormal()  // mid=17109
+    [    0x8ab050] void AllowDay()  // mid=17110
+    [    0x8aae80] void AllowDayNormal()  // mid=17111
+    [    0x8ab450] void AllowNightNormal()  // mid=17112
+    [    0x8ab5f0] void AllowNight()  // mid=17113
+    [    0x8ab2d0] void AllowEliteNight()  // mid=17114
+    [    0x8ab970] void AllowPlantZombie()  // mid=17115
+    [    0x8aae20] void AllowAllTravel()  // mid=17116
+    [    0x8abb40] void AllowUltimate(int count)  // mid=17117
+    [    0x8bda40] void .cctor()  // mid=17118
+
+=== TYPE [865] BoardSpawner ===
+  -- FIELDS --
+    [  +0x10] Board board
+    [  +0x18] int theWave
+    [  +0x20] System.Collections.Generic.Dictionary<int, int> rowsSpawns
+    [  +0x28] System.Collections.Generic.Dictionary<int, int> mowerSpawns
+  -- METHODS --
+    [    0x4ab910] void .ctor(Board board)  // mid=4657
+    [    0x4aadf0] void SummonZombies(int wave)  // mid=4658
+    [    0x4a9f90] ZombieType AdjustZombieForTerrain(ZombieType originalType, int& targetRow)  // mid=4659
+    [    0x4aabd0] ZombieType HandleWaterTerrain(ZombieType zombieType, int& row)  // mid=4660
+    [    0x4aab40] ZombieType HandleRiverTerrain(ZombieType zombieType, int& row)  // mid=4661
+    [    0x4aaa50] ZombieType HandleLandTerrain(ZombieType zombieType, int& row)  // mid=4662
+    [    0x4aa410] bool CanSpawnInWater(ZombieType zombieType)  // mid=4663
+    [    0x4aad30] bool MustSpawnInWater(ZombieType zombieType)  // mid=4664
+    [    0x4a9a80] void AdjustRowForSpecialZombies(ZombieType& zombieType, int& row, System.Collections.Generic.List<int> availableRows)  // mid=4665
+    [    0x4aa150] void ApplyGameModeEffects(Zombie zombie, int spawnIndex)  // mid=4666
+    [    0x4aa380] void AwardPointsForTravelZombie(Zombie zombie)  // mid=4667
+    [    0x4aa2b0] void ApplyZombieTypeSpecificEffects(Zombie zombie)  // mid=4668
+    [    0x4aa860] int GetRowWithMinSpawns(System.Collections.Generic.List<int> availableRows)  // mid=4669
+    [    0x4aa4b0] System.Collections.Generic.List<int> GetAvaliableRows()  // mid=4670
+    [    0x4aacc0] void MowerStart(int row, int wave)  // mid=4671
+    [    0x4aada0] void ResetMowerProtection()  // mid=4672
+    [    0x4aac20] bool IsRowProtected(int row)  // mid=4673
+    [    0x4aa630] int GetRandomRow()  // mid=4674
+    [    0x4aa660] int GetRandomRow(System.Collections.Generic.List<int> availableRows)  // mid=4675
+    [    0x4aa5b0] int GetRandomLandRow()  // mid=4676
+    [    0x4aa7e0] int GetRandomWaterRow()  // mid=4677
+    [    0x4aa740] int GetRandomTerrainRow(System.Predicate<int> matchesTerrain)  // mid=4678
+    [    0x4ab8c0] bool <SummonZombies>b__5_0(System.Collections.Generic.KeyValuePair<int, int> kvp)  // mid=4679
+    [    0x4ab7c0] bool <AdjustRowForSpecialZombies>b__12_2(int a)  // mid=4680
+    [    0x4ab810] bool <AdjustRowForSpecialZombies>b__12_3(int a)  // mid=4681
+    [    0x4ab810] bool <GetRandomRow>b__22_0(int a)  // mid=4682
+    [    0x4ab830] bool <GetRandomLandRow>b__23_0(int row)  // mid=4683
+    [    0x4ab880] bool <GetRandomWaterRow>b__24_0(int row)  // mid=4684
+
+=== TYPE [3723] GameLevel.BoardConfig ===
+  -- FIELDS --
+    [  +0x10] int izDropCount
+    [  +0x14] int redLineColumn
+    [  +0x18] bool ignoreZombieHouse
+    [  +0x1C] float zombieStartAmmor
+    [  +0x20] float zombieHealthMultiplier
+    [  +0x24] float zombieDamageMultiplier
+    [  +0x28] float zombieSpeedMultiplier
+    [  +0x2C] float zombieCountMultiplier
+    [  +0x30] float minOriginalSpeed
+    [  +0x34] float maxOriginalSpeed
+    [  +0x38] float waveInterval
+    [  +0x3C] float firstWaveArrivedTimer
+    [  +0x40] float conveyInterval
+    [  +0x44] float gloveSpeed
+    [  +0x48] float holdTimer
+    [  +0x4C] float holdTimer2
+    [  +0x50] float holdTimer3
+    [  +0x58] string startTip
+    [  +0x60] float tipTime
+    [  +0x64] bool applyRandomData
+    [  +0x68] float plantModifyMin
+    [  +0x6C] float plantModifyMax
+    [  +0x70] float plantSpeedMin
+    [  +0x74] float plantSpeedMax
+    [  +0x78] float plantSpeedAvg
+    [  +0x7C] float zombieModifyMin
+    [  +0x80] float zombieModifyMax
+    [  +0x84] float zombieModifyAvg
+    [  +0x88] float zombieSpeedMin
+    [  +0x8C] float zombieSpeedMax
+    [  +0x90] float zombieSpeedAvg
+    [  +0x94] float zombieScaleMin
+    [  +0x98] float zombieScaleMax
+    [  +0x9C] float zombieScaleAvg
+  -- METHODS --
+    [    0xa19a60] GameLevel.BoardConfig Copy()  // mid=20858
+    [    0xa19bb0] void .ctor()  // mid=20859
+
+=== TYPE [850] BoardData ===
+  -- FIELDS --
+    [  +0x10] Board board
+    [  +0x18] int theSun
+    [  +0x1C] int extraSun
+    [  +0x20] System.Collections.Generic.Dictionary<int, int> zombieLevelDic
+  -- METHODS --
+    [    0x4a7cd0] int GetZombieLevel()  // mid=4610
+    [    0x4a7d40] void .ctor()  // mid=4611
+
+=== TYPE [2382] GameAPP ===
+  -- FIELDS --
+    [   +0x0] GameAPP Instance
+    [   +0x8] UnityEngine.Transform canvas
+    [  +0x10] UnityEngine.Transform canvasUp
+    [  +0x18] UnityEngine.GameObject board
+    [  +0x20] UnityEngine.GameObject[] itemPrefab
+    [  +0x28] UnityEngine.Sprite[] spritePrefab
+    [  +0x30] System.Collections.Generic.List<GameAPP+LastCards> lastCards
+    [  +0x38] float currentMusicVolume
+    [  +0x3C] float currentDrumVolume
+    [  +0x40] long theMoneyCount
+    [  +0x48] LevelCompletionData <LevelCompletion>k__BackingField
+    [  +0x50] int newAdvArrivedLevel
+    [  +0x54] int theBoardLevel
+    [  +0x58] LevelType theBoardType
+    [  +0x60] string theIZLevelName
+    [  +0x68] GameStatus theGameStatus
+    [  +0x6C] bool developerMode
+    [  +0x70] System.Collections.Generic.List<GameAPP+EVEPlant> plantEVE
+    [  +0x78] bool mouseFlip
+    [  +0x79] bool isFullScreen
+    [  +0x80] string playerName
+    [  +0x88] string version
+    [  +0x90] int advantureLevel
+    [  +0x94] int advantureZhouMu
+    [  +0x98] int towerLevel
+    [  +0xA0] System.Collections.Generic.List<PlantType> randomPlantInZhouMu
+    [  +0xA8] System.Collections.Generic.List<PlantType> bannedInPVPScaryPot
+    [  +0xB0] System.Collections.Generic.List<ZombieType> bannedInPVPScaryPot_zombie
+    [  +0xB8] bool almanalTextSafe
+    [  +0xB9] bool TravelMenu
+    [  +0xC0] ResourcesManager resourcesManager
+    [  +0xC8] CustomIZManager customIZManager
+    [  +0xD0] SoundManager soundManager
+    [  +0xD8] ItemManager itemManager
+    [  +0xE0] UIResourcesLoader UIManager
+    [  +0xE8] GameConfig config
+    [  +0xF0] UnityEngine.KeyCode keyCode
+    [  +0xF8] System.Collections.Generic.List<UnityEngine.KeyCode> keyCode2
+    [   +0x0] float const_x = 1.350000023841858
+    [   +0x0] float const_y = 1.6699999570846558
+    [   +0x0] float const_y2 = 1.4500000476837158
+    [   +0x0] float GridWidth = 1.350000023841858
+    [   +0x0] float mower_x = -6.0
+    [   +0x0] int MaxDamage = 1000000
+    [   +0x0] float 屋顶X坐标 = 1.5
+    [   +0x0] float 屋顶斜率 = 0.2199999988079071
+    [   +0x0] float PotOffset = 0.10000000149011612
+    [   +0x0] int 万 = 10000
+    [   +0x0] int 千万 = 10000000
+    [   +0x0] int 亿 = 100000000
+    [   +0x0] int 十亿 = 1000000000
+    [ +0x100] UnityEngine.AudioSource music
+    [ +0x108] UnityEngine.AudioSource musicDrum
+    [ +0x110] PreludeMusic prelude
+    [ +0x118] DelayAction delayAction
+    [ +0x120] TMPro.TMP_FontAsset font
+    [ +0x128] long RealTime
+    [  +0x20] float realTimeUpdater
+  -- METHODS --
+    [    0x76b640] LevelCompletionData get_LevelCompletion()  // mid=13314
+    [    0x76b690] void set_LevelCompletion(LevelCompletionData value)  // mid=13315
+    [    0x766de0] void Awake()  // mid=13316
+    [    0x7674c0] long GetTime()  // mid=13317
+    [    0x767400] string FormatTimestamp(long timestamp)  // mid=13318
+    [    0x76ada0] void Start()  // mid=13319
+    [    0x76aa30] void PlaySound(SoundType soundType, float theVolume, float pitch)  // mid=13320
+    [    0x76a970] void PlaySound(int theSoundID, float theVolume, float pitch)  // mid=13321
+    [    0x76a470] void PlayMusic(MusicType id)  // mid=13322
+    [    0x768a30] void LoadResources()  // mid=13323
+    [    0x768ce0] void LoadSprite()  // mid=13324
+    [    0x767580] void LoadItem()  // mid=13325
+    [    0x76aed0] void Update()  // mid=13326
+    [    0x76aaa0] void SearchEnumBug()  // mid=13327
+    [    0x404970] void .ctor()  // mid=13328
+    [    0x76b110] void .cctor()  // mid=13329
+
+NOT FOUND: GameData
+=== TYPE [2335] Zombie ===
+  -- FIELDS --
+    [  +0x68] ZombieType theZombieType
+    [  +0x6C] Zombie+FirstArmorType theFirstArmorType
+    [  +0x70] Zombie+SecondArmorType theSecondArmorType
+    [  +0x74] Zombie+UniqueItemType theUniqueItemType
+    [  +0x78] ZombieStatus theStatus
+    [  +0x7C] Towards towards
+    [  +0x80] UnityEngine.GameObject theFirstArmor
+    [  +0x88] UnityEngine.GameObject theSecondArmor
+    [  +0x90] System.Collections.Generic.List<UnityEngine.GameObject> theUniqueItems
+    [  +0x98] System.Collections.Generic.List<UnityEngine.Transform> changeSprites
+    [  +0xA0] System.Collections.Generic.List<UnityEngine.SpriteRenderer> changeSprites2
+    [  +0xA8] UnityEngine.Transform shoot
+    [  +0xB0] long theHealth
+    [  +0xB8] long theMaxHealth
+    [  +0xC0] int theFirstArmorHealth
+    [  +0xC4] int theFirstArmorMaxHealth
+    [  +0xC8] int theSecondArmorHealth
+    [  +0xCC] int theSecondArmorMaxHealth
+    [  +0xD0] int theAttackDamage
+    [  +0xD4] int level
+    [  +0xD8] int freezeMaxLevel
+    [  +0xDC] int theZombieRow
+    [  +0xE0] int freezeLevel
+    [  +0xE4] int chillingDamageLevel
+    [  +0xE8] int poisonLevel
+    [  +0xEC] int attributeCount
+    [  +0xF0] int awardLevel
+    [  +0xF4] int kelpTimes
+    [  +0xF8] float theArmor
+    [  +0xFC] float takeDmgMultiplier
+    [ +0x100] float fragileValue
+    [ +0x104] int read
+    [ +0x108] int zombieCount
+    [ +0x10C] int winterMelon_ulti
+    [ +0x110] float theSpeed
+    [ +0x114] float theOriginSpeed
+    [ +0x118] float freezeSpeed
+    [ +0x11C] float coldSpeed
+    [ +0x120] float butterSpeed
+    [ +0x124] float kelpSpeed
+    [ +0x128] float garlicSpeed
+    [ +0x12C] float uniqueSpeed
+    [ +0x130] float holeSpeed
+    [ +0x134] float maLiangSpeed
+    [ +0x138] float dogeTime
+    [ +0x13C] float attributeCountDown
+    [ +0x140] float existTime
+    [ +0x144] float ladderTime
+    [ +0x148] bool inWater
+    [ +0x149] bool isMindControlled
+    [ +0x14C] PlantType summonSource
+    [ +0x150] bool isChangingRow
+    [ +0x151] bool isAttacking
+    [ +0x152] bool ultiEmbered
+    [ +0x153] bool isDoom
+    [ +0x154] bool garlicDoom
+    [ +0x155] bool isSmall
+    [ +0x156] bool doomWithPit
+    [ +0x157] bool beforeDying
+    [ +0x158] bool isSplited
+    [ +0x159] bool isGold
+    [ +0x15A] bool isBlowed
+    [ +0x15B] bool isPreview
+    [ +0x15C] bool fragile
+    [ +0x15D] bool revived
+    [ +0x15E] bool travelHealthApplied
+    [ +0x160] bool[] controlledLevel
+    [ +0x168] IDamageable theAttackTarget
+    [ +0x170] UnityEngine.Rigidbody2D rb
+    [ +0x178] UnityEngine.Collider2D col
+    [ +0x180] UnityEngine.Rendering.SortingGroup sortingGroup
+    [ +0x188] WaterSpray waterSpray
+    [ +0x190] UnityEngine.SpriteRenderer headGarlic
+    [ +0x198] UnityEngine.SpriteRenderer jawGarlic
+    [ +0x1A0] TMPro.TextMeshPro healthText
+    [ +0x1A8] TimeBomb timeBomb
+    [ +0x1B0] Tentacle tentacle
+    [ +0x1B8] Zombie pre
+    [ +0x1C0] Zombie next
+    [ +0x1C8] Corner targetCorner
+    [ +0x1D0] System.Action<Zombie> onDeath
+    [ +0x1D8] System.Action defaultAction
+    [ +0x1E0] System.Collections.Generic.HashSet<EveZombieBuff> eveBuffs
+    [ +0x1E8] System.Collections.Generic.Dictionary<ZombieTimer, float> timers
+    [ +0x1F0] System.Collections.Generic.Dictionary<ArmorBonus, float> armorBonus
+    [ +0x1F8] System.Collections.Generic.HashSet<string> used
+    [ +0x200] System.Collections.Generic.Dictionary<ZombieFragile, float> fragiles
+    [ +0x208] int theFirstArmorBroken
+    [ +0x20C] int theSecondArmorBroken
+    [ +0x210] int takeDamageTimes
+    [ +0x214] int lastMaxDamage
+    [   +0x0] int butterLayer = 140
+    [   +0x0] int kelpLayer = 139
+    [   +0x0] int iceLayer = 138
+    [ +0x218] float vx
+    [ +0x21C] float vy
+    [ +0x220] float flashTime
+    [ +0x224] float lastTakeDamageDuring
+    [ +0x228] float deadRight
+    [ +0x22C] float deadLeft
+    [ +0x230] float dy
+    [ +0x234] bool loseHand
+    [ +0x238] System.Collections.Generic.List<IDamageable> contacts
+    [ +0x240] int dieReason
+    [ +0x244] int fireFlyedCount
+    [ +0x248] bool droppedSun
+    [ +0x249] bool eatGarlic
+    [ +0x24A] bool hasIsAttackingParam
+    [ +0x24C] float lastSpeedParam
+    [ +0x250] UnityEngine.Sprite headOriginalSprite
+    [ +0x258] UnityEngine.GameObject fireFly
+    [ +0x260] UnityEngine.GameObject butterHead
+    [ +0x268] UnityEngine.GameObject zombieJaw
+    [ +0x270] UnityEngine.Color currentColor
+    [ +0x280] UnityEngine.Vector2 lastLadder
+    [ +0x288] System.Collections.Generic.List<UnityEngine.Color> colorsBuffers
+    [ +0x290] CrackStatus lastCraskStatus
+    [   +0x0] System.Collections.Generic.Dictionary<Zombie+ZombieColor, UnityEngine.Color> ColorDictionary
+    [ +0x294] UnityEngine.Vector2 centerPosition
+    [ +0x29C] UnityEngine.Vector3 _accumulatedRootMotionDelta
+    [ +0x2A8] System.Nullable<long> bigDoomNutRollDamage
+    [ +0x2B8] bool subed
+    [   +0x0] float goldCaltropPullDuration = 0.44999998807907104
+    [ +0x2C0] GoldCaltrop goldCaltropPullSource
+    [ +0x2C8] float goldCaltropPullRemaining
+    [ +0x2CC] float goldCaltropPullHeight
+  -- METHODS --
+    [    0x74ba90] int get_Row()  // mid=12888
+    [    0x74b9e0] long get_CurrentFirstHealth()  // mid=12889
+    [    0x74b9c0] long get_CurrentAllHealth()  // mid=12890
+    [    0x74baa0] long get_TotalAllHealth()  // mid=12891
+    [    0x74bac0] long get_TotalFirstHealth()  // mid=12892
+    [    0x74b9f0] float get_DamageMultiplier()  // mid=12893
+    [    0x74b580] bool get_Alive()  // mid=12894
+    [    0x74b920] int get_Column()  // mid=12895
+    [    0x74b5b0] BoxType get_BoxType()  // mid=12896
+    [    0x74bad0] UnityEngine.Vector2 get_Velocity()  // mid=12897
+    [    0x74b840] UnityEngine.Vector2 get_ColliderPosition()  // mid=12898
+    [    0x74b760] UnityEngine.Vector2 get_ColliderCenter()  // mid=12899
+    [    0x738cd0] void Awake()  // mid=12900
+    [    0x747700] void Start()  // mid=12901
+    [    0x7487c0] void Tick(float dt)  // mid=12902
+    [    0x73fd50] void FixedUpdate()  // mid=12903
+    [    0x742ee0] void ModifyArmor(ArmorBonus bonusType, float value, bool add, float lim)  // mid=12904
+    [    0x742fe0] void ModifyFragile(ZombieFragile type, float value)  // mid=12905
+    [    0x74a980] void WhenLeaderDie()  // mid=12906
+    [    0x741ef0] void InitArmor()  // mid=12907
+    [    0x73a470] bool CheckExist(ZombieType zombieType)  // mid=12908
+    [    0x3f79a0] void ZombieUpdate(float dt)  // mid=12909
+    [    0x744800] void OverRangeDie()  // mid=12910
+    [    0x743210] void MoveUpdate(float dt)  // mid=12911
+    [    0x74a7e0] void UpdateSpeed()  // mid=12912
+    [    0x74b5a0] float get_AnimationSpeed()  // mid=12913
+    [    0x72d650] void ClearLaunchRootMotion()  // mid=12914
+    [    0x743840] void OnAnimatorMove()  // mid=12915
+    [    0x743ac0] void OnConerMove()  // mid=12916
+    [    0x743510] void MoveXUpdate()  // mid=12917
+    [    0x7435a0] void MoveYUpdate()  // mid=12918
+    [    0x748f10] void UpdateCenterPosition()  // mid=12919
+    [    0x743e80] void OnFixedUpdate()  // mid=12920
+    [    0x3f79a0] void PositionUpdate(float dt)  // mid=12921
+    [    0x738c40] void AttributeUpdate(float dt)  // mid=12922
+    [    0x3f79a0] void AttributeEvent()  // mid=12923
+    [    0x73ab40] void DamagedByPoison(float damageMultiplier)  // mid=12924
+    [    0x739f70] void ChangeRow(int theTargetRow, bool force)  // mid=12925
+    [    0x73a070] void Charred(int damage, PlantType reportType, bool fix, DamageType damageType)  // mid=12926
+    [    0x740080] void ForceCarred(PlantType fromType)  // mid=12927
+    [    0x745910] void SetCarred()  // mid=12928
+    [    0x73ea20] bool ExistAnim()  // mid=12929
+    [    0x746bf0] void SetMindControl(int controlLevel)  // mid=12930
+    [    0x73adc0] void Die(int reason)  // mid=12931
+    [    0x745160] void RemoveFromLink()  // mid=12932
+    [    0x73e660] void EmberExplode()  // mid=12933
+    [    0x742690] void JalaedExplode(bool jala, int damage, bool ob)  // mid=12934
+    [    0x73c2d0] void DropGardenPlant()  // mid=12935
+    [    0x3f79a0] void DieEvent(int reason)  // mid=12936
+    [    0x7392c0] void BodyTakeDamage(int theDamage)  // mid=12937
+    [    0x742560] bool Instead(int damage)  // mid=12938
+    [    0x747d40] long TakeBigDoomNutRollDamage(int damage, BigDoomNutBall source)  // mid=12939
+    [    0x747fd0] void TakeDamage(int theDamage, IDamageMaker damageFrom, DamageType theDamageType, PlantType reportType, bool fix)  // mid=12940
+    [    0x7383b0] void ApplyDamage(DamageType theDamageType, int dmg, PlantType reportType)  // mid=12941
+    [    0x737dc0] long ApplyDamageCore(DamageType theDamageType, int dmg, PlantType reportType, bool countRollDamage)  // mid=12942
+    [    0x7436b0] void NotifyTravelRogueDamage(long healthBefore, PlantType reportType)  // mid=12943
+    [    0x3f79a0] void OnDodge()  // mid=12944
+    [    0x740830] long GetDamage(long theDamage, DamageType theDamageType, bool fix, PlantType fromType)  // mid=12945
+    [    0x74a650] void UpdateShooting(float& lastDamage, PlantType fromType)  // mid=12946
+    [    0x744320] void OnTakeDamage()  // mid=12947
+    [    0x3f79a0] void LoseHeadEvent()  // mid=12948
+    [    0x745540] void SecondArmorFall()  // mid=12949
+    [    0x73ece0] void FindAndDestoryZombieHand(UnityEngine.GameObject obj)  // mid=12950
+    [    0x73ef50] void FindAndDestoryZombieHead(UnityEngine.GameObject obj)  // mid=12951
+    [    0x737a50] void AnimLoseActive(UnityEngine.Transform obj)  // mid=12952
+    [    0x73f1f0] void FindAndReplaceArmUpperSprite(UnityEngine.GameObject obj)  // mid=12953
+    [    0x739e80] void ChangeArmSpirte(UnityEngine.GameObject arm)  // mid=12954
+    [    0x73f470] void FindJaw()  // mid=12955
+    [    0x73ffc0] void FlashUpdate(float dt)  // mid=12956
+    [    0x7458b0] void SetBrightness(float b)  // mid=12957
+    [    0x744880] void PlayEatSound2()  // mid=12958
+    [    0x738880] void AttackUpdate()  // mid=12959
+    [    0x739890] bool CanAttack(IDamageable target)  // mid=12960
+    [    0x744670] void OnTriggerEnter2D(UnityEngine.Collider2D collision)  // mid=12961
+    [    0x744720] void OnTriggerExit2D(UnityEngine.Collider2D collision)  // mid=12962
+    [    0x741350] bool GetLadder(Plant plant)  // mid=12963
+    [    0x739e00] void CancelAttack()  // mid=12964
+    [    0x744a60] void PlayEatSound()  // mid=12965
+    [    0x7383d0] void AttackBrain(Brain brain)  // mid=12966
+    [    0x738ae0] void AttackZombie(Zombie zombie)  // mid=12967
+    [    0x744e80] void PlayFallSound()  // mid=12968
+    [    0x73ad40] void DestoryZombie()  // mid=12969
+    [    0x73acd0] System.Collections.IEnumerator DecreaseTransparent()  // mid=12970
+    [    0x73a060] void ChangeStatus(ZombieStatus targetStatus)  // mid=12971
+    [    0x73c600] void DropItem()  // mid=12972
+    [    0x73ccb0] void DropKilledAward()  // mid=12973
+    [    0x747260] void ShootingDropSun()  // mid=12974
+    [    0x73d090] void DropWheat()  // mid=12975
+    [    0x73bb90] void DropCardInRandomTravel()  // mid=12976
+    [    0x73bda0] void DropCard()  // mid=12977
+    [    0x7378f0] void AdjustPosition(UnityEngine.Vector3 position)  // mid=12978
+    [    0x749000] void UpdateColor(Zombie+ZombieColor zombieColor)  // mid=12979
+    [    0x741450] UnityEngine.Color GetMixColor(System.Collections.Generic.List<UnityEngine.Color> colors)  // mid=12980
+    [    0x740770] UnityEngine.Color GetColor(Zombie+ZombieColor colorType)  // mid=12981
+    [    0x7454b0] void Scared(float speeder)  // mid=12982
+    [    0x742b00] void KillDebuff()  // mid=12983
+    [    0x748f00] void Unfreezing()  // mid=12984
+    [    0x737770] void AddfreezeLevel(int level, int force)  // mid=12985
+    [    0x747190] void SetPortaled(float timer)  // mid=12986
+    [    0x746880] void SetGold()  // mid=12987
+    [    0x7468a0] void SetJalaed()  // mid=12988
+    [    0x7462e0] void SetCursed()  // mid=12989
+    [    0x746310] void SetEmbered(bool ulti)  // mid=12990
+    [    0x746490] void SetFreeze(float time, int theFreezeLevel)  // mid=12991
+    [    0x7470c0] void SetPoison(float time)  // mid=12992
+    [    0x7375b0] void AddPoisonLevel()  // mid=12993
+    [    0x745f60] void SetCold(float time, int coldLevel, bool fromFreeze)  // mid=12994
+    [    0x746920] void SetKelped(float time, bool land)  // mid=12995
+    [    0x74a930] void Warm()  // mid=12996
+    [    0x7396d0] void Buttered(float time, bool sprite)  // mid=12997
+    [    0x73a390] bool CheckButtered()  // mid=12998
+    [    0x748ef0] void UnButtered()  // mid=12999
+    [    0x73e420] void EatGarlic(Plant plant, float time, bool withSound)  // mid=13000
+    [    0x73ac20] System.Collections.IEnumerator DeLayGarliced(float during, bool playSound, bool certainRow)  // mid=13001
+    [    0x7401f0] void Garliced(bool playSound, bool certainRow)  // mid=13002
+    [    0x744ef0] void RecoverGarliced()  // mid=13003
+    [    0x73f640] UnityEngine.GameObject FindZombieHead()  // mid=13004
+    [    0x746b50] void SetMaskLayer()  // mid=13005
+    [    0x3f8e80] UnityEngine.GameObject DropArmor()  // mid=13006
+    [    0x3f79a0] void FirstArmorBroken()  // mid=13007
+    [    0x73f9e0] void FirstArmorFall()  // mid=13008
+    [    0x746360] bool SetEventArmorHealth(bool second, int health)  // mid=13009
+    [    0x73fc70] int FirstArmorTakeDamage(int theDamage)  // mid=13010
+    [    0x3f79a0] void SecondArmorBroken()  // mid=13011
+    [    0x7457d0] int SecondArmorTakeDamage(int theDamage)  // mid=13012
+    [    0x748c00] bool TryHandleRollingDoomNutCrush(Plant plant)  // mid=13013
+    [    0x73a500] Plant CrashEntity(UnityEngine.Collider2D collision, bool inWater, float knockBack)  // mid=13014
+    [    0x740400] int GetAvaliableRow(int originalRow)  // mid=13015
+    [    0x740590] int GetCertainRow(int originalRow)  // mid=13016
+    [    0x7385d0] void AttackPlant(Plant plant)  // mid=13017
+    [    0x738470] void AttackEffect(Plant plant)  // mid=13018
+    [    0x73d320] bool EatEffect(Plant plant)  // mid=13019
+    [    0x738ed0] void BeSmall(float scale)  // mid=13020
+    [    0x742b90] void RealKnockBack(float x)  // mid=13021
+    [    0x742cd0] void Launch()  // mid=13022
+    [    0x742b90] void KnockBack(float x, Zombie+KnockBackReason reason)  // mid=13023
+    [    0x7424b0] void InitHealth()  // mid=13024
+    [    0x741090] UnityEngine.GameObject GetHealth(string name, int order)  // mid=13025
+    [    0x749c40] void UpdateHealthText()  // mid=13026
+    [    0x3f79a0] void KillByCaltrop()  // mid=13027
+    [    0x744f90] void Recover(float value)  // mid=13028
+    [    0x737680] void AddTimer(ZombieTimer zombieTimer, float value)  // mid=13029
+    [    0x7415b0] float GetTimer(ZombieTimer zombieTimer)  // mid=13030
+    [    0x73f820] void FireFlyed(int count)  // mid=13031
+    [    0x73ec70] System.Collections.IEnumerator FadeDeath()  // mid=13032
+    [    0x747d10] void SubCount()  // mid=13033
+    [    0x742630] bool IsPulledByGoldCaltrop(GoldCaltrop source)  // mid=13034
+    [    0x74b600] bool get_CanBePulledByGoldCaltrop()  // mid=13035
+    [    0x741640] bool ImmuneToGoldCaltropPull()  // mid=13036
+    [    0x748c90] bool TryStartGoldCaltropPull(GoldCaltrop source)  // mid=13037
+    [    0x745090] void ReleaseGoldCaltropPull(GoldCaltrop source)  // mid=13038
+    [    0x7497f0] void UpdateGoldCaltropPull()  // mid=13039
+    [    0x74b130] void .ctor()  // mid=13040
+    [    0x74af10] void .cctor()  // mid=13041
+    [    0x748e60] bool <Start>b__144_1(Zombie n)  // mid=13042
+    [    0x748ee0] void <TakeDamage>b__186_0()  // mid=13043
+    [    0x3f9030] bool <AttackUpdate>b__205_0(IDamageable a)  // mid=13044
+
+=== TYPE [1040] Plant ===
+  -- FIELDS --
+    [  +0x68] System.Collections.Generic.List<JigsawType> jigsawType
+    [  +0x70] System.Collections.Generic.List<Zombie> zombieList
+    [  +0x78] UnityEngine.Rendering.SortingGroup sortingGroup
+    [  +0x80] HealthSlider healthSlider
+    [  +0x88] UnityEngine.GameObject levelIcon
+    [  +0x90] UnityEngine.GameObject cheatIcon
+    [  +0x98] Plant targetPlant
+    [  +0xA0] SuperGatlingBlover followed
+    [  +0xA8] Zombie targetZombie
+    [  +0xB0] UnityEngine.Transform shoot
+    [  +0xB8] UnityEngine.Transform shoot2
+    [  +0xC0] Plant next
+    [  +0xC8] Plant pre
+    [  +0xD0] Plant snakeNext
+    [  +0xD8] Plant snakePre
+    [  +0xE0] UnityEngine.Rigidbody2D rb
+    [  +0xE8] Plant connectPlant
+    [  +0xF0] Plant jalapuff
+    [  +0xF8] int skinType
+    [  +0xFC] int thePlantMaxHealth
+    [ +0x100] int thePlantHealth
+    [ +0x104] int theShieldHealth
+    [ +0x108] int attackDamage
+    [ +0x10C] int thePlantColumn
+    [ +0x110] int thePlantRow
+    [ +0x114] int magnetCount
+    [ +0x118] int theLevel
+    [ +0x11C] int wheatType
+    [ +0x120] int disableCount
+    [ +0x124] int attributeCount
+    [ +0x128] int shootingLevel
+    [ +0x12C] int shootingCurse
+    [ +0x130] int killCount
+    [ +0x134] int puffPlace
+    [ +0x138] int baseLayer
+    [ +0x13C] int currentLightLevel
+    [ +0x140] int butterP
+    [ +0x144] int thePlantStage
+    [ +0x148] int freezeLevel
+    [ +0x14C] float defence
+    [ +0x150] float moveSpeed
+    [ +0x154] float thePlantAttackInterval
+    [ +0x158] float thePlantProduceInterval
+    [ +0x15C] float thePlantSpeed
+    [ +0x160] float brightness
+    [ +0x164] float moveTime
+    [ +0x168] float attackSpeedAdder
+    [ +0x16C] float attributeSpeed
+    [ +0x170] float attributeFloat
+    [ +0x174] float theOriginSpeed
+    [ +0x178] float vision
+    [ +0x17C] UnityEngine.Vector3 startPos
+    [ +0x188] UnityEngine.Vector3 cannonTarget
+    [ +0x194] Plant+PlantTag plantTag
+    [ +0x1A8] PlantStatus theStatus
+    [ +0x1AC] PlantType thePlantType
+    [ +0x1B0] PlantType theLilyType
+    [ +0x1B4] PlantType firstParent
+    [ +0x1B8] PlantType secondParent
+    [ +0x1C0] System.Collections.Generic.HashSet<EveBuff> eveBuffs
+    [ +0x1C8] System.Action defaultAction
+    [ +0x1D0] UnityEngine.Vector2Int size
+    [ +0x1D8] Plant+DieReason dieReason
+    [ +0x1DC] UnityEngine.LayerMask bulletLayer
+    [ +0x1E0] UnityEngine.LayerMask potLayer
+    [ +0x1E4] UnityEngine.LayerMask airLayer
+    [ +0x1E8] float thePlantAttackCountDown
+    [ +0x1EC] float thePlantProduceCountDown
+    [ +0x1F0] float attributeCountdown
+    [ +0x1F4] float eventAttributeCountdownMaximum
+    [ +0x1F8] float lastEventAttributeCountdown
+    [ +0x1FC] bool attributeCountdownCompletionPending
+    [ +0x200] int attributeCountdownRevision
+    [ +0x204] float lightCountDown
+    [ +0x208] float flashCountDown
+    [ +0x20C] float wheatTime
+    [ +0x210] float lastTakeDamgeTime
+    [ +0x214] bool isLily
+    [ +0x215] bool imitatless
+    [ +0x216] bool invincible
+    [ +0x217] bool isShort
+    [ +0x218] bool dying
+    [ +0x219] bool alwaysLightUp
+    [ +0x21A] bool isCrashed
+    [ +0x21B] bool melonSputter
+    [ +0x21C] bool dieMeansLose
+    [ +0x21D] bool isConnected
+    [ +0x21E] bool keepShooting
+    [ +0x21F] bool waitingDestory
+    [ +0x220] bool hid
+    [ +0x221] bool uncrashable
+    [ +0x222] bool isFlashing
+    [ +0x223] bool undead
+    [ +0x224] bool garlic
+    [ +0x225] bool freeMoving
+    [ +0x226] bool starUp
+    [ +0x228] System.Collections.Generic.Dictionary<PlantDamageAdder, float> damageAdder
+    [ +0x230] System.Collections.Generic.Dictionary<PlantHealthAdder, float> healthAdder
+    [ +0x238] System.Collections.Generic.Dictionary<PlantSpeedAdder, float> speedAdder
+    [ +0x240] System.Collections.Generic.Dictionary<PlantDamageAdder, float> tempDamageExpirations
+    [ +0x248] double jalaPotDamageRemainder
+    [ +0x250] UnityEngine.Rendering.SortingGroup maliangRenderer
+    [ +0x258] UnityEngine.Collider2D[] cols
+    [ +0x260] System.Action onDestroy
+    [ +0x268] HoverGardenPlant hoverGardenPlant
+    [ +0x270] float[] _timers
+  -- METHODS --
+    [    0x4fb0a0] float get_WorkSpeed()  // mid=5441
+    [    0x4ee3b0] void Awake()  // mid=5442
+    [    0x4f0b50] void Hid()  // mid=5443
+    [    0x4f56d0] void Start()  // mid=5444
+    [    0x4f63e0] void Tick(float dt)  // mid=5445
+    [    0x4f63d0] void TickInactive(float dt)  // mid=5446
+    [    0x4f0060] void FixedUpdate()  // mid=5447
+    [    0x3f79a0] void OnFixedUpdate()  // mid=5448
+    [    0x4f51c0] void SetColor(UnityEngine.Color color)  // mid=5449
+    [    0x4f10f0] void KillZombie(Zombie zombie)  // mid=5450
+    [    0x4ee6d0] void Charge()  // mid=5451
+    [    0x4f6940] void TryBeDisable(float timer, bool force)  // mid=5452
+    [    0x4efe80] bool FindPineFunrce()  // mid=5453
+    [    0x4f63f0] void TryBeActive(bool force)  // mid=5454
+    [    0x4eea90] bool CheckOrActive()  // mid=5455
+    [    0x4f0b70] void InitText()  // mid=5456
+    [    0x3f79a0] void OnAfterInitText()  // mid=5457
+    [    0x4f8330] void UpdateText()  // mid=5458
+    [    0x4f3060] void Recover(float health, DamageType damageType, bool particle, bool continuous)  // mid=5459
+    [    0x4f08a0] void GetShield(float value)  // mid=5460
+    [    0x4f0eb0] bool InsteadRecover()  // mid=5461
+    [    0x4f1100] void LimHealth()  // mid=5462
+    [    0x3f79a0] void ReplaceSprite()  // mid=5463
+    [    0x4ee690] void Broken()  // mid=5464
+    [    0x4ee6f0] bool CheckJackbox()  // mid=5465
+    [    0x4f2f30] void RealTakeDamage(int damage)  // mid=5466
+    [    0x4f5970] void TakeDamage(int damage, IDamageMaker damageFrom, DamageType damageType, PlantType reportType, bool fix)  // mid=5467
+    [    0x4ef440] void DecreateShield(int value)  // mid=5468
+    [    0x4ef280] void DecreaseHealth(int value)  // mid=5469
+    [    0x4f1120] int ModifyDamageBeforeRedirect(int damage)  // mid=5470
+    [    0x4f03a0] int GetDamage(int damage)  // mid=5471
+    [    0x4f10e0] bool Instead(int theDamage)  // mid=5472
+    [    0x4f6d50] bool TryRedirectDamage(int theDamage, int column)  // mid=5473
+    [    0x4f0180] void FlashOnce()  // mid=5474
+    [    0x4ef450] void Die(Plant+DieReason reason)  // mid=5475
+    [    0x4f6a20] bool TryProtectByCaltropPumpkin(Zombie attacker)  // mid=5476
+    [    0x4eeb50] void Crashed(int level, int soundID, Zombie zombie)  // mid=5477
+    [    0x40f040] bool OnCrash()  // mid=5478
+    [    0x471ea0] void AdjustPosition(UnityEngine.Vector3 targetPosition)  // mid=5479
+    [    0x4f1ab0] Cysharp.Threading.Tasks.UniTask ModifyScaleAsync(float target, float timer)  // mid=5480
+    [    0x4ee1a0] void AdjustPositionY(float y)  // mid=5481
+    [    0x4ee240] void AdjustY(float y)  // mid=5482
+    [    0x3f79a0] void ProducerUpdate(float dt)  // mid=5483
+    [    0x4f5150] void SetBrightness(float b)  // mid=5484
+    [    0x4f01a0] void FlashUpdate()  // mid=5485
+    [    0x4f40e0] void ResolveZeroHealth()  // mid=5486
+    [    0x4f25e0] void PlantUpdate(float dt, bool active)  // mid=5487
+    [    0x3f79a0] void OnUpdate(float dt)  // mid=5488
+    [    0x4f2ec0] void PositionUpdate(float dt)  // mid=5489
+    [    0x4f1fe0] void MovePosition(float dt, UnityEngine.Vector2 position)  // mid=5490
+    [    0x4f23d0] bool Near(UnityEngine.Vector2 startPosition, UnityEngine.Vector2 endPosition)  // mid=5491
+    [    0x4f1e90] void MoveBox(int theColumn, int theRow)  // mid=5492
+    [    0x3f79a0] void AttributeEvent()  // mid=5493
+    [    0x4f9150] void WheatUpdate(float dt)  // mid=5494
+    [    0x4f5460] void SetWheat()  // mid=5495
+    [    0x4f45f0] Zombie SearchBoss()  // mid=5496
+    [    0x3f79a0] void AnimSuperShoot()  // mid=5497
+    [    0x4f5790] bool SuperSkill()  // mid=5498
+    [    0x4f4da0] UnityEngine.GameObject SearchZombie()  // mid=5499
+    [    0x4f24b0] void PlantShootUpdate(float dt)  // mid=5500
+    [    0x4f7da0] void UpdateAttackCountDown(float dt)  // mid=5501
+    [    0x4f55b0] bool Shootable()  // mid=5502
+    [    0x4ee6b0] bool CanHoverGardenShoot()  // mid=5503
+    [    0x4f4790] bool SearchGoldMagnet()  // mid=5504
+    [    0x4f4b60] bool SearchUniqueZombie(Zombie zombie)  // mid=5505
+    [    0x4ee2e0] bool AttackLandZombie(Zombie zombie)  // mid=5506
+    [    0x4eeaf0] void Connected(Plant plant)  // mid=5507
+    [    0x4efe20] void DisConnected()  // mid=5508
+    [    0x4f7f60] void UpdateMagnetCount(int count)  // mid=5509
+    [    0x4f3ba0] void RemoveFromList()  // mid=5510
+    [    0x3f79a0] void DieEvent(Plant+DieReason reason)  // mid=5511
+    [    0x3f79a0] void DieEventMustExecute(Plant+DieReason reason)  // mid=5512
+    [    0x4f2490] void OnDestroy()  // mid=5513
+    [    0x4f0980] void GiveSunInIZ()  // mid=5514
+    [    0x3f79a0] void OnMove(int originalColumn, int originalRow, int newColumn, int newRow)  // mid=5515
+    [    0x3f79a0] void OnCreate(int theColumn, int theRow)  // mid=5516
+    [    0x4f1d90] void ModifyTempDamage(PlantDamageAdder index, float value, float during, bool stack)  // mid=5517
+    [    0x4f3a20] void RefreshTempDamage(PlantDamageAdder index, float value, float during)  // mid=5518
+    [    0x4f1130] void ModifyDamage(PlantDamageAdder index, float value, bool add, System.Nullable<float> max)  // mid=5519
+    [    0x4f3b10] void RefreshUltimateAttackBuff()  // mid=5520
+    [    0x4f5340] void SetUltimateAttackBonus(PlantDamageAdder index, float value)  // mid=5521
+    [    0x4edf40] void AddSpeed(float value)  // mid=5522
+    [    0x4f1ca0] void ModifySpeed(PlantSpeedAdder index, float value)  // mid=5523
+    [    0x4edd90] void AddSpeed(PlantSpeedAdder index, float value, System.Nullable<float> max)  // mid=5524
+    [    0x4f1780] void ModifyHealth(PlantHealthAdder index, float value, bool add)  // mid=5525
+    [    0x4edf80] void AdjustDamage()  // mid=5526
+    [    0x4f7f70] void UpdateStarIcon()  // mid=5527
+    [    0x4f8440] bool Upgrade(int targetLevel, bool free, bool abyss)  // mid=5528
+    [    0x4f5680] void StarUp()  // mid=5529
+    [    0x40f040] bool OnStarUp()  // mid=5530
+    [    0x3f79a0] void UpgradeEvent(int theCurrentLevel)  // mid=5531
+    [    0x3f79a0] void InfluenceByIceShroom()  // mid=5532
+    [    0x3f79a0] void InfluenceByBigsnow()  // mid=5533
+    [    0x3f79a0] void InfluenceByJalapeno()  // mid=5534
+    [    0x4f7d80] bool TryUseCard(PlantType thePlantType, Plant& plant)  // mid=5535
+    [    0x4f8c80] bool UseItem(BucketType type, Bucket bucket)  // mid=5536
+    [    0x40f040] bool OnClicked(Mouse mouse)  // mid=5537
+    [    0x3f79a0] void OnMix(Plant p1, Plant p2)  // mid=5538
+    [    0x4ef090] void CreateCannonTarget(Mouse mouse)  // mid=5539
+    [    0x3f79a0] void SetTargetByMouse(Mouse mouse)  // mid=5540
+    [    0x40f040] bool OnEat(Zombie zombie)  // mid=5541
+    [    0x4fa520] int get_Row()  // mid=5542
+    [    0x4f9e10] PlantType get_PreviewType()  // mid=5543
+    [    0x4f9900] float get_AttributeCountdownMaximum()  // mid=5544
+    [    0x4f7e10] void UpdateAttributeCountdown(float elapsed)  // mid=5545
+    [    0x4f50f0] void SetAttributeCountdown(float remaining, float maximum)  // mid=5546
+    [    0x4f99b0] float get_AttributeCountdown()  // mid=5547
+    [    0x4fb130] void set_AttributeCountdown(float value)  // mid=5548
+    [    0x4f4ff0] void SetAttributeCountdownValue(float value)  // mid=5549
+    [    0x4f9860] bool get_Active()  // mid=5550
+    [    0x4f9a30] BoxType get_BoxType()  // mid=5551
+    [    0x4fad70] float[] get_Timers()  // mid=5552
+    [    0x4f9c10] int get_LimDamage()  // mid=5553
+    [    0x4fab60] Plant get_SameUpper()  // mid=5554
+    [    0x4fa740] Plant get_SameLower()  // mid=5555
+    [    0x4fa530] Plant get_SameLeft()  // mid=5556
+    [    0x4fa950] Plant get_SameRight()  // mid=5557
+    [    0x4faea0] bool get_WithGoldPot()  // mid=5558
+    [    0x4f9c20] PlantType get_PotType()  // mid=5559
+    [    0x4fa1b0] Plant get_Pumpkin()  // mid=5560
+    [    0x4f99c0] bool get_BlockedByPumpkin()  // mid=5561
+    [    0x4f9e20] PlantType get_PumpkinType()  // mid=5562
+    [    0x4f9a70] GridItem get_Ladder()  // mid=5563
+    [    0x3f79a0] void BeforeSerialized(SavePlantData data)  // mid=5564
+    [    0x3f79a0] void AfterDeserialized(SavePlantData data)  // mid=5565
+    [    0x4f9600] void .ctor()  // mid=5566
+
+=== TYPE [2786] AdvantureConfig ===
+  -- FIELDS --
+    [   +0x0] AdvantureData data
+    [   +0x8] System.Collections.Generic.Dictionary<AdvantureLevel, ILevelStrategy> _levelStrategies
+    [  +0x10] System.Collections.Generic.Dictionary<PlantType, AdvantureLevel> unlockLevels
+  -- METHODS --
+    [    0x86e0d0] void InitializeStrategies()  // mid=15545
+    [    0x86d220] void Advanture2Setting(Board board, AdvantureLevel level)  // mid=15546
+    [    0x86e640] bool MixLimit(PlantType plantType)  // mid=15547
+    [    0x86dd50] System.Collections.Generic.List<PlantType> GetRandomPlantTypes(AdvantureLevel level)  // mid=15548
+    [    0x86e8b0] void PreSelectCard(InitBoard board)  // mid=15549
+    [    0x86ee00] bool TryGetRandomZombieTypes(AdvantureLevel level, System.Collections.Generic.List<ZombieType>& zombieTypes)  // mid=15550
+    [    0x86dc00] AdvantureMission GetMission(Board board, AdvantureLevel level)  // mid=15551
+    [    0x86db40] int GetMaxWave(AdvantureLevel level)  // mid=15552
+    [    0x86df70] System.Collections.Generic.List<ZombieType> GetZombieTypes(AdvantureLevel level)  // mid=15553
+    [    0x86d9e0] System.Collections.Generic.List<PlantType> GetConveyPlants(AdvantureLevel level)  // mid=15554
+    [    0x86d920] PlantType GetBasicPlantType(AdvantureLevel level)  // mid=15555
+    [    0x86deb0] SceneType GetSceneType(AdvantureLevel level)  // mid=15556
+    [    0x86ed00] void SubmitPlantConfig(AdvantureMission mission, PlantType needType, int needCount, MissionResult result)  // mid=15557
+    [    0x86ea20] void SetMissionDescription(AdvantureMission mission, AdvantureLevel level)  // mid=15558
+    [    0x86d820] bool CheckPlantUnlock(PlantType plantType)  // mid=15559
+    [    0x86e570] void LoadData(AdvantureData advantureData)  // mid=15560
+    [    0x86e4f0] bool IsAutoChess()  // mid=15561
+    [    0x86ef50] void .cctor()  // mid=15562
+    [    0x3f7930] void .ctor()  // mid=15563
+
+=== TYPE [2789] AdvantureManager ===
+  -- FIELDS --
+    [   +0x0] AdvantureManager Instance
+    [  +0x20] AdvantureAward award
+    [  +0x28] Board board
+    [  +0x30] AdvantureMission mission
+    [  +0x38] AdvantureLevel level
+    [  +0x3C] bool hardMode
+  -- METHODS --
+    [    0x870dd0] void Awake()  // mid=15583
+    [    0x8725b0] void Update()  // mid=15584
+    [    0x871d00] void ReinforcePlant(Plant plant)  // mid=15585
+    [    0x870ea0] void LevelComplete(AdvantureLevel level)  // mid=15586
+    [    0x871090] void OnBoardStart(AdvantureLevel level)  // mid=15587
+    [    0x871880] void OnGameStart()  // mid=15588
+    [    0x404970] void .ctor()  // mid=15589
+
+
+=== 2. InitZombieList.AdvantureZombieTypeSpawn JUMP TABLE (Levels 1..20) ===
+  Adv Level  1 (VA 0x1808a86c9): NormalZombie(0), CALL:CALL InitZombieList.AllowZombies
+  Adv Level  2 (VA 0x1808a8725): NormalZombie(0), ConeZombie(2), CALL:CALL InitZombieList.AllowZombies
+  Adv Level  3 (VA 0x1808a8764): NormalZombie(0), ConeZombie(2), BucketZombie(4)
+  Adv Level  4 (VA 0x1808a8802): NormalZombie(0), ConeZombie(2), PolevaulterZombie(3)
+  Adv Level  5 (VA 0x1808a8868): NormalZombie(0), ConeZombie(2), BucketZombie(4), PeaShooterZombie(100)
+  Adv Level  6 (VA 0x1808a8932): NormalZombie(0), ConeZombie(2), BucketZombie(4), DollDiamond(21)
+  Adv Level  7 (VA 0x1808a89fc): NormalZombie(0), ConeZombie(2), BucketZombie(4), DollDiamond(21), CherryPaperZombie(104)
+  Adv Level  8 (VA 0x1808a8af2): BucketNutZombie(106), BucketZombie(4), IronPeaZombie(108), DoorZombie(8)
+  Adv Level  9 (VA 0x1808a8bbf): NormalZombie(0), ConeZombie(2), PolevaulterZombie(3), BucketNutZombie(106), DollDiamond(21), CherryPaperZombie(104), CherryNutZombie(107), BucketZombie(4)
+  Adv Level 10 (VA 0x1808a8d01): NormalZombie(0), ConeZombie(2)
+  Adv Level 11 (VA 0x1808a8d73): NormalZombie(0), ConeZombie(2), DoorZombie(8)
+  Adv Level 12 (VA 0x1808a8dd9): NormalZombie(0), ConeZombie(2), PaperZombie(5), FootballZombie(9)
+  Adv Level 13 (VA 0x1808a8ea3): NormalZombie(0), ConeZombie(2), PaperZombie(5), FootballZombie(9), PolevaulterZombie(3)
+  Adv Level 14 (VA 0x1808a8f99): NormalZombie(0), ConeZombie(2), BucketZombie(4), PaperZombie(5), FootballZombie(9), PolevaulterZombie(3)
+  Adv Level 15 (VA 0x1808a902b): NormalZombie(0), ConeZombie(2), BucketZombie(4), PaperZombie(5), FootballZombie(9), DancePolZombie(6)
+  Adv Level 16 (VA 0x1808a914d): NormalZombie(0), ConeZombie(2), BucketZombie(4), PaperZombie(5), FootballZombie(9), DancePolZombie(6), JacksonZombie(10)
+  Adv Level 17 (VA 0x1808a929b): NormalZombie(0), ConeZombie(2), BucketZombie(4), PaperZombie(5), TallNutFootballZombie(109), DancePolZombie(6), JacksonZombie(10)
+  Adv Level 18 (VA 0x1808a9385): NormalZombie(0), ConeZombie(2), BucketZombie(4), PaperZombie(5), TallNutFootballZombie(109), DollDiamond(21), TallIceNutZombie(111), DoorZombie(8), FootballZombie(9)
+  Adv Level 19 (VA 0x1808a8d01): NormalZombie(0), ConeZombie(2)
+  Adv Level 20 (VA 0x1808a94f3): NormalZombie(0), ConeZombie(2), FootballZombie(9)
+
+=== 3. ALL EXTRACTED RECIPES INVOLVING BASE 5 PLANTS (0..4) ===
+-- Both ingredients in {0..4} (0 recipes) --
+
+-- Related Tier-2 / WallNut / TallNut / Early Fusion recipes (first 80 of 0) --

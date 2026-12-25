@@ -1,0 +1,501 @@
+# 1. HYBRID ZOMBIE CLASS NAMES
+  *Pea*Zombie*: ['LanternPea+<AttackZombie>d__9', 'PeaDolphinriderZombie', 'SnowPeaZombie']
+  *Cherry*Zombie*: ['CherryCatapultZombie']
+  *Nut*Zombie*: ['BigWallNut+DamageZombie', 'MachineNutZombie', 'MachineNutZombie+MachineType', 'ObsidianTallNutZombie', 'SunNutZombie', 'SuperMachineNutZombie', 'SuperSunNutZombie', 'TallFireNutZombie', 'UltimateMachineNutZombie', 'WallNutZombie', 'ZombieLoonNut']
+  *Iron*Zombie*: ['IFVIronPuff+<PierceZombieRecursive>d__11', 'IronBalloonZombie', 'IronBalloonZombie2', 'IronConeZombie']
+  *Paper*Zombie*: ['ElitePaperZombie', 'GatlingPaperZombie_a', 'GatlingPaperZombie_b', 'GatlingPaperZombie_c', 'PaperZombie', 'UltimatePaperZombie', 'UltimatePaperZombie+<>c__DisplayClass14_0', 'UltimatePaperZombie+<SecondArmorFall>d__14']
+  *Doll*Zombie*: ['DollZombie', 'VoodooDollZombie', 'VoodooDollZombie+<>c', 'VoodooDollZombie+<Start>d__7']
+
+# 2. BULLET MOVEMENT CLASSES / METHODS
+  Bullet move/nut/potato types: ['BaseBulletMovement', 'BulletMoveWay', 'BulletMovement', 'Bullet_cannon_jalaNut', 'Bullet_nut', 'Bullet_potato_explode', 'Bullet_puffNut', 'Bullet_puffPotato', 'GameLevel.RogueShooting.MagnetNut+BulletCurse', 'MelonNut+<CheckBullet>d__12', 'NutCannon_bullet']
+  Advanture/Scene/LevelData/MapData types: ['AdvantureAward', 'AdvantureAwardButton', 'AdvantureCardLayout', 'AdvantureConfig', 'AdvantureConfig+<>c', 'AdvantureConfig+<>c__DisplayClass15_0', 'AdvantureData', 'AdvantureEvolutionMenu', 'AdvantureHelpMenu', 'AdvantureLevel', 'AdvantureLevelText', 'AdvantureManager', 'AdvantureMenu', 'AdvantureMenu2', 'AdvantureMgr', 'AdvantureMission', 'AdvantureMissionMenu', 'AdvantureMissionMenu+<>c', 'AdvantureMissionMenu+<>c__DisplayClass4_0', 'AdvantureStarMenu', 'Advanture_Btn', 'CustomButton_scene', 'ExploreMakeSceneButton', 'GameLevel.Abyss.AbyssLevelData', 'GameLevel.AskFightZombieLevelData', 'GameLevel.ChallengeLevelData', 'GameLevel.CustomLevelData', 'GameLevel.CustomLevelData+<>c__DisplayClass35_0', 'GameLevel.IZ.IZLevelData', 'GameLevel.LevelData', 'GameLevel.LevelData+<BeforeInInterlude>d__67', 'GameLevel.MaLiangLevelData', 'GameLevel.MaLiangLevelData+<>c', 'GameLevel.MaLiangLevelData+<>c__DisplayClass23_0', 'GameLevel.MaLiangLevelData+<>c__DisplayClass24_0', 'GameLevel.MaLiangLevelData+<>c__DisplayClass25_0', 'GameLevel.MaLiangLevelData+<>c__DisplayClass25_1', 'GameLevel.MaLiangLevelData+<>c__DisplayClass25_2', 'GameLevel.MaLiangLevelData+<>c__DisplayClass27_0', 'GameLevel.MaLiangLevelData+<DrawUpdate>d__24', 'GameLevel.MaLiangLevelData+<SetAbstractPlant>d__21', 'GameLevel.MaLiangLevelData+<SetAbstractZombie>d__22', 'GameLevel.MaLiangLevelData+<SpriteAnim>d__32', 'GameLevel.MaLiangLevelData+MaLiangMode', 'GameLevel.MaLiangLevelData+SpriteData', 'GameLevel.MinesweeperLevelData', 'GameLevel.NightSnowLevelData', 'GameLevel.NightSnowLevelData+<>c__DisplayClass9_0', 'GameLevel.NightSnowLevelData+<DifficultyLimit>d__12', 'GameLevel.NightSnowLevelData+<ShowPlotText>d__9']
+
+# 3. CreatePlant METHODS
+  CreatePlant.Awake (RVA 0x455480)
+  CreatePlant.SetPlantInGarden (RVA 0x45b130)
+  CreatePlant.DestoryParticle (RVA 0x4585e0)
+  CreatePlant.CreatePlantPreview (RVA 0x457c70)
+  CreatePlant.SetPlantInAlmamac (RVA 0x45ae00)
+  CreatePlant.SetPlant (RVA 0x45bf60)
+  CreatePlant.CreatePlantParticle (RVA 0x457a70)
+  CreatePlant.AdjustLightLevel (RVA 0x455380)
+  CreatePlant.AddToList (RVA 0x4551c0)
+  CreatePlant.CheckBox (RVA 0x455520)
+  CreatePlant.FindNeedPlants (RVA 0x458700)
+  CreatePlant.OnHardLand (RVA 0x45a920)
+  CreatePlant.GetMixLayerPriority (RVA 0x458720)
+  CreatePlant.CheckMix (RVA 0x455830)
+  CreatePlant.MixFail (RVA 0x459a40)
+  CreatePlant.SetLayer (RVA 0x45a930)
+  CreatePlant.SetPlantAttributes (RVA 0x45ad40)
+  CreatePlant.SetTransform (RVA 0x45e020)
+  CreatePlant.SetPuffTransform (RVA 0x45dbd0)
+  CreatePlant.SetPuffLayer (RVA 0x45d7b0)
+  CreatePlant.Lim (RVA 0x458da0)
+  CreatePlant.LimTravel (RVA 0x4587c0)
+  CreatePlant.MixEvent (RVA 0x459470)
+  CreatePlant.UniqueEvent (RVA 0x45e3f0)
+  CreatePlant.IsPuff (RVA 0x4587b0)
+  CreatePlant.InTheSameBox (RVA 0x458770)
+  CreatePlant..ctor (RVA 0x404970)
+  CreatePlant..cctor (RVA 0x45e7e0)
+
+# 4. Bullet ALL METHODS
+  Bullet.get_MoveWay (RVA 0xb742c0)
+  Bullet.set_MoveWay (RVA 0xb743b0)
+  Bullet.get_Column (RVA 0xb74250)
+  Bullet.get_ParticleType (RVA 0xb742d0)
+  Bullet.get_Damage (RVA 0xb74290)
+  Bullet.set_Damage (RVA 0xb742f0)
+  Bullet.get_Team (RVA 0xb742e0)
+  Bullet.set_Team (RVA 0xb743f0)
+  Bullet.get_Ignore (RVA 0x3f80a0)
+  Bullet.get_HitDamageType (RVA 0xb742a0)
+  Bullet.InitData (RVA 0xb71630)
+  Bullet.OnMoveWayChanged (RVA 0xb71db0)
+  Bullet.Awake (RVA 0x3f79a0)
+  Bullet.Die (RVA 0xb6fbf0)
+  Bullet.OnDeath (RVA 0x3f79a0)
+  Bullet.DelayDie (RVA 0xb6fb60)
+  Bullet.Tick (RVA 0xb73e40)
+  Bullet.JumpLand (RVA 0xb71a70)
+  Bullet.CannonEffect (RVA 0x40f040)
+  Bullet.FixedUpdate (RVA 0xb706a0)
+  Bullet.MoveDieUpdate (RVA 0xb71d30)
+  Bullet.HitLandUpdate (RVA 0xb70e20)
+  Bullet.HitLand (RVA 0xb710a0)
+  Bullet.HitBlock (RVA 0x4b4970)
+  Bullet.OnTriggerEnter2D (RVA 0xb723c0)
+  Bullet.KeepHiting (RVA 0xb71ca0)
+  Bullet.Blocked (RVA 0xb6eb60)
+  Bullet.CheckPlant (RVA 0xb6f720)
+  Bullet.Rebound2 (RVA 0xb728e0)
+  Bullet.Rebound (RVA 0xb72a30)
+  Bullet.HitPlantInDream (RVA 0xb71130)
+  Bullet.CheckZombie (RVA 0xb6fac0)
+  Bullet.OnThrowHit (RVA 0xb71f30)
+  Bullet.SetSpeed (RVA 0xb73050)
+  Bullet.ThrowTo (RVA 0xb73950)
+  Bullet.ThrowToNull (RVA 0xb73560)
+  Bullet.ThrowTo (RVA 0xb73700)
+  Bullet.ThrowTo (RVA 0xb73ce0)
+  Bullet.HitPlant (RVA 0x3f79a0)
+  Bullet.Hit (RVA 0xb71610)
+  Bullet.HitZombie (RVA 0xb71590)
+  Bullet.PlaySound (RVA 0xb725a0)
+  Bullet.FireZombie (RVA 0xb70480)
+  Bullet.FireOtherZombie (RVA 0xb6fdb0)
+  Bullet.AllowSputter (RVA 0xb6e930)
+  Bullet.JumpUpdate (RVA 0xb71bb0)
+  Bullet.RightUpdate (RVA 0xb72d30)
+  Bullet.RollingUpdate (RVA 0xb72d50)
+  Bullet.FreeUpdate (RVA 0xb70a60)
+  Bullet.LeftUpdate (RVA 0xb71d00)
+  Bullet.CannonBulletUpdate (RVA 0xb6ef10)
+  Bullet.RightFreeUpdate (RVA 0xb72c60)
+  Bullet.TrackUpdate (RVA 0xb73f70)
+  Bullet.SmoothTrackUpdate (RVA 0xb73130)
+  Bullet.GetNearestZombie (RVA 0xb70b40)
+  Bullet.CanAttack (RVA 0xb6eeb0)
+  Bullet.OnFire (RVA 0x3f79a0)
+  Bullet.get_EventGeneration (RVA 0x64a930)
+  Bullet.set_EventGeneration (RVA 0xb743a0)
+  Bullet.BeginEventLifetime (RVA 0xb6eb00)
+  Bullet.SetEventScale (RVA 0xb72f80)
+  Bullet..ctor (RVA 0xb741d0)
+  Bullet.<OnThrowHit>b__95_0 (RVA 0xb74190)
+  Candidate hybrid class: SnowPeaZombie
+  Candidate hybrid class: BucketNutZ
+  Candidate hybrid class: CherryNut
+  Candidate hybrid class: CherryNutPlus
+  Candidate hybrid class: CherryNutZ
+  Candidate hybrid class: PeaShooterZ
+  Candidate hybrid class: BucketNutZ
+  Candidate hybrid class: CherryNutZ
+  Candidate hybrid class: IronPeaZ
+  Candidate hybrid class: MachineNutZombie+MachineType
+  Candidate hybrid class: MachineNutZombie
+  Candidate hybrid class: ObsidianTallNutZombie
+  Candidate hybrid class: SunNutZombie
+  Candidate hybrid class: SuperMachineNutZombie
+  Candidate hybrid class: SuperSunNutZombie
+  Candidate hybrid class: TallFireNutZombie
+  Candidate hybrid class: UltimateMachineNutZombie
+  Candidate hybrid class: WallNutZombie
+
+# 5. MATCHED HYBRID ZOMBIE CLASSES: ['BucketNutZ', 'CherryNutZ', 'CherryShooterZ', 'IronPeaZ', 'MachineNutZombie', 'MachineNutZombie+MachineType', 'ObsidianTallNutZombie', 'PeaShooterZ', 'SnowPeaZombie', 'SunNutZombie', 'SuperMachineNutZombie', 'SuperSunNutZombie', 'TallFireNutZombie', 'UltimateMachineNutZombie', 'WallNutZombie']
+=== TYPE [2056] BucketNutZ ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x6adb50] void FirstArmorBroken()  // mid=10923
+    [    0x6adce0] void LoseHeadEvent()  // mid=10924
+    [    0x6ad9e0] UnityEngine.GameObject DropArmor()  // mid=10925
+    [    0x6add00] void .ctor()  // mid=10926
+=== TYPE [2067] CherryNutZ ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x6b3a00] void FirstArmorBroken()  // mid=11002
+    [    0x6add00] void .ctor()  // mid=11003
+=== TYPE [2068] CherryShooterZ ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x3fe170] BulletType GetBulletType()  // mid=11004
+    [    0x6b3ba0] int GetBulletDamage()  // mid=11005
+    [    0x6b3bc0] void .ctor()  // mid=11006
+=== TYPE [2147] IronPeaZ ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x6d9c90] int GetBulletDamage()  // mid=11535
+    [    0x3ff300] BulletType GetBulletType()  // mid=11536
+    [    0x6d9cb0] void LoseHeadEvent()  // mid=11537
+    [    0x6b3bc0] void .ctor()  // mid=11538
+=== TYPE [2185] MachineNutZombie ===
+  -- FIELDS --
+    [ +0x2D0] MachineNutZombie+MachineType machineType
+  -- METHODS --
+    [    0x6fdc80] void Start()  // mid=11807
+    [    0x6fd430] void InitType()  // mid=11808
+    [    0x6fd380] void FixedUpdate()  // mid=11809
+    [    0x6fca10] void BodyTakeDamage(int theDamage)  // mid=11810
+    [    0x6b2860] void Die(int reason)  // mid=11811
+    [    0x6fd8b0] void KnockBack(float x, Zombie+KnockBackReason reason)  // mid=11812
+    [    0x6fcca0] void DieEvent(int reason)  // mid=11813
+    [    0x3f79a0] void Buttered(float time, bool sprite)  // mid=11814
+    [    0x3f79a0] void SetPoison(float time)  // mid=11815
+    [    0x3f79a0] void Garliced(bool playSound, bool certainRow)  // mid=11816
+    [    0x3f79a0] void AddPoisonLevel()  // mid=11817
+    [    0x3f79a0] void EatGarlic(Plant plant, float time, bool withSound)  // mid=11818
+    [    0x40f040] bool CanAttack(IDamageable target)  // mid=11819
+    [    0x6fd8e0] void OnTriggerStay2D(UnityEngine.Collider2D collision)  // mid=11820
+    [    0x6fdd00] void .ctor()  // mid=11821
+=== TYPE [2184] MachineNutZombie+MachineType ===
+  -- FIELDS --
+    [  +0x10] int value__
+    [   +0x0] MachineNutZombie+MachineType Default = 0
+    [   +0x0] MachineNutZombie+MachineType Red = 1
+    [   +0x0] MachineNutZombie+MachineType Blue = 2
+  -- METHODS --
+=== TYPE [2193] ObsidianTallNutZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x700430] void ChangeArmSpirte(UnityEngine.GameObject arm)  // mid=11879
+    [    0x3f79a0] void SetJalaed()  // mid=11880
+    [    0x3f79a0] void SetCold(float time, int coldLevel, bool fromFreeze)  // mid=11881
+    [    0x3f79a0] void SetFreeze(float time, int theFreezeLevel)  // mid=11882
+    [    0x7004d0] void Charred(int damage, PlantType reportType, bool fix, DamageType damageType)  // mid=11883
+    [    0x6add00] void .ctor()  // mid=11884
+=== TYPE [2200] PeaShooterZ ===
+  -- FIELDS --
+    [ +0x2D0] bool hypnoPea
+    [ +0x2D8] UnityEngine.GameObject hypnoHead
+    [ +0x2E0] UnityEngine.GameObject normalHead
+  -- METHODS --
+    [    0x702ac0] void Awake()  // mid=11933
+    [    0x702a20] void AttributeEvent()  // mid=11934
+    [    0x702800] Bullet AnimShoot()  // mid=11935
+    [    0x702b20] BulletType GetBulletType()  // mid=11936
+    [    0x702b00] int GetBulletDamage()  // mid=11937
+    [    0x702b40] void .ctor()  // mid=11938
+=== TYPE [2232] SnowPeaZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x7114d0] BulletType GetBulletType()  // mid=12168
+    [    0x6d74f0] void SetCold(float time, int coldLevel, bool fromFreeze)  // mid=12169
+    [    0x6fbf70] void SetFreeze(float time, int theFreezeLevel)  // mid=12170
+    [    0x711430] void ChangeArmSpirte(UnityEngine.GameObject arm)  // mid=12171
+    [    0x6b3bc0] void .ctor()  // mid=12172
+=== TYPE [2244] SunNutZombie ===
+  -- FIELDS --
+    [ +0x2D8] float timer
+  -- METHODS --
+    [    0x714fc0] void Awake()  // mid=12240
+    [    0x7153b0] void Tick(float dt)  // mid=12241
+    [    0x714fe0] void CheckMix()  // mid=12242
+    [    0x714ed0] void AttributeEvent()  // mid=12243
+    [    0x6add00] void .ctor()  // mid=12244
+=== TYPE [2259] SuperMachineNutZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x71c8b0] void Start()  // mid=12345
+    [    0x3f79a0] void InitType()  // mid=12346
+    [    0x71c5e0] void DieEvent(int reason)  // mid=12347
+    [    0x71c940] void .ctor()  // mid=12348
+=== TYPE [2264] SuperSunNutZombie ===
+  -- FIELDS --
+  -- METHODS --
+    [    0x3f79a0] void CheckMix()  // mid=12364
+    [    0x71d520] long GetDamage(long theDamage, DamageType theDamageType, bool fix, PlantType fromType)  // mid=12365
+    [    0x71d4e0] void Charred(int damage, PlantType reportType, bool fix, DamageType damageType)  // mid=12366
+    [    0x6add00] void .ctor()  // mid=12367
+
+# 6. ParticleManager / SetParticle / Spawn calls in disasm_CreatePlant_PlantData.txt
+--- Context around line 2389 ---
+   18045990c:	48 8b c8             	mov    rcx,rax
+   18045990f:	e8 1c b3 ec ff       	call   0x180324c30
+   180459914:	48 8b 05 fd 49 23 03 	mov    rax,QWORD PTR [rip+0x32349fd]        # 0x18368e318    ;; mem64=0x2000E81F
+   18045991b:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   180459922:	48 8b 08             	mov    rcx,QWORD PTR [rax]
+   180459925:	48 85 c9             	test   rcx,rcx
+   180459928:	0f 84 0a 01 00 00    	je     0x180459a38
+   18045992e:	44 8b 8e 10 01 00 00 	mov    r9d,DWORD PTR [rsi+0x110]
+   180459935:	0f 28 c6             	movaps xmm0,xmm6
+   180459938:	0f 14 c7             	unpcklps xmm0,xmm7
+   18045993b:	ba 55 00 00 00       	mov    edx,0x55
+   180459940:	48 89 5c 24 30       	mov    QWORD PTR [rsp+0x30],rbx
+   180459945:	66 49 0f 7e c0       	movq   r8,xmm0
+   18045994a:	f3 44 0f 11 44 24 28 	movss  DWORD PTR [rsp+0x28],xmm8
+   180459951:	c6 44 24 20 01       	mov    BYTE PTR [rsp+0x20],0x1
+   180459956:	e8 45 5e 08 00       	call   0x1804df7a0    ;; CALL ParticleManager.SetParticle
+   18045995b:	45 33 c0             	xor    r8d,r8d
+   18045995e:	ba 05 00 00 00       	mov    edx,0x5
+   180459963:	b9 03 00 00 00       	mov    ecx,0x3
+   180459968:	e8 d3 bf 4d 02       	call   0x182935940    ;; CALL UnityEngine.Random.Range | UnityEngine.Random.RandomRangeInt
+
+# 7. zombiePoint calculation in InitZombieList.InitZombie (lines around 0x1808b62..0x1808b66)
+   1808b61cd:	e9 c5 00 00 00       	jmp    0x1808b6297
+   1808b6200:	48 8b 82 b8 00 00 00 	mov    rax,QWORD PTR [rdx+0xb8]
+   1808b6207:	0f af 08             	imul   ecx,DWORD PTR [rax]
+   1808b620a:	89 48 20             	mov    DWORD PTR [rax+0x20],ecx
+   1808b620d:	41 83 f8 01          	cmp    r8d,0x1
+   1808b6211:	0f 8e 80 00 00 00    	jle    0x1808b6297
+   1808b6217:	48 8b 0d aa 51 e1 02 	mov    rcx,QWORD PTR [rip+0x2e151aa]        # 0x1836cb3c8    ;; mem64=0x2000C545
+   1808b621e:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6225:	75 0c                	jne    0x1808b6233
+   1808b6227:	e8 04 ea a6 ff       	call   0x180324c30
+   1808b622c:	48 8b 0d 95 51 e1 02 	mov    rcx,QWORD PTR [rip+0x2e15195]        # 0x1836cb3c8    ;; mem64=0x2000C545
+   1808b6233:	48 8b 81 b8 00 00 00 	mov    rax,QWORD PTR [rcx+0xb8]
+   1808b623a:	83 78 58 03          	cmp    DWORD PTR [rax+0x58],0x3
+   1808b623e:	75 57                	jne    0x1808b6297
+   1808b6240:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6247:	75 0c                	jne    0x1808b6255
+   1808b6249:	e8 e2 e9 a6 ff       	call   0x180324c30
+   1808b624e:	48 8b 0d 73 51 e1 02 	mov    rcx,QWORD PTR [rip+0x2e15173]        # 0x1836cb3c8    ;; mem64=0x2000C545
+   1808b6255:	48 8b 81 b8 00 00 00 	mov    rax,QWORD PTR [rcx+0xb8]
+   1808b625c:	83 78 54 16          	cmp    DWORD PTR [rax+0x54],0x16
+   1808b6260:	75 35                	jne    0x1808b6297
+   1808b6262:	48 8b 0d ff 37 e3 02 	mov    rcx,QWORD PTR [rip+0x2e337ff]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6269:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6270:	75 0c                	jne    0x1808b627e
+   1808b6272:	e8 b9 e9 a6 ff       	call   0x180324c30
+   1808b6277:	48 8b 0d ea 37 e3 02 	mov    rcx,QWORD PTR [rip+0x2e337ea]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b627e:	48 8b 81 b8 00 00 00 	mov    rax,QWORD PTR [rcx+0xb8]
+   1808b6285:	8b 40 20             	mov    eax,DWORD PTR [rax+0x20]
+   1808b6288:	99                   	cdq    
+   1808b6289:	2b c2                	sub    eax,edx
+   1808b628b:	d1 f8                	sar    eax,1
+   1808b628d:	48 8b 89 b8 00 00 00 	mov    rcx,QWORD PTR [rcx+0xb8]
+   1808b6294:	89 41 20             	mov    DWORD PTR [rcx+0x20],eax
+   1808b6297:	41 80 be 57 02 00 00 	cmp    BYTE PTR [r14+0x257],0x0
+   1808b629e:	00 
+   1808b629f:	75 4a                	jne    0x1808b62eb
+   1808b62a1:	4c 8b 05 c0 37 e3 02 	mov    r8,QWORD PTR [rip+0x2e337c0]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b62a8:	41 83 b8 e0 00 00 00 	cmp    DWORD PTR [r8+0xe0],0x0
+   1808b62af:	00 
+   1808b62b0:	75 0f                	jne    0x1808b62c1
+   1808b62b2:	49 8b c8             	mov    rcx,r8
+   1808b62b5:	e8 76 e9 a6 ff       	call   0x180324c30
+   1808b62ba:	4c 8b 05 a7 37 e3 02 	mov    r8,QWORD PTR [rip+0x2e337a7]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b62c1:	49 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [r8+0xb8]
+   1808b62c8:	8b 48 20             	mov    ecx,DWORD PTR [rax+0x20]
+   1808b62cb:	b8 56 55 55 55       	mov    eax,0x55555556
+   1808b62d0:	f7 e9                	imul   ecx
+   1808b62d2:	8b c2                	mov    eax,edx
+   1808b62d4:	c1 e8 1f             	shr    eax,0x1f
+   1808b62d7:	03 d0                	add    edx,eax
+   1808b62d9:	83 fa 01             	cmp    edx,0x1
+   1808b62dc:	0f 4c d3             	cmovl  edx,ebx
+   1808b62df:	49 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [r8+0xb8]
+   1808b62e6:	89 50 20             	mov    DWORD PTR [rax+0x20],edx
+   1808b62e9:	eb 2e                	jmp    0x1808b6319
+   1808b62eb:	48 8b 15 76 37 e3 02 	mov    rdx,QWORD PTR [rip+0x2e33776]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b62f2:	83 ba e0 00 00 00 00 	cmp    DWORD PTR [rdx+0xe0],0x0
+   1808b62f9:	75 0f                	jne    0x1808b630a
+   1808b62fb:	48 8b ca             	mov    rcx,rdx
+   1808b62fe:	e8 2d e9 a6 ff       	call   0x180324c30
+   1808b6303:	48 8b 15 5e 37 e3 02 	mov    rdx,QWORD PTR [rip+0x2e3375e]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b630a:	48 8b 82 b8 00 00 00 	mov    rax,QWORD PTR [rdx+0xb8]
+   1808b6311:	8b 48 20             	mov    ecx,DWORD PTR [rax+0x20]
+   1808b6314:	03 c9                	add    ecx,ecx
+   1808b6316:	89 48 20             	mov    DWORD PTR [rax+0x20],ecx
+   1808b6319:	b8 67 66 66 66       	mov    eax,0x66666667
+   1808b631e:	f7 ee                	imul   esi
+   1808b6320:	c1 fa 02             	sar    edx,0x2
+   1808b6323:	8b c2                	mov    eax,edx
+   1808b6325:	c1 e8 1f             	shr    eax,0x1f
+   1808b6328:	03 d0                	add    edx,eax
+   1808b632a:	8d 0c 92             	lea    ecx,[rdx+rdx*4]
+   1808b632d:	03 c9                	add    ecx,ecx
+   1808b632f:	3b f1                	cmp    esi,ecx
+   1808b6331:	0f 85 a9 01 00 00    	jne    0x1808b64e0
+   1808b6337:	41 83 be a4 02 00 00 	cmp    DWORD PTR [r14+0x2a4],0x28
+   1808b633e:	28 
+   1808b633f:	74 21                	je     0x1808b6362
+   1808b6341:	48 8b 0d 20 37 e3 02 	mov    rcx,QWORD PTR [rip+0x2e33720]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6348:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b634f:	75 05                	jne    0x1808b6356
+   1808b6351:	e8 da e8 a6 ff       	call   0x180324c30
+   1808b6356:	45 33 c0             	xor    r8d,r8d
+   1808b6359:	8b d6                	mov    edx,esi
+   1808b635b:	8b cb                	mov    ecx,ebx
+   1808b635d:	e8 6e 1f ff ff       	call   0x1808a82d0    ;; CALL InitZombieList.AddZombieToList
+   1808b6362:	48 8b 05 ff 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e336ff]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6369:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   1808b6370:	75 0f                	jne    0x1808b6381
+   1808b6372:	48 8b c8             	mov    rcx,rax
+   1808b6375:	e8 b6 e8 a6 ff       	call   0x180324c30
+   1808b637a:	48 8b 05 e7 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e336e7]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6381:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   1808b6388:	48 8b 48 18          	mov    rcx,QWORD PTR [rax+0x18]
+   1808b638c:	48 85 c9             	test   rcx,rcx
+   1808b638f:	0f 84 44 09 00 00    	je     0x1808b6cd9
+   1808b6395:	4c 8b 05 4c 9c dd 02 	mov    r8,QWORD PTR [rip+0x2dd9c4c]        # 0x18368ffe8    ;; mem64=0xC003D049
+   1808b639c:	ba 46 00 00 00       	mov    edx,0x46
+   1808b63a1:	e8 3a 5a f9 00       	call   0x18184bde0
+   1808b63a6:	84 c0                	test   al,al
+   1808b63a8:	74 24                	je     0x1808b63ce
+   1808b63aa:	48 8b 0d b7 36 e3 02 	mov    rcx,QWORD PTR [rip+0x2e336b7]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b63b1:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b63b8:	75 05                	jne    0x1808b63bf
+   1808b63ba:	e8 71 e8 a6 ff       	call   0x180324c30
+   1808b63bf:	45 33 c0             	xor    r8d,r8d
+   1808b63c2:	8b d6                	mov    edx,esi
+   1808b63c4:	b9 46 00 00 00       	mov    ecx,0x46
+   1808b63c9:	e8 02 1f ff ff       	call   0x1808a82d0    ;; CALL InitZombieList.AddZombieToList
+   1808b63ce:	48 8b 05 93 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e33693]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b63d5:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   1808b63dc:	75 0f                	jne    0x1808b63ed
+   1808b63de:	48 8b c8             	mov    rcx,rax
+   1808b63e1:	e8 4a e8 a6 ff       	call   0x180324c30
+   1808b63e6:	48 8b 05 7b 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e3367b]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b63ed:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   1808b63f4:	48 8b 48 18          	mov    rcx,QWORD PTR [rax+0x18]
+   1808b63f8:	48 85 c9             	test   rcx,rcx
+   1808b63fb:	0f 84 d8 08 00 00    	je     0x1808b6cd9
+   1808b6401:	4c 8b 05 e0 9b dd 02 	mov    r8,QWORD PTR [rip+0x2dd9be0]        # 0x18368ffe8    ;; mem64=0xC003D049
+   1808b6408:	ba 3f 00 00 00       	mov    edx,0x3f
+   1808b640d:	e8 ce 59 f9 00       	call   0x18184bde0
+   1808b6412:	84 c0                	test   al,al
+   1808b6414:	74 24                	je     0x1808b643a
+   1808b6416:	48 8b 0d 4b 36 e3 02 	mov    rcx,QWORD PTR [rip+0x2e3364b]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b641d:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6424:	75 05                	jne    0x1808b642b
+   1808b6426:	e8 05 e8 a6 ff       	call   0x180324c30
+   1808b642b:	45 33 c0             	xor    r8d,r8d
+   1808b642e:	8b d6                	mov    edx,esi
+   1808b6430:	b9 3f 00 00 00       	mov    ecx,0x3f
+   1808b6435:	e8 96 1e ff ff       	call   0x1808a82d0    ;; CALL InitZombieList.AddZombieToList
+   1808b643a:	48 8b 05 27 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e33627]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6441:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   1808b6448:	75 0f                	jne    0x1808b6459
+   1808b644a:	48 8b c8             	mov    rcx,rax
+   1808b644d:	e8 de e7 a6 ff       	call   0x180324c30
+   1808b6452:	48 8b 05 0f 36 e3 02 	mov    rax,QWORD PTR [rip+0x2e3360f]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6459:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   1808b6460:	48 8b 48 18          	mov    rcx,QWORD PTR [rax+0x18]
+   1808b6464:	48 85 c9             	test   rcx,rcx
+   1808b6467:	0f 84 6c 08 00 00    	je     0x1808b6cd9
+   1808b646d:	4c 8b 05 74 9b dd 02 	mov    r8,QWORD PTR [rip+0x2dd9b74]        # 0x18368ffe8    ;; mem64=0xC003D049
+   1808b6474:	ba fe 00 00 00       	mov    edx,0xfe
+   1808b6479:	e8 62 59 f9 00       	call   0x18184bde0
+   1808b647e:	84 c0                	test   al,al
+   1808b6480:	74 24                	je     0x1808b64a6
+   1808b6482:	48 8b 0d df 35 e3 02 	mov    rcx,QWORD PTR [rip+0x2e335df]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6489:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6490:	75 05                	jne    0x1808b6497
+   1808b6492:	e8 99 e7 a6 ff       	call   0x180324c30
+   1808b6497:	45 33 c0             	xor    r8d,r8d
+   1808b649a:	8b d6                	mov    edx,esi
+   1808b649c:	b9 fe 00 00 00       	mov    ecx,0xfe
+   1808b64a1:	e8 2a 1e ff ff       	call   0x1808a82d0    ;; CALL InitZombieList.AddZombieToList
+   1808b64a6:	48 8b 15 bb 35 e3 02 	mov    rdx,QWORD PTR [rip+0x2e335bb]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b64ad:	83 ba e0 00 00 00 00 	cmp    DWORD PTR [rdx+0xe0],0x0
+   1808b64b4:	75 0f                	jne    0x1808b64c5
+   1808b64b6:	48 8b ca             	mov    rcx,rdx
+   1808b64b9:	e8 72 e7 a6 ff       	call   0x180324c30
+   1808b64be:	48 8b 15 a3 35 e3 02 	mov    rdx,QWORD PTR [rip+0x2e335a3]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b64c5:	48 8b 82 b8 00 00 00 	mov    rax,QWORD PTR [rdx+0xb8]
+   1808b64cc:	8b 48 20             	mov    ecx,DWORD PTR [rax+0x20]
+   1808b64cf:	03 c9                	add    ecx,ecx
+   1808b64d1:	89 48 20             	mov    DWORD PTR [rax+0x20],ecx
+   1808b64d4:	33 d2                	xor    edx,edx
+   1808b64d6:	8b ce                	mov    ecx,esi
+   1808b64d8:	e8 23 73 00 00       	call   0x1808bd800    ;; CALL InitZombieList.UltimateBoss
+   1808b64dd:	0f 1f 00             	nop    DWORD PTR [rax]
+   1808b64e0:	48 8b 0d 81 35 e3 02 	mov    rcx,QWORD PTR [rip+0x2e33581]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b64e7:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b64ee:	75 05                	jne    0x1808b64f5
+   1808b64f0:	e8 3b e7 a6 ff       	call   0x180324c30
+   1808b64f5:	48 8b 05 6c 35 e3 02 	mov    rax,QWORD PTR [rip+0x2e3356c]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b64fc:	48 8b 88 b8 00 00 00 	mov    rcx,QWORD PTR [rax+0xb8]
+   1808b6503:	83 79 20 00          	cmp    DWORD PTR [rcx+0x20],0x0
+   1808b6507:	0f 8e c3 02 00 00    	jle    0x1808b67d0
+   1808b650d:	bf e8 03 00 00       	mov    edi,0x3e8
+   1808b6512:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+   1808b6516:	66 66 0f 1f 84 00 00 	data16 nop WORD PTR [rax+rax*1+0x0]
+   1808b651d:	00 00 00 
+   1808b6520:	48 8b 0d 41 35 e3 02 	mov    rcx,QWORD PTR [rip+0x2e33541]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6527:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b652e:	75 05                	jne    0x1808b6535
+   1808b6530:	e8 fb e6 a6 ff       	call   0x180324c30
+   1808b6535:	45 33 c0             	xor    r8d,r8d
+   1808b6538:	8b d6                	mov    edx,esi
+   1808b653a:	48 8b 4c 24 58       	mov    rcx,QWORD PTR [rsp+0x58]
+   1808b653f:	e8 ec 12 00 00       	call   0x1808b7830    ;; CALL InitZombieList.PickZombie
+   1808b6544:	8b d8                	mov    ebx,eax
+   1808b6546:	83 ef 01             	sub    edi,0x1
+   1808b6549:	0f 88 24 02 00 00    	js     0x1808b6773
+   1808b654f:	33 d2                	xor    edx,edx
+   1808b6551:	8b c8                	mov    ecx,eax
+   1808b6553:	e8 88 3d 0a 00       	call   0x18095a2e0    ;; CALL TypeMgr.IsLeaderZombie
+   1808b6558:	33 c9                	xor    ecx,ecx
+   1808b655a:	84 c0                	test   al,al
+   1808b655c:	0f 44 cb             	cmove  ecx,ebx
+   1808b655f:	8b d9                	mov    ebx,ecx
+   1808b6561:	83 f9 46             	cmp    ecx,0x46
+   1808b6564:	7e 6b                	jle    0x1808b65d1
+   1808b6566:	81 f9 d7 00 00 00    	cmp    ecx,0xd7
+   1808b656c:	75 57                	jne    0x1808b65c5
+   1808b656e:	48 8b 05 f3 34 e3 02 	mov    rax,QWORD PTR [rip+0x2e334f3]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b6575:	83 b8 e0 00 00 00 00 	cmp    DWORD PTR [rax+0xe0],0x0
+   1808b657c:	75 0f                	jne    0x1808b658d
+   1808b657e:	48 8b c8             	mov    rcx,rax
+   1808b6581:	e8 aa e6 a6 ff       	call   0x180324c30
+   1808b6586:	48 8b 05 db 34 e3 02 	mov    rax,QWORD PTR [rip+0x2e334db]        # 0x1836e9a68    ;; mem64=0x2000D233
+   1808b658d:	bb d7 00 00 00       	mov    ebx,0xd7
+   1808b6592:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+   1808b6599:	8b 48 04             	mov    ecx,DWORD PTR [rax+0x4]
+   1808b659c:	8d 14 49             	lea    edx,[rcx+rcx*2]
+   1808b659f:	b8 67 66 66 66       	mov    eax,0x66666667
+   1808b65a4:	f7 ea                	imul   edx
+   1808b65a6:	c1 fa 02             	sar    edx,0x2
+   1808b65a9:	8b c2                	mov    eax,edx
+   1808b65ab:	c1 e8 1f             	shr    eax,0x1f
+   1808b65ae:	03 d0                	add    edx,eax
+   1808b65b0:	3b f2                	cmp    esi,edx
+   1808b65b2:	7d 30                	jge    0x1808b65e4
+   1808b65b4:	41 80 be 60 02 00 00 	cmp    BYTE PTR [r14+0x260],0x0
+   1808b65bb:	00 
+   1808b65bc:	75 26                	jne    0x1808b65e4
+   1808b65be:	bb 6e 00 00 00       	mov    ebx,0x6e
+   1808b65c3:	eb 1f                	jmp    0x1808b65e4
+   1808b65c5:	81 fb fe 00 00 00    	cmp    ebx,0xfe
+   1808b65cb:	41 0f 44 dc          	cmove  ebx,r12d
+   1808b65cf:	eb 13                	jmp    0x1808b65e4
+   1808b65d1:	83 fb 3f             	cmp    ebx,0x3f
+   1808b65d4:	75 07                	jne    0x1808b65dd
+   1808b65d6:	bb 2d 00 00 00       	mov    ebx,0x2d
+   1808b65db:	eb 07                	jmp    0x1808b65e4
+   1808b65dd:	83 fb 46             	cmp    ebx,0x46
+   1808b65e0:	41 0f 44 dd          	cmove  ebx,r13d
+   1808b65e4:	41 80 be 93 02 00 00 	cmp    BYTE PTR [r14+0x293],0x0
+   1808b65eb:	00 
+   1808b65ec:	75 79                	jne    0x1808b6667
+   1808b65ee:	41 80 be 53 02 00 00 	cmp    BYTE PTR [r14+0x253],0x0
+   1808b65f5:	00 
+   1808b65f6:	75 5e                	jne    0x1808b6656
+   1808b65f8:	48 8b 0d 59 29 e1 02 	mov    rcx,QWORD PTR [rip+0x2e12959]        # 0x1836c8f58    ;; mem64=0x20010CD1
+   1808b65ff:	83 b9 e0 00 00 00 00 	cmp    DWORD PTR [rcx+0xe0],0x0
+   1808b6715:	0f 85 05 fe ff ff    	jne    0x1808b6520
+   1808b6740:	0f 85 da fd ff ff    	jne    0x1808b6520
+   1808b676b:	0f 85 af fd ff ff    	jne    0x1808b6520
+   1808b67cb:	e9 10 fd ff ff       	jmp    0x1808b64e0

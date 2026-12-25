@@ -1,0 +1,180 @@
+{
+  "source": "data.unity3d -> resources.assets -> TextAsset ZombieStrings (path_id=4720)",
+  "total_zombies_in_almanac": 242,
+  "priority_zombies": [
+    {
+      "theZombieType": 0,
+      "name": "僵尸",
+      "introduce": "<color=#3D1400>普通僵尸讨厌他名字里的“普通”这个字眼。他不认为自己是什么不配拥有姓名的敌人抑或是随处可见的普通尸体。他是一个独立的个体，该死的，他打算做出点不普通的事，即使这会杀了你。\n</color>",
+      "info": "平平无奇的僵尸。\n\n<color=#3D1400>啃咬伤害：</color><color=red>50</color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>韧性：</color><color=red>270</color>\n<color=#3D1400>小贴士：</color><color=red>啃咬：默认每0.5秒一次\n临界值：血量低于临界值时（掉头）死亡。临界值一般为本体韧性的1/3，载具、巨型僵尸的临界值为0\n移速：出场时速度默认在1~1.4倍，在难度4、5时则为1.1~1.5、1.2~1.6倍，在IZ模式中固定1.3倍</color>"
+    },
+    {
+      "theZombieType": 1,
+      "name": "旗帜僵尸",
+      "introduce": "<color=#3D1400>毋庸置疑的是，旗帜僵尸喜爱脑子，但在私下里他也迷恋旗帜。或许是因为旗帜上也画着脑子吧，这很难说。\n</color>",
+      "info": "手中的摇旗标志着一大波僵尸来袭。\n\n<color=#3D1400>韧性：</color><color=red>270</color>\n<color=#3D1400>特点：</color><color=red>默认在旗帜波出场。移速略快于普通僵尸</color>"
+    },
+    {
+      "theZombieType": 2,
+      "name": "路障僵尸",
+      "introduce": "<color=#3D1400>路障僵尸其实并不知道路障是什么东西，它只是觉得这玩意很像冰激凌筒，发现啃不动之后就顺手搁到了头上。\n</color>",
+      "info": "装备着路障的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>"
+    },
+    {
+      "theZombieType": 3,
+      "name": "撑杆僵尸",
+      "introduce": "<color=#3D1400>一些僵尸渴望更进一步、追求更多，这促使着他们跨越普通、成就非凡。那边那个撑杆僵尸就是如此。\n</color>",
+      "info": "借助撑杆和助跑，越过遇到的首个植物。\n\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>移速：</color><color=red>中等，跳跃后变为极慢</color>\n<color=#3D1400>特点：</color><color=red>越过遇到的首个植物（会被高大植物阻挡），然后失去撑杆</color>"
+    },
+    {
+      "theZombieType": 4,
+      "name": "铁桶僵尸",
+      "introduce": "<color=#3D1400>几曾何时，本来只是个油漆工的铁桶僵尸因其创新的铁桶策略被誉为僵尸中的天才。几年过去了，僵尸们怀疑他还有什么秘密的杀手锏。江郎才尽还是暗藏绝技？谁知道呢？\n</color>",
+      "info": "装备着铁桶的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>弱点：</color><color=red>铁桶可以被磁力菇吸取</color>"
+    },
+    {
+      "theZombieType": 5,
+      "name": "读报僵尸",
+      "introduce": "<color=#3D1400>你真不能怪他这么暴躁，他就差这么一点就完成这个纵横字谜了（第23号纵向词是“Brains（大脑）”），这也是为什么他把报纸反过来拿。\n</color>",
+      "info": "最讨厌别人打断他读报。\n\n<color=#3D1400>韧性：</color><color=red>270+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>失去报纸后移速x2.5，攻速x1.5</color>"
+    },
+    {
+      "theZombieType": 8,
+      "name": "铁门僵尸",
+      "introduce": "<color=#3D1400>铁门僵尸曾经是一个fbi特遣队员，他的脾气暴躁但有一颗正义的心，从不和劫匪商量，直接拆门进去拯救人质。他变成僵尸后善良的内心依然没变，他看到有一群僵尸绑架了一个小鬼僵尸焦急的想破门进去，但由于僵尸们知道他的性格所以提前在门上涂上了胶水，导致他不能把手从门上拿下来。\n</color>",
+      "info": "手持铁门的僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[二类]</sup></color>\n<color=#3D1400>弱点：</color><color=red>铁门可以被磁力菇吸取</color>"
+    },
+    {
+      "theZombieType": 9,
+      "name": "橄榄球僵尸",
+      "introduce": "<color=#3D1400>橄榄球僵尸是僵尸中的体育明星，他在球场上驰骋的英姿受到很多僵尸的崇拜，好多公司都想雇佣橄榄球僵尸。不过他对工资的要求也太高了吧，年薪一万个脑子？\n</color>",
+      "info": "职业橄榄球员，装备着橄榄帽。\n\n<color=#3D1400>韧性：</color><color=red>270+1400<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>弱点：</color><color=red>橄榄帽可以被磁力菇吸取</color>"
+    },
+    {
+      "theZombieType": 29,
+      "name": "铁桶坚果气球僵尸",
+      "introduce": "<color=#3D1400>“朋友们，你们听过柏林飞艇的故事吗，我就是从那台机器得到了灵感……”所有僵尸都想躲着铁桶坚果气球僵尸，倒不是因为他总是把飞艇的故事喋喋不休讲个不停，而是因为，它气球上的螺旋桨实在是太吵了。\n</color>",
+      "info": "拥有精密的翼片调节系统，不怕三叶草！\n\n<color=#3D1400>韧性：</color><color=red>270+500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。落地后，获得2200韧性的一类防具（该防具被磁力菇吸引后死亡）。被击杀时掉落铁桶</color>"
+    },
+    {
+      "theZombieType": 52,
+      "name": "超时空豌豆射手僵尸",
+      "introduce": "<color=#3D1400>超时空豌豆射手僵尸手里的门到底是什么？没有僵尸知道，也不想知道，但当看见老伙计们陆续从门里钻出来的时候，他们很愿意上前问问里面有没有新鲜的脑子。\n</color>",
+      "info": "超越时间与空间，世界之外的力量。\n\n<color=#3D1400>子弹伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗超时空豌豆。每6秒，从传送门中随机召唤1个普僵/路障/铁桶/铁门僵尸。被击杀时掉落时空碎片</color>"
+    },
+    {
+      "theZombieType": 100,
+      "name": "豌豆射手僵尸",
+      "introduce": "<color=#3D1400>豌豆射手僵尸远处的作战能力经常让植物闻风丧胆，但僵尸那边却人心惶惶，仅仅是以为在他前面作战的僵尸总是会以为他会在后面打到自己。\n</color>",
+      "info": "发射豌豆攻击你的植物。\n\n<color=#3D1400>子弹伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>270</color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗豌豆</color>"
+    },
+    {
+      "theZombieType": 101,
+      "name": "樱桃射手僵尸",
+      "introduce": "<color=#3D1400>樱桃射手僵尸是一个17岁的高中生，脖子上顶着一个植物脑袋，他最喜欢的水果是樱桃，由于生在教皇世家，僵尸们称他为“绿色法皇。”\n</color>",
+      "info": "发射粉樱桃攻击你的植物。\n\n<color=#3D1400>子弹伤害：</color><color=red>40</color>\n<color=#3D1400>韧性：</color><color=red>500</color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗粉樱桃</color>"
+    },
+    {
+      "theZombieType": 102,
+      "name": "超级樱桃射手僵尸",
+      "introduce": "<color=#3D1400>超级樱桃射手僵尸刚刚听了The Runaways的歌曲《Cherry Bomb》，这或许就是他如此激情澎湃的原因吧。只是没人知道他是怎么学会用嘴来放烟花的。\n</color>",
+      "info": "发射爆炸樱桃攻击你的植物。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>特点：</color><color=red>每6秒发射一颗爆炸樱桃</color>\n<color=#3D1400>僵尸爆炸樱桃子弹：</color><color=red>对植物伤害1000，十字形无衰减溅射，坚果类（难度4及以下）和南瓜类可以防止产生溅射。对魅惑僵尸效果同植物的爆炸樱桃子弹</color>"
+    },
+    {
+      "theZombieType": 103,
+      "name": "坚果僵尸",
+      "introduce": "<color=#3D1400>坚果僵尸在被植物攻击后头上并没有一个个的弹坑，反而是被啃咬的痕迹，接受采访的坚果僵尸如是的说道：“可能是我的战友们饿了吧。”\n</color>",
+      "info": "就是一个会动的坚果。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>"
+    },
+    {
+      "theZombieType": 104,
+      "name": "樱桃读报僵尸",
+      "introduce": "<color=#3D1400>樱桃读报僵尸最喜欢的水果是樱桃，就连他的报纸都是樱桃口味的，而他手中的报纸也是唯一能抑制他的暴怒的东西。樱桃读报僵尸总是在读报纸时吃樱桃，而在读完报纸之后他会上演一场川剧变脸，随后把之前吃掉的樱桃都吐出去。\n</color>",
+      "info": "因为阅读被打断而十分愤怒，吐出大量爆炸樱桃。\n\n<color=#3D1400>子弹伤害：</color><color=red>1000</color>\n<color=#3D1400>韧性：</color><color=red>1500+200<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>拥有读报僵尸的特点。失去报纸后，每0.75秒发射1颗爆炸樱桃子弹</color>\n<color=#3D1400>僵尸爆炸樱桃子弹：</color><color=red>对植物伤害1000，十字形无衰减溅射，坚果类（难度4及以下）和南瓜类可以防止产生溅射。对魅惑僵尸效果同植物的爆炸樱桃子弹</color>"
+    },
+    {
+      "theZombieType": 105,
+      "name": "盲盒僵尸",
+      "introduce": "<color=#3D1400>？？？\n</color>",
+      "info": "盒子里面是什么呢，应该没人知道。\n\n<color=#3D1400>韧性：</color><color=red>270+370<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具损坏或本体死亡时退场，召唤随机的非究极僵尸，血量随机为0.2/0.4/0.6/0.8/1/1.2倍。防具损坏时有1%概率开出随机词条，然后冷却60秒，盲盒类僵尸共用冷却</color>"
+    },
+    {
+      "theZombieType": 106,
+      "name": "铁桶坚果僵尸",
+      "introduce": "<color=#3D1400>为什么铁桶坚果僵尸的头这么铁？其实是因为大家都说吃核桃补脑，但是他没注意到他吃的核桃含铁量太高。不过情况也许没那么糟，至少现在他练成了铁头功。\n</color>",
+      "info": "铁桶坚果也能动起来？\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡。被击杀时掉落铁桶</color>"
+    },
+    {
+      "theZombieType": 107,
+      "name": "樱桃坚果僵尸",
+      "introduce": "<color=#3D1400>真男人从不回头看爆炸，至少樱桃坚果僵尸就从不回头，因为它一般都是用脸接炸弹的。\n</color>",
+      "info": "喜欢吃爆浆樱桃，已经吃习惯了。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>受到所有的樱桃爆炸伤害减半</color>"
+    },
+    {
+      "theZombieType": 108,
+      "name": "铁桶豌豆僵尸",
+      "introduce": "<color=#3D1400>铁桶豌豆僵尸去年抽了塔罗牌，他的塔罗牌的暗示是「The Emperor」，从那之后他就发现自己可以随随便便射出铁子弹了。\n</color>",
+      "info": "发射高伤害的铁豌豆子弹。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350</color>\n<color=#3D1400>特点：</color><color=red>被击杀时掉落铁桶。每1.5秒发射一颗铁豌豆，会击退魅惑僵尸</color>"
+    },
+    {
+      "theZombieType": 109,
+      "name": "橄榄高坚果僵尸",
+      "introduce": "<color=#3D1400>橄榄高坚果僵尸原本只是一只普通的橄榄球僵尸，直到有一天他一头创在了正在撒肥料的坚果身上。\n“我也不知道怎么回事这家伙还就长我头上了，闷死我了要……”橄榄高坚果僵尸如是说道。\n</color>",
+      "info": "相当抗打的橄榄高坚果僵尸。\n\n<color=#3D1400>韧性：</color><color=red>270+4400<sup>[一类]</sup></color>\n<color=#3D1400>特点：</color><color=red>防具被磁力菇吸引后死亡，被击杀时掉落橄榄帽</color>"
+    },
+    {
+      "theZombieType": 111,
+      "name": "寒冰高坚果僵尸",
+      "introduce": "<color=#3D1400>关于寒冰高坚果僵尸的脑袋，僵尸界众说纷纭，有人认为他是为了隔绝这个冷漠的世界，也有人认为这涉及埃德加博士的疯狂实验。但只有他自己知道，这个头套在他吃下某个蓝色蘑菇之后就出现在自己头上。\n</color>",
+      "info": "无惧严寒，但辣椒火焰是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>防寒等级1。免疫寒冰菇效果。受到的火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>"
+    },
+    {
+      "theZombieType": 113,
+      "name": "豌豆红鲸骑士",
+      "introduce": "<color=#3D1400>“你相较于白海豚什么特别的点呢？”豌豆红鲸骑士总回答道“我比较喜欢玩《回旋镖》”\n</color>",
+      "info": "骑乘红鲸越过三个植物，自身还能发射豌豆。\n\n<color=#3D1400>子弹伤害：</color><color=red>20</color>\n<color=#3D1400>韧性：</color><color=red>720</color>\n<color=#3D1400>移速：</color><color=red>极快，失去红鲸后变为慢</color>\n<color=#3D1400>特点：</color><color=red>拥有白鲸骑士的特点。每0.75秒发射1颗豌豆</color>"
+    },
+    {
+      "theZombieType": 114,
+      "name": "武装铁桶豌豆僵尸",
+      "introduce": "<color=#3D1400>戴上坚固的铁制帽子，拿上定制的不锈钢门，铁豆僵尸把自己全身上下都武装了起来。现在，他很有信心击败面前的植物——一个平平无奇的大嘴花。\n</color>",
+      "info": "全副武装的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+1100<sup>[一类]</sup>+1100<sup>[二类]</sup></color>\n<color=#3D1400>特点：</color><color=red>每1.5秒发射一颗铁豌豆，会击退魅惑僵尸</color>"
+    },
+    {
+      "theZombieType": 119,
+      "name": "铁桶豌豆气球僵尸",
+      "introduce": "<color=#3D1400>面对僵尸们的质疑，铁桶豌豆气球僵尸企图用僵尸集体照来证明自己的元老身份。“可是”，众僵尸说，“你在哪儿呢？”他拿着黑白胶片，也疑惑着。\n</color>",
+      "info": "装备了铁气球装置的铁豌豆射手僵尸。\n\n<color=#3D1400>子弹伤害：</color><color=red>80</color>\n<color=#3D1400>韧性：</color><color=red>1350+500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>中等偏快</color>\n<color=#3D1400>特性：</color><color=red>飞行（持有气球）</color>\n<color=#3D1400>特点：</color><color=red>飞行时，本体不会受到伤害且免疫三叶草效果。每1.5秒发射一颗铁豌豆，可击退魅惑僵尸。死亡时掉落铁桶</color>"
+    },
+    {
+      "theZombieType": 126,
+      "name": "火焰高坚果僵尸",
+      "introduce": "<color=#3D1400>火焰高坚果僵尸怒气冲冲，这并非是他脾气暴躁或者参加了吃辣椒比赛，而是他和他的兄弟寒冰高坚果僵尸发生了分歧。他的兄弟喜欢生吃冰冷的蘑菇，而他认为蘑菇需要烤熟了再吃。\n</color>",
+      "info": "无惧烈焰，但冰菇之寒是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>270+2200<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢，逐渐加快至中等</color>\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>特点：</color><color=red>免疫红温。免疫火爆辣椒效果。受到的寒冰菇效果会转化为1/3倍韧性的真实伤害。移速会随着行动时间而增加，最多增加至初始移速的2倍</color>"
+    },
+    {
+      "theZombieType": 127,
+      "name": "黑曜石高坚果僵尸",
+      "introduce": "<color=#3D1400>经过冰霜与火焰的淬炼，黑曜石高坚果僵尸的头变得坚不可摧！\n……当然，前提是温度变化不要太快。\n</color>",
+      "info": "冰火交融使其坚硬无比，但辣椒和寒冰菇仍是其弱点。\n\n<color=#3D1400>韧性：</color><color=red>1500+4500<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>啃咬伤害：</color><color=red>200</color>\n<color=#3D1400>特点：</color><color=red>免疫红温、寒冷、冻结。拥有900点护甲。受到的寒冰菇效果和火爆辣椒效果会转化为1/3倍韧性的真实伤害</color>\n<color=#3D1400>融合要素及场景：</color><color=red>寒冰高坚果僵尸+火焰高坚果僵尸。两者位于同一格时会产生融合</color>"
+    },
+    {
+      "theZombieType": 128,
+      "name": "阳光坚果僵尸",
+      "introduce": "<color=#3D1400>不同于其他僵尸，阳光坚果僵尸只需要晒晒太阳就能够满足自己绝大部分的生理需求，至于阳光坚果僵尸为什么还要像其他僵尸那样狂热地追求大脑，大概是因为食脑对于僵尸的意义远大于正常的生理需求吧。\n</color>",
+      "info": "定期消耗你的阳光。\n\n<color=#3D1400>韧性：</color><color=red>270+1100<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>慢</color>\n<color=#3D1400>特点：</color><color=red>每行动15秒，扣除25阳光</color>"
+    },
+    {
+      "theZombieType": 134,
+      "name": "海豚橄榄高坚果僵尸",
+      "introduce": "<color=#3D1400>辛勤的锻炼给了海豚橄榄高坚果僵尸强健的体魄，但也给了他尖尖的头顶。虽然他坚称这是为了减少风阻，但僵尸们一致认为是他从海里爬出来时没进化完全。\n</color>",
+      "info": "在场上来回穿梭造成干扰，状态良好时步伐更加精巧。\n\n<color=#3D1400>啃咬伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000<sup>[一类]</sup></color>\n<color=#3D1400>移速：</color><color=red>快</color>\n<color=#3D1400>特点：</color><color=red>免疫定身、击退。在第一列右侧来回移动。接触植物时，施加潮湿状态。一类防具血量高于2/3时，无视植物移动</color>"
+    },
+    {
+      "theZombieType": 204,
+      "name": "黑橄榄高坚果僵尸",
+      "introduce": "<color=#3D1400>从黑暗中走出的黑橄榄高坚果僵尸，强大、冷酷、邪恶，并且拒绝分享他强大的秘诀，自称只有在最黑暗的黑暗中才能造就他这样的强者。\n“我的油漆哪儿去了?”埃德加博士疑惑地看着自己的实验室。\n</color>",
+      "info": "黑夜中潜藏的无畏冲锋者，一个杀戮机器。\n\n<color=#3D1400>伤害：</color><color=red>100</color>\n<color=#3D1400>韧性：</color><color=red>3000+12000<sup>[一类]</sup></color>\n<color=#3D1400>词条1：</color><color=red>伤情恶化：黑橄榄或将军啃咬时使植物失去回血能力，持续1秒</color>\n<color=#3D1400>词条2：</color><color=red>深度创伤：黑橄榄或将军啃咬时使植物受到3倍伤害，持续1秒</color>"
+    }
+  ]
+}
