@@ -229,9 +229,9 @@ func play_muzzle_flash() -> void:
 	_muzzle_flash_sprite.rotation = fmod(_idle_time * 13.7 + _idle_phase, TAU)
 	_muzzle_flash_sprite.scale = Vector2(0.16, 0.16)
 	var flash_tint: Color = Color(0.88, 1.0, 0.62, 1.0)
-	if _plant_id == "cherry_shooter" or _plant_id == "super_cherry_shooter":
+	if _plant_id == "cherry_shooter" or _plant_id == "super_cherry_shooter" or _plant_id == "double_cherry" or _plant_id == "cherry_gatling" or _plant_id == "cherry_pea_nut":
 		flash_tint = Color(1.0, 0.45, 0.34, 1.0)
-	elif _plant_id == "pea_sunflower":
+	elif _plant_id == "pea_sunflower" or _plant_id == "twin_sun_pea":
 		flash_tint = Color(1.0, 0.94, 0.44, 1.0)
 	elif _plant_id == "pea_nut" or _plant_id == "pea_mine":
 		flash_tint = Color(0.96, 0.88, 0.56, 1.0)
@@ -687,7 +687,12 @@ func _configure_hybrid_aura() -> void:
 	if aura_node == null or _aura_material == null:
 		return
 	aura_node.visible = _is_hybrid or _tier >= 1
-	if _tier >= 2:
+	if _tier >= 3:
+		_aura_material.set_shader_parameter(&"_AuraColor", Color(1.0, 0.28, 0.14, 0.96))
+		_aura_material.set_shader_parameter(&"_CoreColor", Color(1.0, 0.96, 0.52, 1.0))
+		_aura_material.set_shader_parameter(&"_Intensity", 1.48)
+		_aura_material.set_shader_parameter(&"_PulseSpeed", 5.4)
+	elif _tier >= 2:
 		_aura_material.set_shader_parameter(&"_AuraColor", Color(1.0, 0.42, 0.18, 0.92))
 		_aura_material.set_shader_parameter(&"_CoreColor", Color(1.0, 0.96, 0.56, 1.0))
 		_aura_material.set_shader_parameter(&"_Intensity", 1.38)
@@ -855,6 +860,28 @@ func _try_build_articulated_painted_plant(plant_id: String, _plant_data: PlantDa
 			head_target_w = 112.0
 			head_offset = Vector2(12.0, -18.0)
 			muzzle_marker.position = Vector2(60.0, -36.0)
+		"double_shooter":
+			head_file = "head_double_shooter.png"
+			head_target_w = 94.0
+			head_offset = Vector2(10.0, -15.0)
+			muzzle_marker.position = Vector2(54.0, -34.0)
+		"gatling_pea":
+			head_file = "head_gatling_pea.png"
+			head_target_w = 104.0
+			head_offset = Vector2(12.0, -18.0)
+			muzzle_marker.position = Vector2(58.0, -34.0)
+		"double_cherry":
+			head_file = "head_double_cherry.png"
+			use_crimson_leaves = true
+			head_target_w = 96.0
+			head_offset = Vector2(10.0, -16.0)
+			muzzle_marker.position = Vector2(54.0, -34.0)
+		"cherry_gatling":
+			head_file = "head_cherry_gatling.png"
+			use_crimson_leaves = true
+			head_target_w = 114.0
+			head_offset = Vector2(12.0, -20.0)
+			muzzle_marker.position = Vector2(62.0, -34.0)
 		_:
 			return false
 
@@ -871,7 +898,7 @@ func _try_build_articulated_painted_plant(plant_id: String, _plant_data: PlantDa
 	var leaves_sp: Sprite2D = Sprite2D.new()
 	leaves_sp.name = "BaseLeavesSprite"
 	leaves_sp.texture = leaves_tex
-	var leaf_sc: float = (96.0 if plant_id == "super_cherry_shooter" else 88.0) / maxf(float(leaves_tex.get_width()), 1.0)
+	var leaf_sc: float = (98.0 if (plant_id == "super_cherry_shooter" or plant_id == "cherry_gatling") else 88.0) / maxf(float(leaves_tex.get_width()), 1.0)
 	leaves_sp.scale = Vector2(leaf_sc, leaf_sc)
 	leaves_sp.position = Vector2(0.0, -14.0)
 	base_leaves.add_child(leaves_sp)
@@ -936,9 +963,15 @@ func _try_build_painted_plant(plant_id: String, plant_data: PlantData) -> bool:
 	_painted_tex_dmg2 = _load_optional_texture("res://assets/art/plants/%s_dmg2.png" % plant_id)
 
 	var target_h: float = 132.0
-	if plant_id == "super_cherry_shooter":
+	if plant_id == "super_cherry_shooter" or plant_id == "big_wall_nut" or plant_id == "super_sun_nut":
 		target_h = 152.0
 		muzzle_marker.position = Vector2(56.0, -26.0)
+	elif plant_id == "cherry_pea_nut":
+		target_h = 142.0
+		muzzle_marker.position = Vector2(54.0, -18.0)
+	elif plant_id == "twin_sunflower" or plant_id == "twin_sun_pea":
+		target_h = 140.0
+		muzzle_marker.position = Vector2(54.0, -28.0)
 	elif plant_id == "potato_mine" or plant_id == "pea_mine" or plant_id == "sun_mine" or plant_id == "cherry_mine":
 		target_h = 118.0
 		muzzle_marker.position = Vector2(46.0, -8.0)

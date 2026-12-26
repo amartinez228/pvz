@@ -107,23 +107,35 @@ class PlantDamageReflectBehavior:
 			return
 		_timer = _cooldown
 		var units: Array[Dictionary] = sim_context.get_units_in_lane(plant.lane, LaneSimulator.Faction.HOSTILE)
+		var closest_uid: int = -1
+		var closest_dist: float = INF
 		for u: Dictionary in units:
 			var pos_raw: Variant = u.get("position", Vector2.INF)
 			var uid_raw: Variant = u.get("id", -1)
-			if pos_raw is Vector2 and uid_raw is int and absf((pos_raw as Vector2).x - plant.pos_cell.x) <= 0.75:
-				var uid: int = uid_raw
-				sim_context.apply_direct_damage(uid, _reflect_damage, "reflect", plant.entity_id, false, false)
+			if pos_raw is Vector2 and uid_raw is int:
+				var dx: float = (pos_raw as Vector2).x - plant.pos_cell.x
+				if dx >= -0.25 and dx <= 0.72:
+					var dist: float = absf(dx)
+					if dist < closest_dist:
+						closest_dist = dist
+						closest_uid = uid_raw
+		if closest_uid >= 0:
+			sim_context.apply_direct_damage(closest_uid, _reflect_damage, "reflect", plant.entity_id, false, false)
 
 
 class PlantKnockbackPulseBehavior:
 	extends EntityBehavior
-	var _push_cells: float = 0.75
-	var _cooldown: float = 3.0
+	var _push_cells: float = 0.35
+	var _cooldown: float = 4.5
+	var _range_cells: float = 1.05
+	var _pulse_damage: float = 0.0
 	var _timer: float = 0.0
 
 	func on_spawn() -> void:
-		_push_cells = maxf(0.1, _param_float("push_cells", 0.75))
-		_cooldown = maxf(0.5, _param_float("cooldown", 3.0))
+		_push_cells = maxf(0.1, _param_float("push_cells", 0.35))
+		_cooldown = maxf(0.5, _param_float("cooldown", 4.5))
+		_range_cells = maxf(0.4, _param_float("range_cells", 1.05))
+		_pulse_damage = maxf(0.0, _param_float("pulse_damage", 0.0))
 		_timer = _cooldown
 
 	func on_sim_tick(delta: float) -> void:
@@ -141,8 +153,10 @@ class PlantKnockbackPulseBehavior:
 			if pos_raw is Vector2 and uid_raw is int:
 				var p: Vector2 = pos_raw
 				var uid: int = uid_raw
-				if p.x >= plant.pos_cell.x and p.x <= plant.pos_cell.x + 1.5:
+				if p.x >= plant.pos_cell.x - 0.15 and p.x <= plant.pos_cell.x + _range_cells:
 					sim_context.simulator.set_unit_position(uid, Vector2(minf(9.4, p.x + _push_cells), p.y))
+					if _pulse_damage > 0.0:
+						sim_context.apply_direct_damage(uid, _pulse_damage, "sun_pulse", plant.entity_id, false, false)
 					pushed_any = true
 		if pushed_any:
 			_timer = _cooldown

@@ -7,6 +7,8 @@ const EXPECTED_PLANTS: PackedStringArray = [
 	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb",
 	"pea_sunflower", "pea_nut", "cherry_shooter", "cherry_nut", "potato_nut",
 	"sun_nut", "sun_bomb", "pea_mine", "sun_mine", "cherry_mine", "super_cherry_shooter",
+	"double_shooter", "twin_sunflower", "big_wall_nut", "gatling_pea",
+	"double_cherry", "cherry_gatling", "super_sun_nut", "twin_sun_pea", "cherry_pea_nut",
 ]
 
 const EXPECTED_ZOMBIES: PackedStringArray = [
@@ -15,7 +17,7 @@ const EXPECTED_ZOMBIES: PackedStringArray = [
 ]
 
 const EXPECTED_PROJECTILES: PackedStringArray = [
-	"pea", "small_sun_pea", "cherry_pea", "rolling_nut",
+	"pea", "small_sun_pea", "cherry_pea", "rolling_nut", "rolling_cherry_nut",
 	"potato_pea", "super_cherry_bomb", "zombie_pea",
 ]
 
@@ -129,7 +131,10 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig._process(0.05)
 		if rig.body_pivot == null or rig.body_pivot.material == null:
 			failures.append("PlantRig '%s' missing per-entity ShaderMaterial." % pid)
-		if pid in ["peashooter", "sunflower", "pea_sunflower", "cherry_shooter", "super_cherry_shooter"]:
+		if pid in [
+			"peashooter", "sunflower", "pea_sunflower", "cherry_shooter", "super_cherry_shooter",
+			"double_shooter", "gatling_pea", "double_cherry", "cherry_gatling",
+		]:
 			if not rig.is_articulated_puppet() or rig.base_leaves.get_child_count() == 0 or rig.stem_node.get_child_count() == 0:
 				failures.append("PlantRig '%s' must build as an articulated multi-part puppet (base_leaves + stem + head)." % pid)
 		rig.free()

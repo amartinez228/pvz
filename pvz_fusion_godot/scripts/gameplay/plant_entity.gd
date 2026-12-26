@@ -156,7 +156,13 @@ func sync_armor(new_armor: float) -> void:
 		set_iron_armor(should_have_armor)
 
 
-func start_plant_food_barrage(projectile_id: String, shot_count: int, duration_sec: float) -> void:
+func start_plant_food_barrage(
+	projectile_id: String,
+	shot_count: int,
+	duration_sec: float,
+	secondary_projectile_id: String = "",
+	secondary_chance: float = 0.0
+) -> void:
 	if is_dead or _sim_context == null:
 		return
 	if _super_behavior == null:
@@ -164,7 +170,7 @@ func start_plant_food_barrage(projectile_id: String, shot_count: int, duration_s
 		_super_behavior.setup("plant_food_super", self, {}, _sim_context)
 		if _behaviors_root != null:
 			_behaviors_root.add_child(_super_behavior)
-	_super_behavior.start_barrage(projectile_id, shot_count, duration_sec)
+	_super_behavior.start_barrage(projectile_id, shot_count, duration_sec, secondary_projectile_id, secondary_chance)
 
 
 func is_plant_food_barrage_active() -> bool:

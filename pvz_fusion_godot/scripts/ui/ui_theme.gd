@@ -706,6 +706,24 @@ static func _entity_accent_color(category: String, entity_id: String) -> Color:
 				return Color(0.86, 0.22, 0.32, 1.0)
 			"super_cherry_shooter":
 				return Color(0.96, 0.18, 0.44, 1.0)
+			"double_shooter":
+				return Color(0.28, 0.78, 0.20, 1.0)
+			"twin_sunflower":
+				return Color(1.0, 0.84, 0.16, 1.0)
+			"big_wall_nut":
+				return Color(0.72, 0.48, 0.24, 1.0)
+			"gatling_pea":
+				return Color(0.26, 0.64, 0.22, 1.0)
+			"double_cherry":
+				return Color(0.90, 0.20, 0.30, 1.0)
+			"cherry_gatling":
+				return Color(0.98, 0.26, 0.18, 1.0)
+			"super_sun_nut":
+				return Color(1.0, 0.82, 0.18, 1.0)
+			"twin_sun_pea":
+				return Color(0.94, 0.88, 0.22, 1.0)
+			"cherry_pea_nut":
+				return Color(0.88, 0.22, 0.24, 1.0)
 			_:
 				return Color(0.34, 0.76, 0.38, 1.0)
 	match entity_id:

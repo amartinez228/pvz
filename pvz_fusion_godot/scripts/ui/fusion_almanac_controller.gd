@@ -204,7 +204,8 @@ func _ensure_ui_built() -> void:
 	header_hbox.add_child(brand_box)
 
 	var book_icon: TextureRect = TextureRect.new()
-	book_icon.texture = UiTheme.get_book_icon(64)
+	var painted_book: Texture2D = UiTheme.load_ui_texture("hud_icon_almanac")
+	book_icon.texture = painted_book if painted_book != null else UiTheme.get_book_icon(64)
 	book_icon.custom_minimum_size = Vector2(64.0, 64.0)
 	book_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	book_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1018,17 +1019,42 @@ func _add_plant_stats_grid(parent_box: VBoxContainer, plant: PlantData) -> void:
 	stats_grid.add_child(_make_stat_tile("Attack Rate", "Every %.2fs" % plant.attack_rate if plant.attack_rate > 0.0 else "Passive / Instant"))
 
 	var proj: ProjectileData = UiTheme.reg_get_projectile(self, plant.projectile_id) if not plant.projectile_id.is_empty() else null
+	var shots_raw: Variant = plant.get_behavior_param("shoot_projectile", "shots_per_volley", 1)
+	var shots_per_volley: int = 1
+	if shots_raw is int:
+		var si: int = shots_raw
+		shots_per_volley = maxi(1, si)
+	elif shots_raw is float:
+		var sf: float = shots_raw
+		shots_per_volley = maxi(1, int(sf))
+	var sec_id: String = str(plant.get_behavior_param("shoot_projectile", "secondary_projectile_id", ""))
+	var sec_proj: ProjectileData = UiTheme.reg_get_projectile(self, sec_id) if not sec_id.is_empty() else null
+	var has_blast: bool = (
+		plant.has_behavior("armed_landmine")
+		or plant.has_behavior("explode_on_death")
+		or plant.has_behavior("instant_explode")
+	)
+
 	var dmg_text: String = "None"
-	if proj != null and plant.damage > 0.0 and not is_equal_approx(proj.damage, plant.damage):
-		dmg_text = "%.0f proj / %.0f blast" % [proj.damage, plant.damage]
-	elif proj != null:
-		dmg_text = "%.0f (%s)" % [proj.damage, proj.display_name]
+	if proj != null:
+		if shots_per_volley > 1 and sec_proj != null:
+			dmg_text = "%.0f x%d + %.0f Bomb" % [proj.damage, shots_per_volley, sec_proj.damage]
+		elif shots_per_volley > 1:
+			dmg_text = "%.0f x%d (%s)" % [proj.damage, shots_per_volley, proj.display_name]
+		elif has_blast and plant.damage > 0.0 and not is_equal_approx(proj.damage, plant.damage):
+			dmg_text = "%.0f proj / %.0f blast" % [proj.damage, plant.damage]
+		elif sec_proj != null:
+			dmg_text = "%.0f + %.0f Bomb" % [proj.damage, sec_proj.damage]
+		else:
+			dmg_text = "%.0f (%s)" % [proj.damage, proj.display_name]
 	elif plant.damage > 0.0:
 		dmg_text = "%.0f" % plant.damage
 	stats_grid.add_child(_make_stat_tile("Damage", dmg_text))
 
 	var proj_str: String = proj.display_name if proj != null else "None"
-	if proj != null and proj.max_hits < 0:
+	if proj != null and proj.max_hits < 0 and proj.splash_radius_cells > 0.0:
+		proj_str += " (Piercing Splash)"
+	elif proj != null and proj.max_hits < 0:
 		proj_str += " (Piercing)"
 	elif proj != null and proj.splash_radius_cells > 0.0:
 		proj_str += " (Splash)"

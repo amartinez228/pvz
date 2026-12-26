@@ -46,6 +46,8 @@ func on_sim_tick(delta: float) -> void:
 	if base_rate <= 0.0 or plant.plant_data.projectile_id.is_empty():
 		return
 
+	_cooldown_timer = maxf(0.0, _cooldown_timer - delta)
+
 	if _volley_remaining > 0:
 		_volley_timer -= delta
 		if _volley_timer <= 0.0:
@@ -64,7 +66,6 @@ func on_sim_tick(delta: float) -> void:
 				_volley_timer = _volley_interval
 		return
 
-	_cooldown_timer = maxf(0.0, _cooldown_timer - delta)
 	if _cooldown_timer > 0.0:
 		return
 
@@ -77,17 +78,17 @@ func on_sim_tick(delta: float) -> void:
 		return
 
 	var effective_rate: float = maxf(0.15, plant.get_effective_attack_rate())
-	var desired_windup: float = ROLLING_NUT_WINDUP_SEC if plant.plant_data.projectile_id == "rolling_nut" else DEFAULT_WINDUP_SEC
+	var desired_windup: float = ROLLING_NUT_WINDUP_SEC if (plant.plant_data.projectile_id == "rolling_nut" or plant.plant_data.projectile_id == "rolling_cherry_nut") else DEFAULT_WINDUP_SEC
 	var windup: float = minf(desired_windup, effective_rate * 0.5)
 	_is_winding_up = true
 	_windup_timer = windup
-	_cooldown_timer = maxf(0.0, effective_rate - windup)
+	_cooldown_timer = effective_rate
 	plant.play_shoot(effective_rate)
 
 
 func _fire_one_projectile(plant: PlantEntity) -> void:
 	var proj_id: String = plant.plant_data.projectile_id
-	if not _secondary_projectile_id.is_empty() and _secondary_chance > 0.0 and randf() < _secondary_chance:
+	if not _secondary_projectile_id.is_empty() and _secondary_chance > 0.0 and sim_context.randf_unit() < _secondary_chance:
 		proj_id = _secondary_projectile_id
 	var proj_data: ProjectileData = sim_context.get_projectile_data(proj_id)
 	if proj_data == null:

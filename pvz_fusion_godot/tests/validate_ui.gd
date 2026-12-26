@@ -513,7 +513,9 @@ func _test_fusion_almanac(registry: Node) -> void:
 	_expect(is_equal_approx(Engine.time_scale, 1.0), "open_almanac must reset Engine.time_scale to 1.0")
 	almanac.open_almanac("fusions", "recipe_pea_nut")
 	_expect(almanac.get_active_tab() == "fusions", "Double open_almanac must keep tab synced")
-	_expect(almanac.get_listed_item_count() == 11, "Fusions tab must list all 11 recipes, got %d" % almanac.get_listed_item_count())
+	var expected_recipes: Array = registry.call(&"get_all_recipes") as Array
+	_expect(expected_recipes.size() >= 24, "Registry must expose all >= 24 fusion recipes, got %d" % expected_recipes.size())
+	_expect(almanac.get_listed_item_count() == expected_recipes.size(), "Fusions tab must list all %d recipes, got %d" % [expected_recipes.size(), almanac.get_listed_item_count()])
 	var almanac_scroll: ScrollContainer = almanac.get_node_or_null("SafeAreaRoot/AlmanacBookPanel/VBoxContainer/BookBodySplit/LeftIndexPage/ScrollContainer") as ScrollContainer
 	if almanac_scroll != null:
 		_expect(almanac_scroll.scroll_deadzone >= 16, "Almanac ScrollContainer must set mobile touch scroll_deadzone >= 16")
@@ -533,7 +535,9 @@ func _test_fusion_almanac(registry: Node) -> void:
 
 	almanac.set_active_tab("plants", "pea_sunflower")
 	_expect(almanac.get_active_tab() == "plants" and almanac.get_selected_id() == "pea_sunflower", "Plants tab must focus requested plant")
-	_expect(almanac.get_listed_item_count() == 16, "Plants tab must list all 16 plants, got %d" % almanac.get_listed_item_count())
+	var expected_plants: Array = registry.call(&"get_all_plants") as Array
+	_expect(expected_plants.size() >= 25, "Registry must expose all >= 25 plants, got %d" % expected_plants.size())
+	_expect(almanac.get_listed_item_count() == expected_plants.size(), "Plants tab must list all %d plants, got %d" % [expected_plants.size(), almanac.get_listed_item_count()])
 
 	almanac.set_active_tab("zombies", "peashooter_zombie")
 	_expect(almanac.get_active_tab() == "zombies" and almanac.get_selected_id() == "peashooter_zombie", "Zombies tab must focus requested zombie")

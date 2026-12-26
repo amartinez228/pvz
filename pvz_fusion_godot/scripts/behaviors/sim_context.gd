@@ -22,6 +22,7 @@ var spawn_vfx_cb: Callable = Callable()
 var cell_to_world_cb: Callable = Callable()
 var apply_slow_to_zombie_cb: Callable = Callable()
 var get_projectile_data_cb: Callable = Callable()
+var randf_cb: Callable = Callable()
 
 
 func spawn_projectile(
@@ -206,3 +207,12 @@ func get_units_in_lane(lane: int, faction: int = -1) -> Array[Dictionary]:
 	if simulator == null:
 		return []
 	return simulator.get_units_in_lane(lane, faction)
+
+
+func randf_unit() -> float:
+	if randf_cb.is_valid():
+		var raw: Variant = randf_cb.call()
+		if raw is float:
+			var fv: float = raw
+			return fv
+	return randf()

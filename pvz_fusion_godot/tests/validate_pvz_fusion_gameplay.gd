@@ -59,6 +59,7 @@ func _run() -> void:
 	_test_sun_swipe_shovel_and_fast_forward(lawn)
 	_test_regressions_b1_to_b8(lawn, bus)
 	_test_pvz2_intro_sun_arc_and_plant_food(lawn, bus)
+	_test_new_fusions_expansion(lawn, reg)
 
 	lawn.stop_level()
 	lawn.queue_free()
@@ -919,6 +920,226 @@ func _test_pvz2_intro_sun_arc_and_plant_food(lawn: LawnController, bus: Node) ->
 	_check(not lawn.is_intro_active() and lawn.get_intro_stage() == "complete" and not _intro_stages.is_empty() and _intro_stages[-1] == "complete",
 		"B7: stop_level() during intro must emit level_intro_stage_changed('complete') so HUD clears READY/SET banner")
 	lawn.set_intro_enabled(true, false)
+
+
+func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
+	lawn.set_deterministic_mode(true, 900)
+
+	# 0. Unlock-level gating for Tier-2 and Tier-3 expansion fusions
+	lawn.start_level(1)
+	lawn.add_sun(5000)
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 1, "peashooter") # Repeater unlocks Lv 1
+	lawn._seed_cooldowns.clear()
+	var locked_gat: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter") # Gatling unlocks Lv 2
+	var locked_gat_ok: bool = (locked_gat.get("ok", false) == true)
+	_check(not locked_gat_ok and lawn.get_plant_at(0, 1).plant_data.id == "double_shooter",
+		"Tier-2 Gatling Pea fusion must be rejected on Level 1 (unlock_level=2)")
+
+	lawn.start_level(2)
+	lawn.add_sun(5000)
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	lawn.try_place_or_fuse(0, 1, "cherry_bomb")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 1, "peashooter") # Double Cherry-Pea unlocks Lv 2
+	lawn._seed_cooldowns.clear()
+	var locked_cg: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter") # Cherry Gatling unlocks Lv 3
+	var locked_cg_ok: bool = (locked_cg.get("ok", false) == true)
+	_check(not locked_cg_ok and lawn.get_plant_at(0, 1).plant_data.id == "double_cherry",
+		"Tier-3 Cherry Gatling fusion must be rejected on Level 2 (unlock_level=3)")
+
+	# 1. Self-Fusions: Repeater (peashooter+peashooter), Twin Sunflower (sunflower+sunflower), Giant Wall-nut (wall_nut+wall_nut)
+	lawn.start_level(5)
+	lawn.add_sun(9000)
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	var f_rep: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var rep: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_rep.get("action", "")) == "fused" and rep != null and rep.plant_data.id == "double_shooter",
+		"Peashooter + Peashooter must fuse into double_shooter (Repeater)")
+
+	lawn.try_place_or_fuse(1, 0, "sunflower")
+	lawn._seed_cooldowns.clear()
+	var f_tsf: Dictionary = lawn.try_place_or_fuse(1, 0, "sunflower")
+	var tsf: PlantEntity = lawn.get_plant_at(1, 0)
+	_check(str(f_tsf.get("action", "")) == "fused" and tsf != null and tsf.plant_data.id == "twin_sunflower",
+		"Sunflower + Sunflower must fuse into twin_sunflower")
+
+	lawn.try_place_or_fuse(2, 3, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	var f_bwn: Dictionary = lawn.try_place_or_fuse(2, 3, "wall_nut")
+	var bwn: PlantEntity = lawn.get_plant_at(2, 3)
+	_check(str(f_bwn.get("action", "")) == "fused" and bwn != null and bwn.plant_data.id == "big_wall_nut" and is_equal_approx(bwn.max_hp, 8000.0),
+		"Wall-nut + Wall-nut must fuse into 8000 HP big_wall_nut")
+
+	# 2. Tier-2 Gatling Pea (double_shooter + peashooter) -> exact 4-hit volley & 1.50s cadence!
+	lawn._seed_cooldowns.clear()
+	var f_gat: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var gat: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_gat.get("action", "")) == "fused" and gat != null and gat.plant_data.id == "gatling_pea",
+		"Repeater + Peashooter must fuse into Tier-2 gatling_pea")
+	var z_gat: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 0, 5.2, 1)
+	lawn.step_simulation(1.65) # First 4-shot volley (4 x 20 = 80 dmg -> 1020 armor)
+	_check(is_equal_approx(z_gat.armor_hp, 1020.0),
+		"Gatling Pea single volley must land exact 4 hits (80 dmg -> 1020 armor, got %.1f)" % z_gat.armor_hp)
+	lawn.step_simulation(1.50) # Second 4-shot volley fires on exact 1.50s cadence!
+	_check(is_equal_approx(z_gat.armor_hp, 940.0),
+		"Gatling Pea 4-shot volley must repeat on exact 1.50s cadence (160 total dmg -> 940 armor, got %.1f)" % z_gat.armor_hp)
+
+	# 2b. Giant Wall-nut regeneration & targeted thorn reflection (biter only, not distant non-biter)
+	lawn._handle_apply_direct_damage(bwn.entity_id, 500.0, "normal", -1, false, false) # 8000 -> 7500
+	var bwn_hp_damaged: float = bwn.current_hp
+	lawn.step_simulation(2.0) # Regrows ~30 HP
+	_check(bwn.current_hp > bwn_hp_damaged + 20.0,
+		"Giant Wall-nut must regenerate HP over time (%.1f -> %.1f)" % [bwn_hp_damaged, bwn.current_hp])
+	var z_biter: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 2, 3.85, 1)
+	var z_rear: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 2, 4.18, 1)
+	lawn._handle_apply_direct_damage(bwn.entity_id, 20.0, "bite", z_biter.entity_id, false, false)
+	_check(is_equal_approx(z_biter.armor_hp, 1075.0) and is_equal_approx(z_rear.armor_hp, 1100.0),
+		"Giant Wall-nut reflection must hit only the closest biter (biter=%.1f, rear=%.1f)" % [z_biter.armor_hp, z_rear.armor_hp])
+
+	# 3. Tier-2 Double Cherry-Pea & Tier-3 Cherry Gatling (both upgrade routes!)
+	lawn.start_level(5)
+	lawn.add_sun(9000)
+	lawn.try_place_or_fuse(0, 1, "peashooter")
+	lawn.try_place_or_fuse(0, 1, "cherry_bomb")
+	lawn._seed_cooldowns.clear()
+	var f_dc1: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var dc1: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_dc1.get("action", "")) == "fused" and dc1 != null and dc1.plant_data.id == "double_cherry",
+		"Cherry-Pea + Peashooter must fuse into Tier-2 double_cherry")
+	lawn._seed_cooldowns.clear()
+	var f_cg1: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var cg1: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_cg1.get("action", "")) == "fused" and cg1 != null and cg1.plant_data.id == "cherry_gatling",
+		"Double Cherry-Pea + Peashooter must fuse into Tier-3 cherry_gatling")
+
+	# Alternate route: Repeater + Cherry Bomb -> double_cherry, Gatling Pea + Cherry Bomb -> cherry_gatling
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	var f_dc2: Dictionary = lawn.try_place_or_fuse(1, 1, "cherry_bomb")
+	_check(str(f_dc2.get("action", "")) == "fused" and lawn.get_plant_at(1, 1).plant_data.id == "double_cherry",
+		"Repeater + Cherry Bomb alternate route must produce double_cherry")
+
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	var f_cg2: Dictionary = lawn.try_place_or_fuse(2, 1, "cherry_bomb")
+	_check(str(f_cg2.get("action", "")) == "fused" and lawn.get_plant_at(2, 1).plant_data.id == "cherry_gatling",
+		"Gatling Pea + Cherry Bomb alternate route must produce cherry_gatling")
+
+	# 4. Ultimate Super Sun-Nut (sun_nut + wall_nut) & Twin Sun-Pea (both primary & alternate routes)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(3, 3, "sunflower")
+	lawn.try_place_or_fuse(3, 3, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	var f_ssn: Dictionary = lawn.try_place_or_fuse(3, 3, "wall_nut")
+	var ssn: PlantEntity = lawn.get_plant_at(3, 3)
+	_check(str(f_ssn.get("action", "")) == "fused" and ssn != null and ssn.plant_data.id == "super_sun_nut" and is_equal_approx(ssn.max_hp, 6000.0),
+		"Sun-Nut + Wall-nut must fuse into 6000 HP Ultimate super_sun_nut")
+
+	# Verify Super Sun-Nut knockback + solar pulse NEVER permanently stalls a zombie!
+	var z_ssn: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 3, 4.6, 1)
+	lawn.step_simulation(6.5)
+	_check(z_ssn.current_hp <= 250.0 and z_ssn.pos_cell.x < 4.30,
+		"Super Sun-Nut solar knockback must deal pulse damage AND allow zombies to advance (hp=%.1f, x=%.2f)" % [z_ssn.current_hp, z_ssn.pos_cell.x])
+
+	# Twin Sun-Pea primary route (Sun-Pea + Sunflower) AND alternate route (Twin Sunflower + Peashooter)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(4, 0, "peashooter")
+	lawn.try_place_or_fuse(4, 0, "sunflower")
+	lawn._seed_cooldowns.clear()
+	var f_tsp1: Dictionary = lawn.try_place_or_fuse(4, 0, "sunflower")
+	_check(str(f_tsp1.get("action", "")) == "fused" and lawn.get_plant_at(4, 0).plant_data.id == "twin_sun_pea",
+		"Sun-Pea + Sunflower primary route must fuse into Tier-2 twin_sun_pea")
+
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(3, 0, "sunflower")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(3, 0, "sunflower")
+	lawn._seed_cooldowns.clear()
+	var f_tsp2: Dictionary = lawn.try_place_or_fuse(3, 0, "peashooter")
+	_check(str(f_tsp2.get("action", "")) == "fused" and lawn.get_plant_at(3, 0).plant_data.id == "twin_sun_pea",
+		"Twin Sunflower + Peashooter alternate route must fuse into Tier-2 twin_sun_pea")
+
+	# 5. Explosive Pea-Nut (pea_nut + cherry_bomb AND cherry_nut + peashooter) -> deterministic piercing + adjacent splash!
+	lawn.set_deterministic_mode(true, 901)
+	lawn.start_level(5)
+	lawn.add_sun(9000)
+	lawn.try_place_or_fuse(4, 1, "peashooter")
+	lawn.try_place_or_fuse(4, 1, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	var f_cpn1: Dictionary = lawn.try_place_or_fuse(4, 1, "cherry_bomb")
+	var cpn1: PlantEntity = lawn.get_plant_at(4, 1)
+	_check(str(f_cpn1.get("action", "")) == "fused" and cpn1 != null and cpn1.plant_data.id == "cherry_pea_nut" and is_equal_approx(cpn1.max_hp, 5000.0),
+		"Pea-Nut + Cherry Bomb must fuse into 5000 HP cherry_pea_nut")
+
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 2, "wall_nut")
+	lawn.try_place_or_fuse(1, 2, "cherry_bomb")
+	lawn._seed_cooldowns.clear()
+	var f_cpn2: Dictionary = lawn.try_place_or_fuse(1, 2, "peashooter")
+	_check(str(f_cpn2.get("action", "")) == "fused" and lawn.get_plant_at(1, 2).plant_data.id == "cherry_pea_nut",
+		"Cherry-Nut + Peashooter alternate route must fuse into cherry_pea_nut")
+
+	# Verify Explosive Pea-Nut's rolling_cherry_nut pierces two zombies in lane 4 AND splashes adjacent lane 3!
+	var z_rc1: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 4, 3.0, 1)
+	var z_rc2: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 4, 4.1, 1)
+	var z_rc_adj: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 3, 3.0, 1)
+	lawn.step_simulation(4.2)
+	_check(z_rc1.armor_hp < 1100.0 and z_rc2.armor_hp < 1100.0 and z_rc_adj.armor_hp < 1100.0,
+		"Explosive Pea-Nut rolling_cherry_nut must pierce lane zombies AND splash adjacent lane (armors: %.1f, %.1f, adj=%.1f)" % [z_rc1.armor_hp, z_rc2.armor_hp, z_rc_adj.armor_hp])
+
+	# 6. Plant Food coverage on new Tier-2 / Tier-3 fusions: Super Sun-Nut, Explosive Pea-Nut, Cherry Gatling
+	lawn.set_deterministic_mode(true, 902)
+	lawn.start_level(5)
+	lawn.add_sun(9000)
+	lawn.add_plant_food(3)
+	# Super Sun-Nut gets BOTH Iron Armor + 6-orb Sun Fountain!
+	lawn.try_place_or_fuse(0, 3, "sunflower")
+	lawn.try_place_or_fuse(0, 3, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 3, "wall_nut")
+	var ssn_pf: PlantEntity = lawn.get_plant_at(0, 3)
+	var orbs_before_ssn: int = lawn.get_active_sun_orbs().size()
+	var pf_ssn_res: Dictionary = lawn.try_activate_plant_food(0, 3)
+	_check(str(pf_ssn_res.get("super_type", "")) == "iron_armor" and ssn_pf.has_iron_armor and lawn.get_active_sun_orbs().size() == orbs_before_ssn + 6,
+		"Super Sun-Nut Plant Food must grant Iron Armor AND burst 6 sun orbs (+150 sun)")
+
+	# Explosive Pea-Nut gets Iron Armor + 8-shot rolling cherry nut barrage!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 2, "peashooter")
+	lawn.try_place_or_fuse(1, 2, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 2, "cherry_bomb")
+	var cpn_pf: PlantEntity = lawn.get_plant_at(1, 2)
+	var pf_cpn_res: Dictionary = lawn.try_activate_plant_food(1, 2)
+	_check(str(pf_cpn_res.get("super_type", "")) == "iron_armor" and cpn_pf.has_iron_armor and cpn_pf.is_plant_food_barrage_active(),
+		"Explosive Pea-Nut Plant Food must grant Iron Armor AND launch rolling_cherry_nut barrage")
+
+	# Cherry Gatling gets 20-shot barrage with secondary super_cherry_bomb rolls!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn.try_place_or_fuse(2, 1, "cherry_bomb")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter")
+	var cg_pf: PlantEntity = lawn.get_plant_at(2, 1)
+	var z_cg_pf: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 2, 5.0, 1)
+	var z_cg_adj: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 3, 5.0, 1)
+	var pf_cg_res: Dictionary = lawn.try_activate_plant_food(2, 1)
+	lawn.step_simulation(2.2)
+	_check(str(pf_cg_res.get("super_type", "")) == "gatling" and z_cg_pf.is_dead and z_cg_adj.armor_hp < 1100.0,
+		"Cherry Gatling Plant Food must fire 20-shot barrage including explosive Super Cherries splashing adjacent lane (adj armor=%.1f)" % z_cg_adj.armor_hp)
 
 
 # ------------------------------------------------------------------------------

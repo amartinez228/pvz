@@ -813,22 +813,36 @@ func try_activate_plant_food(lane: int, col: int) -> Dictionary:
 			mine_comp.set_remaining_arm_time(0.0)
 		_spawn_random_armed_mines(2)
 
-	elif p_data.has_behavior("defensive_wall") and not p_data.has_behavior("produce_sun"):
+	elif p_data.has_behavior("defensive_wall"):
 		super_type = "iron_armor"
 		_handle_heal_plant(plant.entity_id, plant.max_hp)
 		var target_armor: float = maxf(plant.iron_armor_hp, IRON_ARMOR_BONUS_HP)
 		_sim.set_unit_armor(plant.entity_id, target_armor)
 		plant.sync_armor(target_armor)
 		_emit_bus(&"sfx_requested", ["iron_armor"])
+		if p_data.has_behavior("produce_sun"):
+			var sun_orbs: int = 6 if p_data.tier >= 2 else 4
+			_spawn_sun_fountain(world_pos, sun_orbs, 25)
+			_emit_bus(&"sfx_requested", ["sun_spawn"])
 		if p_data.has_behavior("shoot_projectile") and not p_data.projectile_id.is_empty():
-			if _reg_get_projectile(p_data.projectile_id) != null:
-				plant.start_plant_food_barrage(p_data.projectile_id, 12, 1.2)
+			var wall_proj: ProjectileData = _reg_get_projectile(p_data.projectile_id)
+			if wall_proj != null:
+				var wall_shots: int = 8 if wall_proj.splash_radius_cells > 0.0 else 12
+				var sec_id: String = str(p_data.get_behavior_param("shoot_projectile", "secondary_projectile_id", ""))
+				var sec_ch: float = _dict_float(p_data.get_behavior_param("shoot_projectile", "secondary_chance", 0.0), 0.0)
+				plant.start_plant_food_barrage(p_data.projectile_id, wall_shots, 1.2, sec_id, sec_ch)
 				_emit_bus(&"sfx_requested", ["gatling_pea"])
 
 	elif is_pure_shooter_super:
 		super_type = "gatling"
-		var shot_count: int = 12 if (shooter_proj_data != null and shooter_proj_data.has_behavior("explode_on_hit")) else 30
-		plant.start_plant_food_barrage(p_data.projectile_id, shot_count, 1.4)
+		var sec_id: String = str(p_data.get_behavior_param("shoot_projectile", "secondary_projectile_id", ""))
+		var sec_ch: float = _dict_float(p_data.get_behavior_param("shoot_projectile", "secondary_chance", 0.0), 0.0)
+		var shot_count: int = 30
+		if shooter_proj_data != null and shooter_proj_data.has_behavior("explode_on_hit"):
+			shot_count = 12
+		elif not sec_id.is_empty() and sec_ch > 0.0:
+			shot_count = 20
+		plant.start_plant_food_barrage(p_data.projectile_id, shot_count, 1.4, sec_id, sec_ch)
 		_emit_bus(&"sfx_requested", ["gatling_pea"])
 		if p_data.has_behavior("produce_sun"):
 			_spawn_sun_fountain(world_pos, 2, 25)
@@ -1225,6 +1239,11 @@ func _init_sim_context() -> void:
 	_sim_ctx.cell_to_world_cb = Callable(self, "_cell_to_world_continuous")
 	_sim_ctx.apply_slow_to_zombie_cb = Callable(self, "_handle_apply_slow_to_zombie")
 	_sim_ctx.get_projectile_data_cb = Callable(self, "_reg_get_projectile")
+	_sim_ctx.randf_cb = Callable(self, "_handle_randf_unit")
+
+
+func _handle_randf_unit() -> float:
+	return _rng.randf()
 
 
 func _handle_spawn_projectile(
@@ -1276,7 +1295,7 @@ func _handle_spawn_projectile(
 		return -1
 
 	var y_off: float = -24.0
-	if projectile_id == "rolling_nut":
+	if projectile_id == "rolling_nut" or projectile_id == "rolling_cherry_nut":
 		y_off = 12.0
 	elif faction == LaneSimulator.Faction.HOSTILE:
 		y_off = -34.0

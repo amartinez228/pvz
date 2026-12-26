@@ -46,8 +46,8 @@ func is_using_painted_sprite() -> bool:
 func _process(delta: float) -> void:
 	_pulse_time += delta
 	if _using_painted_sprite and _main_sprite != null:
-		if _projectile_id == "rolling_nut":
-			_spin_angle += delta * 10.5
+		if _projectile_id == "rolling_nut" or _projectile_id == "rolling_cherry_nut":
+			_spin_angle += delta * (11.2 if _projectile_id == "rolling_cherry_nut" else 10.5)
 			_main_sprite.rotation = _spin_angle
 		elif _projectile_id == "super_cherry_bomb":
 			_spin_angle += delta * 3.8
@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 			_trail_root.scale = Vector2(shimmer, 0.94 + 0.08 * cos(_pulse_time * 18.0))
 		return
 
-	if _projectile_id == "rolling_nut":
+	if _projectile_id == "rolling_nut" or _projectile_id == "rolling_cherry_nut":
 		_spin_angle += delta * 10.5
 		queue_redraw()
 	elif _projectile_id == "super_cherry_bomb" or _projectile_id == "small_sun_pea":
@@ -95,7 +95,7 @@ func _try_setup_painted_sprite() -> bool:
 				_shadow_sprite.texture = sh_res as Texture2D
 		add_child(_shadow_sprite)
 	_shadow_sprite.visible = (_shadow_sprite.texture != null)
-	var shadow_scale: float = 0.26 if _projectile_id == "super_cherry_bomb" else (0.24 if _projectile_id == "rolling_nut" else 0.19)
+	var shadow_scale: float = 0.26 if (_projectile_id == "super_cherry_bomb" or _projectile_id == "rolling_cherry_nut") else (0.24 if _projectile_id == "rolling_nut" else 0.19)
 	_shadow_sprite.scale = Vector2(shadow_scale, shadow_scale * 0.72)
 
 	if _main_sprite == null:
@@ -130,6 +130,8 @@ func _try_setup_painted_sprite() -> bool:
 	match _projectile_id:
 		"super_cherry_bomb":
 			target_px = 68.0
+		"rolling_cherry_nut":
+			target_px = 58.0
 		"rolling_nut":
 			target_px = 54.0
 		"small_sun_pea":
@@ -175,6 +177,8 @@ func _get_trail_color(proj_id: String) -> Color:
 			return Color(1.0, 0.38, 0.12, 1.0)
 		"potato_pea":
 			return Color(0.96, 0.72, 0.30, 1.0)
+		"rolling_cherry_nut":
+			return Color(1.0, 0.30, 0.14, 1.0)
 		"rolling_nut":
 			return Color(0.86, 0.66, 0.38, 1.0)
 		"zombie_pea":
@@ -200,7 +204,7 @@ func _draw() -> void:
 			_draw_sun_pea(dir_sign)
 		"cherry_pea":
 			_draw_cherry_pea(dir_sign)
-		"rolling_nut":
+		"rolling_nut", "rolling_cherry_nut":
 			_draw_rolling_nut()
 		"potato_pea":
 			_draw_potato_pea(dir_sign)

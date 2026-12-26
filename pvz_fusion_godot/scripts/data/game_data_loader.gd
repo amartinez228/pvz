@@ -136,6 +136,8 @@ const PLANT_BEHAVIOR_SCHEMAS: Dictionary = {
 	"knockback_pulse": {
 		"push_cells": "float",
 		"cooldown": "float",
+		"range_cells": "float",
+		"pulse_damage": "float",
 	},
 	"regrow_or_heal": {
 		"heal_per_sec": "float",

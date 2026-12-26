@@ -139,6 +139,30 @@
       ],
       "behavior_params": {},
       "vfx_scene": "res://scenes/vfx/pea_splat_vfx.tscn"
+    },
+    {
+      "id": "rolling_cherry_nut",
+      "display_name": "Explosive Rolling Nut",
+      "damage": 45.0,
+      "speed_cells_per_sec": 1.95,
+      "splash_radius_cells": 0.95,
+      "splash_damage_ratio": 0.75,
+      "max_hits": -1,
+      "behaviors": [
+        "linear_travel",
+        "pierce_lane",
+        "splash_damage"
+      ],
+      "behavior_params": {
+        "pierce_lane": {
+          "max_hits": -1
+        },
+        "splash_damage": {
+          "radius_cells": 0.95,
+          "splash_ratio": 0.75
+        }
+      },
+      "vfx_scene": "res://scenes/vfx/cherry_splat_vfx.tscn"
     }
   ],
   "plants": [
@@ -756,6 +780,370 @@
         "explosive",
         "cherry"
       ]
+    },
+    {
+      "id": "double_shooter",
+      "display_name": "Repeater",
+      "sun_cost": 200,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "pea",
+      "tier": 1,
+      "behaviors": [
+        "shoot_projectile"
+      ],
+      "damage": 40.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1030] (Peashooter + Peashooter). Fires rapid two-pea volleys down its lane (20 dmg x2 every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 2,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      },
+      "tags": [
+        "hybrid",
+        "shooter"
+      ]
+    },
+    {
+      "id": "twin_sunflower",
+      "display_name": "Twin Sunflower",
+      "sun_cost": 100,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": [
+        "produce_sun"
+      ],
+      "damage": 0.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 1033] (Sunflower + Sunflower). Produces twin 25-sun orbs (50 sun total) every 20s.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 20.0,
+          "initial_delay": 5.0,
+          "burst_count": 2
+        }
+      },
+      "tags": [
+        "hybrid",
+        "producer"
+      ]
+    },
+    {
+      "id": "big_wall_nut",
+      "display_name": "Giant Wall-nut",
+      "sun_cost": 100,
+      "cooldown": 30.0,
+      "max_hp": 8000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "behaviors": [
+        "defensive_wall",
+        "damage_reflect",
+        "regrow_or_heal"
+      ],
+      "damage": 25.0,
+      "is_hybrid": true,
+      "description": "Fusion [ID 255] (Wall-nut + Wall-nut). Towering 8000 HP fortress that regenerates 15 HP/s and reflects 25 thorny recoil damage onto biting zombies.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "damage_reflect": {
+          "reflect_damage": 25.0,
+          "cooldown": 0.6
+        },
+        "regrow_or_heal": {
+          "heal_per_sec": 15.0
+        }
+      },
+      "tags": [
+        "hybrid",
+        "defensive",
+        "nut"
+      ]
+    },
+    {
+      "id": "gatling_pea",
+      "display_name": "Gatling Pea",
+      "sun_cost": 300,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "pea",
+      "tier": 2,
+      "behaviors": [
+        "shoot_projectile"
+      ],
+      "damage": 80.0,
+      "is_hybrid": true,
+      "description": "Tier-2 Fusion [ID 1032] (Repeater + Peashooter). Unleashes devastating 4-pea Gatling volleys (20 dmg x4 every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 4,
+          "volley_interval": 0.11,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier2",
+        "shooter"
+      ]
+    },
+    {
+      "id": "double_cherry",
+      "display_name": "Double Cherry-Pea",
+      "sun_cost": 350,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "cherry_pea",
+      "tier": 2,
+      "behaviors": [
+        "shoot_projectile",
+        "cherry_heal"
+      ],
+      "damage": 80.0,
+      "is_hybrid": true,
+      "description": "Tier-2 Fusion [ID 1008] (Cherry-Pea + Peashooter or Repeater + Cherry Bomb). Blast-immune twin shooter launching 2 high-impact Cherry Peas (40 dmg x2 every 1.5s).",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 2,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "cherry_heal": {
+          "heal_amount": 0.0,
+          "immune_to_cherry": true
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier2",
+        "shooter",
+        "cherry"
+      ]
+    },
+    {
+      "id": "cherry_gatling",
+      "display_name": "Cherry Gatling",
+      "sun_cost": 450,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "cherry_pea",
+      "tier": 3,
+      "behaviors": [
+        "shoot_projectile",
+        "cherry_heal"
+      ],
+      "damage": 160.0,
+      "is_hybrid": true,
+      "description": "Tier-3 Fusion [ID 1017] (Double Cherry-Pea + Peashooter or Gatling Pea + Cherry Bomb). Fires 4-shot Cherry Pea barrages with a 25% chance per shot to launch an explosive 300 dmg Super Cherry!",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 4,
+          "volley_interval": 0.11,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true,
+          "secondary_projectile_id": "super_cherry_bomb",
+          "secondary_chance": 0.25
+        },
+        "cherry_heal": {
+          "heal_amount": 0.0,
+          "immune_to_cherry": true
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier3",
+        "shooter",
+        "explosive",
+        "cherry"
+      ]
+    },
+    {
+      "id": "super_sun_nut",
+      "display_name": "Super Sun-Nut",
+      "sun_cost": 150,
+      "cooldown": 30.0,
+      "max_hp": 6000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 2,
+      "behaviors": [
+        "defensive_wall",
+        "produce_sun",
+        "sun_on_damage",
+        "sun_on_death",
+        "regrow_or_heal",
+        "knockback_pulse"
+      ],
+      "damage": 0.0,
+      "is_hybrid": true,
+      "description": "Ultimate Tier-2 Fusion [ID 905] (Sun-Nut + Wall-nut). 6000 HP radiant barrier generating 50 sun every 14s, regenerating 25 HP/s, pulsing 20 dmg solar knockback waves, and bursting bonus sun on damage & death.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 14.0,
+          "initial_delay": 4.5,
+          "burst_count": 2
+        },
+        "sun_on_damage": {
+          "sun_amount": 50,
+          "stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "sun_on_death": {
+          "sun_amount": 100
+        },
+        "regrow_or_heal": {
+          "heal_per_sec": 25.0
+        },
+        "knockback_pulse": {
+          "push_cells": 0.35,
+          "cooldown": 4.5,
+          "range_cells": 1.05,
+          "pulse_damage": 20.0
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier2",
+        "defensive",
+        "producer",
+        "nut"
+      ]
+    },
+    {
+      "id": "twin_sun_pea",
+      "display_name": "Twin Sun-Pea",
+      "sun_cost": 200,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "small_sun_pea",
+      "tier": 2,
+      "behaviors": [
+        "shoot_projectile",
+        "produce_sun"
+      ],
+      "damage": 60.0,
+      "is_hybrid": true,
+      "description": "Tier-2 Fusion (Sun-Pea + Sunflower or Twin Sunflower + Peashooter). Generates twin 25-sun orbs every 20s and fires 2 golden Sun Peas per volley.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 2,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 20.0,
+          "initial_delay": 5.0,
+          "burst_count": 2
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier2",
+        "shooter",
+        "producer"
+      ]
+    },
+    {
+      "id": "cherry_pea_nut",
+      "display_name": "Explosive Pea-Nut",
+      "sun_cost": 300,
+      "cooldown": 50.0,
+      "max_hp": 5000.0,
+      "attack_rate": 1.8,
+      "projectile_id": "rolling_cherry_nut",
+      "tier": 2,
+      "behaviors": [
+        "defensive_wall",
+        "shoot_projectile",
+        "cherry_heal",
+        "explode_on_death"
+      ],
+      "damage": 45.0,
+      "is_hybrid": true,
+      "description": "Tier-2 Fusion (Pea-Nut + Cherry Bomb or Cherry-Nut + Peashooter). 5000 HP blast-healing fortress bowling piercing splash Cherry-Nuts with a 25% Super Cherry chance and a 1800 dmg death blast.",
+      "scene_rig_path": "",
+      "icon_path": "",
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true,
+          "secondary_projectile_id": "super_cherry_bomb",
+          "secondary_chance": 0.25
+        },
+        "cherry_heal": {
+          "heal_amount": 250.0,
+          "immune_to_cherry": true
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.5,
+          "explosion_damage": 1800.0,
+          "lane_span": 1
+        }
+      },
+      "tags": [
+        "hybrid",
+        "tier2",
+        "defensive",
+        "shooter",
+        "explosive",
+        "nut",
+        "cherry"
+      ]
     }
   ],
   "recipes": [
@@ -901,6 +1289,175 @@
       "almanac_hint": "Tier-2 Fusion: Upgrade Cherry-Pea with a second Cherry Bomb to launch explosive 300 dmg cherries.",
       "fusion_bonus_hp": 0.0,
       "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_double_shooter",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "double_shooter",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Stack a second Peashooter onto a Peashooter to evolve into a twin-shot Repeater.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_twin_sunflower",
+      "base_plant_id": "sunflower",
+      "catalyst_plant_id": "sunflower",
+      "result_plant_id": "twin_sunflower",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Stack two Sunflowers on one tile to double your sun bursts with Twin Sunflower.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_big_wall_nut",
+      "base_plant_id": "wall_nut",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "big_wall_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 1,
+      "almanac_hint": "Stack two Wall-nuts to forge an 8000 HP self-healing thorny Giant Wall-nut.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_gatling_pea",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "gatling_pea",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Upgrade Repeater with another Peashooter for 4-pea Gatling barrages.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_double_cherry",
+      "base_plant_id": "cherry_shooter",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "double_cherry",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Fuse Cherry-Pea with Peashooter to fire double Cherry Pea volleys.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_double_cherry_alt",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "double_cherry",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Infuse a Repeater with Cherry Bomb for instant blast + Double Cherry-Pea.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_cherry_gatling",
+      "base_plant_id": "double_cherry",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "cherry_gatling",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 3,
+      "almanac_hint": "Tier-3 Fusion: Upgrade Double Cherry-Pea with Peashooter into the explosive 4-shot Cherry Gatling.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_gatling_alt",
+      "base_plant_id": "gatling_pea",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_gatling",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 3,
+      "almanac_hint": "Tier-3 Fusion: Supercharge Gatling Pea with Cherry Bomb into the legendary Cherry Gatling.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_super_sun_nut",
+      "base_plant_id": "sun_nut",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "super_sun_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Ultimate Fusion: Reinforce Sun-Nut with another Wall-nut for 6000 HP, twin sun drops, self-heal, and knockback.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_twin_sun_pea",
+      "base_plant_id": "pea_sunflower",
+      "catalyst_plant_id": "sunflower",
+      "result_plant_id": "twin_sun_pea",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Upgrade Sun-Pea with a second Sunflower for double sun orbs and twin Sun Pea volleys.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_twin_sun_pea_alt",
+      "base_plant_id": "twin_sunflower",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "twin_sun_pea",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Arm a Twin Sunflower with Peashooter to forge Twin Sun-Pea.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_pea_nut",
+      "base_plant_id": "pea_nut",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_pea_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Infuse Pea-Nut with Cherry Bomb to fire piercing Explosive Rolling Nuts.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "cherry_explode_1800"
+    },
+    {
+      "id": "recipe_cherry_pea_nut_alt",
+      "base_plant_id": "cherry_nut",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "cherry_pea_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Tier-2 Fusion: Arm Cherry-Nut with Peashooter to create the 5000 HP Explosive Pea-Nut.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
     }
   ],
   "zombies": [

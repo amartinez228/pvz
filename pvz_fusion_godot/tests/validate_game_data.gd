@@ -44,8 +44,8 @@ func _initialize() -> void:
 				base_count += 1
 		if base_count < 5:
 			failures.append("Expected >= 5 base plants, found %d." % base_count)
-		if cat.recipes.size() < 11:
-			failures.append("Expected >= 11 fusion recipes, found %d." % cat.recipes.size())
+		if cat.recipes.size() < 24:
+			failures.append("Expected >= 24 fusion recipes, found %d." % cat.recipes.size())
 		if cat.zombies.size() < 8:
 			failures.append("Expected >= 8 zombies (including hybrids), found %d." % cat.zombies.size())
 		if cat.levels.size() < 5:
