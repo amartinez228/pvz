@@ -13,7 +13,7 @@ extends Control
 ## Communicates exclusively through EventBus signals and read-only FusionRegistry lookups.
 
 const SEED_PACKET_SCENE: PackedScene = preload("res://scenes/ui/seed_packet.tscn")
-const LEFT_RAIL_MAX_X: float = 200.0
+const LEFT_RAIL_MAX_X: float = 212.0
 
 var _current_level: LevelData = null
 var _current_level_number: int = 1
@@ -55,13 +55,19 @@ var _toast_panel: PanelContainer = null
 var _toast_label: Label = null
 var _toast_tween: Tween = null
 
-# Top-Right Utility Controls
+# Top-Right Utility Controls (PvZ2 Sculpted Circular Medallions)
+var _btn_tex_green: Texture2D = null
+var _btn_tex_gold: Texture2D = null
+var _btn_tex_wood: Texture2D = null
 var _shovel_button: Button = null
+var _shovel_icon_rect: TextureRect = null
 var _shovel_status_label: Label = null
 var _speed_button: Button = null
+var _speed_icon_rect: TextureRect = null
 var _speed_value_label: Label = null
 var _mute_button: Button = null
-var _mute_glyph_label: Label = null
+var _mute_icon_rect: TextureRect = null
+var _mute_slash_rect: ColorRect = null
 var _mute_status_label: Label = null
 var _almanac_button: Button = null
 var _almanac_badge_label: Label = null
@@ -290,15 +296,17 @@ func setup_for_level(level_data: LevelData, initial_sun: int) -> void:
 		_current_level_number = level_data.level_number
 		_total_waves = maxi(1, level_data.wave_count)
 		var stage_name: String = level_data.display_name if not level_data.display_name.is_empty() else ("Level %d" % level_data.level_number)
+		var colon_idx: int = stage_name.find(":")
+		var short_name: String = stage_name.substr(colon_idx + 1).strip_edges() if colon_idx >= 0 else stage_name
 		if _level_title_label != null:
-			_level_title_label.text = "%s  •  Plant onto Plant to FUSE!" % stage_name
+			_level_title_label.text = "1-%d • %s" % [level_data.level_number, short_name]
 		if _levels_stage_label != null:
 			_levels_stage_label.text = "1-%d" % level_data.level_number
 	else:
 		_current_level_number = 1
 		_total_waves = 10
 		if _level_title_label != null:
-			_level_title_label.text = "Day Lawn  •  Plant onto Plant to FUSE!"
+			_level_title_label.text = "1-1 • Day Lawn"
 		if _levels_stage_label != null:
 			_levels_stage_label.text = "1-1"
 
@@ -500,7 +508,7 @@ func _ensure_ui_built() -> void:
 
 
 func _build_left_sun_counter() -> void:
-	# Strictly X = 12..200, Y = 10..88 (size 188x78) — clear of Lawnmowers
+	# Authentic PvZ2 sculpted oak-and-emerald Sun Bank (X = 8..212, Y = 8..82) with protruding 3D spinning Sun!
 	_sun_card = PanelContainer.new()
 	_sun_card.name = "SunCounterCard"
 	_sun_card.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -508,54 +516,73 @@ func _build_left_sun_counter() -> void:
 	_sun_card.anchor_top = 0.0
 	_sun_card.anchor_right = 0.0
 	_sun_card.anchor_bottom = 0.0
-	_sun_card.offset_left = 12.0
-	_sun_card.offset_top = 10.0
+	_sun_card.offset_left = 8.0
+	_sun_card.offset_top = 8.0
 	_sun_card.offset_right = LEFT_RAIL_MAX_X
-	_sun_card.offset_bottom = 88.0
-	_sun_card.pivot_offset = Vector2(94.0, 39.0)
-	_sun_card.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(Color(0.10, 0.25, 0.20, 0.96), UiTheme.GOLD_BRIGHT, 4, 18, 6, 8, 5)
-	)
+	_sun_card.offset_bottom = 82.0
+	_sun_card.pivot_offset = Vector2(102.0, 37.0)
+	var sun_bank_tex: Texture2D = UiTheme.load_ui_texture("hud_sun_bank")
+	if sun_bank_tex != null:
+		_sun_card.add_theme_stylebox_override(&"panel", UiTheme.make_empty_stylebox(0, 0))
+	else:
+		_sun_card.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.10, 0.25, 0.20, 0.96), UiTheme.GOLD_BRIGHT, 4, 18, 6, 8, 5)
+		)
 	_safe_area_root.add_child(_sun_card)
 
-	var sun_hbox: HBoxContainer = HBoxContainer.new()
-	sun_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sun_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	sun_hbox.add_theme_constant_override(&"separation", 7)
-	_sun_card.add_child(sun_hbox)
+	var sun_layout: Control = Control.new()
+	sun_layout.name = "SunBankLayout"
+	sun_layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sun_layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sun_layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_sun_card.add_child(sun_layout)
+
+	if sun_bank_tex != null:
+		var bank_bg: TextureRect = TextureRect.new()
+		bank_bg.name = "SunBankBg"
+		bank_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bank_bg.anchor_left = 0.04
+		bank_bg.anchor_top = 0.08
+		bank_bg.anchor_right = 1.0
+		bank_bg.anchor_bottom = 0.92
+		bank_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bank_bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bank_bg.texture = sun_bank_tex
+		sun_layout.add_child(bank_bg)
 
 	_sun_icon_rect = TextureRect.new()
 	_sun_icon_rect.name = "SunIcon"
 	_sun_icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sun_icon_rect.texture = UiTheme.get_ui_icon("sun_orb", 72)
-	_sun_icon_rect.custom_minimum_size = Vector2(56.0, 56.0)
-	_sun_icon_rect.pivot_offset = Vector2(28.0, 28.0)
+	_sun_icon_rect.texture = UiTheme.get_ui_icon("sun_orb", 84)
+	_sun_icon_rect.anchor_left = 0.0
+	_sun_icon_rect.anchor_top = 0.0
+	_sun_icon_rect.anchor_right = 0.0
+	_sun_icon_rect.anchor_bottom = 0.0
+	_sun_icon_rect.offset_left = 0.0
+	_sun_icon_rect.offset_top = 1.0
+	_sun_icon_rect.offset_right = 72.0
+	_sun_icon_rect.offset_bottom = 73.0
+	_sun_icon_rect.custom_minimum_size = Vector2(72.0, 72.0)
+	_sun_icon_rect.pivot_offset = Vector2(36.0, 36.0)
 	_sun_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_sun_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sun_icon_rect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sun_hbox.add_child(_sun_icon_rect)
-
-	var value_pill: PanelContainer = PanelContainer.new()
-	value_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	value_pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	value_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	value_pill.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(UiTheme.PARCHMENT_CARD, UiTheme.GOLD_TRIM, 2, 10, 1, 6, 3)
-	)
-	sun_hbox.add_child(value_pill)
+	sun_layout.add_child(_sun_icon_rect)
 
 	_sun_value_label = Label.new()
 	_sun_value_label.name = "SunValueLabel"
 	_sun_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sun_value_label.text = "500"
+	_sun_value_label.anchor_left = 0.35
+	_sun_value_label.anchor_top = 0.16
+	_sun_value_label.anchor_right = 0.94
+	_sun_value_label.anchor_bottom = 0.84
 	_sun_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sun_value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_sun_value_label, 27, UiTheme.INK_DARK, 0)
-	value_pill.add_child(_sun_value_label)
+	UiTheme.style_label(_sun_value_label, 29, UiTheme.INK_DARK, 0)
+	sun_layout.add_child(_sun_value_label)
 
-	# Floating sun delta positioned cleanly to the RIGHT of the Sun Counter in open sky (never overlaps digits or lawnmowers)
+	# Floating sun delta positioned cleanly to the RIGHT of the Sun Counter in open sky
 	_sun_delta_label = Label.new()
 	_sun_delta_label.name = "SunDeltaLabel"
 	_sun_delta_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -563,18 +590,18 @@ func _build_left_sun_counter() -> void:
 	_sun_delta_label.anchor_top = 0.0
 	_sun_delta_label.anchor_right = 0.0
 	_sun_delta_label.anchor_bottom = 0.0
-	_sun_delta_label.offset_left = 208.0
-	_sun_delta_label.offset_top = 26.0
-	_sun_delta_label.offset_right = 330.0
+	_sun_delta_label.offset_left = 220.0
+	_sun_delta_label.offset_top = 24.0
+	_sun_delta_label.offset_right = 342.0
 	_sun_delta_label.offset_bottom = 64.0
 	_sun_delta_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_sun_delta_label.visible = false
-	UiTheme.style_label(_sun_delta_label, 26, UiTheme.GOLD_BRIGHT, 4)
+	UiTheme.style_label(_sun_delta_label, 28, UiTheme.GOLD_BRIGHT, 5)
 	_safe_area_root.add_child(_sun_delta_label)
 
 
 func _build_left_seed_rail() -> void:
-	# Strictly X = 12..196, Y = 96..810 (size 184x714) — generous clearance before Lawnmowers (X=268) & Plant Food (Y=858)
+	# Open PvZ2 left seed stack (X = 10..194, Y = 88..778) — zero bulky dark wall behind sculpted seed packets!
 	_seed_rail_panel = PanelContainer.new()
 	_seed_rail_panel.name = "SeedRailPanel"
 	_seed_rail_panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -582,75 +609,78 @@ func _build_left_seed_rail() -> void:
 	_seed_rail_panel.anchor_top = 0.0
 	_seed_rail_panel.anchor_right = 0.0
 	_seed_rail_panel.anchor_bottom = 0.0
-	_seed_rail_panel.offset_left = 12.0
-	_seed_rail_panel.offset_top = 92.0
-	_seed_rail_panel.offset_right = 196.0
-	_seed_rail_panel.offset_bottom = 812.0
-	_seed_rail_panel.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(Color(0.11, 0.22, 0.17, 0.90), UiTheme.GOLD_TRIM, 3, 16, 6, 4, 4)
-	)
+	_seed_rail_panel.offset_left = 10.0
+	_seed_rail_panel.offset_top = 88.0
+	_seed_rail_panel.offset_right = 194.0
+	_seed_rail_panel.offset_bottom = 778.0
+	_seed_rail_panel.add_theme_stylebox_override(&"panel", UiTheme.make_empty_stylebox(2, 2))
 	_safe_area_root.add_child(_seed_rail_panel)
 
 	_seed_column = VBoxContainer.new()
 	_seed_column.name = "SeedColumn"
 	_seed_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_seed_column.alignment = BoxContainer.ALIGNMENT_CENTER
-	_seed_column.add_theme_constant_override(&"separation", 4)
+	_seed_column.add_theme_constant_override(&"separation", 5)
 	_seed_rail_panel.add_child(_seed_column)
 
 
 func _build_bottom_left_plant_food_tray() -> void:
-	# Strictly X = 12..200, Y = 872..1068 at 1080p (size 188x196), clean breathing gap below SeedRailPanel
+	# Authentic horizontal 4-socket PvZ2 Plant Food capsule (X = 6..212, Y = 948..1066)
 	_plant_food_tray = PlantFoodTray.new()
 	_plant_food_tray.name = "PlantFoodTray"
 	_plant_food_tray.anchor_left = 0.0
 	_plant_food_tray.anchor_top = 1.0
 	_plant_food_tray.anchor_right = 0.0
 	_plant_food_tray.anchor_bottom = 1.0
-	_plant_food_tray.offset_left = 12.0
-	_plant_food_tray.offset_top = -208.0
+	_plant_food_tray.offset_left = 6.0
+	_plant_food_tray.offset_top = -132.0
 	_plant_food_tray.offset_right = LEFT_RAIL_MAX_X
-	_plant_food_tray.offset_bottom = -12.0
-	_plant_food_tray.custom_minimum_size = Vector2(188.0, 192.0)
+	_plant_food_tray.offset_bottom = -14.0
+	_plant_food_tray.custom_minimum_size = Vector2(206.0, 118.0)
 	_safe_area_root.add_child(_plant_food_tray)
 
 
 func _build_top_sky_stage_pill() -> void:
-	# Compact translucent stage badge high in the open sky strip (Y=10..48), leaving Y=48..175 wide open!
-	var pill_holder: CenterContainer = CenterContainer.new()
-	pill_holder.name = "StagePillHolder"
-	pill_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pill_holder.anchor_left = 0.0
-	pill_holder.anchor_top = 0.0
-	pill_holder.anchor_right = 1.0
-	pill_holder.anchor_bottom = 0.0
-	pill_holder.offset_left = 220.0
-	pill_holder.offset_top = 10.0
-	pill_holder.offset_right = -694.0
-	pill_holder.offset_bottom = 50.0
-	_safe_area_root.add_child(pill_holder)
-
+	# Petite carved wooden stage badge tucked cleanly next to Sun Counter, leaving 85% of the sunny sky & fence wide open!
+	var plaque_tex: Texture2D = UiTheme.load_ui_texture("hud_wood_plaque")
 	_level_title_pill = PanelContainer.new()
 	_level_title_pill.name = "LevelTitlePill"
 	_level_title_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_level_title_pill.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(Color(0.08, 0.19, 0.14, 0.78), UiTheme.GOLD_TRIM, 2, 14, 3, 18, 5)
-	)
-	pill_holder.add_child(_level_title_pill)
+	_level_title_pill.anchor_left = 0.0
+	_level_title_pill.anchor_top = 0.0
+	_level_title_pill.anchor_right = 0.0
+	_level_title_pill.anchor_bottom = 0.0
+	_level_title_pill.offset_left = 338.0
+	_level_title_pill.offset_top = 10.0
+	_level_title_pill.offset_right = 668.0
+	_level_title_pill.offset_bottom = 58.0
+	if plaque_tex != null:
+		_level_title_pill.add_theme_stylebox_override(&"panel", UiTheme.make_texture_stylebox(plaque_tex, Color.WHITE, 26, 8))
+	else:
+		_level_title_pill.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.08, 0.19, 0.14, 0.78), UiTheme.GOLD_TRIM, 2, 14, 3, 18, 5)
+		)
+	_safe_area_root.add_child(_level_title_pill)
 
 	_level_title_label = Label.new()
 	_level_title_label.name = "LevelTitleLabel"
 	_level_title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_level_title_label.text = "Adventure 1-1: Day Lawn  •  Plant onto Plant to FUSE!"
+	_level_title_label.text = "Day 1-1 • Modern Day"
 	_level_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_level_title_label, 16, Color(1.0, 0.96, 0.76, 1.0), 2)
+	_level_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_level_title_label.clip_text = true
+	_level_title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiTheme.style_label(_level_title_label, 16, Color(1.0, 0.97, 0.84, 1.0), 3)
 	_level_title_pill.add_child(_level_title_label)
 
 
 func _build_top_right_utility_bar() -> void:
-	# Strictly X = 1238..1908, Y = 8..136 (670x128 glossy PvZ2 HIG >=44pt bar even on 375pt iPhones, 39px clear above Row 0)
+	# Authentic PvZ2 sculpted glossy 3D circular buttons (each 124x124 >= 44pt HIG even on 375pt iPhones!)
+	_btn_tex_green = UiTheme.load_ui_texture("hud_btn_green")
+	_btn_tex_gold = UiTheme.load_ui_texture("hud_btn_gold")
+	_btn_tex_wood = UiTheme.load_ui_texture("hud_btn_wood")
+
 	var actions_row: HBoxContainer = HBoxContainer.new()
 	actions_row.name = "ActionButtonsRow"
 	actions_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -658,151 +688,199 @@ func _build_top_right_utility_bar() -> void:
 	actions_row.anchor_top = 0.0
 	actions_row.anchor_right = 1.0
 	actions_row.anchor_bottom = 0.0
-	actions_row.offset_left = -682.0
-	actions_row.offset_top = 8.0
-	actions_row.offset_right = -12.0
-	actions_row.offset_bottom = 136.0
+	actions_row.offset_left = -674.0
+	actions_row.offset_top = 6.0
+	actions_row.offset_right = -10.0
+	actions_row.offset_bottom = 134.0
 	actions_row.alignment = BoxContainer.ALIGNMENT_END
-	actions_row.add_theme_constant_override(&"separation", 8)
+	actions_row.add_theme_constant_override(&"separation", 10)
 	_safe_area_root.add_child(actions_row)
 
-	# 1. Shovel Pill Button (126x128 >= 44pt HIG on all iPhones)
-	_shovel_button = _make_action_button("ShovelButton", Vector2(126.0, 128.0))
+	# 1. Shovel Circular Oak/Brass Button (pops golden & tilts shovel when active!)
+	_shovel_button = _make_action_button("ShovelButton", Vector2(124.0, 124.0))
 	_shovel_button.pressed.connect(_on_shovel_button_pressed)
+	_shovel_button.tooltip_text = "Shovel (Dig up a plant)"
 	actions_row.add_child(_shovel_button)
 
-	var shovel_box: VBoxContainer = _make_button_vbox(_shovel_button)
-	var shovel_icon: TextureRect = TextureRect.new()
-	shovel_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shovel_icon.texture = UiTheme.get_ui_icon("shovel", 56)
-	shovel_icon.custom_minimum_size = Vector2(48.0, 48.0)
-	shovel_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shovel_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shovel_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	shovel_box.add_child(shovel_icon)
+	_shovel_icon_rect = TextureRect.new()
+	_shovel_icon_rect.name = "ShovelIcon"
+	_shovel_icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shovel_icon_rect.texture = UiTheme.get_ui_icon("shovel", 84)
+	_shovel_icon_rect.anchor_left = 0.14
+	_shovel_icon_rect.anchor_top = 0.14
+	_shovel_icon_rect.anchor_right = 0.86
+	_shovel_icon_rect.anchor_bottom = 0.86
+	_shovel_icon_rect.pivot_offset = Vector2(44.0, 44.0)
+	_shovel_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_shovel_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_shovel_button.add_child(_shovel_icon_rect)
 
 	_shovel_status_label = Label.new()
 	_shovel_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_shovel_status_label.text = "SHOVEL"
+	_shovel_status_label.anchor_left = 0.0
+	_shovel_status_label.anchor_right = 1.0
+	_shovel_status_label.anchor_top = 0.72
+	_shovel_status_label.anchor_bottom = 1.0
 	_shovel_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_shovel_status_label, 15, Color.WHITE, 2)
-	shovel_box.add_child(_shovel_status_label)
+	_shovel_status_label.text = ""
+	UiTheme.style_label(_shovel_status_label, 16, Color(1.0, 0.98, 0.56, 1.0), 4)
+	_shovel_button.add_child(_shovel_status_label)
 
-	# 2. 2x Speed Pill Button (122x128 >= 44pt HIG)
-	_speed_button = _make_action_button("SpeedButton", Vector2(122.0, 128.0))
+	# 2. Fast-Forward Circular Emerald / Gold Button (PvZ2 >> double-arrow icon!)
+	_speed_button = _make_action_button("SpeedButton", Vector2(124.0, 124.0))
 	_speed_button.pressed.connect(_on_speed_button_pressed)
+	_speed_button.tooltip_text = "Toggle 1x / 2x Speed"
 	actions_row.add_child(_speed_button)
 
-	var speed_box: VBoxContainer = _make_button_vbox(_speed_button)
+	var ff_tex: Texture2D = UiTheme.load_ui_texture("hud_icon_fast_forward")
+	if ff_tex != null:
+		_speed_icon_rect = TextureRect.new()
+		_speed_icon_rect.name = "SpeedIcon"
+		_speed_icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_speed_icon_rect.texture = ff_tex
+		_speed_icon_rect.anchor_left = 0.22
+		_speed_icon_rect.anchor_top = 0.18
+		_speed_icon_rect.anchor_right = 0.80
+		_speed_icon_rect.anchor_bottom = 0.74
+		_speed_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_speed_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_speed_button.add_child(_speed_icon_rect)
+
 	_speed_value_label = Label.new()
 	_speed_value_label.name = "SpeedValueLabel"
 	_speed_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_speed_value_label.text = "1x"
+	_speed_value_label.anchor_left = 0.0
+	_speed_value_label.anchor_right = 1.0
+	_speed_value_label.anchor_top = 0.68
+	_speed_value_label.anchor_bottom = 0.98
 	_speed_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_speed_value_label, 30, Color.WHITE, 3)
-	speed_box.add_child(_speed_value_label)
+	UiTheme.style_label(_speed_value_label, 18, Color(1.0, 0.98, 0.86, 1.0), 4)
+	_speed_button.add_child(_speed_value_label)
 
-	var speed_sub: Label = Label.new()
-	speed_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	speed_sub.text = "SPEED"
-	speed_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(speed_sub, 13, Color(0.94, 0.96, 0.88, 0.95), 2)
-	speed_box.add_child(speed_sub)
-
-	# 3. Audio Mute Pill Button (122x128 >= 44pt HIG)
-	_mute_button = _make_action_button("MuteButton", Vector2(122.0, 128.0))
+	# 3. Audio Mute Circular Speaker Button
+	_mute_button = _make_action_button("MuteButton", Vector2(124.0, 124.0))
 	_mute_button.pressed.connect(_on_mute_button_pressed)
+	_mute_button.tooltip_text = "Toggle Audio"
 	actions_row.add_child(_mute_button)
 
-	var mute_box: VBoxContainer = _make_button_vbox(_mute_button)
-	_mute_glyph_label = Label.new()
-	_mute_glyph_label.name = "MuteGlyphLabel"
-	_mute_glyph_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mute_glyph_label.text = "SFX"
-	_mute_glyph_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_mute_glyph_label, 26, UiTheme.GOLD_BRIGHT, 3)
-	mute_box.add_child(_mute_glyph_label)
+	var speaker_tex: Texture2D = UiTheme.load_ui_texture("hud_icon_speaker")
+	if speaker_tex != null:
+		_mute_icon_rect = TextureRect.new()
+		_mute_icon_rect.name = "SpeakerIcon"
+		_mute_icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_mute_icon_rect.texture = speaker_tex
+		_mute_icon_rect.anchor_left = 0.21
+		_mute_icon_rect.anchor_top = 0.22
+		_mute_icon_rect.anchor_right = 0.81
+		_mute_icon_rect.anchor_bottom = 0.78
+		_mute_icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_mute_icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_mute_button.add_child(_mute_icon_rect)
+
+	_mute_slash_rect = ColorRect.new()
+	_mute_slash_rect.name = "MuteSlash"
+	_mute_slash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mute_slash_rect.color = Color(0.95, 0.16, 0.14, 0.96)
+	_mute_slash_rect.position = Vector2(24.0, 57.0)
+	_mute_slash_rect.size = Vector2(76.0, 10.0)
+	_mute_slash_rect.pivot_offset = Vector2(38.0, 5.0)
+	_mute_slash_rect.rotation = -0.78
+	_mute_slash_rect.visible = false
+	_mute_button.add_child(_mute_slash_rect)
 
 	_mute_status_label = Label.new()
 	_mute_status_label.name = "MuteStatusLabel"
 	_mute_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mute_status_label.text = "SOUND ON"
+	_mute_status_label.text = ""
+	_mute_status_label.anchor_left = 0.0
+	_mute_status_label.anchor_right = 1.0
+	_mute_status_label.anchor_top = 0.72
+	_mute_status_label.anchor_bottom = 0.98
 	_mute_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_mute_status_label, 12, Color(0.94, 0.98, 0.92, 0.95), 2)
-	mute_box.add_child(_mute_status_label)
+	UiTheme.style_label(_mute_status_label, 14, Color(1.0, 0.78, 0.72, 1.0), 3)
+	_mute_button.add_child(_mute_status_label)
 
-	# 4. Almanac Pill Button (144x128 >= 44pt HIG)
-	_almanac_button = _make_action_button("AlmanacButton", Vector2(144.0, 128.0))
+	# 4. Fusion Almanac Leather Book Button + Compact Gold Discovery Pill
+	_almanac_button = _make_action_button("AlmanacButton", Vector2(124.0, 124.0))
 	_almanac_button.pressed.connect(_on_almanac_button_pressed)
-	UiTheme.style_button(_almanac_button, Color(0.46, 0.25, 0.14, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
+	_almanac_button.tooltip_text = "Fusion Almanac"
+	if _btn_tex_wood != null:
+		UiTheme.style_textured_button(_almanac_button, _btn_tex_wood)
+	else:
+		UiTheme.style_button(_almanac_button, Color(0.46, 0.25, 0.14, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
 	actions_row.add_child(_almanac_button)
 
-	var almanac_box: VBoxContainer = _make_button_vbox(_almanac_button)
-	var almanac_top: HBoxContainer = HBoxContainer.new()
-	almanac_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	almanac_top.alignment = BoxContainer.ALIGNMENT_CENTER
-	almanac_top.add_theme_constant_override(&"separation", 5)
-	almanac_box.add_child(almanac_top)
-
+	var book_tex: Texture2D = UiTheme.load_ui_texture("hud_icon_almanac")
+	if book_tex == null:
+		book_tex = UiTheme.get_book_icon(64)
 	var book_icon: TextureRect = TextureRect.new()
+	book_icon.name = "AlmanacBookIcon"
 	book_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book_icon.texture = UiTheme.get_book_icon(36)
-	book_icon.custom_minimum_size = Vector2(34.0, 34.0)
+	book_icon.texture = book_tex
+	book_icon.anchor_left = 0.13
+	book_icon.anchor_top = 0.09
+	book_icon.anchor_right = 0.87
+	book_icon.anchor_bottom = 0.83
 	book_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	book_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	almanac_top.add_child(book_icon)
-
-	var almanac_lbl: Label = Label.new()
-	almanac_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	almanac_lbl.text = "ALMANAC"
-	almanac_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	UiTheme.style_label(almanac_lbl, 14, Color.WHITE, 2)
-	almanac_top.add_child(almanac_lbl)
+	_almanac_button.add_child(book_icon)
 
 	var badge_pill: PanelContainer = PanelContainer.new()
 	badge_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	badge_pill.anchor_left = 0.22
+	badge_pill.anchor_right = 0.96
+	badge_pill.anchor_top = 0.70
+	badge_pill.anchor_bottom = 0.98
 	badge_pill.add_theme_stylebox_override(
 		&"panel",
-		UiTheme.make_panel_style(Color(0.18, 0.10, 0.04, 0.95), UiTheme.GOLD_BRIGHT, 2, 8, 0, 10, 2)
+		UiTheme.make_panel_style(Color(0.20, 0.10, 0.04, 0.96), UiTheme.GOLD_BRIGHT, 2, 10, 2, 6, 1)
 	)
-	almanac_box.add_child(badge_pill)
+	_almanac_button.add_child(badge_pill)
 
 	_almanac_badge_label = Label.new()
 	_almanac_badge_label.name = "AlmanacBadgeLabel"
 	_almanac_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_almanac_badge_label.text = "0/11"
 	_almanac_badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_almanac_badge_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UiTheme.style_label(_almanac_badge_label, 15, UiTheme.GOLD_BRIGHT, 2)
 	badge_pill.add_child(_almanac_badge_label)
 
-	# 5. Levels / Pause Pill Button (124x128 >= 44pt HIG)
-	_levels_button = _make_action_button("LevelsButton", Vector2(124.0, 128.0))
+	# 5. PvZ2 Pause / Levels Circular Emerald Button (Chunky painted || symbol!)
+	_levels_button = _make_action_button("LevelsButton", Vector2(124.0, 124.0))
 	_levels_button.pressed.connect(_on_levels_button_pressed)
-	UiTheme.style_button(_levels_button, Color(0.16, 0.36, 0.48, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
+	_levels_button.tooltip_text = "Pause / Select Level"
+	if _btn_tex_green != null:
+		UiTheme.style_textured_button(_levels_button, _btn_tex_green)
+	else:
+		UiTheme.style_button(_levels_button, Color(0.16, 0.36, 0.48, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
 	actions_row.add_child(_levels_button)
 
-	var levels_box: VBoxContainer = _make_button_vbox(_levels_button)
-	var pause_glyph: Label = Label.new()
-	pause_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pause_glyph.text = "II"
-	pause_glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(pause_glyph, 26, UiTheme.GOLD_BRIGHT, 3)
-	levels_box.add_child(pause_glyph)
-
-	var levels_lbl: Label = Label.new()
-	levels_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	levels_lbl.text = "LEVELS"
-	levels_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(levels_lbl, 14, Color.WHITE, 2)
-	levels_box.add_child(levels_lbl)
+	var pause_tex: Texture2D = UiTheme.load_ui_texture("hud_icon_pause")
+	if pause_tex != null:
+		var pause_icon: TextureRect = TextureRect.new()
+		pause_icon.name = "PauseIcon"
+		pause_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pause_icon.texture = pause_tex
+		pause_icon.anchor_left = 0.25
+		pause_icon.anchor_top = 0.19
+		pause_icon.anchor_right = 0.75
+		pause_icon.anchor_bottom = 0.73
+		pause_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pause_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_levels_button.add_child(pause_icon)
 
 	_levels_stage_label = Label.new()
 	_levels_stage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_levels_stage_label.text = "1-1"
+	_levels_stage_label.anchor_left = 0.0
+	_levels_stage_label.anchor_right = 1.0
+	_levels_stage_label.anchor_top = 0.69
+	_levels_stage_label.anchor_bottom = 0.97
 	_levels_stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_levels_stage_label, 13, Color(0.86, 0.95, 1.0, 0.95), 2)
-	levels_box.add_child(_levels_stage_label)
+	UiTheme.style_label(_levels_stage_label, 16, Color(1.0, 0.97, 0.84, 1.0), 4)
+	_levels_button.add_child(_levels_stage_label)
 
 
 func _build_toast_overlay() -> void:
@@ -838,8 +916,8 @@ func _build_toast_overlay() -> void:
 
 
 func _build_bottom_right_wave_bar() -> void:
-	# Strictly X = 1646..1908, Y = 990..1066 (262x76 PvZ2 right-to-left zombie march bar)
-	# Sits strictly to the right of Column 8 (X=1638) across 16:9, 19.5:9 iPhone, and 4:3 iPad!
+	# Authentic sculpted mossy-stone PvZ2 right-to-left Wave Progress Bar (strictly right of Col 8 X=1638!)
+	var wave_tex: Texture2D = UiTheme.load_ui_texture("hud_wave_bar")
 	_wave_panel = PanelContainer.new()
 	_wave_panel.name = "WaveProgressPanel"
 	_wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -848,94 +926,138 @@ func _build_bottom_right_wave_bar() -> void:
 	_wave_panel.anchor_right = 1.0
 	_wave_panel.anchor_bottom = 1.0
 	_wave_panel.offset_left = -274.0
-	_wave_panel.offset_top = -90.0
-	_wave_panel.offset_right = -12.0
-	_wave_panel.offset_bottom = -14.0
-	_wave_panel.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(Color(0.09, 0.21, 0.14, 0.94), Color(0.50, 0.86, 0.36, 1.0), 3, 14, 6, 12, 7)
-	)
+	_wave_panel.offset_top = -94.0
+	_wave_panel.offset_right = -10.0
+	_wave_panel.offset_bottom = -10.0
+	if wave_tex != null:
+		_wave_panel.add_theme_stylebox_override(&"panel", UiTheme.make_empty_stylebox(0, 0))
+	else:
+		_wave_panel.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.09, 0.21, 0.14, 0.94), Color(0.50, 0.86, 0.36, 1.0), 3, 14, 6, 12, 7)
+		)
 	_safe_area_root.add_child(_wave_panel)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override(&"separation", 5)
+	vbox.alignment = BoxContainer.ALIGNMENT_END
+	vbox.add_theme_constant_override(&"separation", 2)
 	_wave_panel.add_child(vbox)
-
-	var header: HBoxContainer = HBoxContainer.new()
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_child(header)
-
-	_wave_label = Label.new()
-	_wave_label.name = "WaveLabel"
-	_wave_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave_label.text = "Wave 0 / 10"
-	_wave_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UiTheme.style_label(_wave_label, 15, Color.WHITE, 2)
-	header.add_child(_wave_label)
-
-	_wave_status_label = Label.new()
-	_wave_status_label.name = "WaveStatusLabel"
-	_wave_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave_status_label.text = "Ready"
-	_wave_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiTheme.style_label(_wave_status_label, 12, UiTheme.GOLD_BRIGHT, 2)
-	header.add_child(_wave_status_label)
 
 	var track_holder: Control = Control.new()
 	track_holder.name = "TrackHolder"
 	track_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	track_holder.custom_minimum_size = Vector2(228.0, 28.0)
+	track_holder.custom_minimum_size = Vector2(262.0, 58.0)
 	vbox.add_child(track_holder)
 
-	# Textured turf/sidewalk recessed trough
-	var track_bg: Panel = Panel.new()
-	track_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	track_bg.anchor_left = 0.0
-	track_bg.anchor_top = 0.24
-	track_bg.anchor_right = 1.0
-	track_bg.anchor_bottom = 0.84
-	track_bg.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(Color(0.20, 0.21, 0.19, 1.0), Color(0.58, 0.78, 0.42, 0.9), 2, 9, 0, 0, 0)
-	)
-	track_holder.add_child(track_bg)
+	if wave_tex != null:
+		var stone_frame: TextureRect = TextureRect.new()
+		stone_frame.name = "WaveStoneFrame"
+		stone_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stone_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+		stone_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		stone_frame.stretch_mode = TextureRect.STRETCH_SCALE
+		stone_frame.texture = wave_tex
+		track_holder.add_child(stone_frame)
+	else:
+		var track_bg: Panel = Panel.new()
+		track_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		track_bg.anchor_left = 0.08
+		track_bg.anchor_top = 0.42
+		track_bg.anchor_right = 0.92
+		track_bg.anchor_bottom = 0.78
+		track_bg.add_theme_stylebox_override(
+			&"panel",
+			UiTheme.make_panel_style(Color(0.20, 0.21, 0.19, 1.0), Color(0.58, 0.78, 0.42, 0.9), 2, 9, 0, 0, 0)
+		)
+		track_holder.add_child(track_bg)
 
-	# Right-to-left fill bar (anchor_right=1.0, anchor_left moves from 1.0 -> 0.0)
+	# Inner trough container matching the carved stone recess of hud_wave_bar.png
+	var trough_zone: Control = Control.new()
+	trough_zone.name = "TroughZone"
+	trough_zone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	trough_zone.anchor_left = 0.11
+	trough_zone.anchor_top = 0.47
+	trough_zone.anchor_right = 0.89
+	trough_zone.anchor_bottom = 0.72
+	track_holder.add_child(trough_zone)
+
+	# Right-to-left glowing lime fill bar (anchor_right=1.0, anchor_left moves 1.0 -> 0.0)
 	_wave_fill = ColorRect.new()
 	_wave_fill.name = "WaveFill"
 	_wave_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave_fill.anchor_left = 1.0
-	_wave_fill.anchor_top = 0.30
+	_wave_fill.anchor_top = 0.0
 	_wave_fill.anchor_right = 1.0
-	_wave_fill.anchor_bottom = 0.78
-	_wave_fill.offset_left = 2.0
-	_wave_fill.offset_right = -2.0
-	_wave_fill.color = Color(0.36, 0.88, 0.30, 1.0)
-	track_holder.add_child(_wave_fill)
+	_wave_fill.anchor_bottom = 1.0
+	_wave_fill.color = Color(0.38, 0.92, 0.26, 1.0)
+	trough_zone.add_child(_wave_fill)
+
+	var fill_gloss: ColorRect = ColorRect.new()
+	fill_gloss.name = "FillGloss"
+	fill_gloss.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fill_gloss.anchor_left = 0.0
+	fill_gloss.anchor_top = 0.0
+	fill_gloss.anchor_right = 1.0
+	fill_gloss.anchor_bottom = 0.42
+	fill_gloss.color = Color(0.92, 1.0, 0.74, 0.50)
+	_wave_fill.add_child(fill_gloss)
 
 	_flag_markers_layer = Control.new()
 	_flag_markers_layer.name = "FlagMarkersLayer"
 	_flag_markers_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flag_markers_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_flag_markers_layer.anchor_left = 0.11
+	_flag_markers_layer.anchor_top = 0.0
+	_flag_markers_layer.anchor_right = 0.89
+	_flag_markers_layer.anchor_bottom = 1.0
 	track_holder.add_child(_flag_markers_layer)
+
+	var head_track_layer: Control = Control.new()
+	head_track_layer.name = "ZombieHeadTrackLayer"
+	head_track_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head_track_layer.anchor_left = 0.11
+	head_track_layer.anchor_top = 0.0
+	head_track_layer.anchor_right = 0.89
+	head_track_layer.anchor_bottom = 1.0
+	track_holder.add_child(head_track_layer)
 
 	# Moving Zombie Head riding the left-marching leading edge of the PvZ2 bar
 	_wave_zombie_head = TextureRect.new()
 	_wave_zombie_head.name = "WaveZombieHead"
 	_wave_zombie_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave_zombie_head.texture = UiTheme.get_ui_icon("zombie_head", 56)
+	_wave_zombie_head.texture = UiTheme.get_ui_icon("zombie_head", 64)
 	_wave_zombie_head.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_wave_zombie_head.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_wave_zombie_head.anchor_left = 0.97
 	_wave_zombie_head.anchor_right = 0.97
-	_wave_zombie_head.anchor_top = 0.50
-	_wave_zombie_head.anchor_bottom = 0.50
-	_wave_zombie_head.offset_left = -22.0
-	_wave_zombie_head.offset_top = -24.0
-	_wave_zombie_head.offset_right = 22.0
-	_wave_zombie_head.offset_bottom = 20.0
-	track_holder.add_child(_wave_zombie_head)
+	_wave_zombie_head.anchor_top = 0.56
+	_wave_zombie_head.anchor_bottom = 0.56
+	_wave_zombie_head.offset_left = -24.0
+	_wave_zombie_head.offset_top = -26.0
+	_wave_zombie_head.offset_right = 24.0
+	_wave_zombie_head.offset_bottom = 22.0
+	head_track_layer.add_child(_wave_zombie_head)
+
+	var footer: HBoxContainer = HBoxContainer.new()
+	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	footer.add_theme_constant_override(&"separation", 8)
+	vbox.add_child(footer)
+
+	_wave_label = Label.new()
+	_wave_label.name = "WaveLabel"
+	_wave_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wave_label.text = "Wave 0 / 10"
+	UiTheme.style_label(_wave_label, 15, Color(1.0, 0.98, 0.88, 1.0), 4)
+	footer.add_child(_wave_label)
+
+	_wave_status_label = Label.new()
+	_wave_status_label.name = "WaveStatusLabel"
+	_wave_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wave_status_label.text = ""
+	_wave_status_label.visible = false
+	UiTheme.style_label(_wave_status_label, 13, UiTheme.GOLD_BRIGHT, 3)
+	footer.add_child(_wave_status_label)
 
 
 func _build_drag_ghost() -> void:
@@ -1005,16 +1127,18 @@ func _build_banner_overlay() -> void:
 		add_child(_banner_overlay)
 	_banner_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var center: CenterContainer = CenterContainer.new()
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_banner_overlay.add_child(center)
-
+	# Center directly inside BannerOverlay (not CenterContainer) so Container layout never resets banner rotation/scale!
 	_banner_panel = PanelContainer.new()
 	_banner_panel.name = "CenterBannerPanel"
 	_banner_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_banner_panel.anchor_left = 0.5
+	_banner_panel.anchor_top = 0.5
+	_banner_panel.anchor_right = 0.5
+	_banner_panel.anchor_bottom = 0.5
+	_banner_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_banner_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_banner_panel.visible = false
-	center.add_child(_banner_panel)
+	_banner_overlay.add_child(_banner_panel)
 
 	_banner_label = Label.new()
 	_banner_label.name = "CenterBannerLabel"
@@ -1200,16 +1324,17 @@ func _rebuild_wave_bar(level_data: LevelData) -> void:
 			flag_icon.anchor_right = rtl_anchor
 			flag_icon.anchor_top = 0.0
 			flag_icon.anchor_bottom = 0.0
-			flag_icon.offset_left = -15.0
-			flag_icon.offset_right = 15.0
-			flag_icon.offset_top = -13.0
-			flag_icon.offset_bottom = 17.0
+			flag_icon.offset_left = -16.0
+			flag_icon.offset_right = 16.0
+			flag_icon.offset_top = -8.0
+			flag_icon.offset_bottom = 26.0
 			_flag_markers_layer.add_child(flag_icon)
 			_flag_markers.append(flag_icon)
 
 	_apply_wave_progress(0, _total_waves, 0.0)
 	if _wave_status_label != null:
-		_wave_status_label.text = "Prepare Defenses"
+		_wave_status_label.text = ""
+		_wave_status_label.visible = false
 
 
 func _apply_wave_progress(current_wave: int, total_waves: int, ratio: float) -> void:
@@ -1235,8 +1360,8 @@ func _apply_wave_progress(current_wave: int, total_waves: int, ratio: float) -> 
 		if is_instance_valid(marker):
 			var reached: bool = _current_wave >= flag_wave
 			marker.texture = UiTheme.get_flag_icon(32, reached)
-			marker.offset_top = -22.0 if reached else -13.0
-			marker.offset_bottom = 8.0 if reached else 17.0
+			marker.offset_top = -18.0 if reached else -8.0
+			marker.offset_bottom = 16.0 if reached else 26.0
 
 
 func _update_sun_display(new_total: int, delta: int, animate: bool) -> void:
@@ -1283,15 +1408,25 @@ func _refresh_shovel_style() -> void:
 	if _shovel_button == null:
 		return
 	if _shovel_active:
-		UiTheme.style_button(_shovel_button, UiTheme.AMBER_MAIN, Color(1.0, 0.96, 0.45, 1.0), Color.WHITE, 16, 15)
+		if _btn_tex_gold != null:
+			UiTheme.style_textured_button(_shovel_button, _btn_tex_gold, Color(1.08, 1.06, 1.0, 1.0))
+		else:
+			UiTheme.style_button(_shovel_button, UiTheme.AMBER_MAIN, Color(1.0, 0.96, 0.45, 1.0), Color.WHITE, 16, 15)
+		if _shovel_icon_rect != null:
+			_shovel_icon_rect.rotation = -0.22
+			_shovel_icon_rect.scale = Vector2(1.12, 1.12)
 		if _shovel_status_label != null:
-			_shovel_status_label.text = "DIGGING!"
-			_shovel_status_label.add_theme_color_override(&"font_color", Color(1.0, 0.98, 0.65, 1.0))
+			_shovel_status_label.text = "DIG!"
 	else:
-		UiTheme.style_button(_shovel_button, Color(0.28, 0.25, 0.22, 0.95), UiTheme.GOLD_TRIM, Color.WHITE, 16, 15)
+		if _btn_tex_wood != null:
+			UiTheme.style_textured_button(_shovel_button, _btn_tex_wood)
+		else:
+			UiTheme.style_button(_shovel_button, Color(0.28, 0.25, 0.22, 0.95), UiTheme.GOLD_TRIM, Color.WHITE, 16, 15)
+		if _shovel_icon_rect != null:
+			_shovel_icon_rect.rotation = 0.0
+			_shovel_icon_rect.scale = Vector2.ONE
 		if _shovel_status_label != null:
-			_shovel_status_label.text = "SHOVEL"
-			_shovel_status_label.add_theme_color_override(&"font_color", Color.WHITE)
+			_shovel_status_label.text = ""
 
 
 func _refresh_speed_style() -> void:
@@ -1299,32 +1434,52 @@ func _refresh_speed_style() -> void:
 		return
 	var is_fast: bool = _speed_multiplier > 1.5
 	if is_fast:
-		UiTheme.style_button(_speed_button, UiTheme.AMBER_MAIN, UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 18)
+		if _btn_tex_gold != null:
+			UiTheme.style_textured_button(_speed_button, _btn_tex_gold, Color(1.06, 1.04, 1.0, 1.0))
+		else:
+			UiTheme.style_button(_speed_button, UiTheme.AMBER_MAIN, UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 18)
+		if _speed_icon_rect != null:
+			_speed_icon_rect.modulate = Color(1.08, 1.06, 0.92, 1.0)
 		if _speed_value_label != null:
-			_speed_value_label.text = ">> 2x"
+			_speed_value_label.text = "2x"
+			UiTheme.style_label(_speed_value_label, 19, Color(1.0, 0.98, 0.62, 1.0), 4)
 	else:
-		UiTheme.style_button(_speed_button, UiTheme.EMERALD_MAIN, UiTheme.GOLD_TRIM, Color.WHITE, 16, 18)
+		if _btn_tex_green != null:
+			UiTheme.style_textured_button(_speed_button, _btn_tex_green)
+		else:
+			UiTheme.style_button(_speed_button, UiTheme.EMERALD_MAIN, UiTheme.GOLD_TRIM, Color.WHITE, 16, 18)
+		if _speed_icon_rect != null:
+			_speed_icon_rect.modulate = Color(0.95, 1.0, 0.94, 0.92)
 		if _speed_value_label != null:
 			_speed_value_label.text = "1x"
+			UiTheme.style_label(_speed_value_label, 18, Color(1.0, 0.98, 0.86, 1.0), 4)
 
 
 func _refresh_mute_style() -> void:
 	if _mute_button == null:
 		return
 	if _audio_muted:
-		UiTheme.style_button(_mute_button, Color(0.42, 0.16, 0.16, 0.96), Color(1.0, 0.65, 0.58, 1.0), Color.WHITE, 16, 15)
-		if _mute_glyph_label != null:
-			_mute_glyph_label.text = "OFF"
-			_mute_glyph_label.add_theme_color_override(&"font_color", Color(1.0, 0.72, 0.68, 1.0))
+		if _btn_tex_wood != null:
+			UiTheme.style_textured_button(_mute_button, _btn_tex_wood, Color(0.96, 0.62, 0.58, 1.0))
+		else:
+			UiTheme.style_button(_mute_button, Color(0.42, 0.16, 0.16, 0.96), Color(1.0, 0.65, 0.58, 1.0), Color.WHITE, 16, 15)
+		if _mute_icon_rect != null:
+			_mute_icon_rect.modulate = Color(0.84, 0.76, 0.76, 0.72)
+		if _mute_slash_rect != null:
+			_mute_slash_rect.visible = true
 		if _mute_status_label != null:
-			_mute_status_label.text = "MUTED"
+			_mute_status_label.text = "OFF"
 	else:
-		UiTheme.style_button(_mute_button, Color(0.16, 0.42, 0.30, 0.96), UiTheme.GOLD_TRIM, Color.WHITE, 16, 15)
-		if _mute_glyph_label != null:
-			_mute_glyph_label.text = "SFX"
-			_mute_glyph_label.add_theme_color_override(&"font_color", UiTheme.GOLD_BRIGHT)
+		if _btn_tex_green != null:
+			UiTheme.style_textured_button(_mute_button, _btn_tex_green)
+		else:
+			UiTheme.style_button(_mute_button, Color(0.16, 0.42, 0.30, 0.96), UiTheme.GOLD_TRIM, Color.WHITE, 16, 15)
+		if _mute_icon_rect != null:
+			_mute_icon_rect.modulate = Color.WHITE
+		if _mute_slash_rect != null:
+			_mute_slash_rect.visible = false
 		if _mute_status_label != null:
-			_mute_status_label.text = "SOUND ON"
+			_mute_status_label.text = ""
 
 
 func _refresh_almanac_badge() -> void:
@@ -1349,10 +1504,10 @@ func _hide_center_banner() -> void:
 func _show_center_banner(
 	text: String,
 	text_color: Color,
-	bg_color: Color,
+	_bg_color: Color,
 	hold_seconds: float = 2.1,
-	font_size: int = 48,
-	slam_from_scale: float = 0.76,
+	font_size: int = 56,
+	slam_from_scale: float = 1.65,
 	auto_fade: bool = true,
 	banner_kind: String = "wave"
 ) -> void:
@@ -1360,15 +1515,22 @@ func _show_center_banner(
 		return
 	_active_banner_kind = banner_kind
 	_banner_label.text = text
-	var outline_px: int = 12 if font_size >= 76 else 8
-	UiTheme.style_label(_banner_label, font_size, text_color, outline_px, Color(0.07, 0.02, 0.02, 0.96))
-	_banner_panel.add_theme_stylebox_override(
-		&"panel",
-		UiTheme.make_panel_style(bg_color, UiTheme.GOLD_BRIGHT, 4, 22, 12, 40, 18)
-	)
+	var display_size: int = maxi(font_size, 58)
+	var outline_px: int = 16 if display_size >= 84 else 11
+	var outline_col: Color = Color(0.18, 0.04, 0.02, 0.98) if banner_kind == "intro" else Color(0.12, 0.02, 0.02, 0.98)
+	UiTheme.style_label(_banner_label, display_size, text_color, outline_px, outline_col, true)
+	# Authentic floating PvZ2 comic lettering with ZERO dark rectangle card blocking the lawn!
+	_banner_panel.add_theme_stylebox_override(&"panel", UiTheme.make_empty_stylebox(24, 10))
 	_banner_panel.visible = true
 	_banner_panel.modulate = Color.WHITE
-	_banner_panel.pivot_offset = _banner_panel.size * 0.5
+	var min_sz: Vector2 = _banner_panel.get_combined_minimum_size()
+	_banner_panel.size = min_sz
+	_banner_panel.offset_left = -min_sz.x * 0.5
+	_banner_panel.offset_right = min_sz.x * 0.5
+	_banner_panel.offset_top = -min_sz.y * 0.5
+	_banner_panel.offset_bottom = min_sz.y * 0.5
+	_banner_panel.pivot_offset = min_sz * 0.5
+	_banner_panel.rotation = -0.045 if banner_kind == "intro" else -0.024
 
 	if not is_inside_tree():
 		return
@@ -1378,7 +1540,8 @@ func _show_center_banner(
 	_banner_tween = create_tween()
 	_banner_tween.set_trans(Tween.TRANS_BACK)
 	_banner_tween.set_ease(Tween.EASE_OUT)
-	_banner_tween.tween_property(_banner_panel, ^"scale", Vector2.ONE, 0.22)
+	_banner_tween.tween_property(_banner_panel, ^"scale", Vector2(0.96, 1.04), 0.16)
+	_banner_tween.tween_property(_banner_panel, ^"scale", Vector2.ONE, 0.10)
 	if auto_fade:
 		_banner_tween.tween_interval(hold_seconds)
 		_banner_tween.set_trans(Tween.TRANS_QUAD)
@@ -1386,6 +1549,7 @@ func _show_center_banner(
 		_banner_tween.tween_callback(func() -> void:
 			if is_instance_valid(_banner_panel):
 				_banner_panel.visible = false
+				_banner_panel.rotation = 0.0
 			_active_banner_kind = ""
 		)
 
@@ -1863,11 +2027,14 @@ func _on_wave_started(wave_index: int, total_waves: int, is_flag_wave: bool) -> 
 	_apply_wave_progress(wave_index, safe_total, ratio)
 	if _wave_status_label != null:
 		if wave_index >= safe_total:
-			_wave_status_label.text = "FINAL WAVE!"
+			_wave_status_label.text = "FINAL!"
+			_wave_status_label.visible = true
 		elif is_flag_wave:
 			_wave_status_label.text = "HUGE WAVE!"
+			_wave_status_label.visible = true
 		else:
-			_wave_status_label.text = "Wave Active"
+			_wave_status_label.text = ""
+			_wave_status_label.visible = false
 
 
 func _on_wave_progress_changed(current_wave: int, total_waves: int, progress_ratio: float) -> void:

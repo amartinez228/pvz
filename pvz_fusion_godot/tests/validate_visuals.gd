@@ -110,7 +110,9 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 		holder.add_child(rig)
 		rig.setup(pd)
 		rig.play_plant_pop()
+		rig.play_produce_sun()
 		rig.play_shoot(pd.attack_rate)
+		rig.play_muzzle_flash()
 		rig.play_hit_flash()
 		rig.play_fusion_birth()
 		rig.set_damage_stage(1)
@@ -217,6 +219,14 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		if zid == "polevaulter_zombie":
 			rig.play_vault(0.6)
 		rig.play_death(zid == "normal_zombie")
+		if zid == "normal_zombie" and rig.is_articulated_puppet():
+			if not rig.head_pivot.visible or rig.head_pivot.get_node_or_null("AshCartoonEyes") == null:
+				failures.append("Ash-burned ZombieRig must restore silhouette head and spawn AshCartoonEyes even after lethal limb_stage 2.")
+			rig._process(0.12)
+			# Parabolic debris spawned during limb drop must advance and clean up cleanly.
+			rig._process(1.0)
+			if rig.get_active_debris_count() != 0:
+				failures.append("ZombieRig parabolic debris must clean up after lifetime expires.")
 		rig._process(0.05)
 		if rig.body_pivot == null or rig.body_pivot.material == null:
 			failures.append("ZombieRig '%s' missing per-entity ShaderMaterial." % zid)
@@ -323,6 +333,26 @@ func _test_procedural_icons(failures: Array[String]) -> void:
 			failures.append("ProceduralIconFactory.get_ui_icon failed for '%s'." % ui_id)
 		else:
 			held_textures.append(utex)
+
+	for chrome_path: String in [
+		"res://assets/art/ui/hud_seed_packet.png",
+		"res://assets/art/ui/hud_seed_packet_selected.png",
+		"res://assets/art/ui/hud_sun_bank.png",
+		"res://assets/art/ui/hud_plant_food_tray.png",
+		"res://assets/art/ui/hud_wave_bar.png",
+		"res://assets/art/ui/hud_wood_plaque.png",
+		"res://assets/art/ui/hud_btn_green.png",
+		"res://assets/art/ui/hud_btn_gold.png",
+		"res://assets/art/ui/hud_btn_wood.png",
+		"res://assets/art/ui/hud_icon_pause.png",
+		"res://assets/art/ui/hud_icon_fast_forward.png",
+		"res://assets/art/ui/hud_icon_speaker.png",
+		"res://assets/art/ui/hud_icon_almanac.png",
+		"res://assets/art/vfx/vfx_muzzle_flash.png",
+		"res://assets/art/vfx/vfx_dirt_crumbs.png",
+	]:
+		if not ResourceLoader.exists(chrome_path):
+			failures.append("Missing PvZ2 HUD/VFX art asset: %s" % chrome_path)
 
 	if not ResourceLoader.exists("res://assets/art/lawn/modern_day_lawn.png"):
 		failures.append("Missing painted lawn backdrop: res://assets/art/lawn/modern_day_lawn.png")

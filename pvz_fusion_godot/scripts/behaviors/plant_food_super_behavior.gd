@@ -67,6 +67,7 @@ func _fire_super_shot(plant: PlantEntity) -> void:
 		-1.0,
 		plant.entity_id
 	)
+	plant.play_muzzle_flash()
 	if (_shots_remaining % 3) == 0:
 		plant.play_shoot(0.25)
 		sim_context.request_sfx("gatling_pea")

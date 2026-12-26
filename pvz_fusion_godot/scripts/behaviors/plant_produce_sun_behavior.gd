@@ -28,5 +28,5 @@ func on_sim_tick(delta: float) -> void:
 		for i: int in range(_burst_count):
 			var offset: Vector2 = Vector2(float(i) * 18.0 - float(_burst_count - 1) * 9.0, -24.0)
 			sim_context.spawn_sun(_sun_amount, world_pos + offset, false)
-		plant.play_plant_pop()
+		plant.play_produce_sun()
 		sim_context.request_sfx("sun_spawn")

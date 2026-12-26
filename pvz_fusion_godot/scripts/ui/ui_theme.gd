@@ -30,9 +30,94 @@ const HYBRID_GOLD: Color = Color(0.94, 0.69, 0.15, 1.0)
 
 static var _ui_icon_cache: Dictionary = {}
 static var _fallback_icon_cache: Dictionary = {}
+static var _display_font_ref: WeakRef = null
+static var _banner_font_ref: WeakRef = null
 static var _ui_icon_factory_checked: bool = false
 static var _ui_icon_factory_has_method: bool = false
 static var _ui_icon_factory_arg_count: int = 0
+
+
+static func get_display_font() -> Font:
+	if _display_font_ref != null:
+		var cached: Variant = _display_font_ref.get_ref()
+		if cached is Font:
+			return cached as Font
+	var fv: FontVariation = FontVariation.new()
+	fv.base_font = ThemeDB.fallback_font
+	fv.variation_embolden = 0.44
+	fv.spacing_glyph = 0
+	_display_font_ref = weakref(fv)
+	return fv
+
+
+static func get_banner_font() -> Font:
+	if _banner_font_ref != null:
+		var cached: Variant = _banner_font_ref.get_ref()
+		if cached is Font:
+			return cached as Font
+	var fv: FontVariation = FontVariation.new()
+	fv.base_font = ThemeDB.fallback_font
+	fv.variation_embolden = 0.62
+	fv.spacing_glyph = 1
+	_banner_font_ref = weakref(fv)
+	return fv
+
+
+static func load_ui_texture(texture_name: String) -> Texture2D:
+	var path: String = "res://assets/art/ui/%s.png" % texture_name
+	if ResourceLoader.exists(path):
+		var loaded: Resource = ResourceLoader.load(path)
+		if loaded is Texture2D:
+			var tex: Texture2D = loaded as Texture2D
+			if tex.get_width() > 0 and tex.get_height() > 0:
+				return tex
+	return null
+
+
+static func make_texture_stylebox(
+	tex: Texture2D,
+	modulate: Color = Color.WHITE,
+	pad_h: int = 0,
+	pad_v: int = 0
+) -> StyleBoxTexture:
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = tex
+	sb.modulate_color = modulate
+	sb.content_margin_left = float(pad_h)
+	sb.content_margin_right = float(pad_h)
+	sb.content_margin_top = float(pad_v)
+	sb.content_margin_bottom = float(pad_v)
+	return sb
+
+
+static func make_empty_stylebox(pad_h: int = 0, pad_v: int = 0) -> StyleBoxEmpty:
+	var sb: StyleBoxEmpty = StyleBoxEmpty.new()
+	sb.content_margin_left = float(pad_h)
+	sb.content_margin_right = float(pad_h)
+	sb.content_margin_top = float(pad_v)
+	sb.content_margin_bottom = float(pad_v)
+	return sb
+
+
+static func style_textured_button(
+	button: Button,
+	tex: Texture2D,
+	normal_modulate: Color = Color.WHITE,
+	hover_modulate: Color = Color(1.12, 1.12, 1.08, 1.0),
+	pressed_modulate: Color = Color(0.84, 0.84, 0.84, 1.0),
+	disabled_modulate: Color = Color(0.55, 0.55, 0.55, 0.72)
+) -> void:
+	if button == null or tex == null:
+		return
+	var normal_sb: StyleBoxTexture = make_texture_stylebox(tex, normal_modulate, 0, 0)
+	var hover_sb: StyleBoxTexture = make_texture_stylebox(tex, hover_modulate, 0, 0)
+	var pressed_sb: StyleBoxTexture = make_texture_stylebox(tex, pressed_modulate, 0, 0)
+	var disabled_sb: StyleBoxTexture = make_texture_stylebox(tex, disabled_modulate, 0, 0)
+	button.add_theme_stylebox_override(&"normal", normal_sb)
+	button.add_theme_stylebox_override(&"hover", hover_sb)
+	button.add_theme_stylebox_override(&"pressed", pressed_sb)
+	button.add_theme_stylebox_override(&"focus", make_empty_stylebox())
+	button.add_theme_stylebox_override(&"disabled", disabled_sb)
 
 
 static func _get_weak_cached_texture(cache: Dictionary, key: String) -> Texture2D:
@@ -50,6 +135,8 @@ static func _get_weak_cached_texture(cache: Dictionary, key: String) -> Texture2
 static func clear_icon_caches() -> void:
 	_ui_icon_cache.clear()
 	_fallback_icon_cache.clear()
+	_display_font_ref = null
+	_banner_font_ref = null
 	_ui_icon_factory_checked = false
 	_ui_icon_factory_has_method = false
 	_ui_icon_factory_arg_count = 0
@@ -410,8 +497,9 @@ static func style_button(
 	button.add_theme_color_override(&"font_pressed_color", text_color)
 	button.add_theme_color_override(&"font_focus_color", text_color)
 	button.add_theme_color_override(&"font_disabled_color", Color(0.75, 0.75, 0.75, 0.75))
-	button.add_theme_color_override(&"font_outline_color", Color(0.08, 0.04, 0.02, 0.85))
-	button.add_theme_constant_override(&"outline_size", 3)
+	button.add_theme_color_override(&"font_outline_color", Color(0.08, 0.04, 0.02, 0.88))
+	button.add_theme_constant_override(&"outline_size", 4)
+	button.add_theme_font_override(&"font", get_display_font())
 	button.add_theme_font_size_override(&"font_size", font_size)
 
 
@@ -420,17 +508,26 @@ static func style_label(
 	font_size: int,
 	color: Color,
 	outline_size: int = 0,
-	outline_color: Color = Color(0.08, 0.04, 0.02, 0.88)
+	outline_color: Color = Color(0.08, 0.04, 0.02, 0.90),
+	use_banner_font: bool = false
 ) -> void:
 	if label == null:
 		return
+	label.add_theme_font_override(&"font", get_banner_font() if use_banner_font else get_display_font())
 	label.add_theme_font_size_override(&"font_size", font_size)
 	label.add_theme_color_override(&"font_color", color)
 	if outline_size > 0:
 		label.add_theme_constant_override(&"outline_size", outline_size)
 		label.add_theme_color_override(&"font_outline_color", outline_color)
+		label.add_theme_color_override(&"font_shadow_color", Color(0.05, 0.02, 0.01, 0.64))
+		label.add_theme_constant_override(&"shadow_offset_x", 0)
+		label.add_theme_constant_override(&"shadow_offset_y", maxi(2, int(roundf(float(outline_size) * 0.48))))
+		label.add_theme_constant_override(&"shadow_outline_size", maxi(2, outline_size))
 	else:
 		label.add_theme_constant_override(&"outline_size", 0)
+		label.add_theme_constant_override(&"shadow_offset_x", 0)
+		label.add_theme_constant_override(&"shadow_offset_y", 0)
+		label.add_theme_constant_override(&"shadow_outline_size", 0)
 
 
 static func format_identifier(raw_id: String) -> String:

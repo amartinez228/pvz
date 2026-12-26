@@ -10,6 +10,8 @@ const HIT_FLASH_DURATION: float = 0.20
 const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
 const BURIED_MINE_TEX_PATH: String = "res://assets/art/props/buried_mine.png"
 const IRON_ARMOR_TEX_PATH: String = "res://assets/art/props/iron_armor.png"
+const MUZZLE_FLASH_TEX_PATH: String = "res://assets/art/vfx/vfx_muzzle_flash.png"
+const DIRT_CRUMBS_TEX_PATH: String = "res://assets/art/vfx/vfx_dirt_crumbs.png"
 const PLANT_PARTS_DIR: String = "res://assets/art/parts/plants/"
 
 const OUTLINE_GREEN: Color = Color(0.11, 0.24, 0.08, 1.0)
@@ -66,6 +68,7 @@ var _using_articulated_puppet: bool = false
 var _head_base_pos: Vector2 = Vector2.ZERO
 var _blink_timer: float = 2.8
 var _blink_pulse: float = 0.0
+var _blink_lids: Node2D = null
 var _painted_tex_healthy: Texture2D = null
 var _painted_tex_dmg1: Texture2D = null
 var _painted_tex_dmg2: Texture2D = null
@@ -73,6 +76,15 @@ var _iron_armor_node: Node2D = null
 var _has_iron_armor: bool = false
 var _fusion_flash_timer: float = 0.0
 var _plant_food_flash_timer: float = 0.0
+var _sun_glow_timer: float = 0.0
+var _chew_shudder_timer: float = 0.0
+var _leaf_ripple_impulse: float = 0.0
+var _muzzle_flash_sprite: Sprite2D = null
+var _muzzle_flash_timer: float = 0.0
+var _crumb_burst_sprite: Sprite2D = null
+var _crumb_burst_timer: float = 0.0
+var _crumb_burst_origin: Vector2 = Vector2.ZERO
+var _crumb_burst_rise: float = 0.0
 
 
 func _init() -> void:
@@ -95,6 +107,11 @@ func setup(plant_data: PlantData) -> void:
 	_flash_timer = 0.0
 	_fusion_flash_timer = 0.0
 	_plant_food_flash_timer = 0.0
+	_sun_glow_timer = 0.0
+	_chew_shudder_timer = 0.0
+	_leaf_ripple_impulse = 0.0
+	_muzzle_flash_timer = 0.0
+	_crumb_burst_timer = 0.0
 	_is_landmine = false
 	_is_armed = true
 	_is_ghost = false
@@ -115,10 +132,15 @@ func setup(plant_data: PlantData) -> void:
 	_head_base_pos = Vector2.ZERO
 	_blink_timer = 2.0 + fmod(float(get_instance_id() % 311) * 0.013, 2.6)
 	_blink_pulse = 0.0
+	_blink_lids = null
 	_painted_tex_healthy = null
 	_painted_tex_dmg1 = null
 	_painted_tex_dmg2 = null
 	_iron_armor_node = null
+	if _muzzle_flash_sprite != null:
+		_muzzle_flash_sprite.visible = false
+	if _crumb_burst_sprite != null:
+		_crumb_burst_sprite.visible = false
 
 	body_pivot.material = _hit_material
 	body_pivot.modulate = Color.WHITE
@@ -140,6 +162,7 @@ func setup(plant_data: PlantData) -> void:
 	if not _try_build_articulated_painted_plant(_plant_id, plant_data):
 		if not _try_build_painted_plant(_plant_id, plant_data):
 			_build_plant_artwork(_plant_id, plant_data)
+	_build_painted_blink_lids(_plant_id)
 	# Keep eyes, highlights/crests, and damage crack overlays layered above head silhouettes.
 	head_pivot.move_child(eyes_node, head_pivot.get_child_count() - 1)
 	head_pivot.move_child(details_node, head_pivot.get_child_count() - 1)
@@ -159,15 +182,60 @@ func is_articulated_puppet() -> bool:
 func play_plant_pop() -> void:
 	_ensure_skeleton_nodes()
 	if not is_inside_tree():
-		body_pivot.scale = Vector2.ONE
+		if not _is_swelling:
+			body_pivot.scale = Vector2.ONE
+		return
+	_leaf_ripple_impulse = 0.85
+	_trigger_crumb_burst(Vector2(0.0, 28.0), -18.0, Color(0.96, 0.88, 0.78, 0.92))
+	if _is_swelling:
 		return
 	_kill_active_tween()
-	body_pivot.scale = Vector2(1.28, 0.68)
+	body_pivot.scale = Vector2(1.32, 0.64)
 	_active_tween = create_tween()
 	_active_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_active_tween.tween_property(body_pivot, "scale", Vector2(0.90, 1.14), 0.11)
-	_active_tween.tween_property(body_pivot, "scale", Vector2(1.04, 0.96), 0.08)
-	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.08)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(0.88, 1.16), 0.11)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(1.05, 0.95), 0.08)
+	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.09)
+
+
+func play_produce_sun() -> void:
+	_ensure_skeleton_nodes()
+	_sun_glow_timer = 0.56
+	_update_shader_uniforms()
+	if not is_inside_tree():
+		return
+	_kill_active_tween()
+	_leaf_ripple_impulse = 0.65
+	_active_tween = create_tween()
+	# Authentic PvZ2 Sunflower cheerful puff-up + golden petal flare!
+	_active_tween.tween_property(body_pivot, "scale", Vector2(1.18, 0.86), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if _halo_petals != null:
+		_active_tween.parallel().tween_property(_halo_petals, "scale", Vector2(1.26, 1.26), 0.14)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(0.90, 1.18), 0.13).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _halo_petals != null:
+		_active_tween.parallel().tween_property(_halo_petals, "scale", Vector2(1.06, 1.06), 0.15)
+	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _halo_petals != null:
+		_active_tween.parallel().tween_property(_halo_petals, "scale", Vector2.ONE, 0.16)
+
+
+func play_muzzle_flash() -> void:
+	_ensure_skeleton_nodes()
+	if _muzzle_flash_sprite == null or _muzzle_flash_sprite.texture == null:
+		return
+	_muzzle_flash_timer = 0.16
+	_muzzle_flash_sprite.visible = true
+	_muzzle_flash_sprite.position = muzzle_marker.position + Vector2(18.0, 2.0)
+	_muzzle_flash_sprite.rotation = fmod(_idle_time * 13.7 + _idle_phase, TAU)
+	_muzzle_flash_sprite.scale = Vector2(0.16, 0.16)
+	var flash_tint: Color = Color(0.88, 1.0, 0.62, 1.0)
+	if _plant_id == "cherry_shooter" or _plant_id == "super_cherry_shooter":
+		flash_tint = Color(1.0, 0.45, 0.34, 1.0)
+	elif _plant_id == "pea_sunflower":
+		flash_tint = Color(1.0, 0.94, 0.44, 1.0)
+	elif _plant_id == "pea_nut" or _plant_id == "pea_mine":
+		flash_tint = Color(0.96, 0.88, 0.56, 1.0)
+	_muzzle_flash_sprite.modulate = flash_tint
 
 
 func play_shoot(attack_rate: float) -> void:
@@ -176,27 +244,54 @@ func play_shoot(attack_rate: float) -> void:
 		return
 	if _shoot_tween != null and _shoot_tween.is_valid():
 		_shoot_tween.kill()
-	var recoil_dur: float = clampf(attack_rate * 0.12, 0.06, 0.14) if attack_rate > 0.0 else 0.08
-	var recover_dur: float = clampf(attack_rate * 0.18, 0.10, 0.22) if attack_rate > 0.0 else 0.14
+	# Classic 3-phase PvZ2 PopAnim firing synced to 0.3333s PlantShootBehavior windup:
+	# 1) Cheek-puff anticipation pull-back -> 2) Forward spit lunge -> 3) Elastic follow-through wobble!
+	var is_rapid: bool = attack_rate > 0.0 and attack_rate < 0.45
+	var puff_dur: float = 0.05 if is_rapid else clampf(attack_rate * 0.16, 0.18, 0.26)
+	var spit_dur: float = 0.05 if is_rapid else 0.08
+	var recover_dur: float = 0.10 if is_rapid else 0.22
 	var base_x: float = _head_base_pos.x
-	head_pivot.position.x = base_x
+	var base_y: float = _head_base_pos.y
+	head_pivot.position = _head_base_pos
 	head_pivot.scale = Vector2.ONE
 	if _snout_node != null:
 		_snout_node.scale = Vector2.ONE
 	_shoot_tween = create_tween()
-	# Recoil step (only stem & head recoil; base_leaves remains firmly anchored on grass!).
-	_shoot_tween.tween_property(head_pivot, "position:x", base_x - 11.0, recoil_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.84, 1.18), recoil_dur)
+
+	# Phase 1: Cheek-puff anticipation (head pulls back & inflates plump, stem arches back)
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x - (8.0 if is_rapid else 13.0), puff_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "position:y", base_y - 3.0, puff_dur)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.82, 1.22), puff_dur)
+	_shoot_tween.parallel().tween_property(head_pivot, "rotation", -0.14, puff_dur)
 	if _using_articulated_puppet and stem_node != null:
-		_shoot_tween.parallel().tween_property(stem_node, "rotation", -0.18, recoil_dur)
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", -0.22, puff_dur)
 	if _snout_node != null:
-		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2(1.30, 1.24), recoil_dur)
-	_shoot_tween.tween_property(head_pivot, "position:x", base_x + 4.0, recover_dur * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(1.10, 0.92), recover_dur * 0.45)
+		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2(0.84, 1.32), puff_dur)
+
+	# Phase 2: Forward spit lunge (snaps forward right as projectile releases!)
+	_shoot_tween.tween_callback(func() -> void:
+		_leaf_ripple_impulse = 1.0
+	)
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x + (11.0 if is_rapid else 15.0), spit_dur).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "position:y", base_y + 2.5, spit_dur)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(1.25, 0.78), spit_dur)
+	_shoot_tween.parallel().tween_property(head_pivot, "rotation", 0.12, spit_dur)
 	if _using_articulated_puppet and stem_node != null:
-		_shoot_tween.parallel().tween_property(stem_node, "rotation", 0.08, recover_dur * 0.45)
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", 0.16, spit_dur)
+	if _snout_node != null:
+		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2(1.36, 1.18), spit_dur)
+
+	# Phase 3: Damped elastic follow-through settling back into organic groove
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x - 3.0, recover_dur * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "position:y", base_y, recover_dur * 0.45)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.94, 1.07), recover_dur * 0.45)
+	_shoot_tween.parallel().tween_property(head_pivot, "rotation", -0.04, recover_dur * 0.45)
+	if _using_articulated_puppet and stem_node != null:
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", -0.05, recover_dur * 0.45)
+
 	_shoot_tween.tween_property(head_pivot, "position:x", base_x, recover_dur * 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2.ONE, recover_dur * 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "rotation", 0.0, recover_dur * 0.55)
 	if _using_articulated_puppet and stem_node != null:
 		_shoot_tween.parallel().tween_property(stem_node, "rotation", 0.0, recover_dur * 0.55)
 	if _snout_node != null:
@@ -205,6 +300,8 @@ func play_shoot(attack_rate: float) -> void:
 
 func play_hit_flash() -> void:
 	_flash_timer = HIT_FLASH_DURATION
+	_chew_shudder_timer = 0.22
+	_trigger_crumb_burst(Vector2(14.0, -14.0), -14.0, Color(0.96, 1.0, 0.86, 0.94))
 	_update_shader_uniforms()
 
 
@@ -291,10 +388,18 @@ func set_armed(is_armed: bool) -> void:
 	if _armed_group != null:
 		_armed_group.visible = is_armed
 	if changed and is_armed and is_inside_tree():
-		play_plant_pop()
+		_kill_active_tween()
+		_trigger_crumb_burst(Vector2(0.0, 26.0), -44.0, Color(0.95, 0.84, 0.72, 1.0))
+		body_pivot.scale = Vector2(0.58, 1.48)
+		_active_tween = create_tween()
+		_active_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_active_tween.tween_property(body_pivot, "scale", Vector2(1.22, 0.78), 0.12)
+		_active_tween.tween_property(body_pivot, "scale", Vector2(0.94, 1.07), 0.09)
+		_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.10)
 
 
 func play_fuse_swell(duration: float) -> void:
+	_kill_active_tween()
 	_is_swelling = true
 	_swell_elapsed = 0.0
 	_swell_duration = maxf(duration, 0.15)
@@ -336,52 +441,110 @@ func _process(delta: float) -> void:
 		_plant_food_flash_timer = maxf(_plant_food_flash_timer - delta, 0.0)
 		_update_shader_uniforms()
 
+	if _sun_glow_timer > 0.0:
+		_sun_glow_timer = maxf(_sun_glow_timer - delta, 0.0)
+		_update_shader_uniforms()
+
+	if _muzzle_flash_timer > 0.0 and _muzzle_flash_sprite != null:
+		_muzzle_flash_timer = maxf(_muzzle_flash_timer - delta, 0.0)
+		var mt: float = 1.0 - (_muzzle_flash_timer / 0.16)
+		var m_sc: float = lerpf(0.18, 0.44, clampf(mt * 1.4, 0.0, 1.0))
+		_muzzle_flash_sprite.scale = Vector2(m_sc, m_sc)
+		_muzzle_flash_sprite.modulate.a = clampf(1.0 - mt * mt, 0.0, 1.0)
+		if _muzzle_flash_timer <= 0.0:
+			_muzzle_flash_sprite.visible = false
+
+	if _crumb_burst_timer > 0.0 and _crumb_burst_sprite != null:
+		_crumb_burst_timer = maxf(_crumb_burst_timer - delta, 0.0)
+		var ct: float = 1.0 - (_crumb_burst_timer / 0.28)
+		var c_sc: float = lerpf(0.16, 0.46, clampf(ct * 1.25, 0.0, 1.0))
+		_crumb_burst_sprite.scale = Vector2(c_sc, c_sc)
+		_crumb_burst_sprite.position = _crumb_burst_origin + Vector2(0.0, _crumb_burst_rise * ct + 26.0 * ct * ct)
+		_crumb_burst_sprite.modulate.a = clampf(1.0 - ct * ct, 0.0, 1.0)
+		if _crumb_burst_timer <= 0.0:
+			_crumb_burst_sprite.visible = false
+
 	if _is_swelling:
 		_swell_elapsed += delta
 		var progress: float = clampf(_swell_elapsed / _swell_duration, 0.0, 1.0)
-		var swell: float = 1.0 + progress * 0.42 + sin(_idle_time * 36.0) * (0.04 + progress * 0.05)
-		body_pivot.scale = Vector2(swell, swell * (1.0 - 0.06 * sin(_idle_time * 42.0)))
-		body_pivot.position = Vector2(sin(_idle_time * 62.0) * (2.5 + progress * 6.5), 42.0 + cos(_idle_time * 54.0) * (1.5 + progress * 3.0))
+		var pulse_wave: float = sin(_idle_time * (28.0 + progress * 22.0))
+		var swell: float = 1.0 + progress * 0.46 + pulse_wave * (0.05 + progress * 0.07)
+		body_pivot.scale = Vector2(swell * (1.0 + 0.08 * pulse_wave), swell * (1.0 - 0.08 * pulse_wave))
+		body_pivot.position = Vector2(sin(_idle_time * 66.0) * (2.5 + progress * 7.5), 42.0 + cos(_idle_time * 58.0) * (1.8 + progress * 3.5))
 		if not _is_ghost and _hit_material != null:
-			var heat: float = 1.0 + progress * 1.45 + 0.35 * sin(_idle_time * 28.0)
-			_hit_material.set_shader_parameter(&"_Brightness", clampf(heat, 1.0, 3.2))
-			_hit_material.set_shader_parameter(&"_FlashMix", clampf(progress * 0.35, 0.0, 0.45))
+			var heat: float = 1.0 + progress * 1.65 + 0.42 * sin(_idle_time * 32.0)
+			_hit_material.set_shader_parameter(&"_Brightness", clampf(heat, 1.0, 3.4))
+			_hit_material.set_shader_parameter(&"_FlashMix", clampf(progress * 0.42, 0.0, 0.52))
 		return
 
-	# Lively PvZ2 organic idle sway, anchored base leaves, bending stem, and periodic eye-blink nod.
+	# Chew shudder impulse when bitten by zombies (tactile Wall-nut / plant crunch feedback!)
+	var shudder_x: float = 0.0
+	if _chew_shudder_timer > 0.0:
+		_chew_shudder_timer = maxf(_chew_shudder_timer - delta, 0.0)
+		var st: float = _chew_shudder_timer / 0.22
+		shudder_x = sin(_idle_time * 68.0) * 4.2 * st
+
+	# Grounded base-leaf ripple impulse on spit / plant pop
+	if _leaf_ripple_impulse > 0.0:
+		_leaf_ripple_impulse = maxf(_leaf_ripple_impulse - delta * 4.2, 0.0)
+
+	# Authentic PvZ2 organic figure-8 idle groove, stem-to-head follow-through lag, & painted eye blinks!
 	_blink_timer -= delta
 	if _blink_timer <= 0.0:
-		_blink_timer = 3.2 + fmod(_idle_time * 1.37 + _idle_phase, 2.2)
-		_blink_pulse = 0.16
+		_blink_timer = 2.9 + fmod(_idle_time * 1.43 + _idle_phase, 2.4)
+		_blink_pulse = 0.14
 	if _blink_pulse > 0.0:
 		_blink_pulse = maxf(_blink_pulse - delta, 0.0)
-	var blink_dip: float = sin((_blink_pulse / 0.16) * PI) if _blink_pulse > 0.0 else 0.0
+	var blink_dip: float = sin((_blink_pulse / 0.14) * PI) if _blink_pulse > 0.0 else 0.0
+	if _blink_lids != null:
+		_blink_lids.visible = (_blink_pulse > 0.01) and (_damage_stage == 0 or not _plant_id.ends_with("_nut"))
 
-	var sway_freq: float = 2.6 if _plant_id != "wall_nut" else 1.8
-	var sway: float = sin(_idle_time * sway_freq + _idle_phase)
-	var bob: float = sin(_idle_time * sway_freq * 2.0 + _idle_phase)
+	var sway_freq: float = 2.85
+	if _plant_id == "wall_nut" or _plant_id.ends_with("_nut"):
+		sway_freq = 1.65
+	elif _plant_id == "sunflower" or _plant_id == "pea_sunflower":
+		sway_freq = 3.15
+	var w: float = _idle_time * sway_freq + _idle_phase
+	var sway: float = sin(w)
+	var bob: float = sin(w * 2.0 + 0.35)
+	var head_lag_sway: float = sin(w - 0.58)
 	var shoot_active: bool = (_shoot_tween != null and _shoot_tween.is_valid())
+
+	var ripple_wave: float = sin(_leaf_ripple_impulse * PI * 2.0) * _leaf_ripple_impulse * 0.08
+	base_leaves.scale = Vector2(1.0 + bob * 0.022 + ripple_wave, 1.0 - bob * 0.016 - ripple_wave * 0.6)
+
 	if _using_articulated_puppet:
-		var stem_rot: float = sway * 0.085
+		var stem_rot: float = sway * 0.092 + sin(w * 2.0) * 0.016
 		if not shoot_active:
 			stem_node.rotation = stem_rot
-			head_pivot.position = _head_base_pos + Vector2(sin(stem_rot) * 44.0, bob * 2.0 + blink_dip * 2.5)
-			head_pivot.scale = Vector2(1.0 + bob * 0.025 + blink_dip * 0.04, 1.0 - bob * 0.025 - blink_dip * 0.07)
-		head_pivot.rotation = sway * 0.065
+			stem_node.scale = Vector2(1.0 - bob * 0.02, 1.0 + bob * 0.032)
+			var arc_x: float = sin(stem_rot) * 44.0 + shudder_x
+			var arc_y: float = (1.0 - cos(stem_rot)) * 18.0 + bob * 2.4 + blink_dip * 1.4
+			head_pivot.position = _head_base_pos + Vector2(arc_x, arc_y)
+			head_pivot.scale = Vector2(1.0 + bob * 0.028, 1.0 - bob * 0.028)
+			head_pivot.rotation = head_lag_sway * 0.088
 	else:
-		head_pivot.rotation = sway * (0.042 if not _is_landmine else 0.020)
+		var buried_wiggle: float = 0.0
+		if _is_landmine and not _is_armed:
+			var burst_gate: float = maxf(0.0, sin(_idle_time * 1.3 + _idle_phase) - 0.55) * 2.2
+			buried_wiggle = sin(_idle_time * 22.0) * 0.06 * burst_gate
+		head_pivot.rotation = head_lag_sway * (0.048 if not _is_landmine else 0.028) + buried_wiggle
 		if _using_painted_sprite:
-			head_pivot.position.y = _head_base_pos.y + bob * 1.4
+			head_pivot.position = _head_base_pos + Vector2(shudder_x + sway * 1.6, bob * 1.8)
 			if not shoot_active:
-				head_pivot.scale = Vector2(1.0 + bob * 0.032 + blink_dip * 0.02, 1.0 - bob * 0.032 - blink_dip * 0.04)
+				head_pivot.scale = Vector2(1.0 + bob * 0.032, 1.0 - bob * 0.032)
 		else:
-			head_pivot.position.y = bob * 1.8
-			body_node.scale = Vector2(1.0 + bob * 0.024, 1.0 - bob * 0.024)
+			head_pivot.position = Vector2(shudder_x, bob * 2.0)
+			body_node.scale = Vector2(1.0 + bob * 0.026, 1.0 - bob * 0.026)
 
-	if _halo_petals != null:
-		_halo_petals.rotation = sin(_idle_time * 1.8 + _idle_phase) * 0.10
-		var petal_sc: float = 1.0 + sin(_idle_time * 3.4 + _idle_phase) * 0.045
+	if _halo_petals != null and (_active_tween == null or not _active_tween.is_valid()):
+		_halo_petals.rotation = sin(_idle_time * 2.1 + _idle_phase) * 0.13
+		var petal_sc: float = 1.0 + sin(_idle_time * 3.8 + _idle_phase) * 0.055
 		_halo_petals.scale = Vector2(petal_sc, petal_sc)
+
+	if _iron_armor_node != null and _iron_armor_node.visible:
+		var glint: float = 1.0 + maxf(0.0, sin(_idle_time * 2.6 + _idle_phase) - 0.72) * 0.85
+		_iron_armor_node.modulate = Color(glint, glint, minf(glint * 1.04, 1.3), 1.0)
 
 	if _antenna_bulb != null and _is_armed:
 		var blink_speed: float = 12.0 if _plant_id == "cherry_mine" else 6.5
@@ -484,6 +647,24 @@ func _ensure_skeleton_nodes() -> void:
 	vfx_anchor.position = Vector2(0.0, -14.0)
 	rig_root.add_child(vfx_anchor)
 
+	_muzzle_flash_sprite = Sprite2D.new()
+	_muzzle_flash_sprite.name = "MuzzleFlashSprite"
+	_muzzle_flash_sprite.z_index = 6
+	_muzzle_flash_sprite.visible = false
+	var mf_tex: Texture2D = _load_optional_texture(MUZZLE_FLASH_TEX_PATH)
+	if mf_tex != null:
+		_muzzle_flash_sprite.texture = mf_tex
+	rig_root.add_child(_muzzle_flash_sprite)
+
+	_crumb_burst_sprite = Sprite2D.new()
+	_crumb_burst_sprite.name = "CrumbBurstSprite"
+	_crumb_burst_sprite.z_index = 5
+	_crumb_burst_sprite.visible = false
+	var cb_tex: Texture2D = _load_optional_texture(DIRT_CRUMBS_TEX_PATH)
+	if cb_tex != null:
+		_crumb_burst_sprite.texture = cb_tex
+	rig_root.add_child(_crumb_burst_sprite)
+
 
 func _clear_visual_layers() -> void:
 	for container: Node2D in [base_leaves, stem_node, body_node, eyes_node, details_node, overlay_node]:
@@ -534,11 +715,84 @@ func _update_shader_uniforms() -> void:
 		var ft: float = _fusion_flash_timer / 0.42
 		brightness = maxf(brightness, 1.0 + ft * 1.9)
 		_hit_material.set_shader_parameter(&"_TintColor", Color(1.0, 0.96, 0.72, 1.0).lerp(Color.WHITE, 1.0 - ft))
+	elif _sun_glow_timer > 0.0:
+		var st: float = sin((_sun_glow_timer / 0.56) * PI)
+		brightness = maxf(brightness, 1.0 + st * 1.25)
+		_hit_material.set_shader_parameter(&"_TintColor", Color(1.0, 0.96, 0.62, 1.0).lerp(Color.WHITE, 1.0 - st))
 	else:
 		_hit_material.set_shader_parameter(&"_TintColor", Color.WHITE)
 	_hit_material.set_shader_parameter(&"_Brightness", brightness)
 	_hit_material.set_shader_parameter(&"_FlashMix", flash_mix)
 	_hit_material.set_shader_parameter(&"_AshAmount", 0.0)
+
+
+func _trigger_crumb_burst(origin_pos: Vector2, rise_px: float, tint: Color) -> void:
+	if _crumb_burst_sprite == null or _crumb_burst_sprite.texture == null:
+		return
+	_crumb_burst_origin = origin_pos
+	_crumb_burst_rise = rise_px
+	_crumb_burst_timer = 0.28
+	_crumb_burst_sprite.position = origin_pos
+	_crumb_burst_sprite.rotation = fmod(_idle_time * 9.3 + _idle_phase, TAU)
+	_crumb_burst_sprite.scale = Vector2(0.16, 0.16)
+	_crumb_burst_sprite.modulate = tint
+	_crumb_burst_sprite.visible = true
+
+
+func _build_painted_blink_lids(plant_id: String) -> void:
+	if not _using_painted_sprite:
+		return
+	var lid_color: Color
+	var lash_color: Color = OUTLINE_GREEN
+	var eye_specs: Array[Vector4] = []
+	match plant_id:
+		"peashooter":
+			lid_color = Color(0.46, 0.84, 0.20, 1.0)
+			lash_color = OUTLINE_GREEN
+			eye_specs = [Vector4(13.0, -25.5, 9.5, 8.2)]
+		"sunflower":
+			lid_color = Color(0.55, 0.34, 0.15, 1.0)
+			lash_color = OUTLINE_WARM
+			eye_specs = [Vector4(-8.5, -24.5, 6.2, 6.8), Vector4(9.5, -24.5, 6.2, 6.8)]
+		"pea_sunflower":
+			lid_color = Color(0.56, 0.86, 0.22, 1.0)
+			lash_color = OUTLINE_GREEN
+			eye_specs = [Vector4(12.2, -24.8, 10.2, 8.6)]
+		"cherry_shooter":
+			lid_color = Color(0.84, 0.14, 0.24, 1.0)
+			lash_color = OUTLINE_CRIMSON
+			eye_specs = [Vector4(13.8, -16.8, 9.6, 5.8)]
+		"wall_nut":
+			lid_color = Color(0.75, 0.50, 0.25, 1.0)
+			lash_color = OUTLINE_WARM
+			eye_specs = [Vector4(-6.0, -78.5, 11.0, 11.5), Vector4(22.5, -78.5, 12.0, 11.8)]
+		_:
+			return
+
+	_blink_lids = Node2D.new()
+	_blink_lids.name = "PaintedBlinkLids"
+	_blink_lids.visible = false
+	eyes_node.add_child(_blink_lids)
+	for spec: Vector4 in eye_specs:
+		var c: Vector2 = Vector2(spec.x, spec.y)
+		var rx: float = spec.z
+		var ry: float = spec.w
+		_add_ellipse_child(_blink_lids, c, rx, ry, lid_color, 14)
+		var arc: PackedVector2Array = PackedVector2Array([
+			c + Vector2(-rx * 0.82, 0.0),
+			c + Vector2(-rx * 0.35, ry * 0.35),
+			c + Vector2(rx * 0.35, ry * 0.35),
+			c + Vector2(rx * 0.82, 0.0),
+		])
+		var lash: Line2D = Line2D.new()
+		lash.points = arc
+		lash.width = 2.8
+		lash.default_color = lash_color
+		lash.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		lash.end_cap_mode = Line2D.LINE_CAP_ROUND
+		lash.joint_mode = Line2D.LINE_JOINT_ROUND
+		lash.antialiased = true
+		_blink_lids.add_child(lash)
 
 
 func _kill_active_tween() -> void:

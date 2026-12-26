@@ -185,6 +185,16 @@ func play_plant_pop() -> void:
 		rig.play_plant_pop()
 
 
+func play_produce_sun() -> void:
+	if rig != null:
+		rig.play_produce_sun()
+
+
+func play_muzzle_flash() -> void:
+	if rig != null:
+		rig.play_muzzle_flash()
+
+
 func play_shoot(attack_rate: float) -> void:
 	if rig != null:
 		rig.play_shoot(attack_rate)

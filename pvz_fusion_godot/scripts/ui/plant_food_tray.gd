@@ -20,12 +20,16 @@ var _press_local_pos: Vector2 = Vector2.ZERO
 var _last_viewport_pos: Vector2 = Vector2.ZERO
 var _ui_built: bool = false
 
+var _style_empty_chrome: StyleBoxEmpty = null
 var _style_normal: StyleBoxFlat = null
 var _style_selected: StyleBoxFlat = null
 var _style_empty: StyleBoxFlat = null
 var _slot_filled_style: StyleBoxFlat = null
 var _slot_empty_style: StyleBoxFlat = null
+var _tray_tex: Texture2D = null
+var _tray_bg: TextureRect = null
 
+var _title_label: Label = null
 var _count_label: Label = null
 var _slot_panels: Array[PanelContainer] = []
 var _slot_icons: Array[TextureRect] = []
@@ -376,56 +380,57 @@ func _ensure_ui_built() -> void:
 		return
 	_ui_built = true
 
+	_tray_tex = UiTheme.load_ui_texture("hud_plant_food_tray")
+	_style_empty_chrome = UiTheme.make_empty_stylebox(0, 0)
 	_style_normal = UiTheme.make_panel_style(Color(0.06, 0.24, 0.13, 0.96), Color(0.28, 0.88, 0.40, 1.0), 3, 16, 6, 8, 8)
 	_style_selected = UiTheme.make_panel_style(Color(0.10, 0.38, 0.18, 0.98), Color(0.68, 1.0, 0.36, 1.0), 4, 16, 8, 8, 8)
 	_style_empty = UiTheme.make_panel_style(Color(0.09, 0.16, 0.12, 0.92), Color(0.24, 0.42, 0.30, 0.90), 3, 16, 4, 8, 8)
-	_slot_filled_style = UiTheme.make_panel_style(Color(0.12, 0.46, 0.20, 0.96), Color(0.56, 1.0, 0.44, 1.0), 2, 11, 2, 4, 4)
-	_slot_empty_style = UiTheme.make_panel_style(Color(0.04, 0.11, 0.07, 0.92), Color(0.16, 0.30, 0.20, 0.85), 2, 11, 0, 4, 4)
+	_slot_filled_style = UiTheme.make_panel_style(Color(0.24, 0.96, 0.40, 0.34), Color(0.76, 1.0, 0.56, 0.92), 2, 20, 0, 2, 2)
+	_slot_empty_style = UiTheme.make_panel_style(Color(0.0, 0.0, 0.0, 0.0), Color(0.0, 0.0, 0.0, 0.0), 0, 20, 0, 2, 2)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.name = "PlantFoodLayout"
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override(&"separation", 6)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override(&"separation", 2)
 	add_child(vbox)
 
-	var header: HBoxContainer = HBoxContainer.new()
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_child(header)
+	# Sculpted horizontal 4-socket PvZ2 Plant Food energy pod capsule!
+	var capsule_host: Control = Control.new()
+	capsule_host.name = "CapsuleHost"
+	capsule_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capsule_host.custom_minimum_size = Vector2(204.0, 74.0)
+	capsule_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_child(capsule_host)
 
-	var title_lbl: Label = Label.new()
-	title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_lbl.text = "PLANT FOOD"
-	title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UiTheme.style_label(title_lbl, 13, Color(0.76, 1.0, 0.56, 1.0), 2)
-	header.add_child(title_lbl)
-
-	_count_label = Label.new()
-	_count_label.name = "CountLabel"
-	_count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_count_label.text = "0/4"
-	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiTheme.style_label(_count_label, 14, UiTheme.GOLD_BRIGHT, 2)
-	header.add_child(_count_label)
-
-	var grid: GridContainer = GridContainer.new()
-	grid.name = "LeafSlotsGrid"
-	grid.columns = 2
-	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override(&"h_separation", 8)
-	grid.add_theme_constant_override(&"v_separation", 8)
-	vbox.add_child(grid)
+	if _tray_tex != null:
+		add_theme_stylebox_override(&"panel", _style_empty_chrome)
+		_tray_bg = TextureRect.new()
+		_tray_bg.name = "TrayFrame"
+		_tray_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tray_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_tray_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_tray_bg.stretch_mode = TextureRect.STRETCH_SCALE
+		_tray_bg.texture = _tray_tex
+		capsule_host.add_child(_tray_bg)
 
 	_slot_panels.clear()
 	_slot_icons.clear()
+	var socket_x_anchors: Array[float] = [0.240, 0.413, 0.587, 0.760]
 	for i: int in range(MAX_SLOTS):
+		var ax: float = socket_x_anchors[i]
 		var slot_panel: PanelContainer = PanelContainer.new()
 		slot_panel.name = "LeafSlot_%d" % i
 		slot_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slot_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		grid.add_child(slot_panel)
+		slot_panel.anchor_left = ax
+		slot_panel.anchor_right = ax
+		slot_panel.anchor_top = 0.50
+		slot_panel.anchor_bottom = 0.50
+		slot_panel.offset_left = -18.0
+		slot_panel.offset_right = 18.0
+		slot_panel.offset_top = -18.0
+		slot_panel.offset_bottom = 18.0
+		capsule_host.add_child(slot_panel)
 
 		var icon: TextureRect = TextureRect.new()
 		icon.name = "LeafIcon"
@@ -439,18 +444,48 @@ func _ensure_ui_built() -> void:
 		_slot_panels.append(slot_panel)
 		_slot_icons.append(icon)
 
+	var caption_row: HBoxContainer = HBoxContainer.new()
+	caption_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	caption_row.add_theme_constant_override(&"separation", 8)
+	vbox.add_child(caption_row)
+
+	_title_label = Label.new()
+	_title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title_label.text = "PLANT FOOD"
+	UiTheme.style_label(_title_label, 14, Color(0.76, 1.0, 0.52, 1.0), 4)
+	caption_row.add_child(_title_label)
+
+	_count_label = Label.new()
+	_count_label.name = "CountLabel"
+	_count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_count_label.text = "0/4"
+	UiTheme.style_label(_count_label, 15, UiTheme.GOLD_BRIGHT, 4)
+	caption_row.add_child(_count_label)
+
 
 func _refresh_visuals() -> void:
 	if not _ui_built:
 		return
 
-	if _is_selected or _drag_active:
-		add_theme_stylebox_override(&"panel", _style_selected)
-	elif _current_count > 0:
-		add_theme_stylebox_override(&"panel", _style_normal)
+	if _tray_bg != null and _tray_tex != null:
+		add_theme_stylebox_override(&"panel", _style_empty_chrome)
+		if _is_selected or _drag_active:
+			_tray_bg.modulate = Color(1.18, 1.24, 1.12, 1.0)
+		elif _current_count > 0:
+			_tray_bg.modulate = Color.WHITE
+		else:
+			_tray_bg.modulate = Color(0.76, 0.80, 0.78, 0.94)
 	else:
-		add_theme_stylebox_override(&"panel", _style_empty)
+		if _is_selected or _drag_active:
+			add_theme_stylebox_override(&"panel", _style_selected)
+		elif _current_count > 0:
+			add_theme_stylebox_override(&"panel", _style_normal)
+		else:
+			add_theme_stylebox_override(&"panel", _style_empty)
 
+	if _title_label != null:
+		_title_label.text = "TAP PLANT!" if (_is_selected or _drag_active) else "PLANT FOOD"
 	if _count_label != null:
 		_count_label.text = "%d/%d" % [_current_count, _max_count]
 
@@ -465,8 +500,8 @@ func _refresh_visuals() -> void:
 		slot_panel.add_theme_stylebox_override(&"panel", _slot_filled_style if filled else _slot_empty_style)
 		if filled:
 			slot_icon.texture = lit_tex
-			slot_icon.modulate = Color(1.08, 1.15, 1.05, 1.0) if (_is_selected or _drag_active) else Color.WHITE
+			slot_icon.modulate = Color(1.14, 1.22, 1.08, 1.0) if (_is_selected or _drag_active) else Color.WHITE
 		else:
 			slot_icon.texture = dim_tex
-			slot_icon.modulate = Color(0.55, 0.65, 0.58, 0.45)
+			slot_icon.modulate = Color(0.42, 0.56, 0.46, 0.24)
 	tooltip_text = "Plant Food (%d/%d) — Tap or Drag onto any plant for its Super Ability!" % [_current_count, _max_count]

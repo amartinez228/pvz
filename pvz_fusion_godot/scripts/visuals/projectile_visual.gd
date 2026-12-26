@@ -14,6 +14,9 @@ var _pulse_time: float = 0.0
 var _using_painted_sprite: bool = false
 
 var _shadow_sprite: Sprite2D = null
+var _trail_root: Node2D = null
+var _trail_outer: Polygon2D = null
+var _trail_inner: Polygon2D = null
 var _main_sprite: Sprite2D = null
 var _base_sprite_scale: Vector2 = Vector2.ONE
 
@@ -31,6 +34,8 @@ func setup(projectile_id: String, faction: String = "PLANT") -> void:
 			_main_sprite.visible = false
 		if _shadow_sprite != null:
 			_shadow_sprite.visible = false
+		if _trail_root != null:
+			_trail_root.visible = false
 		queue_redraw()
 
 
@@ -56,6 +61,9 @@ func _process(delta: float) -> void:
 			_main_sprite.scale = _base_sprite_scale * sun_pulse
 		elif _projectile_id == "cherry_pea" or _projectile_id == "potato_pea":
 			_main_sprite.rotation = sin(_pulse_time * 9.0) * 0.12
+		if _trail_root != null and _trail_root.visible:
+			var shimmer: float = 0.88 + 0.16 * sin(_pulse_time * 24.0)
+			_trail_root.scale = Vector2(shimmer, 0.94 + 0.08 * cos(_pulse_time * 18.0))
 		return
 
 	if _projectile_id == "rolling_nut":
@@ -96,6 +104,28 @@ func _try_setup_painted_sprite() -> bool:
 		_main_sprite.centered = true
 		add_child(_main_sprite)
 
+	_ensure_painted_trail()
+	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id == "zombie_pea") else 1.0
+	var trail_col: Color = _get_trail_color(_projectile_id)
+	var trail_len: float = 42.0 if _projectile_id == "super_cherry_bomb" else (30.0 if _projectile_id != "rolling_nut" else 22.0)
+	var trail_h: float = 15.0 if _projectile_id == "super_cherry_bomb" else 9.5
+	_trail_outer.polygon = PackedVector2Array([
+		Vector2(0.0, -trail_h),
+		Vector2(-dir_sign * trail_len, -trail_h * 0.18),
+		Vector2(-dir_sign * trail_len * 1.18, 0.0),
+		Vector2(-dir_sign * trail_len, trail_h * 0.18),
+		Vector2(0.0, trail_h),
+	])
+	_trail_outer.color = Color(trail_col.r, trail_col.g, trail_col.b, 0.36)
+	_trail_inner.polygon = PackedVector2Array([
+		Vector2(0.0, -trail_h * 0.54),
+		Vector2(-dir_sign * trail_len * 0.72, 0.0),
+		Vector2(0.0, trail_h * 0.54),
+	])
+	_trail_inner.color = Color(1.0, 0.98, 0.86, 0.44)
+	_trail_root.visible = true
+	move_child(_trail_root, _main_sprite.get_index())
+
 	var target_px: float = 42.0
 	match _projectile_id:
 		"super_cherry_bomb":
@@ -119,6 +149,38 @@ func _try_setup_painted_sprite() -> bool:
 	_main_sprite.flip_h = (_faction == "ZOMBIE" and _projectile_id != "zombie_pea")
 	_main_sprite.visible = true
 	return true
+
+
+func _ensure_painted_trail() -> void:
+	if _trail_root != null:
+		return
+	_trail_root = Node2D.new()
+	_trail_root.name = "CometTrail"
+	add_child(_trail_root)
+	_trail_outer = Polygon2D.new()
+	_trail_outer.name = "OuterStreak"
+	_trail_root.add_child(_trail_outer)
+	_trail_inner = Polygon2D.new()
+	_trail_inner.name = "InnerStreak"
+	_trail_root.add_child(_trail_inner)
+
+
+func _get_trail_color(proj_id: String) -> Color:
+	match proj_id:
+		"small_sun_pea":
+			return Color(1.0, 0.86, 0.16, 1.0)
+		"cherry_pea":
+			return Color(1.0, 0.24, 0.36, 1.0)
+		"super_cherry_bomb":
+			return Color(1.0, 0.38, 0.12, 1.0)
+		"potato_pea":
+			return Color(0.96, 0.72, 0.30, 1.0)
+		"rolling_nut":
+			return Color(0.86, 0.66, 0.38, 1.0)
+		"zombie_pea":
+			return Color(0.76, 0.90, 0.20, 1.0)
+		_:
+			return Color(0.46, 0.96, 0.26, 1.0)
 
 
 func _draw() -> void:

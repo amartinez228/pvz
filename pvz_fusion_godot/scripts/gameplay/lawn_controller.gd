@@ -16,7 +16,7 @@ const MAX_SUN: int = 50000
 const SKY_SUN_AMOUNT: int = 25
 const SUN_COUNTER_TARGET_WORLD: Vector2 = Vector2(108.0, 56.0)
 const PLANT_FOOD_TARGET_WORLD: Vector2 = Vector2(114.0, 956.0)
-const CORPSE_CLEANUP_SEC: float = 0.65
+const CORPSE_CLEANUP_SEC: float = 0.86
 
 const MAX_PLANT_FOOD: int = 4
 const STARTING_PLANT_FOOD: int = 1
@@ -116,6 +116,10 @@ var _last_preview_result_id: String = ""
 
 var _event_bus_connected: bool = false
 var _nodes_initialized: bool = false
+var _shake_timer: float = 0.0
+var _shake_duration: float = 0.20
+var _shake_magnitude: float = 0.0
+var _shake_phase: float = 0.0
 
 
 func _ready() -> void:
@@ -139,6 +143,7 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			_reset_camera_shake()
 			if _drag_active or _sun_swipe_active or _plant_food_drag_active:
 				_drag_active = false
 				_drag_plant_id = ""
@@ -147,6 +152,39 @@ func _notification(what: int) -> void:
 				_plant_food_drag_pointer_index = -1
 				_sun_swipe_active = false
 				_clear_highlight()
+
+
+func _process(delta: float) -> void:
+	if _is_gameplay_paused():
+		return
+	if _shake_timer > 0.0:
+		_shake_timer = maxf(_shake_timer - delta, 0.0)
+		_shake_phase += delta * 54.0
+		if _camera != null:
+			if _shake_timer > 0.0:
+				var falloff: float = _shake_timer / maxf(_shake_duration, 0.01)
+				var amp: float = _shake_magnitude * falloff * falloff
+				_camera.offset = Vector2(sin(_shake_phase * 1.1) * amp, cos(_shake_phase * 1.7) * amp * 0.72)
+			else:
+				_shake_magnitude = 0.0
+				_camera.offset = Vector2.ZERO
+		elif _shake_timer <= 0.0:
+			_shake_magnitude = 0.0
+
+
+func trigger_camera_shake(magnitude_px: float = 9.0, duration_sec: float = 0.22) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	_shake_magnitude = maxf(_shake_magnitude, magnitude_px)
+	_shake_duration = maxf(duration_sec, 0.08)
+	_shake_timer = maxf(_shake_timer, _shake_duration)
+
+
+func _reset_camera_shake() -> void:
+	_shake_timer = 0.0
+	_shake_magnitude = 0.0
+	if _camera != null:
+		_camera.offset = Vector2.ZERO
 
 
 # ------------------------------------------------------------------------------
@@ -247,6 +285,7 @@ func stop_level() -> void:
 	_intro_stage_timer = 0.0
 	_intro_plant_banner_timer = 0.0
 	_clear_intro_preview_zombies()
+	_reset_camera_shake()
 	if _camera != null:
 		_camera.position = CAMERA_HOME_POS
 	if was_in_intro:
@@ -339,6 +378,7 @@ func skip_level_intro() -> void:
 	_intro_stage_timer = 0.0
 	_intro_plant_banner_timer = 0.0
 	_clear_intro_preview_zombies()
+	_reset_camera_shake()
 	if _camera != null:
 		_camera.position = CAMERA_HOME_POS
 	_emit_bus(&"level_intro_stage_changed", ["complete"])
@@ -996,6 +1036,10 @@ func try_place_or_fuse(lane: int, col: int, plant_id: String) -> Dictionary:
 		_vfx_manager.spawn_fusion_burst(world_pos, triggered_cherry_fuse_blast)
 		if not recipe.vfx_scene.is_empty():
 			_vfx_manager.spawn_vfx(recipe.vfx_scene, world_pos)
+	if triggered_cherry_fuse_blast:
+		trigger_camera_shake(10.0, 0.24)
+	else:
+		trigger_camera_shake(4.5, 0.14)
 	_emit_bus(&"sfx_requested", ["fusion"])
 
 	return {
@@ -1369,6 +1413,7 @@ func _handle_trigger_explosion(
 	var world_pos: Vector2 = _grid.continuous_cell_to_world(center_cell)
 	if _vfx_manager != null:
 		_vfx_manager.spawn_explosion(world_pos, radius_cells * CELL_SIZE.x, is_sun_bomb)
+	trigger_camera_shake(11.0 if radius_cells >= 1.5 else 7.5, 0.24)
 	_emit_bus(&"sfx_requested", ["explosion"])
 	return result
 
@@ -1524,6 +1569,7 @@ func _process_sim_events(events: Array[Dictionary]) -> void:
 				var world_pos: Vector2 = _grid.continuous_cell_to_world(pos_cell)
 				if _vfx_manager != null:
 					_vfx_manager.spawn_explosion(world_pos, radius_cells * CELL_SIZE.x, false)
+				trigger_camera_shake(6.5, 0.16)
 				_emit_bus(&"sfx_requested", ["explosion"])
 				if not _sim.has_projectile(shot_id):
 					_remove_projectile_visual(shot_id)

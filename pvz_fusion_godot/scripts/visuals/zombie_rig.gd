@@ -13,7 +13,10 @@ const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
 const CONE_DAMAGED_TEX_PATH: String = "res://assets/art/props/cone_damaged.png"
 const BUCKET_DAMAGED_TEX_PATH: String = "res://assets/art/props/bucket_damaged.png"
 const ZOMBIE_ARM_TEX_PATH: String = "res://assets/art/props/zombie_arm.png"
+const DIRT_CRUMBS_TEX_PATH: String = "res://assets/art/vfx/vfx_dirt_crumbs.png"
 const PARTS_DIR: String = "res://assets/art/parts/zombies/"
+const DEBRIS_GRAVITY: float = 980.0
+const DEBRIS_GROUND_Y: float = 42.0
 
 const OUTLINE_DARK: Color = Color(0.11, 0.13, 0.14, 1.0)
 const SKIN_ZOMBIE: Color = Color(0.58, 0.70, 0.53, 1.0)
@@ -66,10 +69,18 @@ var _jaw_pivot: Node2D = null
 var _head_sprite: Sprite2D = null
 var _armor_sprite: Sprite2D = null
 var _flag_sprite: Sprite2D = null
+var _armor_base_pos: Vector2 = Vector2.ZERO
+var _armor_base_rot: float = 0.0
+var _hit_recoil_impulse: float = 0.0
+var _hat_rattle_timer: float = 0.0
+var _chomp_crumb_sprite: Sprite2D = null
+var _chomp_crumb_timer: float = 0.0
+var _chomp_crumb_origin: Vector2 = Vector2.ZERO
+var _ash_eyes_node: Node2D = null
 var _pf_sparkle_overlay: _PlantFoodSparkleOverlay = null
 var _active_tween: Tween = null
 var _action_tween: Tween = null
-var _debris_nodes: Array[Node2D] = []
+var _debris_entries: Array[Dictionary] = []
 
 
 class _PlantFoodSparkleOverlay extends Node2D:
@@ -122,6 +133,16 @@ func setup(zombie_data: ZombieData) -> void:
 	_head_sprite = null
 	_armor_sprite = null
 	_flag_sprite = null
+	_armor_base_pos = Vector2.ZERO
+	_armor_base_rot = 0.0
+	_hit_recoil_impulse = 0.0
+	_hat_rattle_timer = 0.0
+	_chomp_crumb_timer = 0.0
+	if _chomp_crumb_sprite != null:
+		_chomp_crumb_sprite.visible = false
+	if _ash_eyes_node != null and is_instance_valid(_ash_eyes_node):
+		_ash_eyes_node.queue_free()
+	_ash_eyes_node = null
 	if plant_food_aura != null:
 		plant_food_aura.visible = false
 	if _pf_sparkle_overlay != null:
@@ -146,6 +167,8 @@ func setup(zombie_data: ZombieData) -> void:
 	if not _try_build_articulated_painted_zombie(_zombie_id, _armor_type):
 		if not _try_build_painted_zombie(_zombie_id, _armor_type):
 			_build_zombie_artwork(_zombie_id, _armor_type)
+	_armor_base_pos = armor_pivot.position
+	_armor_base_rot = armor_pivot.rotation
 	_apply_parent_material_recursive(body_pivot)
 	_update_shader_uniforms()
 
@@ -171,11 +194,26 @@ func play_bite_lunge() -> void:
 	if _is_dead or not is_inside_tree():
 		return
 	_kill_action_tween()
+	var base_head_x: float = -4.0 if _using_articulated_puppet else -2.0
 	_action_tween = create_tween()
-	_action_tween.tween_property(torso_pivot, "rotation", -0.32, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_action_tween.parallel().tween_property(head_pivot, "position:x", -10.0, 0.09)
-	_action_tween.tween_property(torso_pivot, "rotation", -0.10, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	_action_tween.parallel().tween_property(head_pivot, "position:x", -2.0, 0.16)
+	# Beat 1: Rear back & snap jaw WIDE open in anticipation
+	_action_tween.tween_property(torso_pivot, "rotation", -0.04, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "position:x", base_head_x + 3.0, 0.07)
+	if _jaw_pivot != null:
+		_action_tween.parallel().tween_property(_jaw_pivot, "rotation", -0.56, 0.07)
+	# Beat 2: Hard forward chomp crunch + green leaf crumb burst!
+	_action_tween.tween_callback(func() -> void:
+		_trigger_crumb_burst(Vector2(-34.0, -32.0), Color(0.84, 1.0, 0.72, 0.96))
+	)
+	_action_tween.tween_property(torso_pivot, "rotation", -0.36, 0.09).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "position:x", base_head_x - 11.0, 0.09)
+	if _jaw_pivot != null:
+		_action_tween.parallel().tween_property(_jaw_pivot, "rotation", 0.05, 0.09)
+	# Beat 3: Chew settle recovery
+	_action_tween.tween_property(torso_pivot, "rotation", -0.12, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_action_tween.parallel().tween_property(head_pivot, "position:x", base_head_x, 0.16)
+	if _jaw_pivot != null:
+		_action_tween.parallel().tween_property(_jaw_pivot, "rotation", -0.18, 0.16)
 
 
 func play_shoot() -> void:
@@ -229,6 +267,9 @@ func play_vault(duration: float) -> void:
 
 func play_hit_flash() -> void:
 	_flash_timer = HIT_FLASH_DURATION
+	_hit_recoil_impulse = 1.0
+	if armor_pivot != null and armor_pivot.visible and not _armor_broken:
+		_hat_rattle_timer = 0.26
 	_update_shader_uniforms()
 
 
@@ -299,33 +340,87 @@ func play_death(ash_burned: bool = false) -> void:
 	_kill_all_tweens()
 
 	if ash_burned:
+		# On explosive ash-kills, restore silhouette head/front_arm & drop fresh same-tick pop-offs
+		# so the iconic charcoal zombie with wide white cartoon eyes always appears!
+		head_pivot.visible = true
+		front_arm.visible = true
+		var d_idx: int = _debris_entries.size() - 1
+		while d_idx >= 0:
+			var entry: Dictionary = _debris_entries[d_idx]
+			if _as_float(entry.get("age", 1.0), 1.0) < 0.05:
+				var raw_dn: Variant = entry.get("node", null)
+				if raw_dn is Node2D and is_instance_valid(raw_dn as Node2D):
+					(raw_dn as Node2D).queue_free()
+				_debris_entries.remove_at(d_idx)
+			d_idx -= 1
 		if _hit_material != null:
 			_hit_material.set_shader_parameter(&"_AshAmount", 1.0)
 			_hit_material.set_shader_parameter(&"_Brightness", 1.0)
 			_hit_material.set_shader_parameter(&"_FlashMix", 0.0)
+		_spawn_ash_cartoon_eyes()
 		if is_inside_tree():
 			_active_tween = create_tween()
-			_active_tween.tween_interval(0.28)
-			_active_tween.tween_property(body_pivot, "scale", Vector2(1.12, 0.14), 0.36).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-			_active_tween.parallel().tween_property(body_pivot, "modulate:a", 0.0, 0.38)
-			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.35)
+			# Iconic PvZ stunned charcoal pause + quick cartoon blink before crumbling to ash!
+			_active_tween.tween_interval(0.18)
+			if _ash_eyes_node != null:
+				_active_tween.tween_property(_ash_eyes_node, "scale:y", 0.12, 0.04)
+				_active_tween.tween_property(_ash_eyes_node, "scale:y", 1.0, 0.05)
+			_active_tween.tween_interval(0.12)
+			_active_tween.tween_callback(func() -> void:
+				_trigger_crumb_burst(Vector2(0.0, 18.0), Color(0.28, 0.26, 0.26, 0.90))
+			)
+			_active_tween.tween_property(body_pivot, "scale", Vector2(1.22, 0.09), 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			_active_tween.parallel().tween_property(body_pivot, "modulate:a", 0.0, 0.36)
+			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.34)
 	else:
 		if is_inside_tree():
 			_active_tween = create_tween()
-			_active_tween.tween_property(body_pivot, "rotation", 1.48, 0.42).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-			_active_tween.parallel().tween_property(body_pivot, "position:y", 52.0, 0.42)
-			_active_tween.tween_property(body_pivot, "modulate:a", 0.0, 0.35)
-			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.35)
+			# Weighty stumble-back, limp arms, and bounce collapse with turf dust puff!
+			_active_tween.tween_property(body_pivot, "rotation", -0.14, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_active_tween.tween_property(body_pivot, "rotation", 1.52, 0.38).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			_active_tween.parallel().tween_property(body_pivot, "position:y", 54.0, 0.38)
+			_active_tween.parallel().tween_property(back_arm, "rotation", 0.65, 0.26)
+			_active_tween.parallel().tween_property(front_arm, "rotation", 0.85, 0.26)
+			_active_tween.tween_callback(func() -> void:
+				_trigger_crumb_burst(Vector2(24.0, 32.0), Color(0.76, 0.72, 0.64, 0.78))
+			)
+			_active_tween.tween_property(body_pivot, "modulate:a", 0.0, 0.34)
+			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.32)
 
 
 func _process(delta: float) -> void:
 	_anim_time += delta
+
+	# Always tick airborne parabolic debris and crumb bursts (even after zombie death!)
+	_tick_debris(delta)
+	if _chomp_crumb_timer > 0.0 and _chomp_crumb_sprite != null:
+		_chomp_crumb_timer = maxf(_chomp_crumb_timer - delta, 0.0)
+		var ct: float = 1.0 - (_chomp_crumb_timer / 0.28)
+		var c_sc: float = lerpf(0.16, 0.46, clampf(ct * 1.3, 0.0, 1.0))
+		_chomp_crumb_sprite.scale = Vector2(c_sc, c_sc)
+		_chomp_crumb_sprite.position = _chomp_crumb_origin + Vector2(-14.0 * ct, -12.0 * ct + 34.0 * ct * ct)
+		_chomp_crumb_sprite.modulate.a = clampf(1.0 - ct * ct, 0.0, 1.0)
+		if _chomp_crumb_timer <= 0.0:
+			_chomp_crumb_sprite.visible = false
 
 	if _flash_timer > 0.0:
 		_flash_timer = maxf(_flash_timer - delta, 0.0)
 		_update_shader_uniforms()
 	elif _has_plant_food_glow and not _is_dead:
 		_update_shader_uniforms()
+
+	if _hit_recoil_impulse > 0.0:
+		_hit_recoil_impulse = maxf(_hit_recoil_impulse - delta * 5.6, 0.0)
+
+	if _hat_rattle_timer > 0.0:
+		_hat_rattle_timer = maxf(_hat_rattle_timer - delta, 0.0)
+		if armor_pivot != null and armor_pivot.visible:
+			var rt: float = _hat_rattle_timer / 0.26
+			armor_pivot.rotation = _armor_base_rot + sin(_anim_time * 58.0) * 0.26 * rt
+			armor_pivot.position = _armor_base_pos + Vector2(sin(_anim_time * 42.0) * 2.5 * rt, -absf(sin(_anim_time * 34.0)) * 7.5 * rt)
+	elif armor_pivot != null and armor_pivot.visible and not _is_dead:
+		armor_pivot.rotation = _armor_base_rot
+		armor_pivot.position = _armor_base_pos
 
 	if _has_plant_food_glow and not _is_dead and _pf_sparkle_overlay != null:
 		_pf_sparkle_overlay.elapsed = _anim_time
@@ -334,30 +429,33 @@ func _process(delta: float) -> void:
 	if _is_dead or _is_vaulting:
 		return
 
+	var recoil_head_kick: float = _hit_recoil_impulse * 0.22
+	var recoil_torso_kick: float = _hit_recoil_impulse * 0.08
+
 	if _using_painted_sprite and not _using_articulated_puppet:
 		if _is_eating:
 			var chomp_s: float = sin(_anim_time * 11.0 + _anim_phase)
 			body_pivot.position.y = 46.0 - absf(chomp_s) * 2.4
 			if _action_tween == null or not _action_tween.is_valid():
-				torso_pivot.rotation = -0.10 + chomp_s * 0.075
+				torso_pivot.rotation = -0.10 + chomp_s * 0.075 + recoil_torso_kick
 				torso_pivot.scale = Vector2(1.0 + chomp_s * 0.035, 1.0 - chomp_s * 0.035)
 		elif _is_walking:
 			var s_freq: float = (5.4 if _zombie_id != "polevaulter_zombie" else 8.8) * _walk_speed_scale
 			var step: float = sin(_anim_time * s_freq + _anim_phase)
 			var lift_s: float = absf(cos(_anim_time * s_freq + _anim_phase))
-			body_pivot.position.y = 46.0 - lift_s * 5.2
-			torso_pivot.rotation = -0.05 + step * 0.065 + (0.08 if _limb_stage >= 1 else 0.0)
+			body_pivot.position.y = 46.0 - lift_s * 5.6
+			torso_pivot.rotation = -0.05 + step * 0.072 + (0.08 if _limb_stage >= 1 else 0.0) + recoil_torso_kick
 			torso_pivot.scale = Vector2(1.0 + lift_s * 0.028, 1.0 - lift_s * 0.028)
 		else:
 			var idle_s: float = sin(_anim_time * 2.2 + _anim_phase)
 			body_pivot.position.y = 46.0
-			torso_pivot.rotation = idle_s * 0.035
+			torso_pivot.rotation = idle_s * 0.035 + recoil_torso_kick
 			torso_pivot.scale = Vector2(1.0 + idle_s * 0.018, 1.0 - idle_s * 0.018)
 		return
 
 	if _flag_sprite != null:
-		_flag_sprite.rotation = sin(_anim_time * 6.8 + _anim_phase) * 0.08
-		_flag_sprite.skew = sin(_anim_time * 8.4 + _anim_phase) * 0.07
+		_flag_sprite.rotation = sin(_anim_time * 6.8 + _anim_phase) * 0.09
+		_flag_sprite.skew = sin(_anim_time * 8.6 + _anim_phase) * 0.08
 
 	if _flag_cloth != null:
 		var wave: float = sin(_anim_time * 7.5 + _anim_phase) * 5.0
@@ -371,41 +469,68 @@ func _process(delta: float) -> void:
 			Vector2(0.0, 6.0),
 		])
 
+	var action_busy: bool = (_action_tween != null and _action_tween.is_valid())
 	if _is_eating:
-		var chomp: float = sin(_anim_time * 11.5 + _anim_phase)
-		if _action_tween == null or not _action_tween.is_valid():
-			torso_pivot.rotation = -0.14 + chomp * 0.09
-			head_pivot.rotation = -0.06 + chomp * 0.11
-		back_arm.rotation = -0.45 + chomp * 0.28
-		front_arm.rotation = -0.35 - chomp * 0.30
-		back_leg.rotation = 0.06
-		front_leg.rotation = -0.06
-		if _jaw_pivot != null:
-			_jaw_pivot.rotation = -0.36 * (0.5 + 0.5 * chomp)
+		var chomp: float = sin(_anim_time * 11.8 + _anim_phase)
+		if not action_busy:
+			torso_pivot.rotation = -0.16 + chomp * 0.10 + recoil_torso_kick
+			head_pivot.rotation = -0.08 + sin(_anim_time * 11.8 + _anim_phase - 0.35) * 0.12 + recoil_head_kick
+			if _jaw_pivot != null:
+				_jaw_pivot.rotation = -0.38 * (0.5 + 0.5 * chomp)
+		back_arm.rotation = -0.48 + chomp * 0.30
+		front_arm.rotation = -0.38 - chomp * 0.32
+		back_leg.rotation = 0.08
+		back_leg.scale = Vector2.ONE
+		back_leg.position.y = 0.0
+		front_leg.rotation = -0.08
+		front_leg.scale = Vector2.ONE
+		front_leg.position.y = 0.0
+		body_pivot.position.y = 46.0 - absf(chomp) * 2.2
 	elif _is_walking:
-		var stride_freq: float = (5.4 if _zombie_id != "polevaulter_zombie" else 8.8) * _walk_speed_scale
-		var stride: float = sin(_anim_time * stride_freq + _anim_phase)
-		var lift: float = absf(cos(_anim_time * stride_freq + _anim_phase))
-		var stumble_boost: float = 0.08 if _limb_stage >= 2 else 0.0
-		back_leg.rotation = stride * (0.40 + stumble_boost)
-		front_leg.rotation = -stride * (0.40 + stumble_boost)
-		body_pivot.position.y = 46.0 - lift * 4.5
-		if _action_tween == null or not _action_tween.is_valid():
-			torso_pivot.rotation = -0.07 + stride * 0.075 + (0.06 if _limb_stage >= 1 else 0.0)
-			head_pivot.rotation = -0.04 + sin(_anim_time * stride_freq * 0.5 + _anim_phase) * 0.09
-		back_arm.rotation = -0.22 - stride * 0.24
-		front_arm.rotation = -0.14 + stride * 0.26
+		var is_athlete: bool = (_zombie_id == "polevaulter_zombie")
+		var stride_freq: float = (4.8 if not is_athlete else 8.8) * _walk_speed_scale
+		var p: float = fposmod(_anim_time * stride_freq + _anim_phase, TAU)
+		# Authentic asymmetric PvZ2 shambling limp (skewed swing + heavy grounded drag!)
+		var limp_front: float = sin(p) + (0.26 * sin(2.0 * p - 0.55) if not is_athlete else 0.10 * sin(2.0 * p))
+		var limp_back: float = sin(p + PI) + (0.26 * sin(2.0 * p + 0.35) if not is_athlete else 0.10 * sin(2.0 * p + PI))
+		var stumble_boost: float = 0.10 if _limb_stage >= 2 else 0.0
+		var stride_amp: float = (0.48 if is_athlete else 0.38) + stumble_boost
+		front_leg.rotation = -limp_front * stride_amp
+		back_leg.rotation = -limp_back * stride_amp
+
+		# Subtle knee-compression & foot-lift during swing phase so steps feel grounded
+		var front_lift: float = maxf(0.0, cos(p))
+		var back_lift: float = maxf(0.0, cos(p + PI))
+		front_leg.scale = Vector2(1.0 + front_lift * 0.03, 1.0 - front_lift * 0.10)
+		front_leg.position.y = -front_lift * (5.5 if is_athlete else 3.8)
+		back_leg.scale = Vector2(1.0 + back_lift * 0.03, 1.0 - back_lift * 0.10)
+		back_leg.position.y = -back_lift * (5.5 if is_athlete else 3.8)
+
+		# Heavy foot-plant body dip + forward hunch
+		var step_bob: float = absf(sin(p)) * (7.5 if is_athlete else 6.2) - maxf(0.0, cos(2.0 * p)) * 1.8
+		body_pivot.position.y = 46.0 - step_bob
+		var base_hunch: float = -0.18 if is_athlete else (-0.20 if _limb_stage >= 2 else -0.09)
+		if not action_busy:
+			torso_pivot.rotation = base_hunch + limp_front * 0.095 + (0.06 if _limb_stage >= 1 else 0.0) + recoil_torso_kick
+			# Loose-neck lagging head bob (+0.52 rad lag behind torso!)
+			head_pivot.rotation = -0.05 + sin(p - 0.52) * 0.145 + recoil_head_kick
+		back_arm.rotation = (-0.28 if not is_athlete else -0.42) + sin(p + 0.45) * 0.28
+		front_arm.rotation = (-0.20 if not is_athlete else -0.30) + sin(p - 0.85) * 0.30
 		if _jaw_pivot != null:
-			_jaw_pivot.rotation = -0.10 - absf(stride) * 0.10
+			_jaw_pivot.rotation = -0.08 - absf(sin(p - 0.3)) * 0.14
 	else:
-		var idle_sway: float = sin(_anim_time * 2.2 + _anim_phase)
+		var idle_sway: float = sin(_anim_time * 2.3 + _anim_phase)
 		body_pivot.position.y = 46.0
-		torso_pivot.rotation = idle_sway * 0.04
-		head_pivot.rotation = -idle_sway * 0.05
-		back_arm.rotation = -0.10 + idle_sway * 0.06
-		front_arm.rotation = -0.06 - idle_sway * 0.06
+		back_leg.scale = Vector2.ONE
+		back_leg.position.y = 0.0
+		front_leg.scale = Vector2.ONE
+		front_leg.position.y = 0.0
+		torso_pivot.rotation = idle_sway * 0.045 + recoil_torso_kick
+		head_pivot.rotation = sin(_anim_time * 2.3 + _anim_phase - 0.5) * 0.07 + recoil_head_kick
+		back_arm.rotation = -0.12 + idle_sway * 0.07
+		front_arm.rotation = -0.08 - idle_sway * 0.07
 		if _jaw_pivot != null:
-			_jaw_pivot.rotation = -0.05 - absf(idle_sway) * 0.06
+			_jaw_pivot.rotation = -0.05 - absf(idle_sway) * 0.07
 
 
 func _on_vault_finished() -> void:
@@ -526,6 +651,15 @@ func _ensure_skeleton_nodes() -> void:
 	vfx_anchor.position = Vector2(0.0, -24.0)
 	rig_root.add_child(vfx_anchor)
 
+	_chomp_crumb_sprite = Sprite2D.new()
+	_chomp_crumb_sprite.name = "ChompCrumbSprite"
+	_chomp_crumb_sprite.z_index = 7
+	_chomp_crumb_sprite.visible = false
+	var cb_tex: Texture2D = _load_part_tex(DIRT_CRUMBS_TEX_PATH)
+	if cb_tex != null:
+		_chomp_crumb_sprite.texture = cb_tex
+	rig_root.add_child(_chomp_crumb_sprite)
+
 
 func _clear_visual_layers() -> void:
 	for container: Node2D in [back_leg, front_leg, back_arm, front_arm, armor_pivot, prop_pivot]:
@@ -540,6 +674,8 @@ func _clear_visual_layers() -> void:
 	front_arm.visible = true
 	head_pivot.visible = true
 	armor_pivot.visible = true
+	armor_pivot.position = Vector2(0.0, -20.0)
+	armor_pivot.rotation = 0.0
 	prop_pivot.visible = true
 	torso_pivot.rotation = 0.0
 	head_pivot.position = Vector2(-2.0, -52.0)
@@ -587,10 +723,109 @@ func _kill_all_tweens() -> void:
 
 
 func _clear_debris_nodes() -> void:
-	for debris: Node2D in _debris_nodes:
-		if is_instance_valid(debris):
-			debris.queue_free()
-	_debris_nodes.clear()
+	for entry: Dictionary in _debris_entries:
+		var raw_node: Variant = entry.get("node", null)
+		if raw_node is Node2D and is_instance_valid(raw_node as Node2D):
+			(raw_node as Node2D).queue_free()
+	_debris_entries.clear()
+
+
+func _trigger_crumb_burst(origin_pos: Vector2, tint: Color) -> void:
+	if _chomp_crumb_sprite == null or _chomp_crumb_sprite.texture == null:
+		return
+	_chomp_crumb_origin = origin_pos
+	_chomp_crumb_timer = 0.28
+	_chomp_crumb_sprite.position = origin_pos
+	_chomp_crumb_sprite.rotation = fmod(_anim_time * 11.3 + _anim_phase, TAU)
+	_chomp_crumb_sprite.scale = Vector2(0.16, 0.16)
+	_chomp_crumb_sprite.modulate = tint
+	_chomp_crumb_sprite.visible = true
+
+
+func _spawn_ash_cartoon_eyes() -> void:
+	if _ash_eyes_node != null and is_instance_valid(_ash_eyes_node):
+		_ash_eyes_node.queue_free()
+	if not head_pivot.visible:
+		return
+	_ash_eyes_node = Node2D.new()
+	_ash_eyes_node.name = "AshCartoonEyes"
+	_ash_eyes_node.position = Vector2(-10.0, -24.0)
+	_ash_eyes_node.z_index = 8
+	_ash_eyes_node.use_parent_material = false
+	# Iconic wide bewildered white cartoon eyes floating on top of the charcoal silhouette!
+	var left_eye: Polygon2D = _make_ellipse_poly(Vector2(-7.0, 0.0), 7.2, 8.4, Color(0.99, 0.99, 0.96, 1.0), 16)
+	left_eye.use_parent_material = false
+	_ash_eyes_node.add_child(left_eye)
+	var left_pupil: Polygon2D = _make_ellipse_poly(Vector2(-8.5, 0.5), 2.3, 2.3, Color(0.05, 0.05, 0.06, 1.0), 10)
+	left_pupil.use_parent_material = false
+	_ash_eyes_node.add_child(left_pupil)
+	var right_eye: Polygon2D = _make_ellipse_poly(Vector2(7.0, -1.0), 6.2, 7.2, Color(0.99, 0.99, 0.96, 1.0), 16)
+	right_eye.use_parent_material = false
+	_ash_eyes_node.add_child(right_eye)
+	var right_pupil: Polygon2D = _make_ellipse_poly(Vector2(5.5, -0.5), 2.0, 2.0, Color(0.05, 0.05, 0.06, 1.0), 10)
+	right_pupil.use_parent_material = false
+	_ash_eyes_node.add_child(right_pupil)
+	head_pivot.add_child(_ash_eyes_node)
+
+
+func _tick_debris(delta: float) -> void:
+	if _debris_entries.is_empty():
+		return
+	var idx: int = _debris_entries.size() - 1
+	while idx >= 0:
+		var entry: Dictionary = _debris_entries[idx]
+		var raw_node: Variant = entry.get("node", null)
+		if not (raw_node is Node2D) or not is_instance_valid(raw_node as Node2D):
+			_debris_entries.remove_at(idx)
+			idx -= 1
+			continue
+		var node: Node2D = raw_node as Node2D
+		var vel_raw: Variant = entry.get("vel", Vector2.ZERO)
+		var vel: Vector2 = (vel_raw as Vector2) if (vel_raw is Vector2) else Vector2.ZERO
+		var ang_vel: float = _as_float(entry.get("ang_vel", 0.0), 0.0)
+		var age: float = _as_float(entry.get("age", 0.0), 0.0) + delta
+		var lifetime: float = _as_float(entry.get("lifetime", 0.85), 0.85)
+		var ground_y: float = _as_float(entry.get("ground_y", DEBRIS_GROUND_Y), DEBRIS_GROUND_Y)
+
+		vel.y += DEBRIS_GRAVITY * delta
+		node.position += vel * delta
+		node.rotation += ang_vel * delta
+
+		# Realistic grass bounce with restitution & spin friction!
+		if node.position.y >= ground_y:
+			node.position.y = ground_y
+			if absf(vel.y) > 45.0:
+				vel.y = -absf(vel.y) * 0.36
+				vel.x *= 0.62
+				ang_vel *= 0.52
+			else:
+				vel.y = 0.0
+				vel.x *= maxf(0.0, 1.0 - delta * 6.5)
+				ang_vel *= maxf(0.0, 1.0 - delta * 8.0)
+
+		var fade_start: float = lifetime - 0.26
+		if age > fade_start:
+			node.modulate.a = clampf(1.0 - (age - fade_start) / 0.26, 0.0, 1.0)
+
+		entry["vel"] = vel
+		entry["ang_vel"] = ang_vel
+		entry["age"] = age
+		if age >= lifetime:
+			node.queue_free()
+			_debris_entries.remove_at(idx)
+		idx -= 1
+
+
+func get_active_debris_count() -> int:
+	return _debris_entries.size()
+
+
+func _as_float(val: Variant, fallback: float) -> float:
+	if val is float:
+		return val as float
+	if val is int:
+		return float(val as int)
+	return fallback
 
 
 func _apply_parent_material_recursive(node: Node) -> void:
@@ -890,12 +1125,15 @@ func _spawn_painted_limb_debris(is_head: bool) -> void:
 
 
 func _animate_pop_off_node(debris: Node2D, launch_offset: Vector2, spin: float) -> void:
-	_debris_nodes.append(debris)
-	var tw: Tween = create_tween()
-	tw.tween_property(debris, "position", debris.position + launch_offset, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(debris, "rotation", spin, 0.45)
-	tw.parallel().tween_property(debris, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(_cleanup_debris_node.bind(debris))
+	var init_vel: Vector2 = Vector2(launch_offset.x * 2.6, minf(launch_offset.y * 4.8, -195.0))
+	_debris_entries.append({
+		"node": debris,
+		"vel": init_vel,
+		"ang_vel": spin * 1.45,
+		"ground_y": DEBRIS_GROUND_Y,
+		"age": 0.0,
+		"lifetime": 0.88,
+	})
 
 
 # ------------------------------------------------------------------------------
@@ -1195,17 +1433,13 @@ func _spawn_pop_off_debris(source_node: Node2D, launch_offset: Vector2, spin: fl
 	var debris: Node2D = Node2D.new()
 	debris.name = "PopOffDebris"
 	debris.position = rig_root.to_local(source_node.global_position)
+	debris.z_index = 6
 	rig_root.add_child(debris)
 	_copy_visual_subtree_for_debris(source_node, debris)
 	if debris.get_child_count() == 0:
 		debris.queue_free()
 		return
-	_debris_nodes.append(debris)
-	var tw: Tween = create_tween()
-	tw.tween_property(debris, "position", debris.position + launch_offset, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(debris, "rotation", spin, 0.45)
-	tw.parallel().tween_property(debris, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(_cleanup_debris_node.bind(debris))
+	_animate_pop_off_node(debris, launch_offset, spin)
 
 
 func _copy_visual_subtree_for_debris(source: Node, target_parent: Node2D) -> void:
@@ -1241,7 +1475,11 @@ func _copy_visual_subtree_for_debris(source: Node, target_parent: Node2D) -> voi
 
 
 func _cleanup_debris_node(debris: Node2D) -> void:
-	_debris_nodes.erase(debris)
+	var idx: int = _debris_entries.size() - 1
+	while idx >= 0:
+		if _debris_entries[idx].get("node", null) == debris:
+			_debris_entries.remove_at(idx)
+		idx -= 1
 	if is_instance_valid(debris):
 		debris.queue_free()
 

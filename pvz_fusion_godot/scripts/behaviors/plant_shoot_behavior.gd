@@ -102,6 +102,7 @@ func _fire_one_projectile(plant: PlantEntity) -> void:
 		-1.0,
 		plant.entity_id
 	)
+	plant.play_muzzle_flash()
 	sim_context.request_sfx("shoot")
 
 
