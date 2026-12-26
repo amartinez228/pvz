@@ -91,3 +91,4 @@ signal catalog_reloaded(is_valid: bool, error_count: int)
 
 # --- Procedural Audio / SFX Requests ---
 signal sfx_requested(sfx_name: String)
+signal audio_mute_toggled(is_muted: bool)

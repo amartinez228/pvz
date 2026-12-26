@@ -1,8 +1,9 @@
 class_name BurstVfx
 extends Node2D
 
-## Self-freeing GPUParticles2D + shockwave ring + comic callout VFX prefab script.
-## Used by all res://scenes/vfx/*.tscn scenes referenced in game_data.json.
+## Reusable / self-freeing GPUParticles2D + shockwave ring + comic callout VFX prefab.
+## Supports shared pre-built textures & ParticleProcessMaterials + object pooling via
+## VfxManager so rapid Gatling / 36-pea bursts allocate zero GPU resources on iPhone.
 
 @export var preset_id: String = "fusion_burst"
 @export var primary_color: Color = Color(1.0, 0.88, 0.24, 1.0)
@@ -21,6 +22,9 @@ extends Node2D
 @export var callout_color: Color = Color(1.0, 0.96, 0.52, 1.0)
 @export var is_floating_pop: bool = false
 
+var pool_key: String = ""
+var on_finished_callback: Callable = Callable()
+
 var _elapsed: float = 0.0
 var _total_duration: float = 0.85
 var _flash_alpha: float = 1.0
@@ -29,17 +33,52 @@ var _callout_label: Label = null
 var _particles: GPUParticles2D = null
 var _smoke_particles: GPUParticles2D = null
 
+var _shared_tex_32: Texture2D = null
+var _shared_tex_48: Texture2D = null
+var _shared_main_mat: ParticleProcessMaterial = null
+var _shared_smoke_mat: ParticleProcessMaterial = null
+var _active_mat_radius: float = -1.0
+var _defaults_captured: bool = false
+var _default_burst_radius: float = 120.0
+var _default_min_speed: float = 95.0
+var _default_max_speed: float = 260.0
+var _default_callout_text: String = ""
+var _default_callout_color: Color = Color(1.0, 0.96, 0.52, 1.0)
+
+
+func set_shared_resources(
+	tex_32: Texture2D,
+	tex_48: Texture2D,
+	main_mat: ParticleProcessMaterial,
+	smoke_mat: ParticleProcessMaterial = null
+) -> void:
+	_shared_tex_32 = tex_32
+	_shared_tex_48 = tex_48
+	_shared_main_mat = main_mat
+	_shared_smoke_mat = smoke_mat
+
+
+func capture_scene_defaults() -> void:
+	if not _defaults_captured:
+		_defaults_captured = true
+		_default_burst_radius = burst_radius
+		_default_min_speed = min_speed
+		_default_max_speed = max_speed
+		_default_callout_text = callout_text
+		_default_callout_color = callout_color
+
 
 func _ready() -> void:
+	capture_scene_defaults()
 	z_index = 40
 	_total_duration = maxf(burst_lifetime + 0.30, 0.45)
 	_configure_particles()
-	if not callout_text.is_empty():
-		_build_callout_label()
+	_sync_callout_label()
 	queue_redraw()
 
 
 func configure_runtime(radius_px: float, override_callout: String = "") -> void:
+	capture_scene_defaults()
 	if radius_px > 0.0:
 		burst_radius = radius_px
 		max_speed = maxf(max_speed, radius_px * 1.65)
@@ -48,6 +87,63 @@ func configure_runtime(radius_px: float, override_callout: String = "") -> void:
 		callout_text = override_callout
 		if _callout_label != null:
 			_callout_label.text = callout_text
+			_callout_label.visible = true
+
+
+func replay_at(world_pos: Vector2, radius_px: float = -1.0, override_callout: String = "", override_callout_color: Color = Color(-1.0, -1.0, -1.0, -1.0)) -> void:
+	capture_scene_defaults()
+	burst_radius = _default_burst_radius
+	min_speed = _default_min_speed
+	max_speed = _default_max_speed
+	callout_text = _default_callout_text
+	callout_color = _default_callout_color
+	if radius_px > 0.0:
+		configure_runtime(radius_px, override_callout)
+	elif not override_callout.is_empty():
+		callout_text = override_callout
+	if override_callout_color.r >= 0.0:
+		callout_color = override_callout_color
+
+	if is_inside_tree():
+		global_position = world_pos
+	else:
+		position = world_pos
+
+	_elapsed = 0.0
+	_total_duration = maxf(burst_lifetime + 0.30, 0.45)
+	_flash_alpha = 1.0
+	_ring_progress = 0.0
+	visible = true
+	set_process(true)
+
+	if _particles == null:
+		_configure_particles()
+	else:
+		var vis_extent: float = maxf(burst_radius * 2.5, 420.0)
+		var vis_rect: Rect2 = Rect2(-vis_extent, -vis_extent, vis_extent * 2.0, vis_extent * 2.0)
+		var radius_matches_default: bool = absf(burst_radius - _default_burst_radius) <= 1.0
+		_particles.visibility_rect = vis_rect
+		if radius_matches_default and _shared_main_mat != null:
+			if _particles.process_material != _shared_main_mat:
+				_particles.process_material = _shared_main_mat
+				_active_mat_radius = _default_burst_radius
+		elif not is_equal_approx(_active_mat_radius, burst_radius):
+			_particles.process_material = build_main_material()
+			_active_mat_radius = burst_radius
+		_particles.restart()
+		_particles.emitting = true
+		if _smoke_particles != null:
+			_smoke_particles.visibility_rect = vis_rect
+			if radius_matches_default and _shared_smoke_mat != null:
+				if _smoke_particles.process_material != _shared_smoke_mat:
+					_smoke_particles.process_material = _shared_smoke_mat
+			elif not radius_matches_default:
+				_smoke_particles.process_material = build_smoke_material()
+			_smoke_particles.restart()
+			_smoke_particles.emitting = true
+
+	_sync_callout_label()
+	queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -56,7 +152,7 @@ func _process(delta: float) -> void:
 	_ring_progress = clampf(_elapsed / ring_dur, 0.0, 1.0)
 	_flash_alpha = clampf(1.0 - (_elapsed / maxf(burst_lifetime * 0.42, 0.14)), 0.0, 1.0)
 
-	if _callout_label != null:
+	if _callout_label != null and _callout_label.visible:
 		var pop_t: float = clampf(_elapsed / maxf(_total_duration, 0.35), 0.0, 1.0)
 		var rise: float = lerpf(-18.0, -78.0 if is_floating_pop else -56.0, _ease_out_cubic(pop_t))
 		_callout_label.position.y = rise - 22.0
@@ -74,7 +170,16 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 	if _elapsed >= _total_duration:
-		queue_free()
+		if on_finished_callback.is_valid():
+			visible = false
+			set_process(false)
+			if _particles != null:
+				_particles.emitting = false
+			if _smoke_particles != null:
+				_smoke_particles.emitting = false
+			on_finished_callback.call(self)
+		else:
+			queue_free()
 
 
 func _draw() -> void:
@@ -113,8 +218,32 @@ func _configure_particles() -> void:
 	_particles.amount = maxi(particle_count, 4)
 	_particles.lifetime = maxf(burst_lifetime, 0.25)
 	_particles.visibility_rect = vis_rect
-	_particles.texture = _create_radial_particle_texture(32)
+	_particles.texture = _shared_tex_32 if _shared_tex_32 != null else create_radial_particle_texture(32)
+	var use_shared_main: bool = _shared_main_mat != null and absf(burst_radius - _default_burst_radius) <= 1.0
+	_particles.process_material = _shared_main_mat if use_shared_main else build_main_material()
+	_active_mat_radius = burst_radius
+	_particles.emitting = true
 
+	if smoke_enabled:
+		var existing_smoke: Node = get_node_or_null("SmokeParticles")
+		if existing_smoke is GPUParticles2D:
+			_smoke_particles = existing_smoke as GPUParticles2D
+		else:
+			_smoke_particles = GPUParticles2D.new()
+			_smoke_particles.name = "SmokeParticles"
+			add_child(_smoke_particles)
+		_smoke_particles.one_shot = true
+		_smoke_particles.explosiveness = 0.88
+		_smoke_particles.amount = maxi(int(particle_count / 2), 8)
+		_smoke_particles.lifetime = maxf(burst_lifetime * 1.15, 0.45)
+		_smoke_particles.visibility_rect = vis_rect
+		_smoke_particles.texture = _shared_tex_48 if _shared_tex_48 != null else create_radial_particle_texture(48)
+		var use_shared_smoke: bool = _shared_smoke_mat != null and absf(burst_radius - _default_burst_radius) <= 1.0
+		_smoke_particles.process_material = _shared_smoke_mat if use_shared_smoke else build_smoke_material()
+		_smoke_particles.emitting = true
+
+
+func build_main_material() -> ParticleProcessMaterial:
 	var mat: ParticleProcessMaterial = ParticleProcessMaterial.new()
 	mat.particle_flag_disable_z = true
 	mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
@@ -128,59 +257,57 @@ func _configure_particles() -> void:
 	mat.damping_max = 110.0
 	mat.scale_min = particle_scale_min
 	mat.scale_max = particle_scale_max
-	mat.color_ramp = _build_color_ramp(secondary_color, primary_color)
-	_particles.process_material = mat
-	_particles.emitting = true
-
-	if smoke_enabled:
-		_smoke_particles = GPUParticles2D.new()
-		_smoke_particles.name = "SmokeParticles"
-		_smoke_particles.one_shot = true
-		_smoke_particles.explosiveness = 0.88
-		_smoke_particles.amount = maxi(int(particle_count / 2), 8)
-		_smoke_particles.lifetime = maxf(burst_lifetime * 1.15, 0.45)
-		_smoke_particles.visibility_rect = vis_rect
-		_smoke_particles.texture = _create_radial_particle_texture(48)
-		var smoke_mat: ParticleProcessMaterial = ParticleProcessMaterial.new()
-		smoke_mat.particle_flag_disable_z = true
-		smoke_mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-		smoke_mat.emission_sphere_radius = maxf(burst_radius * 0.24, 16.0)
-		smoke_mat.direction = Vector3(0.0, -1.0, 0.0)
-		smoke_mat.spread = 180.0
-		smoke_mat.initial_velocity_min = min_speed * 0.45
-		smoke_mat.initial_velocity_max = max_speed * 0.72
-		smoke_mat.gravity = Vector3(0.0, -45.0, 0.0)
-		smoke_mat.damping_min = 70.0
-		smoke_mat.damping_max = 140.0
-		smoke_mat.scale_min = particle_scale_max * 0.9
-		smoke_mat.scale_max = particle_scale_max * 1.9
-		smoke_mat.color_ramp = _build_color_ramp(
-			Color(primary_color.r, primary_color.g, primary_color.b, 0.72),
-			Color(0.24, 0.20, 0.22, 0.55)
-		)
-		_smoke_particles.process_material = smoke_mat
-		add_child(_smoke_particles)
-		_smoke_particles.emitting = true
+	mat.color_ramp = build_color_ramp(secondary_color, primary_color)
+	return mat
 
 
-func _build_callout_label() -> void:
-	_callout_label = Label.new()
-	_callout_label.name = "CalloutLabel"
+func build_smoke_material() -> ParticleProcessMaterial:
+	var smoke_mat: ParticleProcessMaterial = ParticleProcessMaterial.new()
+	smoke_mat.particle_flag_disable_z = true
+	smoke_mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	smoke_mat.emission_sphere_radius = maxf(burst_radius * 0.24, 16.0)
+	smoke_mat.direction = Vector3(0.0, -1.0, 0.0)
+	smoke_mat.spread = 180.0
+	smoke_mat.initial_velocity_min = min_speed * 0.45
+	smoke_mat.initial_velocity_max = max_speed * 0.72
+	smoke_mat.gravity = Vector3(0.0, -45.0, 0.0)
+	smoke_mat.damping_min = 70.0
+	smoke_mat.damping_max = 140.0
+	smoke_mat.scale_min = particle_scale_max * 0.9
+	smoke_mat.scale_max = particle_scale_max * 1.9
+	smoke_mat.color_ramp = build_color_ramp(
+		Color(primary_color.r, primary_color.g, primary_color.b, 0.72),
+		Color(0.24, 0.20, 0.22, 0.55)
+	)
+	return smoke_mat
+
+
+func _sync_callout_label() -> void:
+	if callout_text.is_empty():
+		if _callout_label != null:
+			_callout_label.visible = false
+		return
+	if _callout_label == null:
+		_callout_label = Label.new()
+		_callout_label.name = "CalloutLabel"
+		_callout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_callout_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_callout_label.custom_minimum_size = Vector2(220.0, 44.0)
+		_callout_label.size = Vector2(220.0, 44.0)
+		_callout_label.pivot_offset = Vector2(110.0, 22.0)
+		_callout_label.add_theme_color_override("font_outline_color", Color(0.14, 0.08, 0.04, 0.95))
+		_callout_label.add_theme_constant_override("outline_size", 7)
+		add_child(_callout_label)
 	_callout_label.text = callout_text
-	_callout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_callout_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_callout_label.custom_minimum_size = Vector2(220.0, 44.0)
-	_callout_label.size = Vector2(220.0, 44.0)
 	_callout_label.position = Vector2(-110.0, -40.0)
-	_callout_label.pivot_offset = Vector2(110.0, 22.0)
+	_callout_label.scale = Vector2.ONE
+	_callout_label.modulate = Color.WHITE
+	_callout_label.visible = true
 	_callout_label.add_theme_font_size_override("font_size", 28 if not is_floating_pop else 26)
 	_callout_label.add_theme_color_override("font_color", callout_color)
-	_callout_label.add_theme_color_override("font_outline_color", Color(0.14, 0.08, 0.04, 0.95))
-	_callout_label.add_theme_constant_override("outline_size", 7)
-	add_child(_callout_label)
 
 
-func _create_radial_particle_texture(tex_size: int) -> GradientTexture2D:
+static func create_radial_particle_texture(tex_size: int) -> GradientTexture2D:
 	var grad: Gradient = Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.42, 0.78, 1.0])
 	grad.colors = PackedColorArray([
@@ -199,7 +326,7 @@ func _create_radial_particle_texture(tex_size: int) -> GradientTexture2D:
 	return tex
 
 
-func _build_color_ramp(start_col: Color, end_col: Color) -> GradientTexture1D:
+static func build_color_ramp(start_col: Color, end_col: Color) -> GradientTexture1D:
 	var grad: Gradient = Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.32, 0.78, 1.0])
 	grad.colors = PackedColorArray([

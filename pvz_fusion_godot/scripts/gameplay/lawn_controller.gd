@@ -356,6 +356,12 @@ func get_intro_stage() -> String:
 	return _intro_stage
 
 
+func prewarm_vfx() -> void:
+	_ensure_scene_nodes()
+	if _vfx_manager != null:
+		_vfx_manager.prewarm_common_presets()
+
+
 func get_active_plant_food_orbs() -> Array[PlantFoodOrb]:
 	var out: Array[PlantFoodOrb] = []
 	for orb: PlantFoodOrb in _plant_food_orbs:
@@ -596,14 +602,28 @@ func _begin_level_intro(level: LevelData) -> void:
 	_emit_bus(&"level_intro_stage_changed", ["pan_zombies"])
 
 
+func _get_intro_pan_right_pos() -> Vector2:
+	var target_x: float = CAMERA_PAN_RIGHT_POS.x
+	if _lawn_visuals != null and is_inside_tree():
+		var bounds: Rect2 = _lawn_visuals.get_backdrop_world_bounds()
+		var vp_size: Vector2 = get_viewport_rect().size
+		if vp_size.is_finite() and vp_size.x > 0.0 and bounds.has_area():
+			# Keep the camera inside the clean painted street edge (X <= 2220) so 16:9 reaches 1260 and 19.5:9 never shows seams.
+			var painted_right_x: float = minf(bounds.position.x + bounds.size.x, 2220.0)
+			var max_cam_x: float = painted_right_x - vp_size.x * 0.5
+			target_x = minf(target_x, maxf(CAMERA_HOME_POS.x, max_cam_x))
+	return Vector2(target_x, CAMERA_PAN_RIGHT_POS.y)
+
+
 func _step_intro(dt: float) -> void:
 	_intro_stage_timer += dt
+	var pan_right_pos: Vector2 = _get_intro_pan_right_pos()
 	match _intro_stage:
 		"pan_zombies":
 			var pan_t: float = clampf(_intro_stage_timer / INTRO_PAN_OUT_SEC, 0.0, 1.0)
 			var ease_t: float = pan_t * pan_t * (3.0 - 2.0 * pan_t)
 			if _camera != null:
-				_camera.position = CAMERA_HOME_POS.lerp(CAMERA_PAN_RIGHT_POS, ease_t)
+				_camera.position = CAMERA_HOME_POS.lerp(pan_right_pos, ease_t)
 			if _intro_stage_timer >= INTRO_PAN_OUT_SEC + INTRO_HOLD_ZOMBIES_SEC:
 				_intro_stage = "pan_back"
 				_intro_stage_timer = 0.0
@@ -612,7 +632,7 @@ func _step_intro(dt: float) -> void:
 			var back_t: float = clampf(_intro_stage_timer / INTRO_PAN_BACK_SEC, 0.0, 1.0)
 			var ease_b: float = back_t * back_t * (3.0 - 2.0 * back_t)
 			if _camera != null:
-				_camera.position = CAMERA_PAN_RIGHT_POS.lerp(CAMERA_HOME_POS, ease_b)
+				_camera.position = pan_right_pos.lerp(CAMERA_HOME_POS, ease_b)
 			if _intro_stage_timer >= INTRO_PAN_BACK_SEC:
 				if _camera != null:
 					_camera.position = CAMERA_HOME_POS
@@ -1870,6 +1890,8 @@ func _trigger_level_victory() -> void:
 		return
 	_level_ended = true
 	_clear_selection_and_drag()
+	if _touch_input != null:
+		_touch_input.cancel_pointer()
 	var unlocked: PackedStringArray = PackedStringArray()
 	if _current_level != null:
 		for p_id: String in _current_level.unlocked_plants:
@@ -1883,6 +1905,8 @@ func _trigger_level_defeat(breached_lane: int) -> void:
 		return
 	_level_ended = true
 	_clear_selection_and_drag()
+	if _touch_input != null:
+		_touch_input.cancel_pointer()
 	_emit_bus(&"sfx_requested", ["defeat"])
 	_emit_bus(&"level_failed", [_current_level_number, breached_lane])
 

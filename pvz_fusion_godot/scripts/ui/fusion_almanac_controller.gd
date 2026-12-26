@@ -330,6 +330,7 @@ func _ensure_ui_built() -> void:
 	_list_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_list_scroll.scroll_deadzone = 16
 	left_page.add_child(_list_scroll)
 
 	_list_container = VBoxContainer.new()
@@ -354,6 +355,7 @@ func _ensure_ui_built() -> void:
 	_detail_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_detail_scroll.scroll_deadzone = 16
 	right_page.add_child(_detail_scroll)
 
 	_detail_container = VBoxContainer.new()
@@ -473,6 +475,7 @@ func _create_fusion_row_card(recipe: FusionRecipe, is_selected: bool) -> PanelCo
 	var btn_overlay: Button = Button.new()
 	btn_overlay.flat = true
 	btn_overlay.focus_mode = Control.FOCUS_NONE
+	btn_overlay.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn_overlay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_overlay.custom_minimum_size = Vector2(0.0, 86.0)
 	var rec_id: String = recipe.id
@@ -672,6 +675,7 @@ func _create_plant_grid_card(plant: PlantData, is_selected: bool) -> PanelContai
 	var btn: Button = Button.new()
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn.custom_minimum_size = Vector2(0.0, 134.0)
 	var pid: String = plant.id
 	btn.pressed.connect(func() -> void:
@@ -805,6 +809,7 @@ func _render_plant_detail(plant: PlantData) -> void:
 			]
 			rec_btn.custom_minimum_size = Vector2(0.0, 48.0)
 			rec_btn.focus_mode = Control.FOCUS_NONE
+			rec_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 			UiTheme.style_button(rec_btn, UiTheme.WOOD_MID, UiTheme.GOLD_TRIM, Color.WHITE, 10, 16)
 			var target_rec_id: String = recipe.id
 			rec_btn.pressed.connect(func() -> void:
@@ -853,6 +858,7 @@ func _create_zombie_grid_card(zombie: ZombieData, is_selected: bool) -> PanelCon
 	var btn: Button = Button.new()
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn.custom_minimum_size = Vector2(0.0, 96.0)
 	var zid: String = zombie.id
 	btn.pressed.connect(func() -> void:
@@ -1093,6 +1099,7 @@ func _make_clickable_plant_slot(plant_id: String, label_text: String, silhouette
 	var btn: Button = Button.new()
 	btn.custom_minimum_size = Vector2(142.0, 118.0)
 	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	btn.disabled = silhouette
 	UiTheme.style_button(btn, UiTheme.PARCHMENT_CARD, UiTheme.GOLD_TRIM, UiTheme.INK_DARK, 12, 13)
 	if not silhouette:

@@ -29,6 +29,7 @@ var _pf_selected_events: Array[bool] = []
 var _pf_drag_starts: Array[Dictionary] = []
 var _pf_drag_moves: Array[Dictionary] = []
 var _pf_drag_ends: Array[Dictionary] = []
+var _mute_events: Array[bool] = []
 
 
 func _initialize() -> void:
@@ -123,6 +124,8 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 	_expect(hud.get_current_sun() == 500, "HUD initial sun must be 500")
 	_expect(hud.get_flag_marker_count() == 1, "Level 1 must create 1 Flag marker (W10)")
 	_expect(hud.get_left_rail_max_x() <= 214.0, "All left-rail PvZ2 HUD panels must stay strictly <= X=214 (got %.1f)" % hud.get_left_rail_max_x())
+	_expect(hud.get_wave_panel_left_offset() >= -280.0, "WaveProgressPanel must sit strictly right of Col 8 (offset_left >= -280, got %.1f)" % hud.get_wave_panel_left_offset())
+	_expect(hud.get_utility_button_min_height() >= 122.0, "All top-right HUD utility buttons must meet >=122px HIG touch height (got %.1f)" % hud.get_utility_button_min_height())
 	_expect(not _sun_hud_targets.is_empty() and _sun_hud_targets[-1].is_finite(), "HUD must emit sun_hud_target_updated on setup_for_level")
 	_expect(not _pf_hud_targets.is_empty() and _pf_hud_targets[-1].is_finite(), "HUD must emit plant_food_hud_target_updated on setup_for_level")
 
@@ -254,12 +257,38 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 		bus.emit_signal(&"sun_changed", 500, 475)
 		_expect(pea_pkt.is_affordable(), "Peashooter must be affordable again at 500 sun")
 
-	# Shovel toggle
+	# Shovel toggle + Audio Mute toggle + DragGhost + iOS HUD blocking hit-test (A2/A8)
 	_shovel_events.clear()
 	hud.trigger_shovel_press()
 	_expect(hud.is_shovel_active() and _shovel_events == [true], "Shovel press must activate shovel")
 	hud.trigger_shovel_press()
 	_expect(not hud.is_shovel_active() and _shovel_events == [true, false], "Second shovel press must deactivate shovel")
+
+	_mute_events.clear()
+	hud.trigger_mute_press()
+	_expect(hud.is_audio_muted() and _mute_events == [true], "Mute button press must emit audio_mute_toggled(true)")
+	hud.trigger_mute_press()
+	_expect(not hud.is_audio_muted() and _mute_events == [true, false], "Second mute press must unmute audio")
+
+	# Floating DragGhost feedback during seed & plant food drags
+	_expect(not hud.is_drag_ghost_visible(), "DragGhost must start hidden")
+	bus.emit_signal(&"seed_drag_started", "peashooter", 0, Vector2(260.0, 420.0))
+	_expect(hud.is_drag_ghost_visible(), "DragGhost must appear on seed_drag_started")
+	bus.emit_signal(&"seed_drag_moved", "peashooter", 0, Vector2(400.0, 420.0))
+	bus.emit_signal(&"seed_drag_ended", "peashooter", 0, Vector2(400.0, 420.0), false)
+	_expect(not hud.is_drag_ghost_visible(), "DragGhost must hide on seed_drag_ended")
+	bus.emit_signal(&"plant_food_drag_started", 0, Vector2(260.0, 920.0))
+	_expect(hud.is_drag_ghost_visible(), "DragGhost must appear on plant_food_drag_started")
+	bus.emit_signal(&"plant_food_drag_ended", 0, Vector2(400.0, 620.0), true)
+	_expect(not hud.is_drag_ghost_visible(), "DragGhost must hide on plant_food_drag_ended")
+
+	# A2 regression: blocking HUD controls hit-test prevents iOS ScreenTouch fall-through to TouchInputController
+	var shovel_btn: Button = hud.get_node_or_null("SafeAreaRoot/ActionButtonsRow/ShovelButton") as Button
+	_expect(shovel_btn != null, "ShovelButton must exist")
+	if shovel_btn != null:
+		var shovel_center_vp: Vector2 = shovel_btn.get_global_transform_with_canvas() * (shovel_btn.custom_minimum_size * 0.5)
+		_expect(hud.is_point_over_blocking_hud(shovel_center_vp), "A2 regression: ShovelButton center must be detected as blocking HUD")
+	_expect(not hud.is_point_over_blocking_hud(Vector2(960.0, 540.0)), "Open center lawn tile must not be flagged as blocking HUD")
 
 	# 2x Fast-Forward & Reset on Pause / Almanac / Level End
 	_speed_events.clear()
@@ -448,6 +477,7 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 	bus.emit_signal(&"level_completed", 1, PackedStringArray(["peashooter"]))
 	_expect(is_equal_approx(Engine.time_scale, 1.0), "level_completed must reset Engine.time_scale to 1.0")
 	_expect(hud.is_modal_visible(), "level_completed must display Victory modal")
+	_expect(hud.is_point_over_blocking_hud(Vector2(960.0, 540.0)), "A2 regression: open Victory modal must block lawn ScreenTouch events")
 
 	hud.setup_for_level(level1, 500)
 	_expect(not hud.is_modal_visible(), "setup_for_level must hide previous modal")
@@ -484,6 +514,9 @@ func _test_fusion_almanac(registry: Node) -> void:
 	almanac.open_almanac("fusions", "recipe_pea_nut")
 	_expect(almanac.get_active_tab() == "fusions", "Double open_almanac must keep tab synced")
 	_expect(almanac.get_listed_item_count() == 11, "Fusions tab must list all 11 recipes, got %d" % almanac.get_listed_item_count())
+	var almanac_scroll: ScrollContainer = almanac.get_node_or_null("SafeAreaRoot/AlmanacBookPanel/VBoxContainer/BookBodySplit/LeftIndexPage/ScrollContainer") as ScrollContainer
+	if almanac_scroll != null:
+		_expect(almanac_scroll.scroll_deadzone >= 16, "Almanac ScrollContainer must set mobile touch scroll_deadzone >= 16")
 
 	# B2 regression: clicking an actual list button inside Almanac must not synchronously free itself during pressed signal
 	var entry_list: Node = almanac.get_node_or_null("SafeAreaRoot/AlmanacBookPanel")
@@ -547,6 +580,9 @@ func _test_level_select(registry: Node) -> void:
 	_expect(ls.process_mode == Node.PROCESS_MODE_ALWAYS, "LevelSelectOverlay must use PROCESS_MODE_ALWAYS")
 	var safe_root: SafeAreaContainer = ls.get_node_or_null("SafeAreaRoot") as SafeAreaContainer
 	_expect(safe_root != null, "LevelSelectOverlay must wrap content inside SafeAreaContainer")
+	var levels_scroll: ScrollContainer = ls.get_node_or_null("SafeAreaRoot/LevelSelectPanel/VBoxContainer/LevelsScroll") as ScrollContainer
+	if levels_scroll != null:
+		_expect(levels_scroll.scroll_deadzone >= 16, "LevelSelect ScrollContainer must set mobile touch scroll_deadzone >= 16")
 
 	ls.open_menu(false)
 	_expect(ls.visible and not ls.is_close_button_visible(), "open_menu(false) must hide Resume/Close button")
@@ -645,6 +681,7 @@ func _connect_test_listeners(bus: Node) -> void:
 	bus.connect(&"plant_food_drag_started", _on_pf_drag_started)
 	bus.connect(&"plant_food_drag_moved", _on_pf_drag_moved)
 	bus.connect(&"plant_food_drag_ended", _on_pf_drag_ended)
+	bus.connect(&"audio_mute_toggled", _on_audio_mute_toggled)
 
 
 func _disconnect_test_listeners(bus: Node) -> void:
@@ -666,6 +703,7 @@ func _disconnect_test_listeners(bus: Node) -> void:
 	bus.disconnect(&"plant_food_drag_started", _on_pf_drag_started)
 	bus.disconnect(&"plant_food_drag_moved", _on_pf_drag_moved)
 	bus.disconnect(&"plant_food_drag_ended", _on_pf_drag_ended)
+	bus.disconnect(&"audio_mute_toggled", _on_audio_mute_toggled)
 
 
 func _on_seed_selected(plant_id: String) -> void:
@@ -738,6 +776,10 @@ func _on_pf_drag_moved(pointer_index: int, vp_pos: Vector2) -> void:
 
 func _on_pf_drag_ended(pointer_index: int, vp_pos: Vector2, cancelled: bool) -> void:
 	_pf_drag_ends.append({"pointer_index": pointer_index, "pos": vp_pos, "cancelled": cancelled})
+
+
+func _on_audio_mute_toggled(is_muted: bool) -> void:
+	_mute_events.append(is_muted)
 
 
 func _make_mouse_btn(pos: Vector2, pressed_state: bool) -> InputEventMouseButton:

@@ -8,8 +8,11 @@ const SAMPLE_RATE: int = 22050
 const POOL_SIZE: int = 12
 
 var _is_headless: bool = false
+var _is_muted: bool = false
 var _clips: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
+var _bgm_player: AudioStreamPlayer = null
+var _bgm_clip: AudioStreamWAV = null
 var _pool_cursor: int = 0
 var _connected_bus: Node = null
 
@@ -19,6 +22,7 @@ func _ready() -> void:
 	_build_all_clips()
 	if not _is_headless:
 		_build_player_pool()
+		_start_ambient_bgm()
 	_connect_event_bus()
 
 
@@ -27,11 +31,38 @@ func _exit_tree() -> void:
 		var cb: Callable = Callable(self, &"_on_sfx_requested")
 		if _connected_bus.has_signal(&"sfx_requested") and _connected_bus.is_connected(&"sfx_requested", cb):
 			_connected_bus.disconnect(&"sfx_requested", cb)
+		var mute_cb: Callable = Callable(self, &"_on_audio_mute_toggled")
+		if _connected_bus.has_signal(&"audio_mute_toggled") and _connected_bus.is_connected(&"audio_mute_toggled", mute_cb):
+			_connected_bus.disconnect(&"audio_mute_toggled", mute_cb)
 	_connected_bus = null
 
 
+func _notification(what: int) -> void:
+	if _bgm_player == null or not is_instance_valid(_bgm_player):
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_bgm_player.stream_paused = true
+	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_bgm_player.stream_paused = _is_muted
+
+
+func set_muted(muted: bool) -> void:
+	_is_muted = muted
+	if _is_muted:
+		for player: AudioStreamPlayer in _players:
+			if is_instance_valid(player) and player.playing:
+				player.stop()
+	if _bgm_player != null and is_instance_valid(_bgm_player):
+		_bgm_player.volume_db = -80.0 if _is_muted else -17.5
+		_bgm_player.stream_paused = _is_muted
+
+
+func is_muted() -> bool:
+	return _is_muted
+
+
 func play_sfx(sfx_name: String) -> void:
-	if _is_headless or _players.is_empty():
+	if _is_headless or _is_muted or _players.is_empty():
 		return
 	var canonical: String = _resolve_alias(sfx_name)
 	var clip: AudioStreamWAV = get_clip(canonical)
@@ -72,16 +103,40 @@ func _on_sfx_requested(sfx_name: String) -> void:
 	play_sfx(sfx_name)
 
 
+func _on_audio_mute_toggled(muted: bool) -> void:
+	set_muted(muted)
+
+
 func _connect_event_bus() -> void:
 	if not is_inside_tree():
 		return
 	var bus: Node = get_node_or_null("/root/EventBus")
-	if bus == null or not bus.has_signal(&"sfx_requested"):
+	if bus == null:
 		return
-	var cb: Callable = Callable(self, &"_on_sfx_requested")
-	if not bus.is_connected(&"sfx_requested", cb):
-		bus.connect(&"sfx_requested", cb)
+	if bus.has_signal(&"sfx_requested"):
+		var cb: Callable = Callable(self, &"_on_sfx_requested")
+		if not bus.is_connected(&"sfx_requested", cb):
+			bus.connect(&"sfx_requested", cb)
+	if bus.has_signal(&"audio_mute_toggled"):
+		var mute_cb: Callable = Callable(self, &"_on_audio_mute_toggled")
+		if not bus.is_connected(&"audio_mute_toggled", mute_cb):
+			bus.connect(&"audio_mute_toggled", mute_cb)
 	_connected_bus = bus
+
+
+func _start_ambient_bgm() -> void:
+	if _is_headless:
+		return
+	_bgm_clip = _synth_daytime_groove_loop()
+	_bgm_player = AudioStreamPlayer.new()
+	_bgm_player.name = "BgmPlayer"
+	_bgm_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	_bgm_player.bus = &"Master"
+	_bgm_player.volume_db = -80.0 if _is_muted else -17.5
+	_bgm_player.stream = _bgm_clip
+	add_child(_bgm_player)
+	_bgm_player.play()
+	_bgm_player.stream_paused = _is_muted
 
 
 func _build_player_pool() -> void:
@@ -338,3 +393,43 @@ func _synth_horn(duration: float) -> AudioStreamWAV:
 		var wave: float = sin(TAU * f * sec) * 0.55 + sin(TAU * f * 2.0 * sec) * 0.28 + sin(TAU * f * 3.0 * sec) * 0.14
 		buf[i] = wave * env * 0.52
 	return _create_wav(buf)
+
+
+## Synthesizes a light, cheerful 4-second looping plucked marimba & upright bass daytime groove.
+func _synth_daytime_groove_loop() -> AudioStreamWAV:
+	var duration: float = 4.0
+	var count: int = int(duration * float(SAMPLE_RATE))
+	var buf: PackedFloat32Array = PackedFloat32Array()
+	buf.resize(count)
+	# 16 eighth-note steps (0.25s each) in bouncy C-major / A-minor backyard swing.
+	var bass_notes: PackedFloat32Array = PackedFloat32Array([
+		130.81, 0.0, 196.00, 0.0, 146.83, 0.0, 196.00, 0.0,
+		164.81, 0.0, 196.00, 0.0, 146.83, 0.0, 196.00, 0.0,
+	])
+	var lead_notes: PackedFloat32Array = PackedFloat32Array([
+		523.25, 0.0, 659.25, 587.33, 523.25, 0.0, 392.00, 440.00,
+		523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 392.00,
+	])
+	var step_samples: int = int(0.25 * float(SAMPLE_RATE))
+	for step_i: int in range(16):
+		var start_idx: int = step_i * step_samples
+		var bf: float = bass_notes[step_i]
+		var lf: float = lead_notes[step_i]
+		var note_len: int = mini(int(0.24 * float(SAMPLE_RATE)), count - start_idx)
+		for j: int in range(note_len):
+			var idx: int = start_idx + j
+			var t: float = float(j) / float(maxi(note_len, 1))
+			var sec: float = float(j) / float(SAMPLE_RATE)
+			var s_val: float = buf[idx]
+			if bf > 0.0:
+				var benv: float = minf(t * 24.0, 1.0) * pow(1.0 - t, 1.8)
+				s_val += (sin(TAU * bf * sec) * 0.75 + sin(TAU * bf * 2.0 * sec) * 0.25) * benv * 0.26
+			if lf > 0.0:
+				var lenv: float = minf(t * 36.0, 1.0) * pow(1.0 - t, 2.4)
+				s_val += (sin(TAU * lf * sec) * 0.80 + sin(TAU * lf * 3.0 * sec) * 0.14) * lenv * 0.20
+			buf[idx] = clampf(s_val, -0.95, 0.95)
+	var wav: AudioStreamWAV = _create_wav(buf)
+	wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	wav.loop_begin = 0
+	wav.loop_end = count
+	return wav

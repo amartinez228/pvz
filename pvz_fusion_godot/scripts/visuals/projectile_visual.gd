@@ -1,12 +1,21 @@
 class_name ProjectileVisual
 extends Node2D
 
-## Vibrant PvZ2-styled procedural visuals for all plant & zombie projectiles.
+## Vibrant PvZ2-styled painted Sprite2D visuals for all plant & zombie projectiles,
+## with soft radial contact shadows and zero per-frame _draw()/queue_redraw() CPU churn.
+## Cleanly falls back to procedural drawing for future custom projectile IDs without PNGs.
+
+const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
 
 var _projectile_id: String = "pea"
 var _faction: String = "PLANT"
 var _spin_angle: float = 0.0
 var _pulse_time: float = 0.0
+var _using_painted_sprite: bool = false
+
+var _shadow_sprite: Sprite2D = null
+var _main_sprite: Sprite2D = null
+var _base_sprite_scale: Vector2 = Vector2.ONE
 
 
 func setup(projectile_id: String, faction: String = "PLANT") -> void:
@@ -14,11 +23,41 @@ func setup(projectile_id: String, faction: String = "PLANT") -> void:
 	_faction = faction.to_upper()
 	_spin_angle = 0.0
 	_pulse_time = 0.0
-	queue_redraw()
+	_using_painted_sprite = _try_setup_painted_sprite()
+	if _using_painted_sprite:
+		queue_redraw()
+	else:
+		if _main_sprite != null:
+			_main_sprite.visible = false
+		if _shadow_sprite != null:
+			_shadow_sprite.visible = false
+		queue_redraw()
+
+
+func is_using_painted_sprite() -> bool:
+	return _using_painted_sprite
 
 
 func _process(delta: float) -> void:
 	_pulse_time += delta
+	if _using_painted_sprite and _main_sprite != null:
+		if _projectile_id == "rolling_nut":
+			_spin_angle += delta * 10.5
+			_main_sprite.rotation = _spin_angle
+		elif _projectile_id == "super_cherry_bomb":
+			_spin_angle += delta * 3.8
+			_main_sprite.rotation = sin(_spin_angle) * 0.24
+			var pulse_sc: float = 1.0 + sin(_pulse_time * 16.0) * 0.07
+			_main_sprite.scale = _base_sprite_scale * pulse_sc
+		elif _projectile_id == "small_sun_pea":
+			_spin_angle += delta * 4.5
+			_main_sprite.rotation = _spin_angle
+			var sun_pulse: float = 1.0 + sin(_pulse_time * 12.0) * 0.06
+			_main_sprite.scale = _base_sprite_scale * sun_pulse
+		elif _projectile_id == "cherry_pea" or _projectile_id == "potato_pea":
+			_main_sprite.rotation = sin(_pulse_time * 9.0) * 0.12
+		return
+
 	if _projectile_id == "rolling_nut":
 		_spin_angle += delta * 10.5
 		queue_redraw()
@@ -27,7 +66,64 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+func _try_setup_painted_sprite() -> bool:
+	var png_path: String = "res://assets/art/projectiles/%s.png" % _projectile_id
+	if not ResourceLoader.exists(png_path):
+		return false
+	var loaded: Resource = ResourceLoader.load(png_path)
+	if not (loaded is Texture2D):
+		return false
+	var tex: Texture2D = loaded as Texture2D
+	if tex.get_width() <= 0 or tex.get_height() <= 0:
+		return false
+
+	if _shadow_sprite == null:
+		_shadow_sprite = Sprite2D.new()
+		_shadow_sprite.name = "ProjectileShadow"
+		_shadow_sprite.position = Vector2(0.0, 26.0)
+		if ResourceLoader.exists(SOFT_SHADOW_TEX_PATH):
+			var sh_res: Resource = ResourceLoader.load(SOFT_SHADOW_TEX_PATH)
+			if sh_res is Texture2D:
+				_shadow_sprite.texture = sh_res as Texture2D
+		add_child(_shadow_sprite)
+	_shadow_sprite.visible = (_shadow_sprite.texture != null)
+	var shadow_scale: float = 0.26 if _projectile_id == "super_cherry_bomb" else (0.24 if _projectile_id == "rolling_nut" else 0.19)
+	_shadow_sprite.scale = Vector2(shadow_scale, shadow_scale * 0.72)
+
+	if _main_sprite == null:
+		_main_sprite = Sprite2D.new()
+		_main_sprite.name = "ProjectileSprite"
+		_main_sprite.centered = true
+		add_child(_main_sprite)
+
+	var target_px: float = 42.0
+	match _projectile_id:
+		"super_cherry_bomb":
+			target_px = 68.0
+		"rolling_nut":
+			target_px = 54.0
+		"small_sun_pea":
+			target_px = 46.0
+		"cherry_pea", "potato_pea":
+			target_px = 46.0
+		"zombie_pea":
+			target_px = 42.0
+		_:
+			target_px = 42.0
+
+	var scale_f: float = target_px / float(maxi(tex.get_width(), tex.get_height()))
+	_base_sprite_scale = Vector2(scale_f, scale_f)
+	_main_sprite.texture = tex
+	_main_sprite.scale = _base_sprite_scale
+	_main_sprite.rotation = 0.0
+	_main_sprite.flip_h = (_faction == "ZOMBIE" and _projectile_id != "zombie_pea")
+	_main_sprite.visible = true
+	return true
+
+
 func _draw() -> void:
+	if _using_painted_sprite:
+		return
 	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id == "zombie_pea") else 1.0
 
 	# Soft ground shadow below projectile for spatial depth.
@@ -55,10 +151,8 @@ func _draw() -> void:
 
 
 func _draw_standard_pea(dir_sign: float, fill: Color, outline: Color, specular: Color, radius: float) -> void:
-	# Motion streak behind projectile.
 	draw_circle(Vector2(-dir_sign * radius * 1.15, 0.0), radius * 0.52, Color(fill.r, fill.g, fill.b, 0.26))
 	draw_circle(Vector2(-dir_sign * radius * 0.65, 0.0), radius * 0.78, Color(fill.r, fill.g, fill.b, 0.42))
-	# Outer crisp rim + core + specular.
 	draw_circle(Vector2.ZERO, radius + 2.8, outline)
 	draw_circle(Vector2.ZERO, radius, fill)
 	draw_circle(Vector2(dir_sign * -3.5, -4.5), radius * 0.36, specular)
@@ -72,7 +166,6 @@ func _draw_sun_pea(dir_sign: float) -> void:
 	draw_circle(Vector2.ZERO, 16.5, Color(0.44, 0.24, 0.04, 1.0))
 	draw_circle(Vector2.ZERO, 14.0, Color(1.0, 0.84, 0.16, 1.0))
 	draw_circle(Vector2(-3.0, -4.0), 6.2, Color(1.0, 1.0, 0.80, 0.92))
-	# Rotating 4-point solar sparkle.
 	for i: int in range(4):
 		var ang: float = _spin_angle + float(i) * (PI * 0.5)
 		var tip: Vector2 = Vector2(cos(ang), sin(ang)) * 21.0
@@ -82,7 +175,6 @@ func _draw_sun_pea(dir_sign: float) -> void:
 func _draw_cherry_pea(dir_sign: float) -> void:
 	draw_circle(Vector2(-dir_sign * 14.0, 0.0), 9.0, Color(1.0, 0.25, 0.42, 0.34))
 	draw_circle(Vector2.ZERO, 20.0, Color(1.0, 0.20, 0.35, 0.28))
-	# Tiny green stem trailing behind.
 	draw_line(Vector2(0.0, -10.0), Vector2(-dir_sign * 12.0, -19.0), Color(0.28, 0.78, 0.18), 3.4, true)
 	draw_circle(Vector2.ZERO, 17.0, Color(0.32, 0.05, 0.10, 1.0))
 	draw_circle(Vector2.ZERO, 14.5, Color(0.94, 0.16, 0.34, 1.0))
@@ -112,7 +204,6 @@ func _draw_potato_pea(dir_sign: float) -> void:
 	draw_circle(Vector2.ZERO, 16.5, Color(0.28, 0.16, 0.07, 1.0))
 	draw_circle(Vector2.ZERO, 14.0, Color(0.84, 0.60, 0.28, 1.0))
 	draw_circle(Vector2(-3.5, -4.5), 5.4, Color(1.0, 0.90, 0.62, 0.85))
-	# Red warning dot hinting at explosive origin.
 	draw_circle(Vector2(4.0, -4.0), 3.2, Color(1.0, 0.24, 0.16, 0.92))
 
 
@@ -124,7 +215,6 @@ func _draw_super_cherry_bomb(dir_sign: float) -> void:
 	draw_circle(Vector2.ZERO, 23.0, Color(0.28, 0.04, 0.08, 1.0))
 	draw_circle(Vector2.ZERO, 20.0, Color(0.88, 0.10, 0.20, 1.0))
 	draw_circle(Vector2(-5.0, -6.0), 7.2, Color(1.0, 0.72, 0.62, 0.85))
-	# Glowing white-gold spark at stem tip!
 	var spark_pos: Vector2 = Vector2(-dir_sign * 12.0, -26.0)
 	draw_circle(spark_pos, 6.5 + pulse * 3.0, Color(1.0, 0.86, 0.22, 0.90))
 	draw_circle(spark_pos, 3.5, Color(1.0, 1.0, 0.92, 1.0))

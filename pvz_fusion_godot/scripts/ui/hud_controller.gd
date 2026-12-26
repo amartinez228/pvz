@@ -6,9 +6,9 @@ extends Control
 ##   - Top-Left (X=16..212, Y=12..92): Glossy spinning Sun Counter (publishes sun_hud_target_updated)
 ##   - Far-Left Rail (X=16..208, Y=102..840): 5 vertical horizontal PvZ2 Seed Packets (strictly X <= 214)
 ##   - Bottom-Left (X=16..212, Y=864..1064): 4-slot emerald Plant Food Tray (publishes plant_food_hud_target_updated)
-##   - Top Center Sky Strip (X=220..1260, Y=0..175): Wide open painted sky/trees/fence + sleek stage pill
-##   - Top-Right (X=1324..1904, Y=12..106): Glossy Shovel / 1x-2x Speed / Almanac / Levels utility bar
-##   - Bottom-Right (X=1404..1904, Y=990..1062): Right-to-left PvZ2 Wave Progress Bar + rising Flags + Zombie Head
+##   - Top Center Sky Strip (X=220..1224, Y=0..175): Wide open painted sky/trees/fence + sleek stage pill
+##   - Top-Right (X=1238..1908, Y=8..130): Glossy HIG-44pt Shovel / 1x-2x Speed / Mute / Almanac / Levels bar
+##   - Bottom-Right (X=1646..1908, Y=990..1066): Compact PvZ2 right-to-left Wave Progress Bar (zero tile overlap!)
 ##   - Center: Bold comic "READY..." / "SET..." / "PLANT!" & Huge/Final Wave slam banners + Victory/Defeat modals
 ## Communicates exclusively through EventBus signals and read-only FusionRegistry lookups.
 
@@ -20,6 +20,7 @@ var _current_level_number: int = 1
 var _current_sun: int = 500
 var _speed_multiplier: float = 1.0
 var _shovel_active: bool = false
+var _audio_muted: bool = false
 var _plant_food_selected: bool = false
 var _selected_plant_id: String = ""
 var _intro_stage: String = "complete"
@@ -59,17 +60,26 @@ var _shovel_button: Button = null
 var _shovel_status_label: Label = null
 var _speed_button: Button = null
 var _speed_value_label: Label = null
+var _mute_button: Button = null
+var _mute_glyph_label: Label = null
+var _mute_status_label: Label = null
 var _almanac_button: Button = null
 var _almanac_badge_label: Label = null
 var _levels_button: Button = null
 var _levels_stage_label: Label = null
 
-# Bottom-Right Right-to-Left Wave Progress Bar & Banners
+# Bottom-Right Right-to-Left Wave Progress Bar, Drag Ghost & Banners
+var _wave_panel: PanelContainer = null
 var _wave_label: Label = null
 var _wave_status_label: Label = null
 var _wave_fill: ColorRect = null
 var _wave_zombie_head: TextureRect = null
 var _flag_markers_layer: Control = null
+var _drag_ghost_panel: PanelContainer = null
+var _drag_ghost_icon: TextureRect = null
+var _drag_ghost_active: bool = false
+var _drag_ghost_pointer_index: int = -99
+var _blocked_touch_indices: Dictionary = {}
 var _banner_overlay: Control = null
 var _banner_panel: PanelContainer = null
 var _banner_label: Label = null
@@ -98,6 +108,7 @@ func _ready() -> void:
 	_refresh_almanac_badge()
 	_refresh_shovel_style()
 	_refresh_speed_style()
+	_refresh_mute_style()
 	call_deferred(&"publish_hud_targets")
 
 
@@ -118,6 +129,33 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Prevent native iOS touches STARTING on blocking HUD controls or modals from falling through
+	# to TouchInputController._unhandled_input() before emulated mouse clicks reach Buttons.
+	# Track gesture ownership by touch index so lawn drags releasing over HUD are never swallowed.
+	if event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		if st.device != InputEvent.DEVICE_ID_EMULATION:
+			if _modal_overlay != null and _modal_overlay.visible:
+				if not st.pressed or st.canceled:
+					_blocked_touch_indices.erase(st.index)
+				get_viewport().set_input_as_handled()
+				return
+			if st.pressed and not st.canceled:
+				if is_point_over_blocking_hud(st.position):
+					_blocked_touch_indices[st.index] = true
+					get_viewport().set_input_as_handled()
+					return
+			elif _blocked_touch_indices.has(st.index):
+				_blocked_touch_indices.erase(st.index)
+				get_viewport().set_input_as_handled()
+				return
+	elif event is InputEventScreenDrag:
+		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		if sd.device != InputEvent.DEVICE_ID_EMULATION:
+			if (_modal_overlay != null and _modal_overlay.visible) or _blocked_touch_indices.has(sd.index):
+				get_viewport().set_input_as_handled()
+				return
+
 	if _is_paused_or_modal_open():
 		return
 	if event.is_action_pressed(&"ui_cancel"):
@@ -178,12 +216,48 @@ func _cancel_all_seed_packet_gestures() -> void:
 
 func _clear_all_selections_silently() -> void:
 	_cancel_all_seed_packet_gestures()
+	_hide_drag_ghost()
+	_blocked_touch_indices.clear()
 	_clear_packet_selection_visuals()
 	_shovel_active = false
 	_refresh_shovel_style()
 	_plant_food_selected = false
 	if _plant_food_tray != null and is_instance_valid(_plant_food_tray):
 		_plant_food_tray.set_selected(false)
+
+
+func is_point_over_blocking_hud(viewport_pos: Vector2) -> bool:
+	if not is_visible_in_tree():
+		return false
+	if _modal_overlay != null and _modal_overlay.visible:
+		return true
+	var controls: Array[Control] = [
+		_sun_card,
+		_seed_rail_panel,
+		_plant_food_tray,
+		_shovel_button,
+		_speed_button,
+		_mute_button,
+		_almanac_button,
+		_levels_button,
+	]
+	for ctrl: Control in controls:
+		if _is_viewport_point_in_control(ctrl, viewport_pos):
+			return true
+	return false
+
+
+func _is_viewport_point_in_control(ctrl: Control, viewport_pos: Vector2) -> bool:
+	if ctrl == null or not is_instance_valid(ctrl) or not ctrl.is_visible_in_tree():
+		return false
+	var xform: Transform2D = ctrl.get_global_transform_with_canvas()
+	if not xform.is_finite() or is_zero_approx(xform.determinant()):
+		return false
+	var local_pos: Vector2 = xform.affine_inverse() * viewport_pos
+	var bounds: Vector2 = ctrl.size
+	if bounds.x <= 1.0 or bounds.y <= 1.0:
+		bounds = ctrl.custom_minimum_size
+	return Rect2(Vector2.ZERO, bounds).has_point(local_pos)
 
 
 # ------------------------------------------------------------------------------
@@ -362,6 +436,39 @@ func trigger_levels_press() -> void:
 	_on_levels_button_pressed()
 
 
+func trigger_mute_press() -> void:
+	_on_mute_button_pressed()
+
+
+func is_audio_muted() -> bool:
+	return _audio_muted
+
+
+func is_drag_ghost_visible() -> bool:
+	return _drag_ghost_panel != null and _drag_ghost_panel.visible
+
+
+func get_wave_panel_rect_in_safe_area() -> Rect2:
+	if _wave_panel == null:
+		return Rect2()
+	var w: float = _wave_panel.size.x if _wave_panel.size.x > 1.0 else (_wave_panel.offset_right - _wave_panel.offset_left)
+	var h: float = _wave_panel.size.y if _wave_panel.size.y > 1.0 else (_wave_panel.offset_bottom - _wave_panel.offset_top)
+	return Rect2(_wave_panel.position, Vector2(w, h))
+
+
+func get_wave_panel_left_offset() -> float:
+	return _wave_panel.offset_left if _wave_panel != null else 0.0
+
+
+func get_utility_button_min_height() -> float:
+	var btns: Array[Button] = [_shovel_button, _speed_button, _mute_button, _almanac_button, _levels_button]
+	var min_h: float = 9999.0
+	for btn: Button in btns:
+		if btn != null:
+			min_h = minf(min_h, btn.custom_minimum_size.y)
+	return min_h if min_h < 9999.0 else 0.0
+
+
 # ------------------------------------------------------------------------------
 # UI Construction (Authentic PvZ2 HUD Layout)
 # ------------------------------------------------------------------------------
@@ -387,6 +494,7 @@ func _ensure_ui_built() -> void:
 	_build_top_right_utility_bar()
 	_build_toast_overlay()
 	_build_bottom_right_wave_bar()
+	_build_drag_ghost()
 	_build_banner_overlay()
 	_build_modal_overlay()
 
@@ -517,9 +625,9 @@ func _build_top_sky_stage_pill() -> void:
 	pill_holder.anchor_top = 0.0
 	pill_holder.anchor_right = 1.0
 	pill_holder.anchor_bottom = 0.0
-	pill_holder.offset_left = 240.0
+	pill_holder.offset_left = 220.0
 	pill_holder.offset_top = 10.0
-	pill_holder.offset_right = -620.0
+	pill_holder.offset_right = -694.0
 	pill_holder.offset_bottom = 50.0
 	_safe_area_root.add_child(pill_holder)
 
@@ -542,7 +650,7 @@ func _build_top_sky_stage_pill() -> void:
 
 
 func _build_top_right_utility_bar() -> void:
-	# Strictly X = 1324..1904, Y = 12..106 (580x94 glossy PvZ2 pill utility bar)
+	# Strictly X = 1238..1908, Y = 8..136 (670x128 glossy PvZ2 HIG >=44pt bar even on 375pt iPhones, 39px clear above Row 0)
 	var actions_row: HBoxContainer = HBoxContainer.new()
 	actions_row.name = "ActionButtonsRow"
 	actions_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -550,24 +658,24 @@ func _build_top_right_utility_bar() -> void:
 	actions_row.anchor_top = 0.0
 	actions_row.anchor_right = 1.0
 	actions_row.anchor_bottom = 0.0
-	actions_row.offset_left = -596.0
-	actions_row.offset_top = 12.0
-	actions_row.offset_right = -16.0
-	actions_row.offset_bottom = 106.0
+	actions_row.offset_left = -682.0
+	actions_row.offset_top = 8.0
+	actions_row.offset_right = -12.0
+	actions_row.offset_bottom = 136.0
 	actions_row.alignment = BoxContainer.ALIGNMENT_END
-	actions_row.add_theme_constant_override(&"separation", 10)
+	actions_row.add_theme_constant_override(&"separation", 8)
 	_safe_area_root.add_child(actions_row)
 
-	# 1. Shovel Pill Button
-	_shovel_button = _make_action_button("ShovelButton", Vector2(136.0, 94.0))
+	# 1. Shovel Pill Button (126x128 >= 44pt HIG on all iPhones)
+	_shovel_button = _make_action_button("ShovelButton", Vector2(126.0, 128.0))
 	_shovel_button.pressed.connect(_on_shovel_button_pressed)
 	actions_row.add_child(_shovel_button)
 
 	var shovel_box: VBoxContainer = _make_button_vbox(_shovel_button)
 	var shovel_icon: TextureRect = TextureRect.new()
 	shovel_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	shovel_icon.texture = UiTheme.get_ui_icon("shovel", 48)
-	shovel_icon.custom_minimum_size = Vector2(40.0, 40.0)
+	shovel_icon.texture = UiTheme.get_ui_icon("shovel", 56)
+	shovel_icon.custom_minimum_size = Vector2(48.0, 48.0)
 	shovel_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shovel_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	shovel_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -580,8 +688,8 @@ func _build_top_right_utility_bar() -> void:
 	UiTheme.style_label(_shovel_status_label, 15, Color.WHITE, 2)
 	shovel_box.add_child(_shovel_status_label)
 
-	# 2. 2x Speed Pill Button
-	_speed_button = _make_action_button("SpeedButton", Vector2(130.0, 94.0))
+	# 2. 2x Speed Pill Button (122x128 >= 44pt HIG)
+	_speed_button = _make_action_button("SpeedButton", Vector2(122.0, 128.0))
 	_speed_button.pressed.connect(_on_speed_button_pressed)
 	actions_row.add_child(_speed_button)
 
@@ -591,18 +699,40 @@ func _build_top_right_utility_bar() -> void:
 	_speed_value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_speed_value_label.text = "1x"
 	_speed_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_speed_value_label, 28, Color.WHITE, 3)
+	UiTheme.style_label(_speed_value_label, 30, Color.WHITE, 3)
 	speed_box.add_child(_speed_value_label)
 
 	var speed_sub: Label = Label.new()
 	speed_sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speed_sub.text = "SPEED"
 	speed_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(speed_sub, 12, Color(0.94, 0.96, 0.88, 0.95), 2)
+	UiTheme.style_label(speed_sub, 13, Color(0.94, 0.96, 0.88, 0.95), 2)
 	speed_box.add_child(speed_sub)
 
-	# 3. Almanac Pill Button
-	_almanac_button = _make_action_button("AlmanacButton", Vector2(150.0, 94.0))
+	# 3. Audio Mute Pill Button (122x128 >= 44pt HIG)
+	_mute_button = _make_action_button("MuteButton", Vector2(122.0, 128.0))
+	_mute_button.pressed.connect(_on_mute_button_pressed)
+	actions_row.add_child(_mute_button)
+
+	var mute_box: VBoxContainer = _make_button_vbox(_mute_button)
+	_mute_glyph_label = Label.new()
+	_mute_glyph_label.name = "MuteGlyphLabel"
+	_mute_glyph_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mute_glyph_label.text = "SFX"
+	_mute_glyph_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiTheme.style_label(_mute_glyph_label, 26, UiTheme.GOLD_BRIGHT, 3)
+	mute_box.add_child(_mute_glyph_label)
+
+	_mute_status_label = Label.new()
+	_mute_status_label.name = "MuteStatusLabel"
+	_mute_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mute_status_label.text = "SOUND ON"
+	_mute_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiTheme.style_label(_mute_status_label, 12, Color(0.94, 0.98, 0.92, 0.95), 2)
+	mute_box.add_child(_mute_status_label)
+
+	# 4. Almanac Pill Button (144x128 >= 44pt HIG)
+	_almanac_button = _make_action_button("AlmanacButton", Vector2(144.0, 128.0))
 	_almanac_button.pressed.connect(_on_almanac_button_pressed)
 	UiTheme.style_button(_almanac_button, Color(0.46, 0.25, 0.14, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
 	actions_row.add_child(_almanac_button)
@@ -611,13 +741,13 @@ func _build_top_right_utility_bar() -> void:
 	var almanac_top: HBoxContainer = HBoxContainer.new()
 	almanac_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	almanac_top.alignment = BoxContainer.ALIGNMENT_CENTER
-	almanac_top.add_theme_constant_override(&"separation", 6)
+	almanac_top.add_theme_constant_override(&"separation", 5)
 	almanac_box.add_child(almanac_top)
 
 	var book_icon: TextureRect = TextureRect.new()
 	book_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	book_icon.texture = UiTheme.get_book_icon(34)
-	book_icon.custom_minimum_size = Vector2(32.0, 32.0)
+	book_icon.texture = UiTheme.get_book_icon(36)
+	book_icon.custom_minimum_size = Vector2(34.0, 34.0)
 	book_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	book_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	almanac_top.add_child(book_icon)
@@ -634,7 +764,7 @@ func _build_top_right_utility_bar() -> void:
 	badge_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	badge_pill.add_theme_stylebox_override(
 		&"panel",
-		UiTheme.make_panel_style(Color(0.18, 0.10, 0.04, 0.95), UiTheme.GOLD_BRIGHT, 2, 8, 0, 10, 1)
+		UiTheme.make_panel_style(Color(0.18, 0.10, 0.04, 0.95), UiTheme.GOLD_BRIGHT, 2, 8, 0, 10, 2)
 	)
 	almanac_box.add_child(badge_pill)
 
@@ -643,11 +773,11 @@ func _build_top_right_utility_bar() -> void:
 	_almanac_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_almanac_badge_label.text = "0/11"
 	_almanac_badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_almanac_badge_label, 14, UiTheme.GOLD_BRIGHT, 2)
+	UiTheme.style_label(_almanac_badge_label, 15, UiTheme.GOLD_BRIGHT, 2)
 	badge_pill.add_child(_almanac_badge_label)
 
-	# 4. Levels / Pause Pill Button
-	_levels_button = _make_action_button("LevelsButton", Vector2(134.0, 94.0))
+	# 5. Levels / Pause Pill Button (124x128 >= 44pt HIG)
+	_levels_button = _make_action_button("LevelsButton", Vector2(124.0, 128.0))
 	_levels_button.pressed.connect(_on_levels_button_pressed)
 	UiTheme.style_button(_levels_button, Color(0.16, 0.36, 0.48, 0.96), UiTheme.GOLD_BRIGHT, Color.WHITE, 16, 15)
 	actions_row.add_child(_levels_button)
@@ -657,7 +787,7 @@ func _build_top_right_utility_bar() -> void:
 	pause_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pause_glyph.text = "II"
 	pause_glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(pause_glyph, 24, UiTheme.GOLD_BRIGHT, 3)
+	UiTheme.style_label(pause_glyph, 26, UiTheme.GOLD_BRIGHT, 3)
 	levels_box.add_child(pause_glyph)
 
 	var levels_lbl: Label = Label.new()
@@ -671,7 +801,7 @@ func _build_top_right_utility_bar() -> void:
 	_levels_stage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_levels_stage_label.text = "1-1"
 	_levels_stage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiTheme.style_label(_levels_stage_label, 12, Color(0.86, 0.95, 1.0, 0.95), 2)
+	UiTheme.style_label(_levels_stage_label, 13, Color(0.86, 0.95, 1.0, 0.95), 2)
 	levels_box.add_child(_levels_stage_label)
 
 
@@ -683,9 +813,9 @@ func _build_toast_overlay() -> void:
 	toast_holder.anchor_top = 0.0
 	toast_holder.anchor_right = 1.0
 	toast_holder.anchor_bottom = 0.0
-	toast_holder.offset_left = 240.0
+	toast_holder.offset_left = 220.0
 	toast_holder.offset_top = 58.0
-	toast_holder.offset_right = -620.0
+	toast_holder.offset_right = -694.0
 	toast_holder.offset_bottom = 112.0
 	_safe_area_root.add_child(toast_holder)
 
@@ -708,28 +838,29 @@ func _build_toast_overlay() -> void:
 
 
 func _build_bottom_right_wave_bar() -> void:
-	# Strictly X = 1404..1904, Y = 990..1062 (500x72 PvZ2 right-to-left zombie march bar)
-	var wave_panel: PanelContainer = PanelContainer.new()
-	wave_panel.name = "WaveProgressPanel"
-	wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	wave_panel.anchor_left = 1.0
-	wave_panel.anchor_top = 1.0
-	wave_panel.anchor_right = 1.0
-	wave_panel.anchor_bottom = 1.0
-	wave_panel.offset_left = -516.0
-	wave_panel.offset_top = -90.0
-	wave_panel.offset_right = -16.0
-	wave_panel.offset_bottom = -18.0
-	wave_panel.add_theme_stylebox_override(
+	# Strictly X = 1646..1908, Y = 990..1066 (262x76 PvZ2 right-to-left zombie march bar)
+	# Sits strictly to the right of Column 8 (X=1638) across 16:9, 19.5:9 iPhone, and 4:3 iPad!
+	_wave_panel = PanelContainer.new()
+	_wave_panel.name = "WaveProgressPanel"
+	_wave_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_wave_panel.anchor_left = 1.0
+	_wave_panel.anchor_top = 1.0
+	_wave_panel.anchor_right = 1.0
+	_wave_panel.anchor_bottom = 1.0
+	_wave_panel.offset_left = -274.0
+	_wave_panel.offset_top = -90.0
+	_wave_panel.offset_right = -12.0
+	_wave_panel.offset_bottom = -14.0
+	_wave_panel.add_theme_stylebox_override(
 		&"panel",
-		UiTheme.make_panel_style(Color(0.09, 0.21, 0.14, 0.94), Color(0.50, 0.86, 0.36, 1.0), 3, 16, 6, 16, 8)
+		UiTheme.make_panel_style(Color(0.09, 0.21, 0.14, 0.94), Color(0.50, 0.86, 0.36, 1.0), 3, 14, 6, 12, 7)
 	)
-	_safe_area_root.add_child(wave_panel)
+	_safe_area_root.add_child(_wave_panel)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
 	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_theme_constant_override(&"separation", 5)
-	wave_panel.add_child(vbox)
+	_wave_panel.add_child(vbox)
 
 	var header: HBoxContainer = HBoxContainer.new()
 	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -740,21 +871,21 @@ func _build_bottom_right_wave_bar() -> void:
 	_wave_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave_label.text = "Wave 0 / 10"
 	_wave_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UiTheme.style_label(_wave_label, 17, Color.WHITE, 2)
+	UiTheme.style_label(_wave_label, 15, Color.WHITE, 2)
 	header.add_child(_wave_label)
 
 	_wave_status_label = Label.new()
 	_wave_status_label.name = "WaveStatusLabel"
 	_wave_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_wave_status_label.text = "Prepare Defenses"
+	_wave_status_label.text = "Ready"
 	_wave_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiTheme.style_label(_wave_status_label, 14, UiTheme.GOLD_BRIGHT, 2)
+	UiTheme.style_label(_wave_status_label, 12, UiTheme.GOLD_BRIGHT, 2)
 	header.add_child(_wave_status_label)
 
 	var track_holder: Control = Control.new()
 	track_holder.name = "TrackHolder"
 	track_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	track_holder.custom_minimum_size = Vector2(452.0, 28.0)
+	track_holder.custom_minimum_size = Vector2(228.0, 28.0)
 	vbox.add_child(track_holder)
 
 	# Textured turf/sidewalk recessed trough
@@ -805,6 +936,64 @@ func _build_bottom_right_wave_bar() -> void:
 	_wave_zombie_head.offset_right = 22.0
 	_wave_zombie_head.offset_bottom = 20.0
 	track_holder.add_child(_wave_zombie_head)
+
+
+func _build_drag_ghost() -> void:
+	_drag_ghost_panel = PanelContainer.new()
+	_drag_ghost_panel.name = "DragGhostPanel"
+	_drag_ghost_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_drag_ghost_panel.visible = false
+	_drag_ghost_panel.custom_minimum_size = Vector2(104.0, 104.0)
+	_drag_ghost_panel.size = Vector2(104.0, 104.0)
+	_drag_ghost_panel.pivot_offset = Vector2(52.0, 52.0)
+	_drag_ghost_panel.modulate = Color(1.0, 1.0, 1.0, 0.90)
+	_drag_ghost_panel.add_theme_stylebox_override(
+		&"panel",
+		UiTheme.make_panel_style(Color(0.10, 0.24, 0.14, 0.56), UiTheme.GOLD_BRIGHT, 3, 52, 8, 8, 8)
+	)
+	add_child(_drag_ghost_panel)
+
+	_drag_ghost_icon = TextureRect.new()
+	_drag_ghost_icon.name = "DragGhostIcon"
+	_drag_ghost_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_drag_ghost_icon.custom_minimum_size = Vector2(86.0, 86.0)
+	_drag_ghost_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_drag_ghost_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_drag_ghost_panel.add_child(_drag_ghost_icon)
+
+
+func _show_drag_ghost(tex: Texture2D, pointer_index: int, viewport_pos: Vector2, accent_border: Color) -> void:
+	if _drag_ghost_panel == null or _drag_ghost_icon == null:
+		return
+	_drag_ghost_active = true
+	_drag_ghost_pointer_index = pointer_index
+	_drag_ghost_icon.texture = tex
+	_drag_ghost_panel.add_theme_stylebox_override(
+		&"panel",
+		UiTheme.make_panel_style(Color(0.10, 0.24, 0.14, 0.56), accent_border, 3, 52, 8, 8, 8)
+	)
+	_drag_ghost_panel.visible = true
+	_update_drag_ghost_position(pointer_index, viewport_pos)
+
+
+func _update_drag_ghost_position(pointer_index: int, viewport_pos: Vector2) -> void:
+	if not _drag_ghost_active or pointer_index != _drag_ghost_pointer_index or _drag_ghost_panel == null or not viewport_pos.is_finite():
+		return
+	var local_pos: Vector2 = viewport_pos
+	var xform: Transform2D = get_global_transform_with_canvas()
+	if xform.is_finite() and not is_zero_approx(xform.determinant()):
+		local_pos = xform.affine_inverse() * viewport_pos
+	var lift_y: float = -72.0 if pointer_index >= 0 else 0.0
+	_drag_ghost_panel.position = local_pos + Vector2(-52.0, -52.0 + lift_y)
+
+
+func _hide_drag_ghost(pointer_index: int = -99) -> void:
+	if pointer_index != -99 and _drag_ghost_active and pointer_index != _drag_ghost_pointer_index:
+		return
+	_drag_ghost_active = false
+	_drag_ghost_pointer_index = -99
+	if _drag_ghost_panel != null:
+		_drag_ghost_panel.visible = false
 
 
 func _build_banner_overlay() -> void:
@@ -1119,6 +1308,25 @@ func _refresh_speed_style() -> void:
 			_speed_value_label.text = "1x"
 
 
+func _refresh_mute_style() -> void:
+	if _mute_button == null:
+		return
+	if _audio_muted:
+		UiTheme.style_button(_mute_button, Color(0.42, 0.16, 0.16, 0.96), Color(1.0, 0.65, 0.58, 1.0), Color.WHITE, 16, 15)
+		if _mute_glyph_label != null:
+			_mute_glyph_label.text = "OFF"
+			_mute_glyph_label.add_theme_color_override(&"font_color", Color(1.0, 0.72, 0.68, 1.0))
+		if _mute_status_label != null:
+			_mute_status_label.text = "MUTED"
+	else:
+		UiTheme.style_button(_mute_button, Color(0.16, 0.42, 0.30, 0.96), UiTheme.GOLD_TRIM, Color.WHITE, 16, 15)
+		if _mute_glyph_label != null:
+			_mute_glyph_label.text = "SFX"
+			_mute_glyph_label.add_theme_color_override(&"font_color", UiTheme.GOLD_BRIGHT)
+		if _mute_status_label != null:
+			_mute_status_label.text = "SOUND ON"
+
+
 func _refresh_almanac_badge() -> void:
 	if _almanac_badge_label == null:
 		return
@@ -1352,6 +1560,14 @@ func _on_speed_button_pressed() -> void:
 	UiTheme.emit_bus1(self, &"sfx_requested", "ui_click")
 
 
+func _on_mute_button_pressed() -> void:
+	_audio_muted = not _audio_muted
+	_refresh_mute_style()
+	UiTheme.emit_bus1(self, &"audio_mute_toggled", _audio_muted)
+	if not _audio_muted:
+		UiTheme.emit_bus1(self, &"sfx_requested", "ui_click")
+
+
 func _on_almanac_button_pressed() -> void:
 	_cancel_all_seed_packet_gestures()
 	reset_speed_to_normal()
@@ -1390,10 +1606,14 @@ func _connect_event_bus() -> void:
 	bus.connect(&"plant_food_changed", _on_plant_food_changed)
 	bus.connect(&"plant_food_selected", _on_plant_food_selected)
 	bus.connect(&"plant_food_drag_started", _on_plant_food_drag_started)
+	bus.connect(&"plant_food_drag_moved", _on_plant_food_drag_moved)
+	bus.connect(&"plant_food_drag_ended", _on_plant_food_drag_ended)
 	bus.connect(&"plant_food_activated", _on_plant_food_activated)
 	bus.connect(&"seed_selected", _on_seed_selected)
 	bus.connect(&"seed_selection_cleared", _on_seed_selection_cleared)
 	bus.connect(&"seed_drag_started", _on_seed_drag_started)
+	bus.connect(&"seed_drag_moved", _on_seed_drag_moved)
+	bus.connect(&"seed_drag_ended", _on_seed_drag_ended)
 	bus.connect(&"seed_cooldown_updated", _on_seed_cooldown_updated)
 	bus.connect(&"shovel_toggled", _on_shovel_toggled)
 	bus.connect(&"level_loaded", _on_level_loaded)
@@ -1423,10 +1643,14 @@ func _disconnect_event_bus() -> void:
 	_safe_disconnect(bus, &"plant_food_changed", _on_plant_food_changed)
 	_safe_disconnect(bus, &"plant_food_selected", _on_plant_food_selected)
 	_safe_disconnect(bus, &"plant_food_drag_started", _on_plant_food_drag_started)
+	_safe_disconnect(bus, &"plant_food_drag_moved", _on_plant_food_drag_moved)
+	_safe_disconnect(bus, &"plant_food_drag_ended", _on_plant_food_drag_ended)
 	_safe_disconnect(bus, &"plant_food_activated", _on_plant_food_activated)
 	_safe_disconnect(bus, &"seed_selected", _on_seed_selected)
 	_safe_disconnect(bus, &"seed_selection_cleared", _on_seed_selection_cleared)
 	_safe_disconnect(bus, &"seed_drag_started", _on_seed_drag_started)
+	_safe_disconnect(bus, &"seed_drag_moved", _on_seed_drag_moved)
+	_safe_disconnect(bus, &"seed_drag_ended", _on_seed_drag_ended)
 	_safe_disconnect(bus, &"seed_cooldown_updated", _on_seed_cooldown_updated)
 	_safe_disconnect(bus, &"shovel_toggled", _on_shovel_toggled)
 	_safe_disconnect(bus, &"level_loaded", _on_level_loaded)
@@ -1485,7 +1709,7 @@ func _on_plant_food_selected(is_active: bool) -> void:
 			UiTheme.emit_bus1(self, &"shovel_toggled", false)
 
 
-func _on_plant_food_drag_started(_pointer_index: int, _viewport_position: Vector2) -> void:
+func _on_plant_food_drag_started(pointer_index: int, viewport_position: Vector2) -> void:
 	_cancel_seed_packet_gestures_only()
 	if not _selected_plant_id.is_empty():
 		_clear_packet_selection_visuals()
@@ -1494,6 +1718,15 @@ func _on_plant_food_drag_started(_pointer_index: int, _viewport_position: Vector
 		_shovel_active = false
 		_refresh_shovel_style()
 		UiTheme.emit_bus1(self, &"shovel_toggled", false)
+	_show_drag_ghost(UiTheme.get_ui_icon("plant_food", 96), pointer_index, viewport_position, Color(0.45, 1.0, 0.35, 1.0))
+
+
+func _on_plant_food_drag_moved(pointer_index: int, viewport_position: Vector2) -> void:
+	_update_drag_ghost_position(pointer_index, viewport_position)
+
+
+func _on_plant_food_drag_ended(pointer_index: int, _viewport_position: Vector2, _cancelled: bool) -> void:
+	_hide_drag_ghost(pointer_index)
 
 
 func _on_plant_food_activated(_entity_id: int, plant_id: String, _lane: int, _col: int) -> void:
@@ -1530,7 +1763,7 @@ func _on_seed_selection_cleared() -> void:
 	_clear_packet_selection_visuals()
 
 
-func _on_seed_drag_started(_plant_id: String, _pointer_index: int, _viewport_position: Vector2) -> void:
+func _on_seed_drag_started(plant_id: String, pointer_index: int, viewport_position: Vector2) -> void:
 	if _plant_food_tray != null and is_instance_valid(_plant_food_tray):
 		_plant_food_tray.cancel_active_drag()
 	if _shovel_active:
@@ -1542,6 +1775,15 @@ func _on_seed_drag_started(_plant_id: String, _pointer_index: int, _viewport_pos
 		if _plant_food_tray != null:
 			_plant_food_tray.set_selected(false)
 		UiTheme.emit_bus1(self, &"plant_food_selected", false)
+	_show_drag_ghost(UiTheme.get_plant_icon(plant_id, 96), pointer_index, viewport_position, UiTheme.GOLD_BRIGHT)
+
+
+func _on_seed_drag_moved(_plant_id: String, pointer_index: int, viewport_position: Vector2) -> void:
+	_update_drag_ghost_position(pointer_index, viewport_position)
+
+
+func _on_seed_drag_ended(_plant_id: String, pointer_index: int, _viewport_position: Vector2, _cancelled: bool) -> void:
+	_hide_drag_ghost(pointer_index)
 
 
 func _on_seed_cooldown_updated(plant_id: String, remaining_sec: float, total_sec: float) -> void:
@@ -1717,4 +1959,5 @@ func _on_level_select_requested() -> void:
 func _on_pause_toggled(is_paused: bool) -> void:
 	if is_paused:
 		_cancel_all_seed_packet_gestures()
+		_hide_drag_ghost()
 		reset_speed_to_normal()

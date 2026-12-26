@@ -7,13 +7,17 @@ extends Node2D
 const HIT_FLASH_SHADER: Shader = preload("res://assets/shaders/hit_flash.gdshader")
 const FUSION_AURA_SHADER: Shader = preload("res://assets/shaders/fusion_aura.gdshader")
 const HIT_FLASH_DURATION: float = 0.20
+const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
+const BURIED_MINE_TEX_PATH: String = "res://assets/art/props/buried_mine.png"
+const IRON_ARMOR_TEX_PATH: String = "res://assets/art/props/iron_armor.png"
+const PLANT_PARTS_DIR: String = "res://assets/art/parts/plants/"
 
 const OUTLINE_GREEN: Color = Color(0.11, 0.24, 0.08, 1.0)
 const OUTLINE_WARM: Color = Color(0.24, 0.14, 0.06, 1.0)
 const OUTLINE_CRIMSON: Color = Color(0.28, 0.05, 0.08, 1.0)
 
 var rig_root: Node2D = null
-var shadow_node: Polygon2D = null
+var shadow_node: Node2D = null
 var aura_node: ColorRect = null
 var body_pivot: Node2D = null
 var base_leaves: Node2D = null
@@ -58,6 +62,13 @@ var _snout_node: Node2D = null
 var _halo_petals: Node2D = null
 var _main_sprite: Sprite2D = null
 var _using_painted_sprite: bool = false
+var _using_articulated_puppet: bool = false
+var _head_base_pos: Vector2 = Vector2.ZERO
+var _blink_timer: float = 2.8
+var _blink_pulse: float = 0.0
+var _painted_tex_healthy: Texture2D = null
+var _painted_tex_dmg1: Texture2D = null
+var _painted_tex_dmg2: Texture2D = null
 var _iron_armor_node: Node2D = null
 var _has_iron_armor: bool = false
 var _fusion_flash_timer: float = 0.0
@@ -100,6 +111,13 @@ func setup(plant_data: PlantData) -> void:
 	_halo_petals = null
 	_main_sprite = null
 	_using_painted_sprite = false
+	_using_articulated_puppet = false
+	_head_base_pos = Vector2.ZERO
+	_blink_timer = 2.0 + fmod(float(get_instance_id() % 311) * 0.013, 2.6)
+	_blink_pulse = 0.0
+	_painted_tex_healthy = null
+	_painted_tex_dmg1 = null
+	_painted_tex_dmg2 = null
 	_iron_armor_node = null
 
 	body_pivot.material = _hit_material
@@ -119,8 +137,9 @@ func setup(plant_data: PlantData) -> void:
 		_tier = 0
 
 	_configure_hybrid_aura()
-	if not _try_build_painted_plant(_plant_id, plant_data):
-		_build_plant_artwork(_plant_id, plant_data)
+	if not _try_build_articulated_painted_plant(_plant_id, plant_data):
+		if not _try_build_painted_plant(_plant_id, plant_data):
+			_build_plant_artwork(_plant_id, plant_data)
 	# Keep eyes, highlights/crests, and damage crack overlays layered above head silhouettes.
 	head_pivot.move_child(eyes_node, head_pivot.get_child_count() - 1)
 	head_pivot.move_child(details_node, head_pivot.get_child_count() - 1)
@@ -131,6 +150,10 @@ func setup(plant_data: PlantData) -> void:
 	if _is_landmine:
 		var start_armed: bool = (_plant_id == "cherry_mine")
 		set_armed(start_armed)
+
+
+func is_articulated_puppet() -> bool:
+	return _using_articulated_puppet
 
 
 func play_plant_pop() -> void:
@@ -155,20 +178,29 @@ func play_shoot(attack_rate: float) -> void:
 		_shoot_tween.kill()
 	var recoil_dur: float = clampf(attack_rate * 0.12, 0.06, 0.14) if attack_rate > 0.0 else 0.08
 	var recover_dur: float = clampf(attack_rate * 0.18, 0.10, 0.22) if attack_rate > 0.0 else 0.14
-	head_pivot.position.x = 0.0
+	var base_x: float = _head_base_pos.x
+	head_pivot.position.x = base_x
 	head_pivot.scale = Vector2.ONE
 	if _snout_node != null:
 		_snout_node.scale = Vector2.ONE
 	_shoot_tween = create_tween()
-	# Recoil step (parallel properties) -> automatically chains into recovery step.
-	_shoot_tween.tween_property(head_pivot, "position:x", -10.0, recoil_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.86, 1.16), recoil_dur)
+	# Recoil step (only stem & head recoil; base_leaves remains firmly anchored on grass!).
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x - 11.0, recoil_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.84, 1.18), recoil_dur)
+	if _using_articulated_puppet and stem_node != null:
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", -0.18, recoil_dur)
 	if _snout_node != null:
 		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2(1.30, 1.24), recoil_dur)
-	_shoot_tween.tween_property(head_pivot, "position:x", 0.0, recover_dur).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2.ONE, recover_dur).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x + 4.0, recover_dur * 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2(1.10, 0.92), recover_dur * 0.45)
+	if _using_articulated_puppet and stem_node != null:
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", 0.08, recover_dur * 0.45)
+	_shoot_tween.tween_property(head_pivot, "position:x", base_x, recover_dur * 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_shoot_tween.parallel().tween_property(head_pivot, "scale", Vector2.ONE, recover_dur * 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if _using_articulated_puppet and stem_node != null:
+		_shoot_tween.parallel().tween_property(stem_node, "rotation", 0.0, recover_dur * 0.55)
 	if _snout_node != null:
-		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2.ONE, recover_dur)
+		_shoot_tween.parallel().tween_property(_snout_node, "scale", Vector2.ONE, recover_dur * 0.55)
 
 
 func play_hit_flash() -> void:
@@ -227,10 +259,22 @@ func play_plant_food_burst() -> void:
 
 func set_damage_stage(stage: int) -> void:
 	_damage_stage = clampi(stage, 0, 2)
+	var swapped_painted_damage: bool = false
+	if _using_painted_sprite and _main_sprite != null:
+		if _damage_stage >= 2 and _painted_tex_dmg2 != null:
+			_main_sprite.texture = _painted_tex_dmg2
+			swapped_painted_damage = true
+		elif _damage_stage == 1 and _painted_tex_dmg1 != null:
+			_main_sprite.texture = _painted_tex_dmg1
+			swapped_painted_damage = true
+		elif _painted_tex_healthy != null:
+			_main_sprite.texture = _painted_tex_healthy
+
+	# Only show vector crack overlays when no dedicated painted damage expression replaced the texture.
 	if _crack_stage_1 != null:
-		_crack_stage_1.visible = (_damage_stage >= 1)
+		_crack_stage_1.visible = (_damage_stage >= 1) and not swapped_painted_damage
 	if _crack_stage_2 != null:
-		_crack_stage_2.visible = (_damage_stage >= 2)
+		_crack_stage_2.visible = (_damage_stage >= 2) and not swapped_painted_damage
 	if _eyes_healthy != null:
 		_eyes_healthy.visible = (_damage_stage == 0)
 	if _eyes_stage_1 != null:
@@ -304,21 +348,40 @@ func _process(delta: float) -> void:
 			_hit_material.set_shader_parameter(&"_FlashMix", clampf(progress * 0.35, 0.0, 0.45))
 		return
 
-	# Lively PvZ2 organic idle sway & breathing squash-and-stretch.
+	# Lively PvZ2 organic idle sway, anchored base leaves, bending stem, and periodic eye-blink nod.
+	_blink_timer -= delta
+	if _blink_timer <= 0.0:
+		_blink_timer = 3.2 + fmod(_idle_time * 1.37 + _idle_phase, 2.2)
+		_blink_pulse = 0.16
+	if _blink_pulse > 0.0:
+		_blink_pulse = maxf(_blink_pulse - delta, 0.0)
+	var blink_dip: float = sin((_blink_pulse / 0.16) * PI) if _blink_pulse > 0.0 else 0.0
+
 	var sway_freq: float = 2.6 if _plant_id != "wall_nut" else 1.8
 	var sway: float = sin(_idle_time * sway_freq + _idle_phase)
 	var bob: float = sin(_idle_time * sway_freq * 2.0 + _idle_phase)
-	head_pivot.rotation = sway * (0.042 if not _is_landmine else 0.020)
-	if _using_painted_sprite:
-		head_pivot.position.y = bob * 1.4
-		if _shoot_tween == null or not _shoot_tween.is_valid():
-			head_pivot.scale = Vector2(1.0 + bob * 0.032, 1.0 - bob * 0.032)
+	var shoot_active: bool = (_shoot_tween != null and _shoot_tween.is_valid())
+	if _using_articulated_puppet:
+		var stem_rot: float = sway * 0.085
+		if not shoot_active:
+			stem_node.rotation = stem_rot
+			head_pivot.position = _head_base_pos + Vector2(sin(stem_rot) * 44.0, bob * 2.0 + blink_dip * 2.5)
+			head_pivot.scale = Vector2(1.0 + bob * 0.025 + blink_dip * 0.04, 1.0 - bob * 0.025 - blink_dip * 0.07)
+		head_pivot.rotation = sway * 0.065
 	else:
-		head_pivot.position.y = bob * 1.8
-		body_node.scale = Vector2(1.0 + bob * 0.024, 1.0 - bob * 0.024)
+		head_pivot.rotation = sway * (0.042 if not _is_landmine else 0.020)
+		if _using_painted_sprite:
+			head_pivot.position.y = _head_base_pos.y + bob * 1.4
+			if not shoot_active:
+				head_pivot.scale = Vector2(1.0 + bob * 0.032 + blink_dip * 0.02, 1.0 - bob * 0.032 - blink_dip * 0.04)
+		else:
+			head_pivot.position.y = bob * 1.8
+			body_node.scale = Vector2(1.0 + bob * 0.024, 1.0 - bob * 0.024)
 
 	if _halo_petals != null:
-		_halo_petals.rotation = sin(_idle_time * 1.8 + _idle_phase) * 0.09
+		_halo_petals.rotation = sin(_idle_time * 1.8 + _idle_phase) * 0.10
+		var petal_sc: float = 1.0 + sin(_idle_time * 3.4 + _idle_phase) * 0.045
+		_halo_petals.scale = Vector2(petal_sc, petal_sc)
 
 	if _antenna_bulb != null and _is_armed:
 		var blink_speed: float = 12.0 if _plant_id == "cherry_mine" else 6.5
@@ -337,8 +400,19 @@ func _ensure_skeleton_nodes() -> void:
 	rig_root.name = "RigRoot"
 	add_child(rig_root)
 
-	shadow_node = _make_ellipse_poly(Vector2(0.0, 42.0), 42.0, 14.0, Color(0.05, 0.16, 0.04, 0.36), 20)
+	shadow_node = Node2D.new()
 	shadow_node.name = "Shadow"
+	shadow_node.position = Vector2(0.0, 42.0)
+	if ResourceLoader.exists(SOFT_SHADOW_TEX_PATH):
+		var sh_res: Resource = ResourceLoader.load(SOFT_SHADOW_TEX_PATH)
+		if sh_res is Texture2D:
+			var sh_sprite: Sprite2D = Sprite2D.new()
+			sh_sprite.name = "SoftShadowSprite"
+			sh_sprite.texture = sh_res as Texture2D
+			sh_sprite.scale = Vector2(0.68, 0.56)
+			shadow_node.add_child(sh_sprite)
+	if shadow_node.get_child_count() == 0:
+		shadow_node.add_child(_make_ellipse_poly(Vector2.ZERO, 42.0, 14.0, Color(0.05, 0.16, 0.04, 0.36), 20))
 	rig_root.add_child(shadow_node)
 
 	_aura_material = ShaderMaterial.new()
@@ -420,6 +494,9 @@ func _clear_visual_layers() -> void:
 			child.queue_free()
 	body_pivot.position = Vector2(0.0, 42.0)
 	body_pivot.scale = Vector2.ONE
+	stem_node.position = Vector2.ZERO
+	stem_node.rotation = 0.0
+	stem_node.scale = Vector2.ONE
 	head_pivot.position = Vector2.ZERO
 	head_pivot.rotation = 0.0
 	head_pivot.scale = Vector2.ONE
@@ -485,6 +562,106 @@ func _apply_parent_material_recursive(node: Node) -> void:
 
 
 # ------------------------------------------------------------------------------
+# Articulated Multi-Part PopAnim Painted Plant Puppet Builder (Anchored Leaves)
+# ------------------------------------------------------------------------------
+
+func _try_build_articulated_painted_plant(plant_id: String, _plant_data: PlantData) -> bool:
+	var head_file: String = ""
+	var use_crimson_leaves: bool = false
+	var add_sun_halo: bool = false
+	var head_target_w: float = 88.0
+	var head_offset: Vector2 = Vector2(8.0, -14.0)
+	match plant_id:
+		"peashooter":
+			head_file = "head_peashooter.png"
+			head_target_w = 88.0
+			head_offset = Vector2(10.0, -14.0)
+			muzzle_marker.position = Vector2(52.0, -34.0)
+		"sunflower":
+			head_file = "head_sunflower.png"
+			add_sun_halo = true
+			head_target_w = 92.0
+			head_offset = Vector2(0.0, -18.0)
+			muzzle_marker.position = Vector2(44.0, -32.0)
+		"pea_sunflower":
+			head_file = "head_pea_sunflower.png"
+			add_sun_halo = true
+			head_target_w = 98.0
+			head_offset = Vector2(8.0, -16.0)
+			muzzle_marker.position = Vector2(54.0, -34.0)
+		"cherry_shooter":
+			head_file = "head_cherry_shooter.png"
+			use_crimson_leaves = true
+			head_target_w = 94.0
+			head_offset = Vector2(10.0, -16.0)
+			muzzle_marker.position = Vector2(54.0, -34.0)
+		"super_cherry_shooter":
+			head_file = "head_super_cherry_shooter.png"
+			use_crimson_leaves = true
+			head_target_w = 112.0
+			head_offset = Vector2(12.0, -18.0)
+			muzzle_marker.position = Vector2(60.0, -36.0)
+		_:
+			return false
+
+	var leaves_tex: Texture2D = _load_optional_texture(PLANT_PARTS_DIR + ("base_leaves_crimson.png" if use_crimson_leaves else "base_leaves_green.png"))
+	var stem_tex: Texture2D = _load_optional_texture(PLANT_PARTS_DIR + "stem_green.png")
+	var head_tex: Texture2D = _load_optional_texture(PLANT_PARTS_DIR + head_file)
+	if leaves_tex == null or stem_tex == null or head_tex == null:
+		return false
+
+	_using_articulated_puppet = true
+	_using_painted_sprite = true
+
+	# 1. Grounded base leaves anchored strictly to grass (never lift or deform when head recoils!)
+	var leaves_sp: Sprite2D = Sprite2D.new()
+	leaves_sp.name = "BaseLeavesSprite"
+	leaves_sp.texture = leaves_tex
+	var leaf_sc: float = (96.0 if plant_id == "super_cherry_shooter" else 88.0) / maxf(float(leaves_tex.get_width()), 1.0)
+	leaves_sp.scale = Vector2(leaf_sc, leaf_sc)
+	leaves_sp.position = Vector2(0.0, -14.0)
+	base_leaves.add_child(leaves_sp)
+
+	# 2. Flexible green stem anchored at rosette center
+	stem_node.position = Vector2(0.0, -14.0)
+	var stem_sp: Sprite2D = Sprite2D.new()
+	stem_sp.name = "StemSprite"
+	stem_sp.texture = stem_tex
+	var stem_sc: float = 54.0 / maxf(float(stem_tex.get_height()), 1.0)
+	stem_sp.scale = Vector2(stem_sc, stem_sc)
+	stem_sp.position = Vector2(-4.0, -24.0)
+	stem_node.add_child(stem_sp)
+
+	# 3. Articulated head mounted at stem tip
+	_head_base_pos = Vector2(2.0, -64.0)
+	head_pivot.position = _head_base_pos
+
+	if add_sun_halo:
+		var halo_tex: Texture2D = _load_optional_texture(PLANT_PARTS_DIR + "sun_petal_ring.png")
+		if halo_tex != null:
+			_halo_petals = Node2D.new()
+			_halo_petals.name = "SunPetalHalo"
+			_halo_petals.position = head_offset + Vector2(-4.0 if plant_id == "pea_sunflower" else 0.0, 0.0)
+			var halo_sp: Sprite2D = Sprite2D.new()
+			halo_sp.texture = halo_tex
+			var h_sc: float = (head_target_w * 1.06) / maxf(float(halo_tex.get_width()), 1.0)
+			halo_sp.scale = Vector2(h_sc, h_sc)
+			halo_sp.modulate = Color(1.0, 0.98, 0.72, 0.52)
+			_halo_petals.add_child(halo_sp)
+			head_pivot.add_child(_halo_petals)
+
+	_main_sprite = Sprite2D.new()
+	_main_sprite.name = "HeadSprite"
+	_main_sprite.texture = head_tex
+	var head_sc: float = head_target_w / maxf(float(head_tex.get_width()), 1.0)
+	_main_sprite.scale = Vector2(head_sc, head_sc)
+	_main_sprite.position = head_offset
+	head_pivot.add_child(_main_sprite)
+
+	return true
+
+
+# ------------------------------------------------------------------------------
 # Studio-Painted PvZ2 Sprite Builder (with Cracks, Buried Mound & Iron Armor)
 # ------------------------------------------------------------------------------
 
@@ -500,6 +677,9 @@ func _try_build_painted_plant(plant_id: String, plant_data: PlantData) -> bool:
 		return false
 
 	_using_painted_sprite = true
+	_painted_tex_healthy = tex
+	_painted_tex_dmg1 = _load_optional_texture("res://assets/art/plants/%s_dmg1.png" % plant_id)
+	_painted_tex_dmg2 = _load_optional_texture("res://assets/art/plants/%s_dmg2.png" % plant_id)
 
 	var target_h: float = 132.0
 	if plant_id == "super_cherry_shooter":
@@ -518,17 +698,27 @@ func _try_build_painted_plant(plant_id: String, plant_data: PlantData) -> bool:
 	var sprite_parent: Node2D = head_pivot
 
 	if _is_landmine:
-		# Buried dirt mound shown while unarmed; painted spud pops up when armed!
+		# Painted peeking dirt mound shown while unarmed; armed spud pops up when ready!
 		_buried_group = Node2D.new()
 		_buried_group.name = "BuriedState"
 		_buried_group.visible = false
 		head_pivot.add_child(_buried_group)
-		_add_outlined_ellipse(_buried_group, Vector2(0.0, -8.0), 42.0, 18.0, Color(0.44, 0.29, 0.16), OUTLINE_WARM, 3.0)
-		_add_outlined_ellipse(_buried_group, Vector2(-18.0, -4.0), 15.0, 9.0, Color(0.52, 0.35, 0.20), OUTLINE_WARM, 2.2)
-		_add_outlined_ellipse(_buried_group, Vector2(18.0, -3.0), 15.0, 9.0, Color(0.38, 0.24, 0.13), OUTLINE_WARM, 2.2)
-		_add_outlined_ellipse(_buried_group, Vector2(0.0, -24.0), 6.0, 6.0, Color(0.66, 0.22, 0.18), OUTLINE_WARM, 2.0)
-		_add_eye(_buried_group, Vector2(-8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
-		_add_eye(_buried_group, Vector2(8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
+		var buried_tex: Texture2D = _load_optional_texture(BURIED_MINE_TEX_PATH)
+		if buried_tex != null:
+			var mound_sp: Sprite2D = Sprite2D.new()
+			mound_sp.name = "BuriedMineSprite"
+			mound_sp.texture = buried_tex
+			var mound_scale: float = 96.0 / float(maxi(buried_tex.get_width(), buried_tex.get_height()))
+			mound_sp.scale = Vector2(mound_scale, mound_scale)
+			mound_sp.position = Vector2(0.0, -34.0)
+			_buried_group.add_child(mound_sp)
+		else:
+			_add_outlined_ellipse(_buried_group, Vector2(0.0, -8.0), 42.0, 18.0, Color(0.44, 0.29, 0.16), OUTLINE_WARM, 3.0)
+			_add_outlined_ellipse(_buried_group, Vector2(-18.0, -4.0), 15.0, 9.0, Color(0.52, 0.35, 0.20), OUTLINE_WARM, 2.2)
+			_add_outlined_ellipse(_buried_group, Vector2(18.0, -3.0), 15.0, 9.0, Color(0.38, 0.24, 0.13), OUTLINE_WARM, 2.2)
+			_add_outlined_ellipse(_buried_group, Vector2(0.0, -24.0), 6.0, 6.0, Color(0.66, 0.22, 0.18), OUTLINE_WARM, 2.0)
+			_add_eye(_buried_group, Vector2(-8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
+			_add_eye(_buried_group, Vector2(8.0, -14.0), 4.8, 5.2, Vector2(1.0, 0.0), OUTLINE_WARM)
 
 		_armed_group = Node2D.new()
 		_armed_group.name = "ArmedState"
@@ -1138,9 +1328,32 @@ func _add_frown(parent: Node2D, center: Vector2, half_w: float, depth: float, co
 	parent.add_child(line)
 
 
+func _load_optional_texture(path: String) -> Texture2D:
+	if not ResourceLoader.exists(path):
+		return null
+	var loaded: Resource = ResourceLoader.load(path)
+	if loaded is Texture2D:
+		var tex: Texture2D = loaded as Texture2D
+		if tex.get_width() > 0 and tex.get_height() > 0:
+			return tex
+	return null
+
+
 func _build_iron_armor_overlay() -> Node2D:
 	var armor: Node2D = Node2D.new()
 	armor.name = "IronArmorOverlay"
+	var helm_tex: Texture2D = _load_optional_texture(IRON_ARMOR_TEX_PATH)
+	if helm_tex != null:
+		var helm_sp: Sprite2D = Sprite2D.new()
+		helm_sp.name = "IronHelmetSprite"
+		helm_sp.texture = helm_tex
+		var target_w: float = 104.0 if _using_painted_sprite else 86.0
+		var sc: float = target_w / float(maxi(helm_tex.get_width(), helm_tex.get_height()))
+		helm_sp.scale = Vector2(sc, sc)
+		helm_sp.position = Vector2(0.0, -90.0 if _using_painted_sprite else -76.0)
+		armor.add_child(helm_sp)
+		return armor
+
 	var steel_dark: Color = Color(0.16, 0.20, 0.25, 1.0)
 	var steel_mid: Color = Color(0.70, 0.78, 0.86, 1.0)
 	var steel_hi: Color = Color(0.94, 0.98, 1.0, 0.90)

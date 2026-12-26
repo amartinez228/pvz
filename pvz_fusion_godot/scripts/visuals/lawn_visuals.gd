@@ -11,10 +11,10 @@ const FUSION_AURA_SHADER: Shader = preload("res://assets/shaders/fusion_aura.gds
 const PLANT_RIG_SCRIPT: GDScript = preload("res://scripts/visuals/plant_rig.gd")
 const PAINTED_LAWN_PATH: String = "res://assets/art/lawn/modern_day_lawn.png"
 
-const WORLD_MIN: Vector2 = Vector2(-560.0, -320.0)
-const WORLD_MAX: Vector2 = Vector2(2520.0, 1440.0)
-const BACKDROP_WORLD_ORIGIN: Vector2 = Vector2(-240.0, -60.0)
-const BACKDROP_WORLD_SIZE: Vector2 = Vector2(2600.0, 1200.0)
+const WORLD_MIN: Vector2 = Vector2(-600.0, -340.0)
+const WORLD_MAX: Vector2 = Vector2(2700.0, 1480.0)
+const BACKDROP_WORLD_ORIGIN: Vector2 = Vector2(-400.0, -200.0)
+const BACKDROP_WORLD_SIZE: Vector2 = Vector2(3000.0, 1480.0)
 
 var _grid_origin: Vector2 = Vector2(360.0, 175.0)
 var _cell_size: Vector2 = Vector2(142.0, 175.0)
@@ -63,6 +63,10 @@ func configure_grid(origin: Vector2, cell_size: Vector2, rows: int, cols: int) -
 	queue_redraw()
 	if _highlight_overlay != null:
 		_highlight_overlay.queue_redraw()
+
+
+func get_backdrop_world_bounds() -> Rect2:
+	return Rect2(BACKDROP_WORLD_ORIGIN, BACKDROP_WORLD_SIZE)
 
 
 func set_tile_highlight(lane: int, col: int, state: String, preview_plant_id: String = "") -> void:

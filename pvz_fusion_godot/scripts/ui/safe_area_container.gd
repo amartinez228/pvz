@@ -133,7 +133,8 @@ func apply_safe_area() -> void:
 		parent_size = vp.get_visible_rect().size
 
 	var screen_xform: Transform2D = resolve_parent_screen_transform(parent_control, vp)
-	var safe_rect: Rect2i = DisplayServer.get_display_safe_area()
+	var use_hardware_safe_area: bool = OS.has_feature("ios") or OS.has_feature("android") or OS.has_feature("macos")
+	var safe_rect: Rect2i = DisplayServer.get_display_safe_area() if use_hardware_safe_area else Rect2i()
 	var offsets: Vector4 = compute_safe_offsets(parent_size, screen_xform, safe_rect)
 
 	var next_left: float = offsets.x + maxf(0.0, extra_padding.x)

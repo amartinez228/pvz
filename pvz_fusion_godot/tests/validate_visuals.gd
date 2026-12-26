@@ -127,6 +127,9 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig._process(0.05)
 		if rig.body_pivot == null or rig.body_pivot.material == null:
 			failures.append("PlantRig '%s' missing per-entity ShaderMaterial." % pid)
+		if pid in ["peashooter", "sunflower", "pea_sunflower", "cherry_shooter", "super_cherry_shooter"]:
+			if not rig.is_articulated_puppet() or rig.base_leaves.get_child_count() == 0 or rig.stem_node.get_child_count() == 0:
+				failures.append("PlantRig '%s' must build as an articulated multi-part puppet (base_leaves + stem + head)." % pid)
 		rig.free()
 
 	# Verify exact Phase 0 hit-flash decay curve & per-entity material isolation!
@@ -204,7 +207,13 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig.set_armor_stage(1, false)
 		rig.set_armor_stage(2, true)
 		rig.set_limb_stage(1)
+		if rig.is_articulated_puppet() and rig.front_arm.visible:
+			failures.append("ZombieRig '%s' must hide front_arm on limb_stage 1 (<2/3 HP)." % zid)
 		rig.set_limb_stage(2)
+		if rig.is_articulated_puppet() and rig.head_pivot.visible:
+			failures.append("ZombieRig '%s' must hide head_pivot on limb_stage 2 (<1/3 HP)." % zid)
+		if not rig.is_articulated_puppet():
+			failures.append("ZombieRig '%s' must build as an articulated multi-part puppet." % zid)
 		if zid == "polevaulter_zombie":
 			rig.play_vault(0.6)
 		rig.play_death(zid == "normal_zombie")
@@ -230,6 +239,8 @@ func _test_projectile_sun_mower(holder: Node2D, failures: Array[String]) -> void
 		var pv: ProjectileVisual = ProjectileVisual.new()
 		holder.add_child(pv)
 		pv.setup(proj_id, "ZOMBIE" if proj_id == "zombie_pea" else "PLANT")
+		if not pv.is_using_painted_sprite():
+			failures.append("ProjectileVisual '%s' must render with its painted Sprite2D asset." % proj_id)
 		pv._process(0.05)
 		pv.free()
 
@@ -274,6 +285,9 @@ func _test_lawn_visuals(holder: Node2D, failures: Array[String]) -> void:
 	lawn.clear_tile_highlight()
 	if lawn.get_node_or_null("TileHighlightLayer/TileHighlightOverlay") == null:
 		failures.append("LawnVisuals missing isolated TileHighlightOverlay child node.")
+	var b_bounds: Rect2 = lawn.get_backdrop_world_bounds()
+	if b_bounds.size.x < 2999.0 or b_bounds.size.y < 1479.0:
+		failures.append("LawnVisuals backdrop bounds too small for 19.5:9 + 4:3 overscan: %s" % str(b_bounds))
 	lawn.free()
 	print("[PASS] LawnVisuals grid & all tile highlight states verified.")
 
@@ -313,13 +327,27 @@ func _test_procedural_icons(failures: Array[String]) -> void:
 	if not ResourceLoader.exists("res://assets/art/lawn/modern_day_lawn.png"):
 		failures.append("Missing painted lawn backdrop: res://assets/art/lawn/modern_day_lawn.png")
 
+	for ios_path: String in [
+		"res://assets/ios/icon_120.png",
+		"res://assets/ios/icon_152.png",
+		"res://assets/ios/icon_167.png",
+		"res://assets/ios/icon_180.png",
+		"res://assets/ios/icon_1024.png",
+		"res://assets/ios/launch_landscape.png",
+	]:
+		if not ResourceLoader.exists(ios_path):
+			failures.append("Missing required iOS asset: %s" % ios_path)
+
 	held_textures.clear()
-	print("[PASS] ProceduralIconFactory & all 30 painted PvZ2 PNG assets verified.")
+	print("[PASS] ProceduralIconFactory, painted PvZ2 PNGs & iOS icon/launch assets verified.")
 
 
 func _test_vfx_scenes_and_manager(holder: Node2D, failures: Array[String]) -> void:
 	var vfx_mgr: VfxManager = VfxManager.new()
 	holder.add_child(vfx_mgr)
+	vfx_mgr.prewarm_common_presets()
+	if vfx_mgr.get_cached_material_count() < 6:
+		failures.append("VfxManager.prewarm_common_presets() must pre-cache shared ParticleProcessMaterials.")
 	for path: String in EXPECTED_VFX_SCENES:
 		if not ResourceLoader.exists(path):
 			failures.append("Missing required VFX scene: %s" % path)
@@ -335,9 +363,12 @@ func _test_vfx_scenes_and_manager(holder: Node2D, failures: Array[String]) -> vo
 	if vfx_mgr.get_child_count() < EXPECTED_VFX_SCENES.size() + 5:
 		failures.append("VfxManager did not instantiate all expected VFX bursts.")
 
+	var first_pea: BurstVfx = null
 	for child: Node in vfx_mgr.get_children():
 		if child is BurstVfx:
 			var burst: BurstVfx = child as BurstVfx
+			if burst.preset_id == "pea_splat" and first_pea == null:
+				first_pea = burst
 			burst._ready()
 			burst._process(0.1)
 			var p_node: Node = burst.get_node_or_null("Particles")
@@ -349,9 +380,19 @@ func _test_vfx_scenes_and_manager(holder: Node2D, failures: Array[String]) -> vo
 					var pm: ParticleProcessMaterial = gp.process_material as ParticleProcessMaterial
 					if not pm.particle_flag_disable_z:
 						failures.append("BurstVfx '%s' must enable particle_flag_disable_z." % burst.preset_id)
+
+	# Verify A6 pooling: finishing pea_splat returns it to pool and next spawn reuses it with 0 allocations.
+	if first_pea != null:
+		var count_before: int = vfx_mgr.get_child_count()
+		first_pea._process(1.5)
+		vfx_mgr.spawn_vfx(VfxManager.SCENE_PEA_SPLAT, Vector2(720.0, 360.0))
+		if vfx_mgr.get_pool_reuse_count() < 1 or vfx_mgr.get_child_count() != count_before:
+			failures.append("VfxManager pooling failed to reuse finished pea_splat burst.")
+
+	for child: Node in vfx_mgr.get_children():
 		child.free()
 	vfx_mgr.free()
-	print("[PASS] All %d VFX .tscn scenes + VfxManager methods verified." % EXPECTED_VFX_SCENES.size())
+	print("[PASS] All %d VFX .tscn scenes + VfxManager caching & pooling verified." % EXPECTED_VFX_SCENES.size())
 
 
 func _test_sfx_synthesizer(holder: Node2D, failures: Array[String]) -> void:
@@ -364,10 +405,16 @@ func _test_sfx_synthesizer(holder: Node2D, failures: Array[String]) -> void:
 		var clip: AudioStreamWAV = sfx.get_clip(sfx_name)
 		if clip == null or clip.data.is_empty():
 			failures.append("Synthesized SFX clip '%s' is empty or null." % sfx_name)
-	# Ensure play_sfx no-ops silently in headless mode without error.
+	# Ensure play_sfx no-ops silently in headless mode without error + mute state toggles cleanly.
 	sfx.play_sfx("fusion")
 	sfx.play_sfx("explosion")
 	sfx.play_sfx("unknown_alias")
+	sfx.set_muted(true)
+	if not sfx.is_muted():
+		failures.append("SfxSynthesizer.set_muted(true) failed.")
+	sfx.set_muted(false)
+	if sfx.is_muted():
+		failures.append("SfxSynthesizer.set_muted(false) failed.")
 	sfx.free()
 	print("[PASS] SfxSynthesizer verified (%d 16-bit PCM WAV clips, silent in headless)." % names.size())
 

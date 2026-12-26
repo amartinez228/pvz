@@ -9,6 +9,11 @@ const FUSION_AURA_SHADER: Shader = preload("res://assets/shaders/fusion_aura.gds
 const HIT_FLASH_DURATION: float = 0.20
 const NORMAL_ZOMBIE_TEX_PATH: String = "res://assets/art/zombies/normal_zombie.png"
 const ZOMBIE_HEAD_TEX_PATH: String = "res://assets/art/ui/zombie_head.png"
+const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
+const CONE_DAMAGED_TEX_PATH: String = "res://assets/art/props/cone_damaged.png"
+const BUCKET_DAMAGED_TEX_PATH: String = "res://assets/art/props/bucket_damaged.png"
+const ZOMBIE_ARM_TEX_PATH: String = "res://assets/art/props/zombie_arm.png"
+const PARTS_DIR: String = "res://assets/art/parts/zombies/"
 
 const OUTLINE_DARK: Color = Color(0.11, 0.13, 0.14, 1.0)
 const SKIN_ZOMBIE: Color = Color(0.58, 0.70, 0.53, 1.0)
@@ -18,7 +23,7 @@ const COAT_LIGHT: Color = Color(0.47, 0.36, 0.29, 1.0)
 const PANTS_SLATE: Color = Color(0.24, 0.28, 0.35, 1.0)
 
 var rig_root: Node2D = null
-var shadow_node: Polygon2D = null
+var shadow_node: Node2D = null
 var plant_food_aura: ColorRect = null
 var body_pivot: Node2D = null
 var legs_pivot: Node2D = null
@@ -56,6 +61,11 @@ var _flag_cloth: Polygon2D = null
 var _pea_snout: Node2D = null
 var _main_sprite: Sprite2D = null
 var _using_painted_sprite: bool = false
+var _using_articulated_puppet: bool = false
+var _jaw_pivot: Node2D = null
+var _head_sprite: Sprite2D = null
+var _armor_sprite: Sprite2D = null
+var _flag_sprite: Sprite2D = null
 var _pf_sparkle_overlay: _PlantFoodSparkleOverlay = null
 var _active_tween: Tween = null
 var _action_tween: Tween = null
@@ -107,6 +117,11 @@ func setup(zombie_data: ZombieData) -> void:
 	_pea_snout = null
 	_main_sprite = null
 	_using_painted_sprite = false
+	_using_articulated_puppet = false
+	_jaw_pivot = null
+	_head_sprite = null
+	_armor_sprite = null
+	_flag_sprite = null
 	if plant_food_aura != null:
 		plant_food_aura.visible = false
 	if _pf_sparkle_overlay != null:
@@ -128,10 +143,15 @@ func setup(zombie_data: ZombieData) -> void:
 	shadow_node.scale = Vector2.ONE
 	prop_pivot.z_index = 0
 
-	if not _try_build_painted_zombie(_zombie_id, _armor_type):
-		_build_zombie_artwork(_zombie_id, _armor_type)
+	if not _try_build_articulated_painted_zombie(_zombie_id, _armor_type):
+		if not _try_build_painted_zombie(_zombie_id, _armor_type):
+			_build_zombie_artwork(_zombie_id, _armor_type)
 	_apply_parent_material_recursive(body_pivot)
 	_update_shader_uniforms()
+
+
+func is_articulated_puppet() -> bool:
+	return _using_articulated_puppet
 
 
 func set_walking(is_walking: bool, speed_scale: float = 1.0) -> void:
@@ -162,7 +182,7 @@ func play_shoot() -> void:
 	if _is_dead or not is_inside_tree():
 		return
 	_kill_action_tween()
-	if _using_painted_sprite:
+	if _using_painted_sprite and not _using_articulated_puppet:
 		torso_pivot.scale = Vector2.ONE
 		_action_tween = create_tween()
 		_action_tween.tween_property(torso_pivot, "rotation", 0.12, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -170,16 +190,17 @@ func play_shoot() -> void:
 		_action_tween.tween_property(torso_pivot, "rotation", 0.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_action_tween.parallel().tween_property(torso_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		return
-	head_pivot.position.x = -2.0
+	var base_head_x: float = -4.0 if _using_articulated_puppet else -2.0
+	head_pivot.position.x = base_head_x
 	head_pivot.scale = Vector2.ONE
 	if _pea_snout != null:
 		_pea_snout.scale = Vector2.ONE
 	_action_tween = create_tween()
-	_action_tween.tween_property(head_pivot, "position:x", 8.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_action_tween.tween_property(head_pivot, "position:x", base_head_x + 10.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_action_tween.parallel().tween_property(head_pivot, "scale", Vector2(0.88, 1.15), 0.07)
 	if _pea_snout != null:
 		_action_tween.parallel().tween_property(_pea_snout, "scale", Vector2(1.28, 1.22), 0.07)
-	_action_tween.tween_property(head_pivot, "position:x", -2.0, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_action_tween.tween_property(head_pivot, "position:x", base_head_x, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_action_tween.parallel().tween_property(head_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if _pea_snout != null:
 		_action_tween.parallel().tween_property(_pea_snout, "scale", Vector2.ONE, 0.14)
@@ -223,13 +244,19 @@ func set_plant_food_glow(enabled: bool) -> void:
 
 func set_armor_stage(stage: int, armor_broken: bool) -> void:
 	_armor_stage = clampi(stage, 0, 2)
+	if _using_articulated_puppet:
+		_refresh_articulated_armor_texture()
 	if _armor_dent_1 != null:
-		_armor_dent_1.visible = (_armor_stage >= 1)
+		_armor_dent_1.visible = (_armor_stage >= 1) and not _using_articulated_puppet
 	if _armor_dent_2 != null:
-		_armor_dent_2.visible = (_armor_stage >= 2)
+		_armor_dent_2.visible = (_armor_stage >= 2) and not _using_articulated_puppet
 	if armor_broken and not _armor_broken:
 		_armor_broken = true
-		if _using_painted_sprite:
+		if _using_articulated_puppet:
+			if armor_pivot.visible and armor_pivot.get_child_count() > 0:
+				_spawn_pop_off_debris(armor_pivot, Vector2(28.0, -54.0), 5.2)
+				armor_pivot.visible = false
+		elif _using_painted_sprite:
 			_spawn_painted_armor_pop_off()
 			if armor_pivot != null:
 				armor_pivot.visible = false
@@ -248,7 +275,7 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 
 func set_limb_stage(stage: int) -> void:
 	var clamped: int = clampi(stage, 0, 2)
-	if _using_painted_sprite:
+	if _using_painted_sprite and not _using_articulated_puppet:
 		if clamped >= 1 and _limb_stage < 1:
 			_spawn_painted_limb_debris(false)
 		if clamped >= 2 and _limb_stage < 2:
@@ -256,10 +283,10 @@ func set_limb_stage(stage: int) -> void:
 		_limb_stage = clamped
 		return
 	if clamped >= 1 and _limb_stage < 1 and front_arm.visible:
-		_spawn_pop_off_debris(front_arm, Vector2(18.0, -24.0), 3.6)
+		_spawn_pop_off_debris(front_arm, Vector2(22.0, -28.0), 3.8)
 		front_arm.visible = false
 	if clamped >= 2 and _limb_stage < 2 and head_pivot.visible:
-		_spawn_pop_off_debris(head_pivot, Vector2(30.0, -56.0), 6.2)
+		_spawn_pop_off_debris(head_pivot, Vector2(34.0, -58.0), 6.2)
 		head_pivot.visible = false
 	_limb_stage = clamped
 
@@ -307,7 +334,7 @@ func _process(delta: float) -> void:
 	if _is_dead or _is_vaulting:
 		return
 
-	if _using_painted_sprite:
+	if _using_painted_sprite and not _using_articulated_puppet:
 		if _is_eating:
 			var chomp_s: float = sin(_anim_time * 11.0 + _anim_phase)
 			body_pivot.position.y = 46.0 - absf(chomp_s) * 2.4
@@ -328,6 +355,10 @@ func _process(delta: float) -> void:
 			torso_pivot.scale = Vector2(1.0 + idle_s * 0.018, 1.0 - idle_s * 0.018)
 		return
 
+	if _flag_sprite != null:
+		_flag_sprite.rotation = sin(_anim_time * 6.8 + _anim_phase) * 0.08
+		_flag_sprite.skew = sin(_anim_time * 8.4 + _anim_phase) * 0.07
+
 	if _flag_cloth != null:
 		var wave: float = sin(_anim_time * 7.5 + _anim_phase) * 5.0
 		_flag_cloth.polygon = PackedVector2Array([
@@ -341,28 +372,40 @@ func _process(delta: float) -> void:
 		])
 
 	if _is_eating:
-		var chomp: float = sin(_anim_time * 11.0 + _anim_phase)
-		torso_pivot.rotation = -0.14 + chomp * 0.09
-		back_arm.rotation = -0.55 + chomp * 0.25
-		front_arm.rotation = -0.42 - chomp * 0.28
-		head_pivot.rotation = -0.06 + chomp * 0.10
-		back_leg.rotation = 0.05
-		front_leg.rotation = -0.05
+		var chomp: float = sin(_anim_time * 11.5 + _anim_phase)
+		if _action_tween == null or not _action_tween.is_valid():
+			torso_pivot.rotation = -0.14 + chomp * 0.09
+			head_pivot.rotation = -0.06 + chomp * 0.11
+		back_arm.rotation = -0.45 + chomp * 0.28
+		front_arm.rotation = -0.35 - chomp * 0.30
+		back_leg.rotation = 0.06
+		front_leg.rotation = -0.06
+		if _jaw_pivot != null:
+			_jaw_pivot.rotation = -0.36 * (0.5 + 0.5 * chomp)
 	elif _is_walking:
 		var stride_freq: float = (5.4 if _zombie_id != "polevaulter_zombie" else 8.8) * _walk_speed_scale
 		var stride: float = sin(_anim_time * stride_freq + _anim_phase)
 		var lift: float = absf(cos(_anim_time * stride_freq + _anim_phase))
-		back_leg.rotation = stride * 0.38
-		front_leg.rotation = -stride * 0.38
-		body_pivot.position.y = 46.0 - lift * 3.8
-		torso_pivot.rotation = -0.08 + stride * 0.07
-		head_pivot.rotation = -0.04 + sin(_anim_time * stride_freq * 0.5 + _anim_phase) * 0.08
-		back_arm.rotation = -0.32 - stride * 0.20
-		front_arm.rotation = -0.22 + stride * 0.22
+		var stumble_boost: float = 0.08 if _limb_stage >= 2 else 0.0
+		back_leg.rotation = stride * (0.40 + stumble_boost)
+		front_leg.rotation = -stride * (0.40 + stumble_boost)
+		body_pivot.position.y = 46.0 - lift * 4.5
+		if _action_tween == null or not _action_tween.is_valid():
+			torso_pivot.rotation = -0.07 + stride * 0.075 + (0.06 if _limb_stage >= 1 else 0.0)
+			head_pivot.rotation = -0.04 + sin(_anim_time * stride_freq * 0.5 + _anim_phase) * 0.09
+		back_arm.rotation = -0.22 - stride * 0.24
+		front_arm.rotation = -0.14 + stride * 0.26
+		if _jaw_pivot != null:
+			_jaw_pivot.rotation = -0.10 - absf(stride) * 0.10
 	else:
 		var idle_sway: float = sin(_anim_time * 2.2 + _anim_phase)
+		body_pivot.position.y = 46.0
 		torso_pivot.rotation = idle_sway * 0.04
 		head_pivot.rotation = -idle_sway * 0.05
+		back_arm.rotation = -0.10 + idle_sway * 0.06
+		front_arm.rotation = -0.06 - idle_sway * 0.06
+		if _jaw_pivot != null:
+			_jaw_pivot.rotation = -0.05 - absf(idle_sway) * 0.06
 
 
 func _on_vault_finished() -> void:
@@ -381,8 +424,19 @@ func _ensure_skeleton_nodes() -> void:
 	rig_root.name = "RigRoot"
 	add_child(rig_root)
 
-	shadow_node = _make_ellipse_poly(Vector2(0.0, 46.0), 34.0, 12.0, Color(0.05, 0.14, 0.04, 0.36), 18)
+	shadow_node = Node2D.new()
 	shadow_node.name = "Shadow"
+	shadow_node.position = Vector2(0.0, 46.0)
+	if ResourceLoader.exists(SOFT_SHADOW_TEX_PATH):
+		var sh_res: Resource = ResourceLoader.load(SOFT_SHADOW_TEX_PATH)
+		if sh_res is Texture2D:
+			var sh_sprite: Sprite2D = Sprite2D.new()
+			sh_sprite.name = "SoftShadowSprite"
+			sh_sprite.texture = sh_res as Texture2D
+			sh_sprite.scale = Vector2(0.58, 0.48)
+			shadow_node.add_child(sh_sprite)
+	if shadow_node.get_child_count() == 0:
+		shadow_node.add_child(_make_ellipse_poly(Vector2.ZERO, 34.0, 12.0, Color(0.05, 0.14, 0.04, 0.36), 18))
 	rig_root.add_child(shadow_node)
 
 	_pf_aura_material = ShaderMaterial.new()
@@ -547,7 +601,194 @@ func _apply_parent_material_recursive(node: Node) -> void:
 
 
 # ------------------------------------------------------------------------------
-# Studio-Painted PvZ2 Zombie Sprite Builder (with Armor Dents & Pop-off Debris)
+# Articulated Multi-Part PopAnim Painted Zombie Puppet Builder (All 8 Species)
+# ------------------------------------------------------------------------------
+
+func _load_part_tex(rel_path: String) -> Texture2D:
+	if not ResourceLoader.exists(rel_path):
+		return null
+	var res: Resource = ResourceLoader.load(rel_path)
+	if res is Texture2D:
+		var t: Texture2D = res as Texture2D
+		if t.get_width() > 0 and t.get_height() > 0:
+			return t
+	return null
+
+
+func _make_part_sprite(node_name: String, tex: Texture2D, target_dim: float, pos: Vector2, fit_height: bool = true, tint: Color = Color.WHITE) -> Sprite2D:
+	var sp: Sprite2D = Sprite2D.new()
+	sp.name = node_name
+	sp.texture = tex
+	sp.centered = true
+	var denom: float = float(tex.get_height()) if fit_height else float(tex.get_width())
+	var sc: float = target_dim / maxf(denom, 1.0)
+	sp.scale = Vector2(sc, sc)
+	sp.position = pos
+	sp.modulate = tint
+	return sp
+
+
+func _try_build_articulated_painted_zombie(zombie_id: String, armor_type: String) -> bool:
+	var is_athlete: bool = (zombie_id == "polevaulter_zombie")
+	var torso_tex: Texture2D = _load_part_tex(PARTS_DIR + ("polevaulter_torso.png" if is_athlete else "torso.png"))
+	var leg_tex: Texture2D = _load_part_tex(PARTS_DIR + ("polevaulter_leg.png" if is_athlete else "leg.png"))
+	var front_arm_tex: Texture2D = _load_part_tex(PARTS_DIR + ("polevaulter_arm.png" if is_athlete else "front_arm.png"))
+	var back_arm_tex: Texture2D = _load_part_tex(PARTS_DIR + ("polevaulter_arm.png" if is_athlete else "back_arm.png"))
+	if torso_tex == null or leg_tex == null or front_arm_tex == null or back_arm_tex == null:
+		return false
+
+	# Validate all species-specific head/jaw/armor/prop textures up front so missing parts
+	# cleanly fall back to single-sprite rendering without leaving half-assembled zombies.
+	var head_tex: Texture2D = null
+	var jaw_tex: Texture2D = null
+	var flag_tex: Texture2D = null
+	var pole_tex: Texture2D = null
+	var cone_tex: Texture2D = null
+	var bucket_tex: Texture2D = null
+
+	match zombie_id:
+		"polevaulter_zombie":
+			head_tex = _load_part_tex(PARTS_DIR + "polevaulter_head.png")
+			pole_tex = _load_part_tex(PARTS_DIR + "vault_pole.png")
+			if head_tex == null or pole_tex == null:
+				return false
+		"peashooter_zombie":
+			head_tex = _load_part_tex(PARTS_DIR + "peashooter_head.png")
+			if head_tex == null:
+				return false
+		"wall_nut_zombie":
+			head_tex = _load_part_tex(PARTS_DIR + "wall_nut_head.png")
+			if head_tex == null:
+				return false
+		"cherry_nut_zombie":
+			head_tex = _load_part_tex(PARTS_DIR + "cherry_nut_head.png")
+			if head_tex == null:
+				return false
+		_:
+			head_tex = _load_part_tex(PARTS_DIR + "head_upper.png")
+			jaw_tex = _load_part_tex(PARTS_DIR + "jaw.png")
+			if head_tex == null or jaw_tex == null:
+				return false
+
+	if zombie_id == "flag_zombie":
+		flag_tex = _load_part_tex(PARTS_DIR + "flag_prop.png")
+		if flag_tex == null:
+			return false
+	if armor_type == "cone" or zombie_id == "cone_zombie":
+		cone_tex = _load_part_tex(PARTS_DIR + "cone_hat.png")
+		if cone_tex == null:
+			return false
+	elif armor_type == "bucket" or zombie_id == "bucket_zombie":
+		bucket_tex = _load_part_tex(PARTS_DIR + "bucket_hat.png")
+		if bucket_tex == null:
+			return false
+
+	_using_articulated_puppet = true
+	_using_painted_sprite = true
+
+	# Tune skeleton joint positions for cohesive PvZ2 puppet proportions (feet at BodyPivot y = 0).
+	legs_pivot.position = Vector2(0.0, -52.0)
+	back_leg.position = Vector2(10.0, 0.0)
+	front_leg.position = Vector2(-5.0, 0.0)
+	torso_pivot.position = Vector2(0.0, -48.0)
+	back_arm.position = Vector2(-12.0, -40.0)
+	front_arm.position = Vector2(12.0, -38.0)
+	head_pivot.position = Vector2(-4.0, -54.0)
+
+	# 1. Articulated stepping legs
+	back_leg.add_child(_make_part_sprite("BackLegSprite", leg_tex, 56.0, Vector2(-4.0, 26.0), true, Color(0.84, 0.84, 0.88, 1.0)))
+	front_leg.add_child(_make_part_sprite("FrontLegSprite", leg_tex, 58.0, Vector2(-4.0, 26.0), true, Color.WHITE))
+
+	# 2. Back arm reaching left (behind torso)
+	var back_arm_tint: Color = Color(0.84, 0.84, 0.88, 1.0) if is_athlete else Color.WHITE
+	back_arm.add_child(_make_part_sprite("BackArmSprite", back_arm_tex, 56.0, Vector2(-22.0, 8.0), false, back_arm_tint))
+
+	# 3. Torso coat / tracksuit layered cleanly between BackArm/PropPivot and HeadPivot/FrontArm
+	var torso_sp: Sprite2D = _make_part_sprite("TorsoSprite", torso_tex, 64.0, Vector2(2.0, -24.0), true)
+	torso_pivot.add_child(torso_sp)
+	torso_pivot.move_child(torso_sp, back_arm.get_index() + 1)
+	_main_sprite = torso_sp
+
+	# 4. Props (Wave Flag or Vaulting Pole)
+	if flag_tex != null:
+		prop_pivot.position = Vector2(-42.0, -34.0)
+		prop_pivot.z_index = 0
+		_flag_sprite = _make_part_sprite("FlagSprite", flag_tex, 114.0, Vector2(6.0, -30.0), true)
+		prop_pivot.add_child(_flag_sprite)
+	elif pole_tex != null:
+		prop_pivot.position = Vector2(-10.0, -24.0)
+		prop_pivot.z_index = 2
+		var pole_sp: Sprite2D = _make_part_sprite("VaultPoleSprite", pole_tex, 152.0, Vector2(-22.0, 2.0), false)
+		pole_sp.rotation = -0.14
+		prop_pivot.add_child(pole_sp)
+
+	# 5. Head + Hinged Chomping Jaw (or Hybrid / Polevaulter Head)
+	match zombie_id:
+		"polevaulter_zombie":
+			_head_sprite = _make_part_sprite("HeadSprite", head_tex, 64.0, Vector2(0.0, -24.0), true)
+			head_pivot.add_child(_head_sprite)
+		"peashooter_zombie":
+			_head_sprite = _make_part_sprite("HeadSprite", head_tex, 56.0, Vector2(-10.0, -22.0), true)
+			head_pivot.add_child(_head_sprite)
+			muzzle_marker.position = Vector2(-50.0, -56.0)
+		"wall_nut_zombie":
+			_head_sprite = _make_part_sprite("HeadSprite", head_tex, 62.0, Vector2(-2.0, -26.0), true)
+			head_pivot.add_child(_head_sprite)
+		"cherry_nut_zombie":
+			_head_sprite = _make_part_sprite("HeadSprite", head_tex, 66.0, Vector2(-2.0, -28.0), true)
+			head_pivot.add_child(_head_sprite)
+		_:
+			_jaw_pivot = Node2D.new()
+			_jaw_pivot.name = "JawPivot"
+			_jaw_pivot.position = Vector2(10.0, -4.0)
+			head_pivot.add_child(_jaw_pivot)
+			_jaw_pivot.add_child(_make_part_sprite("JawSprite", jaw_tex, 42.0, Vector2(-16.0, 6.0), false))
+			_head_sprite = _make_part_sprite("HeadSprite", head_tex, 54.0, Vector2(-5.0, -22.0), true)
+			head_pivot.add_child(_head_sprite)
+
+	# Keep ArmorPivot layered strictly on top of HeadSprite!
+	head_pivot.move_child(armor_pivot, head_pivot.get_child_count() - 1)
+
+	# 6. Detachable Painted Headgear (Traffic Cone / Metal Bucket)
+	if cone_tex != null:
+		armor_pivot.position = Vector2(-4.0, -33.0)
+		_armor_sprite = _make_part_sprite("ArmorSprite", cone_tex, 60.0, Vector2(2.0, -14.0), true)
+		_armor_sprite.rotation = 0.08
+		armor_pivot.add_child(_armor_sprite)
+	elif bucket_tex != null:
+		armor_pivot.position = Vector2(-4.0, -32.0)
+		_armor_sprite = _make_part_sprite("ArmorSprite", bucket_tex, 58.0, Vector2(2.0, -4.0), true)
+		_armor_sprite.rotation = 0.06
+		armor_pivot.add_child(_armor_sprite)
+
+	# 7. Front arm (in front of torso; cleanly detaches and hides at <2/3 HP!)
+	front_arm.add_child(_make_part_sprite("FrontArmSprite", front_arm_tex, 60.0, Vector2(-24.0, 8.0), false))
+	torso_pivot.move_child(front_arm, torso_pivot.get_child_count() - 1)
+
+	return true
+
+
+func _refresh_articulated_armor_texture() -> void:
+	if _armor_sprite != null and is_instance_valid(_armor_sprite):
+		if _armor_type == "cone" or _zombie_id == "cone_zombie":
+			var cone_path: String = CONE_DAMAGED_TEX_PATH if _armor_stage >= 1 else (PARTS_DIR + "cone_hat.png")
+			var ctex: Texture2D = _load_part_tex(cone_path)
+			if ctex != null:
+				_armor_sprite.texture = ctex
+		elif _armor_type == "bucket" or _zombie_id == "bucket_zombie":
+			var bkt_path: String = BUCKET_DAMAGED_TEX_PATH if _armor_stage >= 1 else (PARTS_DIR + "bucket_hat.png")
+			var btex: Texture2D = _load_part_tex(bkt_path)
+			if btex != null:
+				_armor_sprite.texture = btex
+	if _zombie_id == "wall_nut_zombie" and _head_sprite != null and is_instance_valid(_head_sprite):
+		var wn_path: String = PARTS_DIR + ("wall_nut_head_cracked.png" if _armor_stage >= 1 else "wall_nut_head.png")
+		var wtex: Texture2D = _load_part_tex(wn_path)
+		if wtex != null:
+			_head_sprite.texture = wtex
+
+
+# ------------------------------------------------------------------------------
+# Studio-Painted PvZ2 Zombie Sprite Builder (Fallback Single-Sprite Mode)
 # ------------------------------------------------------------------------------
 
 func _try_build_painted_zombie(zombie_id: String, armor_type: String) -> bool:
@@ -598,17 +839,31 @@ func _spawn_painted_armor_pop_off() -> void:
 	debris.name = "ArmorPopDebris"
 	debris.position = Vector2(0.0, -82.0)
 	rig_root.add_child(debris)
+	var debris_tex_path: String = ""
 	if _armor_type == "cone" or _zombie_id == "cone_zombie":
-		_add_outlined_poly(debris, PackedVector2Array([
-			Vector2(-20.0, 8.0), Vector2(0.0, -34.0), Vector2(20.0, 8.0),
-		]), Color(0.98, 0.46, 0.10), OUTLINE_DARK, 2.8)
+		debris_tex_path = CONE_DAMAGED_TEX_PATH
 	elif _armor_type == "bucket" or _zombie_id == "bucket_zombie":
-		_add_outlined_poly(debris, PackedVector2Array([
-			Vector2(-20.0, 12.0), Vector2(-18.0, -24.0), Vector2(18.0, -24.0), Vector2(20.0, 12.0),
-		]), Color(0.66, 0.72, 0.78), OUTLINE_DARK, 2.8)
-	else:
-		var shell_col: Color = Color(0.86, 0.18, 0.26) if _zombie_id == "cherry_nut_zombie" else Color(0.76, 0.52, 0.27)
-		_add_outlined_ellipse(debris, Vector2.ZERO, 20.0, 22.0, shell_col, OUTLINE_DARK, 2.8, 14)
+		debris_tex_path = BUCKET_DAMAGED_TEX_PATH
+	if not debris_tex_path.is_empty() and ResourceLoader.exists(debris_tex_path):
+		var res: Resource = ResourceLoader.load(debris_tex_path)
+		if res is Texture2D:
+			var sp: Sprite2D = Sprite2D.new()
+			sp.texture = res as Texture2D
+			var sc: float = 54.0 / float(maxi(sp.texture.get_width(), sp.texture.get_height()))
+			sp.scale = Vector2(sc, sc)
+			debris.add_child(sp)
+	if debris.get_child_count() == 0:
+		if _armor_type == "cone" or _zombie_id == "cone_zombie":
+			_add_outlined_poly(debris, PackedVector2Array([
+				Vector2(-20.0, 8.0), Vector2(0.0, -34.0), Vector2(20.0, 8.0),
+			]), Color(0.98, 0.46, 0.10), OUTLINE_DARK, 2.8)
+		elif _armor_type == "bucket" or _zombie_id == "bucket_zombie":
+			_add_outlined_poly(debris, PackedVector2Array([
+				Vector2(-20.0, 12.0), Vector2(-18.0, -24.0), Vector2(18.0, -24.0), Vector2(20.0, 12.0),
+			]), Color(0.66, 0.72, 0.78), OUTLINE_DARK, 2.8)
+		else:
+			var shell_col: Color = Color(0.86, 0.18, 0.26) if _zombie_id == "cherry_nut_zombie" else Color(0.76, 0.52, 0.27)
+			_add_outlined_ellipse(debris, Vector2.ZERO, 20.0, 22.0, shell_col, OUTLINE_DARK, 2.8, 14)
 	_animate_pop_off_node(debris, Vector2(32.0, -56.0), 5.4)
 
 
@@ -619,12 +874,15 @@ func _spawn_painted_limb_debris(is_head: bool) -> void:
 	debris.name = "HeadPopDebris" if is_head else "ArmPopDebris"
 	debris.position = Vector2(-4.0, -68.0 if is_head else -24.0)
 	rig_root.add_child(debris)
-	if is_head and ResourceLoader.exists(ZOMBIE_HEAD_TEX_PATH):
-		var hres: Resource = ResourceLoader.load(ZOMBIE_HEAD_TEX_PATH)
+	var tex_path: String = ZOMBIE_HEAD_TEX_PATH if is_head else ZOMBIE_ARM_TEX_PATH
+	if ResourceLoader.exists(tex_path):
+		var hres: Resource = ResourceLoader.load(tex_path)
 		if hres is Texture2D:
 			var sp: Sprite2D = Sprite2D.new()
 			sp.texture = hres as Texture2D
-			sp.scale = Vector2(0.28, 0.28)
+			var target_sz: float = 54.0 if is_head else 48.0
+			var sc: float = target_sz / float(maxi(sp.texture.get_width(), sp.texture.get_height()))
+			sp.scale = Vector2(sc, sc)
 			debris.add_child(sp)
 	if debris.get_child_count() == 0:
 		_add_outlined_ellipse(debris, Vector2.ZERO, 16.0 if is_head else 11.0, 16.0 if is_head else 7.0, SKIN_ZOMBIE, OUTLINE_DARK, 2.4, 12)
@@ -965,6 +1223,10 @@ func _copy_visual_subtree_for_debris(source: Node, target_parent: Node2D) -> voi
 			var dup_l: Line2D = (child as Line2D).duplicate() as Line2D
 			dup_l.use_parent_material = false
 			target_parent.add_child(dup_l)
+		elif child is Sprite2D:
+			var dup_s: Sprite2D = (child as Sprite2D).duplicate() as Sprite2D
+			dup_s.use_parent_material = false
+			target_parent.add_child(dup_s)
 		elif child is Node2D:
 			var src_n2d: Node2D = child as Node2D
 			var group: Node2D = Node2D.new()

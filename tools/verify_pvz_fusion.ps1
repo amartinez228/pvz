@@ -23,10 +23,12 @@ function Invoke-ProjectCheck([string]$Name, [string]$Program, [string[]]$Options
 $oldRoaming = $env:APPDATA
 $oldLocal = $env:LOCALAPPDATA
 try {
+    $common = @('--headless','--disable-crash-handler','--path',('"' + $project + '"'))
+    # Run headless import using existing LOCALAPPDATA help cache to avoid Godot 4.3's cold-cache exit race,
+    # then isolate APPDATA/LOCALAPPDATA for every test and standalone run so user:// saves stay clean.
+    Invoke-ProjectCheck 'import' $engine ($common + @('--import'))
     $env:APPDATA = $checks
     $env:LOCALAPPDATA = $checks
-    $common = @('--headless','--disable-crash-handler','--path',('"' + $project + '"'))
-    Invoke-ProjectCheck 'import' $engine ($common + @('--import','--quit'))
     $testScripts = @(Get-ChildItem -LiteralPath "$project\tests" -Filter 'validate_*.gd' | Sort-Object Name)
     if ($testScripts.Count -eq 0) {
         throw "No validate_*.gd test scripts found under $project\tests."

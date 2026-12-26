@@ -29,6 +29,8 @@ func _ready() -> void:
 	_connect_event_bus()
 	if _almanac != null:
 		_almanac.load_almanac_state()
+	if _lawn != null:
+		_lawn.prewarm_vfx()
 	if _auto_start_on_ready:
 		start_level(DEFAULT_START_LEVEL)
 
@@ -57,9 +59,42 @@ func _exit_tree() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if _almanac != null:
 			_almanac.save_almanac_state()
+	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		handle_application_backgrounded()
+
+
+## Safe iOS/mobile backgrounding handler: persists Almanac progress, resets 2x speed,
+## pauses simulation, and surfaces the Pause/Resume overlay unless another modal is open.
+func handle_application_backgrounded() -> void:
+	_resolve_children()
+	if _almanac != null:
+		_almanac.save_almanac_state()
+	if _hud != null:
+		_hud.reset_speed_to_normal()
+	else:
+		Engine.time_scale = 1.0
+	if _lawn != null:
+		var touch: TouchInputController = _lawn.get_touch_input()
+		if touch != null:
+			touch.cancel_pointer()
+	if not is_inside_tree():
+		return
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	var modal_open: bool = _hud != null and _hud.is_modal_visible()
+	var almanac_open: bool = _almanac != null and _almanac.visible
+	var level_select_open: bool = _level_select != null and _level_select.visible
+	if not modal_open and not almanac_open and not level_select_open:
+		tree.paused = true
+		var bus: Node = _get_event_bus()
+		if bus != null and bus.has_signal(&"pause_toggled"):
+			bus.emit_signal(&"pause_toggled", true)
+		if _level_select != null:
+			_level_select.open_menu(true)
 
 
 # ------------------------------------------------------------------------------
@@ -254,6 +289,10 @@ func _on_level_completed(level_number: int, _unlocked_plants: PackedStringArray)
 		_hud.reset_speed_to_normal()
 	else:
 		Engine.time_scale = 1.0
+	if _lawn != null:
+		var touch: TouchInputController = _lawn.get_touch_input()
+		if touch != null:
+			touch.cancel_pointer()
 	if _level_select != null:
 		_level_select.mark_level_cleared(level_number)
 	if _almanac != null:
@@ -265,6 +304,10 @@ func _on_level_failed(_level_number: int, _breached_lane: int) -> void:
 		_hud.reset_speed_to_normal()
 	else:
 		Engine.time_scale = 1.0
+	if _lawn != null:
+		var touch: TouchInputController = _lawn.get_touch_input()
+		if touch != null:
+			touch.cancel_pointer()
 
 
 func _on_pause_toggled(is_paused: bool) -> void:

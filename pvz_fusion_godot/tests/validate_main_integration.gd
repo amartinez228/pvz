@@ -127,6 +127,15 @@ func _process(_delta: float) -> bool:
 			if almanac.visible or paused or not lawn.can_process():
 				failures.append("Closing standalone Almanac did not resume Lawn processing.")
 
+			# A4 regression: iOS backgrounding pauses Lawn, resets 2x speed, and opens LevelSelect/Pause overlay
+			Engine.time_scale = 2.0
+			_main_ctrl.handle_application_backgrounded()
+			if not paused or lawn.can_process() or not is_equal_approx(Engine.time_scale, 1.0) or not level_select.visible:
+				failures.append("A4 regression: iOS backgrounding did not pause Lawn, reset time_scale, and open Pause overlay.")
+			level_select.close_menu()
+			if paused or not lawn.can_process() or level_select.visible:
+				failures.append("A4 regression: Closing Pause overlay after backgrounding did not resume Lawn cleanly.")
+
 		# 4. Retry request restarts current level cleanly + Plant Food initial count & intro skip
 		_bus.emit_signal(&"level_start_requested", 3)
 		_bus.emit_signal(&"level_retry_requested")

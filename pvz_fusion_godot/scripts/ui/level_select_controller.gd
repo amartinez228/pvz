@@ -196,6 +196,7 @@ func _ensure_ui_built() -> void:
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.scroll_deadzone = 16
 	root_vbox.add_child(scroll)
 
 	_levels_list = VBoxContainer.new()
@@ -254,6 +255,7 @@ func _create_level_card(lvl: LevelData) -> PanelContainer:
 	var cleared: bool = is_level_cleared(lvl.level_number)
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "LevelCard_%d" % lvl.level_number
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var border_col: Color = UiTheme.GOLD_BRIGHT if cleared else UiTheme.GOLD_TRIM
 	var bg_col: Color = Color(0.97, 0.94, 0.84, 1.0) if cleared else UiTheme.PARCHMENT_BG
@@ -390,6 +392,7 @@ func _create_level_card(lvl: LevelData) -> PanelContainer:
 	play_btn.custom_minimum_size = Vector2(180.0, 96.0)
 	play_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	play_btn.focus_mode = Control.FOCUS_NONE
+	play_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	UiTheme.style_button(play_btn, UiTheme.EMERALD_MAIN, UiTheme.GOLD_BRIGHT, Color.WHITE, 14, 22)
 	var target_level: int = lvl.level_number
 	play_btn.pressed.connect(func() -> void: _on_play_level_pressed(target_level))
