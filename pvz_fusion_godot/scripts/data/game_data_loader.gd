@@ -149,6 +149,25 @@ const PLANT_BEHAVIOR_SCHEMAS: Dictionary = {
 		"slow_factor": "float",
 		"radius_cells": "float",
 	},
+	"chomp_devour": {
+		"range_cells": "float",
+		"bite_windup_sec": "float",
+		"chew_duration_sec": "float",
+		"max_swallow_total_hp": "float",
+		"can_devour_elite": "bool",
+		"elite_bite_damage": "float",
+		"elite_bite_cooldown_sec": "float",
+		"heal_on_devour": "float",
+		"sun_on_devour": "int",
+		"explode_damage_on_devour": "float",
+		"explode_radius_cells": "float",
+		"explode_lane_span": "int",
+		"explode_is_cherry": "bool",
+		"chew_spit_projectile_id": "string",
+		"chew_spit_rate_sec": "float",
+		"chew_sun_amount": "int",
+		"chew_sun_interval_sec": "float",
+	},
 }
 
 const PROJECTILE_BEHAVIOR_SCHEMAS: Dictionary = {
@@ -670,6 +689,14 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 				result.add_error(
 					pl_path + ".behavior_params.radial_burst_on_death.projectile_id",
 					"References unknown projectile_id '%s'." % burst_proj_id
+				)
+		var chomp_proj: Variant = plant.get_behavior_param("chomp_devour", "chew_spit_projectile_id", "")
+		if chomp_proj is String:
+			var chomp_proj_id: String = chomp_proj
+			if not chomp_proj_id.is_empty() and not projectile_ids.has(chomp_proj_id):
+				result.add_error(
+					pl_path + ".behavior_params.chomp_devour.chew_spit_projectile_id",
+					"References unknown projectile_id '%s'." % chomp_proj_id
 				)
 		_validate_optional_asset_path(plant.scene_rig_path, SCENE_ASSET_EXTS, pl_path + ".scene_rig_path", result)
 		_validate_optional_asset_path(plant.icon_path, ICON_ASSET_EXTS, pl_path + ".icon_path", result)

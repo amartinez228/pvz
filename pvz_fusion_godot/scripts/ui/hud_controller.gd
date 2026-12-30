@@ -45,6 +45,7 @@ var _sun_delta_label: Label = null
 var _sun_pop_tween: Tween = null
 var _sun_delta_tween: Tween = null
 var _seed_rail_panel: PanelContainer = null
+var _seed_scroll: ScrollContainer = null
 var _seed_column: VBoxContainer = null
 var _plant_food_tray: PlantFoodTray = null
 
@@ -468,6 +469,28 @@ func get_wave_panel_left_offset() -> float:
 	return _wave_panel.offset_left if _wave_panel != null else 0.0
 
 
+func get_seed_rail_rect_in_safe_area(override_safe_h: float = -1.0) -> Rect2:
+	if _seed_rail_panel == null:
+		return Rect2()
+	var safe_h: float = override_safe_h if override_safe_h > 100.0 else (_safe_area_root.size.y if (_safe_area_root != null and _safe_area_root.size.y > 100.0) else 1080.0)
+	var x0: float = _seed_rail_panel.offset_left
+	var y0: float = _seed_rail_panel.offset_top
+	var x1: float = _seed_rail_panel.offset_right
+	var y1: float = safe_h + _seed_rail_panel.offset_bottom
+	return Rect2(Vector2(x0, y0), Vector2(maxf(0.0, x1 - x0), maxf(0.0, y1 - y0)))
+
+
+func get_plant_food_rect_in_safe_area(override_safe_h: float = -1.0) -> Rect2:
+	if _plant_food_tray == null:
+		return Rect2()
+	var safe_h: float = override_safe_h if override_safe_h > 100.0 else (_safe_area_root.size.y if (_safe_area_root != null and _safe_area_root.size.y > 100.0) else 1080.0)
+	var x0: float = _plant_food_tray.offset_left
+	var y0: float = safe_h + _plant_food_tray.offset_top
+	var x1: float = _plant_food_tray.offset_right
+	var y1: float = safe_h + _plant_food_tray.offset_bottom
+	return Rect2(Vector2(x0, y0), Vector2(maxf(0.0, x1 - x0), maxf(0.0, y1 - y0)))
+
+
 func get_utility_button_min_height() -> float:
 	var btns: Array[Button] = [_shovel_button, _speed_button, _mute_button, _almanac_button, _levels_button]
 	var min_h: float = 9999.0
@@ -601,27 +624,40 @@ func _build_left_sun_counter() -> void:
 
 
 func _build_left_seed_rail() -> void:
-	# Open PvZ2 left seed stack (X = 10..194, Y = 88..778) — zero bulky dark wall behind sculpted seed packets!
+	# Open PvZ2 left seed stack (X = 10..194, Y = 88..-138 anchored dynamically 6px above Plant Food tray!)
 	_seed_rail_panel = PanelContainer.new()
 	_seed_rail_panel.name = "SeedRailPanel"
 	_seed_rail_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_seed_rail_panel.anchor_left = 0.0
 	_seed_rail_panel.anchor_top = 0.0
 	_seed_rail_panel.anchor_right = 0.0
-	_seed_rail_panel.anchor_bottom = 0.0
+	_seed_rail_panel.anchor_bottom = 1.0
 	_seed_rail_panel.offset_left = 10.0
 	_seed_rail_panel.offset_top = 88.0
 	_seed_rail_panel.offset_right = 194.0
-	_seed_rail_panel.offset_bottom = 778.0
+	_seed_rail_panel.offset_bottom = -138.0
 	_seed_rail_panel.add_theme_stylebox_override(&"panel", UiTheme.make_empty_stylebox(2, 2))
 	_safe_area_root.add_child(_seed_rail_panel)
+
+	_seed_scroll = ScrollContainer.new()
+	_seed_scroll.name = "SeedScroll"
+	_seed_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+	_seed_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_seed_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_seed_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_seed_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	_seed_scroll.scroll_deadzone = 16
+	_seed_scroll.follow_focus = false
+	_seed_rail_panel.add_child(_seed_scroll)
 
 	_seed_column = VBoxContainer.new()
 	_seed_column.name = "SeedColumn"
 	_seed_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_seed_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_seed_column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_seed_column.alignment = BoxContainer.ALIGNMENT_CENTER
 	_seed_column.add_theme_constant_override(&"separation", 5)
-	_seed_rail_panel.add_child(_seed_column)
+	_seed_scroll.add_child(_seed_column)
 
 
 func _build_bottom_left_plant_food_tray() -> void:
@@ -1291,6 +1327,24 @@ func _rebuild_seed_packets(level_data: LevelData) -> void:
 		packet.set_input_blocked(_intro_blocking)
 		_seed_packets.append(packet)
 		_packets_by_id[pid] = packet
+	_reflow_seed_rail()
+
+
+func _reflow_seed_rail(override_safe_h: float = -1.0) -> void:
+	if _seed_packets.is_empty():
+		return
+	var safe_h: float = override_safe_h if override_safe_h > 100.0 else 1080.0
+	if override_safe_h <= 100.0 and _safe_area_root != null and _safe_area_root.size.y > 100.0:
+		safe_h = _safe_area_root.size.y
+	var available_h: float = maxf(132.0, safe_h - 88.0 - 138.0 - 4.0)
+	var count: int = _seed_packets.size()
+	var card_h: float = clampf(floorf((available_h - float(count - 1) * 5.0) / float(count)), 122.0, 132.0)
+	for pkt: SeedPacket in _seed_packets:
+		if is_instance_valid(pkt):
+			pkt.set_card_height(card_h)
+	if _seed_column != null:
+		var total_h: float = float(count) * card_h + float(maxi(0, count - 1)) * 5.0
+		_seed_column.alignment = BoxContainer.ALIGNMENT_BEGIN if total_h > available_h else BoxContainer.ALIGNMENT_CENTER
 
 
 func _rebuild_wave_bar(level_data: LevelData) -> void:
@@ -1752,6 +1806,7 @@ func _on_levels_button_pressed() -> void:
 
 
 func _on_viewport_resized() -> void:
+	_reflow_seed_rail()
 	call_deferred(&"publish_hud_targets")
 
 

@@ -184,6 +184,51 @@
         }
       },
       "vfx_scene": "res://scenes/vfx/cherry_splat_vfx.tscn"
+    },
+    {
+      "id": "chomper_pea",
+      "display_name": "Chomper Pea",
+      "damage": 20.0,
+      "speed_cells_per_sec": 4.2,
+      "max_hits": 1,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "vfx_scene": "res://scenes/vfx/pea_splat_vfx.tscn",
+      "behaviors": [
+        "linear_travel"
+      ],
+      "behavior_params": {},
+      "description": "Crisp green pea spat straight from Pea Chomper's toothy jaws even while chewing."
+    },
+    {
+      "id": "super_chomp_bolt",
+      "display_name": "Super Chomper Bolt",
+      "damage": 80.0,
+      "speed_cells_per_sec": 4.5,
+      "max_hits": 2,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "vfx_scene": "res://scenes/vfx/nut_splat_vfx.tscn",
+      "behaviors": [
+        "linear_travel"
+      ],
+      "behavior_params": {},
+      "description": "Heavy piercing armored pea-nut bolt hurled by Super Chomper and Ultimate Chomper (80 dmg, pierces 2 zombies)."
+    },
+    {
+      "id": "iron_zombie_pea",
+      "display_name": "Iron Zombie Pea",
+      "damage": 40.0,
+      "speed_cells_per_sec": 3.8,
+      "max_hits": 1,
+      "splash_radius_cells": 0.0,
+      "splash_damage_ratio": 0.0,
+      "vfx_scene": "res://scenes/vfx/pea_splat_vfx.tscn",
+      "behaviors": [
+        "linear_travel"
+      ],
+      "behavior_params": {},
+      "description": "Heavy iron-plated zombie pea fired by Iron Pea Zombie dealing double 40 damage to plants."
     }
   ],
   "plants": [
@@ -1383,6 +1428,382 @@
           "heal_per_sec": 35.0
         }
       }
+    },
+    {
+      "id": "chomper",
+      "display_name": "Chomper",
+      "sun_cost": 150,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 0,
+      "damage": 1800.0,
+      "is_hybrid": false,
+      "description": "Base #6 Day Plant (150 Sun): swallows whole zombies up to 1,600 total HP in one lunge, then chews for 16s; deals 150 armor-piercing bite damage to elites.",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/chomper.png",
+      "tags": [
+        "melee",
+        "chomper"
+      ],
+      "behaviors": [
+        "chomp_devour"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.4,
+          "chew_duration_sec": 16.0,
+          "max_swallow_total_hp": 1600.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 150.0,
+          "elite_bite_cooldown_sec": 2.5
+        }
+      }
+    },
+    {
+      "id": "pea_chomper",
+      "display_name": "Pea Chomper",
+      "sun_cost": 250,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 2.2,
+      "projectile_id": "chomper_pea",
+      "tier": 1,
+      "damage": 80.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Pea Chomper (250 Sun): swallows zombies up to 1,800 HP and keeps spitting Chomper Peas down-lane while chewing!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/pea_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "shooter"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "shoot_projectile"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.38,
+          "chew_duration_sec": 14.0,
+          "max_swallow_total_hp": 1800.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 180.0,
+          "elite_bite_cooldown_sec": 2.2,
+          "chew_spit_projectile_id": "chomper_pea",
+          "chew_spit_rate_sec": 1.35
+        },
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      }
+    },
+    {
+      "id": "nut_chomper",
+      "display_name": "Nut Chomper",
+      "sun_cost": 200,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Nut Chomper (200 Sun, 4,000 HP): armored frontline devourer that heals +1,000 HP with every zombie swallowed!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/nut_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "defensive",
+        "nut"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "defensive_wall"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.4,
+          "chew_duration_sec": 15.0,
+          "max_swallow_total_hp": 2000.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 200.0,
+          "elite_bite_cooldown_sec": 2.4,
+          "heal_on_devour": 1000.0
+        },
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        }
+      }
+    },
+    {
+      "id": "super_chomper",
+      "display_name": "Super Chomper",
+      "sun_cost": 300,
+      "cooldown": 30.0,
+      "max_hp": 4000.0,
+      "attack_rate": 2.0,
+      "projectile_id": "super_chomp_bolt",
+      "tier": 2,
+      "damage": 200.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Super Chomper (300 Sun, 4,000 HP): Tier-2 fortified wall-chomper that heals +1,500 HP on devour and launches piercing 80-dmg bolts while chewing!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/super_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "defensive",
+        "nut",
+        "shooter"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "defensive_wall",
+        "shoot_projectile"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.7,
+          "bite_windup_sec": 0.36,
+          "chew_duration_sec": 12.0,
+          "max_swallow_total_hp": 2400.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 260.0,
+          "elite_bite_cooldown_sec": 2.0,
+          "heal_on_devour": 1500.0,
+          "chew_spit_projectile_id": "super_chomp_bolt",
+          "chew_spit_rate_sec": 1.4
+        },
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      }
+    },
+    {
+      "id": "sun_chomper",
+      "display_name": "Sun Chomper",
+      "sun_cost": 200,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Sun Chomper (200 Sun): converts every swallowed zombie into +100 Sun immediately plus +25 Sun bursts while digesting!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/sun_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "sun"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "produce_sun"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.4,
+          "chew_duration_sec": 14.0,
+          "max_swallow_total_hp": 1600.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 150.0,
+          "elite_bite_cooldown_sec": 2.4,
+          "sun_on_devour": 100,
+          "chew_sun_amount": 25,
+          "chew_sun_interval_sec": 7.0
+        },
+        "produce_sun": {
+          "sun_amount": 25,
+          "produce_interval": 24.0,
+          "initial_delay": 8.0,
+          "burst_count": 1
+        }
+      }
+    },
+    {
+      "id": "potato_chomper",
+      "display_name": "Potato Chomper",
+      "sun_cost": 175,
+      "cooldown": 30.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Potato Chomper (175 Sun): triggers a 900-dmg SPUDOW shockwave on every bite and explodes for 1,800 dmg if defeated!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/potato_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "explosive"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "explode_on_death"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.38,
+          "chew_duration_sec": 14.0,
+          "max_swallow_total_hp": 1800.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 400.0,
+          "elite_bite_cooldown_sec": 2.4,
+          "explode_damage_on_devour": 900.0,
+          "explode_radius_cells": 1.1,
+          "explode_lane_span": 0,
+          "explode_is_cherry": false
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.25,
+          "explosion_damage": 1800.0,
+          "lane_span": 0
+        }
+      }
+    },
+    {
+      "id": "cherry_chomper",
+      "display_name": "Cherry Chomper",
+      "sun_cost": 300,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 1,
+      "damage": 1800.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Cherry Chomper (300 Sun): ignites a massive 3x3 1,800-dmg Cherry Blast on every devour and heals from friendly cherry blasts!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/cherry_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "explosive",
+        "cherry"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "cherry_heal",
+        "explode_on_death"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.65,
+          "bite_windup_sec": 0.38,
+          "chew_duration_sec": 12.0,
+          "max_swallow_total_hp": 2200.0,
+          "can_devour_elite": false,
+          "elite_bite_damage": 600.0,
+          "elite_bite_cooldown_sec": 2.2,
+          "explode_damage_on_devour": 1800.0,
+          "explode_radius_cells": 1.5,
+          "explode_lane_span": 1,
+          "explode_is_cherry": true
+        },
+        "cherry_heal": {
+          "heal_amount": 300.0,
+          "immune_to_cherry": true
+        },
+        "explode_on_death": {
+          "explosion_radius_cells": 1.5,
+          "explosion_damage": 1800.0,
+          "lane_span": 1
+        }
+      }
+    },
+    {
+      "id": "ultimate_chomper",
+      "display_name": "Ultimate Chomper",
+      "sun_cost": 600,
+      "cooldown": 90.0,
+      "max_hp": 8000.0,
+      "attack_rate": 1.6,
+      "projectile_id": "super_chomp_bolt",
+      "tier": 3,
+      "damage": 1000.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Tier-3 Apex Apex Devourer (600 Sun, 8,000 HP, Tall & Uncrushable): devours even Elite zombies up to 4,500 HP with a 6s chew, heals +2,000 HP + 3x3 1,000-dmg Cherry Blast on bite, and fires piercing bolts!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/ultimate_chomper.png",
+      "tags": [
+        "melee",
+        "chomper",
+        "defensive",
+        "nut",
+        "cherry",
+        "shooter",
+        "tall",
+        "uncrushable"
+      ],
+      "behaviors": [
+        "chomp_devour",
+        "defensive_wall",
+        "cherry_heal",
+        "shoot_projectile"
+      ],
+      "behavior_params": {
+        "chomp_devour": {
+          "range_cells": 1.85,
+          "bite_windup_sec": 0.32,
+          "chew_duration_sec": 6.0,
+          "max_swallow_total_hp": 4500.0,
+          "can_devour_elite": true,
+          "elite_bite_damage": 1000.0,
+          "elite_bite_cooldown_sec": 1.8,
+          "heal_on_devour": 2000.0,
+          "explode_damage_on_devour": 1000.0,
+          "explode_radius_cells": 1.5,
+          "explode_lane_span": 1,
+          "explode_is_cherry": true,
+          "chew_spit_projectile_id": "super_chomp_bolt",
+          "chew_spit_rate_sec": 1.1
+        },
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ],
+          "explosion_resist_ratio": 0.5
+        },
+        "cherry_heal": {
+          "heal_amount": 1500.0,
+          "immune_to_cherry": true
+        },
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        }
+      }
     }
   ],
   "recipes": [
@@ -1840,6 +2261,150 @@
       "almanac_hint": "Crown a Super Sun-Nut with another Wall-nut to ascend into Ultimate Sun-Nut!",
       "fusion_bonus_hp": 0.0,
       "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_pea_chomper",
+      "base_plant_id": "peashooter",
+      "catalyst_plant_id": "chomper",
+      "result_plant_id": "pea_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_nut_chomper",
+      "base_plant_id": "wall_nut",
+      "catalyst_plant_id": "chomper",
+      "result_plant_id": "nut_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_super_chomper_from_nut",
+      "base_plant_id": "nut_chomper",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "super_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_super_chomper_from_pea",
+      "base_plant_id": "pea_chomper",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "super_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_super_chomper_from_peanut",
+      "base_plant_id": "pea_nut",
+      "catalyst_plant_id": "chomper",
+      "result_plant_id": "super_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_sun_chomper",
+      "base_plant_id": "sunflower",
+      "catalyst_plant_id": "chomper",
+      "result_plant_id": "sun_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_potato_chomper",
+      "base_plant_id": "chomper",
+      "catalyst_plant_id": "potato_mine",
+      "result_plant_id": "potato_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_cherry_chomper",
+      "base_plant_id": "chomper",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_ultimate_chomper_authentic",
+      "base_plant_id": "super_chomper",
+      "catalyst_plant_id": "cherry_chomper",
+      "result_plant_id": "ultimate_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_ultimate_chomper_from_super",
+      "base_plant_id": "super_chomper",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "ultimate_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_ultimate_chomper_from_cpn",
+      "base_plant_id": "cherry_pea_nut",
+      "catalyst_plant_id": "chomper",
+      "result_plant_id": "ultimate_chomper",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "unlock_level": 8
+    },
+    {
+      "id": "recipe_ultimate_gatling_from_cherry_gatling",
+      "base_plant_id": "cherry_gatling",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "ultimate_gatling",
+      "is_symmetric": true,
+      "hp_inheritance_mode": "FULL_HEAL",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": "",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "unlock_level": 4
     }
   ],
   "zombies": [
@@ -2501,6 +3066,52 @@
       "threat_cost": 5,
       "scene_rig_path": "",
       "description": "Authentic PvZ Fusion athletic hybrid (720 HP + 1,100 Bucket Armor): sprints and pole-vaults past low defenses \u2014 counter with Split Pea or tall Obsidian Wall-nut!"
+    },
+    {
+      "id": "iron_pea_zombie",
+      "display_name": "Iron Pea Zombie",
+      "max_hp": 1350.0,
+      "armor_hp": 0.0,
+      "armor_type": "none",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "move_speed": 0.1256,
+      "dps": 100.0,
+      "limb_drop_thresholds": [
+        0.6667,
+        0.3333
+      ],
+      "abilities": [
+        "eat_plant",
+        "shoot_projectile"
+      ],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.5,
+          "bite_damage": 50.0
+        },
+        "shoot_projectile": {
+          "projectile_id": "iron_zombie_pea",
+          "attack_rate": 1.8,
+          "damage": 40.0,
+          "range_cells": 8.5
+        }
+      },
+      "is_hybrid": true,
+      "fusion_parents": [
+        "peashooter_zombie",
+        "bucket_zombie"
+      ],
+      "tags": [
+        "shooter",
+        "heavy"
+      ],
+      "almanac_category": "hybrid",
+      "spawn_weight": 1000,
+      "min_wave": 3,
+      "threat_cost": 6,
+      "scene_rig_path": "",
+      "description": "Authentic PvZ Fusion Iron Pea Zombie (1,350 HP): steel-plated marksman firing heavy 40-dmg Iron Peas down the lane!"
     }
   ],
   "levels": [
@@ -5818,6 +6429,679 @@
               "lane": -1,
               "delay_offset": 1.2,
               "spawn_interval": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_number": 8,
+      "level_id": "adventure_1_8",
+      "display_name": "Adventure 1-8: Iron Siege",
+      "description": "Chomper enters the Day deck! Fuse all 7 Chomper hybrids (including Tier-3 Ultimate Chomper) to devour Iron Pea Zombies, Bucket-Nuts, and Screen Door waves.",
+      "biome": "day_lawn",
+      "lane_count": 5,
+      "col_count": 9,
+      "starting_sun": 500,
+      "wave_count": 20,
+      "difficulty_multiplier": 1.6,
+      "first_wave_delay": 15.0,
+      "wave_advance_hp_ratio": 0.4,
+      "wave_advance_hp_ratio_max": 0.65,
+      "wave_min_interval": 4.2,
+      "wave_early_advance_delay": 1.8,
+      "wave_max_interval": 30.0,
+      "flag_wave_delay": 5.0,
+      "sun_drop_interval": 7.5,
+      "second_armor_hp_weight": 0.2,
+      "unlocked_plants": [
+        "peashooter",
+        "sunflower",
+        "wall_nut",
+        "potato_mine",
+        "cherry_bomb",
+        "chomper"
+      ],
+      "allowed_zombies": [
+        "normal_zombie",
+        "flag_zombie",
+        "cone_zombie",
+        "bucket_zombie",
+        "polevaulter_zombie",
+        "door_zombie",
+        "bucket_nut_zombie",
+        "cherry_shooter_zombie",
+        "bucket_polevaulter_zombie",
+        "cherry_paper_zombie",
+        "iron_pea_zombie"
+      ],
+      "plant_food_waves": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        20
+      ],
+      "spawn_timeline": [
+        {
+          "wave_index": 1,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 4,
+          "spawns": [
+            {
+              "zombie_id": "normal_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 2,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "normal_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 1.8,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 3,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "normal_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 2.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 4,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 2.2,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 5,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 1.5,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "normal_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.8,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 6,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 2.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 7,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "polevaulter_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 1.5,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 2.8,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 8,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 1.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 3.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 9,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 1.4,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 10,
+          "is_flag_wave": true,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 18,
+          "spawns": [
+            {
+              "zombie_id": "flag_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 1.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 1.4,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 2.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 3.4,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 11,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 1.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 3.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 12,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cherry_shooter_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 1.6,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "normal_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 2.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 13,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 2.5,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 14,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 1.5,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 15,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 1.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 2.8,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 16,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 1.5,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 2.5,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 17,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 1.4,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 18,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 9,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 1.4,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.4,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 19,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 12,
+          "spawns": [
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cherry_shooter_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 3.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 20,
+          "is_flag_wave": true,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 24,
+          "spawns": [
+            {
+              "zombie_id": "flag_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 0.9,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "iron_pea_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 1,
+              "delay_offset": 1.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_nut_zombie",
+              "count": 1,
+              "lane": 3,
+              "delay_offset": 2.2,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 2.8,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": 0,
+              "delay_offset": 3.4,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 1,
+              "lane": 4,
+              "delay_offset": 4.0,
+              "spawn_interval": 0.8
             }
           ]
         }

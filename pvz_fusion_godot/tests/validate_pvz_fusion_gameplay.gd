@@ -60,6 +60,7 @@ func _run() -> void:
 	_test_regressions_b1_to_b8(lawn, bus)
 	_test_pvz2_intro_sun_arc_and_plant_food(lawn, bus)
 	_test_new_fusions_expansion(lawn, reg)
+	_test_wave_c_chomper_fusions_and_level8(lawn)
 
 	lawn.stop_level()
 	lawn.queue_free()
@@ -1281,6 +1282,131 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 		bpv.rig._on_vault_finished()
 		_check(bpv.rig.get_blender_sprite().animation == &"WalkNoProp",
 			"Bucket Pole Vaulter losing bucket mid-vault must land into poleless WalkNoProp (got %s)" % String(bpv.rig.get_blender_sprite().animation))
+	BlenderAtlasCache.clear_cache()
+
+
+func _test_wave_c_chomper_fusions_and_level8(lawn: LawnController) -> void:
+	lawn.set_deterministic_mode(true, 900)
+	lawn.start_level(8)
+	lawn.add_sun(9000)
+	lawn.add_plant_food(3)
+	_check(lawn.get_current_level_number() == 8 and lawn.get_wave_manager().get_total_waves() == 20,
+		"Level 1-8 (Iron Siege) must load with 20 waves")
+
+	# 1. Base Chomper: swallows normal_zombie whole -> enters CHEWING -> exits cleanly after 16s!
+	lawn._seed_cooldowns.clear()
+	var pl_ch: Dictionary = lawn.try_place_or_fuse(0, 2, "chomper")
+	var ch: PlantEntity = lawn.get_plant_at(0, 2)
+	_check(str(pl_ch.get("action", "")) == "planted" and ch != null and ch.plant_data.id == "chomper",
+		"Chomper must plant cleanly on Level 1-8 with 6th base seed")
+	var z_meal: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 0, 3.2, 1)
+	lawn.step_simulation(0.65)
+	_check(z_meal.is_dead and ch.is_chewing(),
+		"Chomper must swallow normal_zombie whole and enter CHEWING state")
+	# Plant Food on chewing Chomper ("chomp_feast"): immediately finishes chew + devours up to 3 zombies ahead!
+	var z_pf1: ZombieEntity = lawn.spawn_zombie_direct("cone_zombie", 0, 4.5, 1)
+	var z_pf2: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 0, 6.0, 1)
+	var pf_ch_res: Dictionary = lawn.try_activate_plant_food(0, 2)
+	_check(str(pf_ch_res.get("super_type", "")) == "chomp_feast" and not ch.is_chewing() and z_pf1.is_dead and z_pf2.is_dead,
+		"Chomper Plant Food 'chomp_feast' must finish chewing and devour zombies down-lane")
+
+	# 2. Base Chomper vs Elite (Cherry Newspaper): does NOT swallow; deals 150 armor-piercing bite!
+	var z_elite: ZombieEntity = lawn.spawn_zombie_direct("cherry_paper_zombie", 0, 3.1, 1)
+	var elite_hp_before: float = z_elite.current_hp
+	lawn.step_simulation(0.75)
+	_check(not z_elite.is_dead and not ch.is_chewing() and z_elite.current_hp < elite_hp_before,
+		"Base Chomper must bite elite Cherry Newspaper for direct HP damage instead of swallowing (hp %.1f -> %.1f)" % [elite_hp_before, z_elite.current_hp])
+
+	# 3. Sun Chomper: swallows zombie -> awards +100 sun immediately!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 2, "chomper")
+	lawn.try_place_or_fuse(1, 2, "sunflower")
+	var sun_ch: PlantEntity = lawn.get_plant_at(1, 2)
+	_check(sun_ch != null and sun_ch.plant_data.id == "sun_chomper", "Chomper + Sunflower must fuse into sun_chomper")
+	var sun_orbs_before: int = lawn.get_active_sun_orbs().size()
+	var z_sun_meal: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 1, 3.2, 1)
+	lawn.step_simulation(0.65)
+	var bonus_sun_found: bool = false
+	for orb: SunOrb in lawn.get_active_sun_orbs():
+		if orb.amount >= 100:
+			bonus_sun_found = true
+			break
+	_check(z_sun_meal.is_dead and lawn.get_active_sun_orbs().size() > sun_orbs_before and bonus_sun_found,
+		"Sun Chomper must devour zombie and burst +100 Sun")
+
+	# 4. Nut Chomper: heals +1000 HP on devour!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 2, "wall_nut")
+	lawn.try_place_or_fuse(2, 2, "chomper")
+	var nut_ch: PlantEntity = lawn.get_plant_at(2, 2)
+	_check(nut_ch != null and nut_ch.plant_data.id == "nut_chomper" and is_equal_approx(nut_ch.max_hp, 4000.0),
+		"Wall-nut + Chomper must fuse into 4,000 HP nut_chomper")
+	lawn._handle_apply_direct_damage(nut_ch.entity_id, 2000.0, "bite", -1, false, false)
+	var hp_after_dmg: float = nut_ch.current_hp
+	var z_nut_meal: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 2, 3.2, 1)
+	lawn.step_simulation(0.65)
+	_check(z_nut_meal.is_dead and nut_ch.current_hp >= hp_after_dmg + 950.0,
+		"Nut Chomper must heal +1,000 HP on devour (%.1f -> %.1f)" % [hp_after_dmg, nut_ch.current_hp])
+
+	# 5. Pea Chomper: spits chomper_pea while chewing!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(3, 2, "peashooter")
+	lawn.try_place_or_fuse(3, 2, "chomper")
+	var pea_ch: PlantEntity = lawn.get_plant_at(3, 2)
+	_check(pea_ch != null and pea_ch.plant_data.id == "pea_chomper", "Peashooter + Chomper must fuse into pea_chomper")
+	var z_pea_meal: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 3, 3.2, 1)
+	var z_pea_far: ZombieEntity = lawn.spawn_zombie_direct("wall_nut_zombie", 3, 7.5, 1)
+	var far_hp_before: float = z_pea_far.current_hp + z_pea_far.armor_hp
+	lawn.step_simulation(2.8)
+	_check(z_pea_meal.is_dead and pea_ch.is_chewing() and (z_pea_far.current_hp + z_pea_far.armor_hp) < far_hp_before,
+		"Pea Chomper must keep spitting Chomper Peas while chewing")
+
+	# 6. Super Chomper (all 3 routes) -> Ultimate Chomper (devours elite Cherry Newspaper whole + Cherry Blast!)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(4, 2, "peashooter")
+	lawn.try_place_or_fuse(4, 2, "wall_nut") # pea_nut
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(4, 2, "chomper") # super_chomper via route 3!
+	var sup_ch: PlantEntity = lawn.get_plant_at(4, 2)
+	_check(sup_ch != null and sup_ch.plant_data.id == "super_chomper", "Pea-Nut + Chomper must fuse into super_chomper")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(4, 2, "cherry_bomb") # ultimate_chomper!
+	var ult_ch: PlantEntity = lawn.get_plant_at(4, 2)
+	_check(ult_ch != null and ult_ch.plant_data.id == "ultimate_chomper" and is_equal_approx(ult_ch.max_hp, 8000.0),
+		"Super Chomper + Cherry Bomb must fuse into 8,000 HP Tier-3 ultimate_chomper")
+	var z_ult_elite: ZombieEntity = lawn.spawn_zombie_direct("cherry_paper_zombie", 4, 3.2, 1)
+	lawn.step_simulation(0.65)
+	_check(z_ult_elite.is_dead and ult_ch.is_chewing(),
+		"Tier-3 Ultimate Chomper must devour elite Cherry Newspaper whole!")
+
+	# 7. Potato Chomper & Cherry Chomper + Iron Pea Zombie (1,350 HP shooter firing 40-dmg iron_zombie_pea!)
+	lawn.start_level(8)
+	lawn.add_sun(9000)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 2, "chomper")
+	lawn.try_place_or_fuse(0, 2, "potato_mine")
+	_check(lawn.get_plant_at(0, 2) != null and lawn.get_plant_at(0, 2).plant_data.id == "potato_chomper",
+		"Chomper + Potato Mine must fuse into potato_chomper")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 2, "chomper")
+	lawn.try_place_or_fuse(1, 2, "cherry_bomb")
+	var cherry_ch: PlantEntity = lawn.get_plant_at(1, 2)
+	_check(cherry_ch != null and cherry_ch.plant_data.id == "cherry_chomper",
+		"Chomper + Cherry Bomb must fuse into cherry_chomper")
+	var z_cc_meal: ZombieEntity = lawn.spawn_zombie_direct("normal_zombie", 1, 3.2, 1)
+	var z_cc_adj: ZombieEntity = lawn.spawn_zombie_direct("cone_zombie", 2, 3.3, 1) # adjacent lane inside 3x3 Cherry Blast!
+	lawn.step_simulation(0.65)
+	_check(z_cc_meal.is_dead and z_cc_adj.is_dead,
+		"Cherry Chomper devour must unleash 3x3 1,800-dmg Cherry Blast killing adjacent lane zombies")
+
+	var iron_z: ZombieEntity = lawn.spawn_zombie_direct("iron_pea_zombie", 4, 7.2, 1)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(4, 1, "wall_nut")
+	var wn_target: PlantEntity = lawn.get_plant_at(4, 1)
+	_check(is_equal_approx(iron_z.max_hp, 1350.0), "Iron Pea Zombie must have authentic 1,350 HP")
+	lawn.step_simulation(3.6)
+	_check(wn_target.current_hp <= wn_target.max_hp - 40.0,
+		"Iron Pea Zombie must shoot 40-dmg iron_zombie_pea down-lane (wall_nut hp=%.1f)" % wn_target.current_hp)
 	BlenderAtlasCache.clear_cache()
 
 

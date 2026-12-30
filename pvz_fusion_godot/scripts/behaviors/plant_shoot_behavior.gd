@@ -66,6 +66,14 @@ func on_sim_tick(delta: float) -> void:
 	var plant: PlantEntity = entity as PlantEntity
 	if plant == null or plant.is_dead or plant.plant_data == null or sim_context == null:
 		return
+	if plant.is_chomp_busy():
+		_is_winding_up = false
+		_windup_timer = 0.0
+		_volley_remaining = 0
+		_rear_winding_up = false
+		_rear_windup_timer = 0.0
+		_rear_volley_remaining = 0
+		return
 	var base_rate: float = plant.plant_data.attack_rate
 	if base_rate <= 0.0 or plant.plant_data.projectile_id.is_empty():
 		return

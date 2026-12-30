@@ -51,6 +51,8 @@ static func create_plant_behavior(behavior_id: String) -> EntityBehavior:
 			return ExtraBehaviors.PlantSunOnHitBehavior.new()
 		"sun_on_kill":
 			return ExtraBehaviors.PlantSunOnKillBehavior.new()
+		"chomp_devour":
+			return PlantChompBehavior.new()
 		_:
 			push_warning("BehaviorFactory: unknown plant behavior '%s'." % behavior_id)
 			return null

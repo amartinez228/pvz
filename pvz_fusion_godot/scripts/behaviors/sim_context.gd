@@ -23,6 +23,7 @@ var cell_to_world_cb: Callable = Callable()
 var apply_slow_to_zombie_cb: Callable = Callable()
 var get_projectile_data_cb: Callable = Callable()
 var randf_cb: Callable = Callable()
+var devour_zombie_cb: Callable = Callable()
 
 
 func spawn_projectile(
@@ -216,3 +217,10 @@ func randf_unit() -> float:
 			var fv: float = raw
 			return fv
 	return randf()
+
+
+func devour_zombie(zombie_sim_id: int, source_plant_sim_id: int = -1) -> bool:
+	if not devour_zombie_cb.is_valid() or zombie_sim_id < 0:
+		return false
+	var raw: Variant = devour_zombie_cb.call(zombie_sim_id, source_plant_sim_id)
+	return raw == true

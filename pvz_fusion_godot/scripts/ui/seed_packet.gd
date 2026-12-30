@@ -23,9 +23,12 @@ var _input_blocked: bool = false
 # Active pointer tracking for tap vs continuous drag
 var _press_active: bool = false
 var _drag_active: bool = false
+var _scroll_locked: bool = false
 var _is_touch_pointer: bool = false
 var _active_pointer_index: int = -1
 var _press_local_pos: Vector2 = Vector2.ZERO
+var _press_vp_pos: Vector2 = Vector2.ZERO
+var _scroll_last_vp_y: float = 0.0
 var _last_viewport_pos: Vector2 = Vector2.ZERO
 
 # Cached PvZ2 painted textures & fallback styles
@@ -74,6 +77,12 @@ func set_input_blocked(blocked: bool) -> void:
 	if blocked:
 		cancel_active_drag()
 		set_selected(false)
+
+
+func set_card_height(height_px: float) -> void:
+	var clamped_h: float = clampf(height_px, 122.0, 136.0)
+	custom_minimum_size = Vector2(MIN_CARD_SIZE.x, clamped_h)
+	pivot_offset = custom_minimum_size * 0.5
 
 
 func is_press_active() -> bool:
@@ -192,7 +201,7 @@ func _input(event: InputEvent) -> void:
 			return
 		var local_pos: Vector2 = _viewport_to_local(st.position)
 		if st.pressed and not st.canceled:
-			if not _press_active and _is_local_point_inside(local_pos):
+			if not _press_active and _is_local_point_inside(local_pos) and _is_viewport_point_in_ancestor_clip(st.position):
 				_handle_pointer_press(true, st.index, local_pos)
 				get_viewport().set_input_as_handled()
 		elif _press_active and _is_touch_pointer and st.index == _active_pointer_index:
@@ -292,6 +301,36 @@ func _is_local_point_inside(local_pos: Vector2) -> bool:
 	return Rect2(Vector2.ZERO, rect_size).has_point(local_pos)
 
 
+func _is_viewport_point_in_ancestor_clip(vp_pos: Vector2) -> bool:
+	if not vp_pos.is_finite():
+		return false
+	var ancestor: Node = get_parent()
+	while ancestor != null:
+		if ancestor is Control:
+			var ctrl: Control = ancestor as Control
+			if ctrl is ScrollContainer or ctrl.clip_contents:
+				var xform: Transform2D = ctrl.get_global_transform_with_canvas()
+				if not is_zero_approx(xform.determinant()):
+					var lp: Vector2 = xform.affine_inverse() * vp_pos
+					if not Rect2(Vector2.ZERO, ctrl.size).has_point(lp):
+						return false
+		ancestor = ancestor.get_parent()
+	return true
+
+
+func _find_overflowing_scroll_container() -> ScrollContainer:
+	var ancestor: Node = get_parent()
+	while ancestor != null:
+		if ancestor is ScrollContainer:
+			var sc: ScrollContainer = ancestor as ScrollContainer
+			var vbar: VScrollBar = sc.get_v_scroll_bar()
+			if vbar != null and vbar.max_value > vbar.page + 1.0:
+				return sc
+			return null
+		ancestor = ancestor.get_parent()
+	return null
+
+
 func _is_ios_cancelled_position(vp_pos: Vector2, local_pos: Vector2) -> bool:
 	if not vp_pos.is_finite() or not local_pos.is_finite():
 		return true
@@ -310,10 +349,13 @@ func _handle_pointer_press(is_touch: bool, pointer_index: int, local_pos: Vector
 		return
 	_press_active = true
 	_drag_active = false
+	_scroll_locked = false
 	_is_touch_pointer = is_touch
 	_active_pointer_index = pointer_index
 	_press_local_pos = local_pos
-	_last_viewport_pos = _local_to_viewport(local_pos)
+	_press_vp_pos = _local_to_viewport(local_pos)
+	_scroll_last_vp_y = _press_vp_pos.y
+	_last_viewport_pos = _press_vp_pos
 
 
 func _handle_pointer_move(is_touch: bool, pointer_index: int, local_pos: Vector2) -> void:
@@ -322,8 +364,26 @@ func _handle_pointer_move(is_touch: bool, pointer_index: int, local_pos: Vector2
 	var vp_pos: Vector2 = _local_to_viewport(local_pos)
 	_last_viewport_pos = vp_pos
 
+	if _scroll_locked:
+		var sc_active: ScrollContainer = _find_overflowing_scroll_container()
+		if sc_active != null:
+			var delta_y: float = _scroll_last_vp_y - vp_pos.y
+			sc_active.scroll_vertical = maxi(0, sc_active.scroll_vertical + int(roundf(delta_y)))
+		_scroll_last_vp_y = vp_pos.y
+		accept_event()
+		return
+
 	if not _drag_active:
+		var delta_vp: Vector2 = vp_pos - _press_vp_pos
 		if local_pos.distance_to(_press_local_pos) >= DRAG_SLOP_PX:
+			if is_touch and absf(delta_vp.y) > absf(delta_vp.x) * 1.25:
+				var sc: ScrollContainer = _find_overflowing_scroll_container()
+				if sc != null:
+					_scroll_locked = true
+					_scroll_last_vp_y = vp_pos.y
+					sc.scroll_vertical = maxi(0, sc.scroll_vertical - int(roundf(delta_vp.y)))
+					accept_event()
+					return
 			if not can_activate():
 				_reset_pointer_state()
 				return
@@ -344,9 +404,13 @@ func _handle_pointer_release(is_touch: bool, pointer_index: int, local_pos: Vect
 	accept_event()
 	var vp_pos: Vector2 = _local_to_viewport(local_pos)
 	var was_dragging: bool = _drag_active
+	var was_scrolling: bool = _scroll_locked
 	var release_dist: float = local_pos.distance_to(_press_local_pos) if local_pos.is_finite() else 0.0
 	_reset_pointer_state()
 	_refresh_visuals()
+
+	if was_scrolling:
+		return
 
 	if was_dragging:
 		UiTheme.emit_bus4(self, &"seed_drag_ended", _plant_id, pointer_index, vp_pos, canceled)
@@ -375,6 +439,7 @@ func _handle_pointer_release(is_touch: bool, pointer_index: int, local_pos: Vect
 func _reset_pointer_state() -> void:
 	_press_active = false
 	_drag_active = false
+	_scroll_locked = false
 	_is_touch_pointer = false
 	_active_pointer_index = -1
 

@@ -135,6 +135,16 @@ func get_effective_attack_rate() -> float:
 	return maxf(0.1, rate)
 
 
+func is_chewing() -> bool:
+	var chomp: PlantChompBehavior = get_behavior_by_id("chomp_devour") as PlantChompBehavior
+	return chomp != null and chomp.is_chewing()
+
+
+func is_chomp_busy() -> bool:
+	var chomp: PlantChompBehavior = get_behavior_by_id("chomp_devour") as PlantChompBehavior
+	return chomp != null and chomp.is_busy()
+
+
 func get_behavior_by_id(behavior_id: String) -> EntityBehavior:
 	for b: EntityBehavior in behaviors:
 		if b.behavior_id == behavior_id:
@@ -243,3 +253,18 @@ func set_armed(armed: bool) -> void:
 func play_fuse_swell(duration: float) -> void:
 	if rig != null:
 		rig.play_fuse_swell(duration)
+
+
+func play_chomp_bite() -> void:
+	if rig != null:
+		rig.play_chomp_bite()
+
+
+func set_chewing(chewing: bool) -> void:
+	if rig != null:
+		rig.set_chewing(chewing)
+
+
+func play_chomp_swallow() -> void:
+	if rig != null:
+		rig.play_chomp_swallow()

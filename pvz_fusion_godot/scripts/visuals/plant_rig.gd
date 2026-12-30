@@ -45,6 +45,7 @@ var _idle_phase: float = 0.0
 var _damage_stage: int = 0
 var _is_armed: bool = true
 var _is_landmine: bool = false
+var _is_chewing: bool = false
 var _is_ghost: bool = false
 var _is_swelling: bool = false
 var _swell_elapsed: float = 0.0
@@ -119,6 +120,7 @@ func setup(plant_data: PlantData) -> void:
 	_crumb_burst_timer = 0.0
 	_is_landmine = false
 	_is_armed = true
+	_is_chewing = false
 	_is_ghost = false
 	_has_iron_armor = false
 	_crack_stage_1 = null
@@ -335,7 +337,8 @@ func play_hit_flash() -> void:
 	_chew_shudder_timer = 0.22
 	_trigger_crumb_burst(Vector2(14.0, -14.0), -14.0, Color(0.96, 1.0, 0.86, 0.94))
 	if _using_blender_atlas and _blender_sprite != null and not _is_swelling:
-		if _blender_sprite.animation == _blender_default_action:
+		var cur_anim: StringName = _blender_sprite.animation
+		if cur_anim == _blender_default_action and cur_anim != &"Bite" and cur_anim != &"Swallow":
 			_play_blender_action(&"Hit", 1.0)
 	_update_shader_uniforms()
 
@@ -460,6 +463,49 @@ func play_fuse_swell(duration: float) -> void:
 	_swell_duration = maxf(duration, 0.15)
 	if _using_blender_atlas:
 		_play_blender_action(&"FuseSwell", 1.0)
+
+
+func play_chomp_bite() -> void:
+	_ensure_skeleton_nodes()
+	if _using_blender_atlas:
+		_play_blender_action(&"Bite", 1.0)
+	_leaf_ripple_impulse = 1.0
+	if not is_inside_tree():
+		return
+	_kill_active_tween()
+	_active_tween = create_tween()
+	_active_tween.tween_property(body_pivot, "scale", Vector2(0.86, 1.16), 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_active_tween.tween_property(body_pivot, "scale", Vector2(1.22, 0.84), 0.09).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func set_chewing(is_chewing: bool) -> void:
+	_is_chewing = is_chewing
+	if _using_blender_atlas and _blender_atlas != null:
+		if is_chewing and _blender_atlas.has_action(&"Chew"):
+			_blender_default_action = &"Chew"
+			_play_blender_action(&"Chew", 1.0)
+		else:
+			_blender_default_action = &"Idle"
+			if _blender_sprite != null and _blender_sprite.animation == &"Chew":
+				_play_blender_action(&"Idle", 1.0)
+
+
+func play_chomp_swallow() -> void:
+	_ensure_skeleton_nodes()
+	_is_chewing = false
+	if _using_blender_atlas and _blender_atlas != null:
+		_blender_default_action = &"Idle"
+		if _blender_atlas.has_action(&"Swallow"):
+			_play_blender_action(&"Swallow", 1.0)
+		else:
+			_play_blender_action(&"Idle", 1.0)
+	if not is_inside_tree():
+		return
+	_kill_active_tween()
+	_active_tween = create_tween()
+	_active_tween.tween_property(body_pivot, "scale", Vector2(0.88, 1.16), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_active_tween.tween_property(body_pivot, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func set_ghost_mode(enabled: bool, tint: Color = Color(1.0, 0.92, 0.35, 0.65)) -> void:

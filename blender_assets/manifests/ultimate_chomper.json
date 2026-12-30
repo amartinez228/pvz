@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "character_id": "ultimate_chomper",
+  "display_name": "Ultimate Chomper",
+  "category": "plant",
+  "blend_file": "rigs/ultimate_chomper.blend",
+  "armature_name": "ARM_ultimate_chomper",
+  "collection_name": "RIG_ultimate_chomper",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Idle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Idle": {
+      "action_name": "ultimate_chomper__Idle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        48
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PlantPop": {
+      "action_name": "ultimate_chomper__PlantPop",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        12
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 0,
+          "name": "plant_pop"
+        }
+      ]
+    },
+    "Shoot": {
+      "action_name": "ultimate_chomper__Shoot",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 6,
+          "name": "fire"
+        }
+      ]
+    },
+    "Bite": {
+      "action_name": "ultimate_chomper__Bite",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 6,
+          "name": "chomp"
+        }
+      ]
+    },
+    "Chew": {
+      "action_name": "ultimate_chomper__Chew",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        24
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "Swallow": {
+      "action_name": "ultimate_chomper__Swallow",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        14
+      ],
+      "sample_step": 1,
+      "events": []
+    },
+    "Hit": {
+      "action_name": "ultimate_chomper__Hit",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        10
+      ],
+      "sample_step": 1,
+      "events": []
+    }
+  }
+}

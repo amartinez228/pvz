@@ -760,6 +760,7 @@ func try_activate_plant_food(lane: int, col: int) -> Dictionary:
 	var p_data: PlantData = plant.plant_data
 	var is_pure_shooter_super: bool = (
 		not p_data.has_behavior("instant_explode")
+		and not p_data.has_behavior("chomp_devour")
 		and not (p_data.has_behavior("armed_landmine") and not p_data.has_behavior("produce_sun"))
 		and not (p_data.has_behavior("defensive_wall") and not p_data.has_behavior("produce_sun"))
 		and p_data.has_behavior("shoot_projectile")
@@ -815,6 +816,48 @@ func try_activate_plant_food(lane: int, col: int) -> Dictionary:
 			mine_comp.set_remaining_arm_time(0.0)
 		_spawn_random_armed_mines(2)
 
+	elif p_data.has_behavior("chomp_devour"):
+		super_type = "chomp_feast"
+		var chomp_comp: PlantChompBehavior = plant.get_behavior_by_id("chomp_devour") as PlantChompBehavior
+		if chomp_comp != null:
+			chomp_comp.reset_for_super()
+		_handle_heal_plant(plant.entity_id, plant.max_hp)
+		if p_data.has_behavior("defensive_wall"):
+			var chomp_armor: float = maxf(plant.iron_armor_hp, IRON_ARMOR_BONUS_HP)
+			_sim.set_unit_armor(plant.entity_id, chomp_armor)
+			plant.sync_armor(chomp_armor)
+			_emit_bus(&"sfx_requested", ["iron_armor"])
+		var lane_zombies: Array[Dictionary] = _sim.get_units_in_lane(plant.lane, LaneSimulator.Faction.HOSTILE)
+		var ahead_ids: Array[int] = []
+		for uz: Dictionary in lane_zombies:
+			var pos_raw: Variant = uz.get("position", Vector2.INF)
+			var zid_raw: Variant = uz.get("id", -1)
+			if pos_raw is Vector2 and zid_raw is int:
+				var dx_feast: float = (pos_raw as Vector2).x - plant.pos_cell.x
+				if dx_feast >= -0.35 and dx_feast <= 8.5:
+					ahead_ids.append(zid_raw)
+		ahead_ids.sort_custom(Callable(self, "_sort_feast_zombie_ids"))
+		var resolved_feast: int = 0
+		for zid_f: int in ahead_ids:
+			if resolved_feast >= 3 or plant.is_dead or not is_instance_valid(plant):
+				break
+			var target_z: ZombieEntity = _get_zombie_by_sim_id(zid_f) as ZombieEntity
+			if target_z == null or target_z.is_dead:
+				continue
+			var is_elite: bool = (target_z.zombie_data != null and target_z.zombie_data.has_tag("elite"))
+			if is_elite:
+				var dmg_res: Dictionary = _handle_apply_direct_damage(target_z.entity_id, 1800.0, "cherry_explode", plant.entity_id, true, false)
+				if dmg_res.get("hit", false) == true:
+					resolved_feast += 1
+			elif _handle_devour_zombie(target_z.entity_id, plant.entity_id):
+				resolved_feast += 1
+		if not plant.is_dead and is_instance_valid(plant):
+			if p_data.has_behavior("produce_sun") or p_data.id == "sun_chomper":
+				_spawn_sun_fountain(world_pos, 4, 25)
+				_emit_bus(&"sfx_requested", ["sun_spawn"])
+			plant.play_chomp_bite()
+			_emit_bus(&"sfx_requested", ["bite"])
+
 	elif p_data.has_behavior("defensive_wall"):
 		super_type = "iron_armor"
 		_handle_heal_plant(plant.entity_id, plant.max_hp)
@@ -859,6 +902,16 @@ func try_activate_plant_food(lane: int, col: int) -> Dictionary:
 		_handle_heal_plant(plant.entity_id, plant.max_hp)
 
 	return {"ok": true, "super_type": super_type, "plant_id": p_data.id, "reason": ""}
+
+
+func _sort_feast_zombie_ids(a: int, b: int) -> bool:
+	var za: ZombieEntity = _get_zombie_by_sim_id(a) as ZombieEntity
+	var zb: ZombieEntity = _get_zombie_by_sim_id(b) as ZombieEntity
+	var xa: float = za.pos_cell.x if za != null else 99.0
+	var xb: float = zb.pos_cell.x if zb != null else 99.0
+	if is_equal_approx(xa, xb):
+		return a < b
+	return xa < xb
 
 
 func _spawn_sun_fountain(origin_world: Vector2, orb_count: int, amount_per_orb: int) -> void:
@@ -1242,10 +1295,31 @@ func _init_sim_context() -> void:
 	_sim_ctx.apply_slow_to_zombie_cb = Callable(self, "_handle_apply_slow_to_zombie")
 	_sim_ctx.get_projectile_data_cb = Callable(self, "_reg_get_projectile")
 	_sim_ctx.randf_cb = Callable(self, "_handle_randf_unit")
+	_sim_ctx.devour_zombie_cb = Callable(self, "_handle_devour_zombie")
 
 
 func _handle_randf_unit() -> float:
 	return _rng.randf()
+
+
+func _handle_devour_zombie(zombie_sim_id: int, _source_plant_sim_id: int) -> bool:
+	var zombie: ZombieEntity = _get_zombie_by_sim_id(zombie_sim_id) as ZombieEntity
+	if zombie == null or zombie.is_dead:
+		return false
+	zombie.is_dead = true
+	_zombies_by_id.erase(zombie_sim_id)
+	_sim.remove_unit(zombie_sim_id)
+	var z_id: String = zombie.zombie_data.id if zombie.zombie_data != null else ""
+	var world_pos: Vector2 = zombie.position
+	var dropped_pf: bool = zombie.has_plant_food
+	# Pass reason="devoured" so killed-only death summons/explosions are authentically bypassed!
+	zombie.notify_death("devoured", false)
+	_emit_bus(&"zombie_died", [zombie_sim_id, z_id, zombie.lane, world_pos])
+	if dropped_pf:
+		_spawn_plant_food_orb(world_pos)
+	if is_instance_valid(zombie):
+		zombie.queue_free()
+	return true
 
 
 func _handle_spawn_projectile(

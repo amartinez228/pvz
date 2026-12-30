@@ -74,8 +74,8 @@ func _process(_delta: float) -> bool:
 		if lawn != null and lawn.get_sun() != 500:
 			failures.append("Expected initial sun 500 on Level 1, got %d." % lawn.get_sun())
 
-		# 2. Switch through all 7 Adventure Levels via EventBus.level_start_requested
-		for lv: int in range(1, 8):
+		# 2. Switch through all 8 Adventure Levels via EventBus.level_start_requested
+		for lv: int in range(1, 9):
 			_bus.emit_signal(&"level_start_requested", lv)
 			if _main_ctrl.get_current_level_number() != lv:
 				failures.append("level_start_requested(%d) did not switch MainController." % lv)

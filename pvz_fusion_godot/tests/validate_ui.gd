@@ -129,14 +129,37 @@ func _test_hud_and_seed_packets(bus: Node, registry: Node) -> void:
 	_expect(not _sun_hud_targets.is_empty() and _sun_hud_targets[-1].is_finite(), "HUD must emit sun_hud_target_updated on setup_for_level")
 	_expect(not _pf_hud_targets.is_empty() and _pf_hud_targets[-1].is_finite(), "HUD must emit plant_food_hud_target_updated on setup_for_level")
 
-	var seed_col: VBoxContainer = hud.get_node_or_null("SafeAreaRoot/SeedRailPanel/SeedColumn") as VBoxContainer
-	_expect(seed_col != null, "SeedRailPanel must stack horizontal PvZ2 SeedPackets vertically in SeedColumn")
+	var seed_col: VBoxContainer = hud.get_node_or_null("SafeAreaRoot/SeedRailPanel/SeedScroll/SeedColumn") as VBoxContainer
+	_expect(seed_col != null, "SeedRailPanel must stack horizontal PvZ2 SeedPackets vertically in SeedScroll/SeedColumn")
 
 	var packets: Array[SeedPacket] = hud.get_seed_packets()
 	_expect(packets.size() >= 5, "HUD must create at least 5 base seed packets")
 	for pkt: SeedPacket in packets:
 		_expect(pkt.custom_minimum_size.x >= 122.0 and pkt.custom_minimum_size.y >= 132.0, "SeedPacket %s must meet >= 122x132 touch target" % pkt.get_plant_id())
 		_expect(pkt.mouse_filter == Control.MOUSE_FILTER_STOP, "SeedPacket %s must capture input with MOUSE_FILTER_STOP" % pkt.get_plant_id())
+
+	# Wave C: Verify 6-card Level 1-8 safe-area Seed Rail at both 1080p and notched 920p (zero overlap with Plant Food, >= 122px HIG!)
+	var level8: LevelData = registry.call(&"get_level", 8) as LevelData
+	_expect(level8 != null, "Level 8 must exist in FusionRegistry")
+	if level8 != null:
+		hud.setup_for_level(level8, 500)
+		var packets_lv8: Array[SeedPacket] = hud.get_seed_packets()
+		_expect(packets_lv8.size() == 6, "Level 8 HUD must create all 6 base seed packets including Chomper (got %d)" % packets_lv8.size())
+		_expect(hud.get_seed_packet("chomper") != null, "Level 8 HUD must include Chomper seed packet")
+		var rail_1080: Rect2 = hud.get_seed_rail_rect_in_safe_area()
+		var pf_1080: Rect2 = hud.get_plant_food_rect_in_safe_area()
+		_expect(rail_1080.end.y <= pf_1080.position.y, "6-card SeedRailPanel must end strictly above PlantFoodTray at 1080p (rail_end=%.1f pf_top=%.1f)" % [rail_1080.end.y, pf_1080.position.y])
+		for pkt6: SeedPacket in packets_lv8:
+			_expect(pkt6.custom_minimum_size.y >= 122.0, "Level 8 SeedPacket %s must preserve >= 122px HIG height at 1080p" % pkt6.get_plant_id())
+		# Simulate notched iPhone landscape safe area height (920px) without overriding anchored Control size
+		hud._reflow_seed_rail(920.0)
+		var rail_920: Rect2 = hud.get_seed_rail_rect_in_safe_area(920.0)
+		var pf_920: Rect2 = hud.get_plant_food_rect_in_safe_area(920.0)
+		_expect(rail_920.end.y <= pf_920.position.y, "6-card SeedRailPanel must stay above PlantFoodTray at notched 920p (rail_end=%.1f pf_top=%.1f)" % [rail_920.end.y, pf_920.position.y])
+		for pkt6_n: SeedPacket in packets_lv8:
+			_expect(pkt6_n.custom_minimum_size.y >= 122.0, "Level 8 SeedPacket %s must never shrink below 122px Apple HIG floor on notched iPhones" % pkt6_n.get_plant_id())
+		# Restore Level 1 & 1080p for subsequent tap/drag assertions
+		hud.setup_for_level(level1, 500)
 
 	var pea_pkt: SeedPacket = hud.get_seed_packet("peashooter")
 	_expect(pea_pkt != null, "Peashooter seed packet must exist")
@@ -553,6 +576,7 @@ func _test_fusion_almanac(registry: Node) -> void:
 	_expect(almanac.get_listed_item_count() == expected_zombies.size(), "All zombie filter must restore full zombie roster")
 
 	# Discovery + Atomic Save/Overwrite/Load roundtrip via user://almanac_save.json
+	registry.call(&"reset_almanac_state")
 	var newly_disc_raw: Variant = registry.call(&"mark_fusion_discovered", "recipe_pea_sunflower")
 	var newly_disc: bool = newly_disc_raw is bool and (newly_disc_raw as bool)
 	_expect(newly_disc, "mark_fusion_discovered('recipe_pea_sunflower') must succeed")

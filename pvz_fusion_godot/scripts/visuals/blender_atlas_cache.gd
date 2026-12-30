@@ -9,36 +9,57 @@ extends RefCounted
 ## keeping peak in-level iPhone VRAM well below 64 MiB.
 
 const SPRITESHEETS_ROOT: String = "res://assets/spritesheets/"
+const META_ATLAS_CACHE: StringName = &"_pvz_blender_atlas_cache"
+const META_EXISTS_CACHE: StringName = &"_pvz_blender_atlas_exists"
 
-# Plain Dictionary (Godot 4.3 compatible): character_id -> BlenderCharacterAtlas
-static var _cache: Dictionary = {}
-static var _existence_cache: Dictionary = {}
+
+static func _get_cache_dict() -> Dictionary:
+	if Engine.has_meta(META_ATLAS_CACHE):
+		var raw: Variant = Engine.get_meta(META_ATLAS_CACHE)
+		if raw is Dictionary:
+			return raw as Dictionary
+	var d: Dictionary = {}
+	Engine.set_meta(META_ATLAS_CACHE, d)
+	return d
+
+
+static func _get_exists_dict() -> Dictionary:
+	if Engine.has_meta(META_EXISTS_CACHE):
+		var raw: Variant = Engine.get_meta(META_EXISTS_CACHE)
+		if raw is Dictionary:
+			return raw as Dictionary
+	var d: Dictionary = {}
+	Engine.set_meta(META_EXISTS_CACHE, d)
+	return d
 
 
 static func has_atlas(character_id: String) -> bool:
 	if character_id.is_empty():
 		return false
-	if _cache.has(character_id):
+	var cache: Dictionary = _get_cache_dict()
+	if cache.has(character_id):
 		return true
-	if _existence_cache.has(character_id):
-		return _existence_cache.get(character_id, false) == true
+	var exists_map: Dictionary = _get_exists_dict()
+	if exists_map.has(character_id):
+		return exists_map.get(character_id, false) == true
 	var json_path: String = _get_json_path(character_id)
 	var exists: bool = FileAccess.file_exists(json_path)
-	_existence_cache[character_id] = exists
+	exists_map[character_id] = exists
 	return exists
 
 
 static func get_character_atlas(character_id: String) -> BlenderCharacterAtlas:
 	if character_id.is_empty():
 		return null
-	var cached_raw: Variant = _cache.get(character_id, null)
+	var cache: Dictionary = _get_cache_dict()
+	var cached_raw: Variant = cache.get(character_id, null)
 	if cached_raw is BlenderCharacterAtlas:
 		return cached_raw as BlenderCharacterAtlas
 	if not has_atlas(character_id):
 		return null
 	var loaded: BlenderCharacterAtlas = _load_character_atlas(character_id)
 	if loaded != null:
-		_cache[character_id] = loaded
+		cache[character_id] = loaded
 	return loaded
 
 
@@ -59,23 +80,37 @@ static func preload_for_level(level_data: LevelData, registry: Node) -> int:
 
 
 static func release_unused(keep_ids: Dictionary) -> void:
-	var existing_keys: Array = _cache.keys()
+	if not Engine.has_meta(META_ATLAS_CACHE):
+		return
+	var cache: Dictionary = _get_cache_dict()
+	var existing_keys: Array = cache.keys()
 	for i: int in range(existing_keys.size()):
 		var k: Variant = existing_keys[i]
 		if k is String:
 			var cid: String = k
 			if not keep_ids.has(cid):
-				_cache.erase(cid)
+				cache.erase(cid)
 
 
 static func clear_cache() -> void:
-	_cache.clear()
-	_existence_cache.clear()
+	if Engine.has_meta(META_ATLAS_CACHE):
+		var raw: Variant = Engine.get_meta(META_ATLAS_CACHE)
+		if raw is Dictionary:
+			(raw as Dictionary).clear()
+		Engine.remove_meta(META_ATLAS_CACHE)
+	if Engine.has_meta(META_EXISTS_CACHE):
+		var raw_ex: Variant = Engine.get_meta(META_EXISTS_CACHE)
+		if raw_ex is Dictionary:
+			(raw_ex as Dictionary).clear()
+		Engine.remove_meta(META_EXISTS_CACHE)
 
 
 static func get_cached_ids() -> Array[String]:
 	var out: Array[String] = []
-	var keys: Array = _cache.keys()
+	if not Engine.has_meta(META_ATLAS_CACHE):
+		return out
+	var cache: Dictionary = _get_cache_dict()
+	var keys: Array = cache.keys()
 	for i: int in range(keys.size()):
 		var k: Variant = keys[i]
 		if k is String:
@@ -85,8 +120,11 @@ static func get_cached_ids() -> Array[String]:
 
 
 static func get_cached_estimated_astc_mib() -> float:
+	if not Engine.has_meta(META_ATLAS_CACHE):
+		return 0.0
+	var cache: Dictionary = _get_cache_dict()
 	var total: float = 0.0
-	var vals: Array = _cache.values()
+	var vals: Array = cache.values()
 	for i: int in range(vals.size()):
 		var v: Variant = vals[i]
 		if v is BlenderCharacterAtlas:

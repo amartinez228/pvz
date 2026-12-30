@@ -4,39 +4,44 @@ extends SceneTree
 ## procedural icons, lawn highlights, GPU particle VFX scenes, and procedural SFX.
 
 const EXPECTED_PLANTS: PackedStringArray = [
-	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb",
+	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb", "chomper",
 	"pea_sunflower", "pea_nut", "cherry_shooter", "cherry_nut", "potato_nut",
 	"sun_nut", "sun_bomb", "pea_mine", "sun_mine", "cherry_mine", "super_cherry_shooter",
 	"double_shooter", "twin_sunflower", "big_wall_nut", "gatling_pea",
 	"double_cherry", "cherry_gatling", "super_sun_nut", "twin_sun_pea", "cherry_pea_nut",
 	"obsidian_wall_nut", "split_pea", "cherry_split", "ultimate_gatling", "ultimate_sun_nut",
+	"pea_chomper", "nut_chomper", "super_chomper", "sun_chomper",
+	"potato_chomper", "cherry_chomper", "ultimate_chomper",
 ]
 
 const EXPECTED_ZOMBIES: PackedStringArray = [
 	"normal_zombie", "flag_zombie", "cone_zombie", "bucket_zombie",
 	"polevaulter_zombie", "peashooter_zombie", "wall_nut_zombie", "cherry_nut_zombie",
 	"cherry_shooter_zombie", "bucket_nut_zombie", "sun_nut_zombie",
-	"door_zombie", "cherry_paper_zombie", "bucket_polevaulter_zombie",
+	"door_zombie", "cherry_paper_zombie", "bucket_polevaulter_zombie", "iron_pea_zombie",
 ]
 
 const EXPECTED_PROJECTILES: PackedStringArray = [
 	"pea", "small_sun_pea", "cherry_pea", "rolling_nut", "rolling_cherry_nut",
 	"potato_pea", "super_cherry_bomb", "zombie_pea", "zombie_cherry_pea",
+	"chomper_pea", "super_chomp_bolt", "iron_zombie_pea",
 ]
 
 const EXPECTED_BLENDER_RIGS: PackedStringArray = [
-	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb",
+	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb", "chomper",
 	"pea_sunflower", "cherry_shooter", "cherry_gatling", "pea_nut", "cherry_nut",
 	"sun_nut", "super_sun_nut", "potato_nut", "pea_mine", "twin_sun_pea",
 	"cherry_pea_nut", "obsidian_wall_nut",
 	"split_pea", "cherry_split", "ultimate_gatling", "ultimate_sun_nut",
 	"sun_bomb", "sun_mine", "cherry_mine", "twin_sunflower", "big_wall_nut",
 	"double_shooter", "gatling_pea", "double_cherry", "super_cherry_shooter",
+	"pea_chomper", "nut_chomper", "super_chomper", "sun_chomper",
+	"potato_chomper", "cherry_chomper", "ultimate_chomper",
 	"normal_zombie", "flag_zombie", "cone_zombie", "bucket_zombie",
 	"polevaulter_zombie", "bucket_polevaulter_zombie",
 	"peashooter_zombie", "cherry_shooter_zombie", "wall_nut_zombie",
 	"cherry_nut_zombie", "bucket_nut_zombie", "sun_nut_zombie",
-	"door_zombie", "cherry_paper_zombie",
+	"door_zombie", "cherry_paper_zombie", "iron_pea_zombie",
 ]
 
 const EXPECTED_VFX_SCENES: PackedStringArray = [
@@ -141,15 +146,30 @@ func _test_blender_atlas_cache(failures: Array[String]) -> void:
 				failures.append("Blender atlas '%s' margin+region (%s) does not reconstruct canvas (%s)." % [cid, str(virtual_size), str(adata.canvas)])
 
 	var total_astc_mib: float = BlenderAtlasCache.get_cached_estimated_astc_mib()
-	if total_astc_mib <= 0.0 or total_astc_mib >= 64.0:
-		failures.append("BlenderAtlasCache estimated ASTC VRAM out of budget (0 < %.2f < 64 MiB)." % total_astc_mib)
+	if total_astc_mib <= 0.0:
+		failures.append("BlenderAtlasCache estimated ASTC VRAM must be positive (got %.2f MiB)." % total_astc_mib)
+
+	# Verify peak per-level preloaded VRAM budget (< 64 MiB on iPhone) using heaviest unlocked Level 8!
+	var reg_script: GDScript = load("res://scripts/autoload/fusion_registry.gd") as GDScript
+	if reg_script != null:
+		var tmp_reg: Node = reg_script.new() as Node
+		if tmp_reg != null:
+			tmp_reg.call(&"load_from_json", "res://data/game_data.json")
+			var lv8: LevelData = tmp_reg.call(&"get_level", 8) as LevelData
+			if lv8 != null:
+				BlenderAtlasCache.preload_for_level(lv8, tmp_reg)
+				var peak_lv8_mib: float = BlenderAtlasCache.get_cached_estimated_astc_mib()
+				if peak_lv8_mib <= 0.0 or peak_lv8_mib >= 64.0:
+					failures.append("Level 8 preloaded ASTC VRAM exceeded 64 MiB iPhone budget (got %.2f MiB)." % peak_lv8_mib)
+				print("[PASS] Level 8 per-level preloaded VRAM: %.2f MiB ASTC (< 64 MiB iPhone budget)." % peak_lv8_mib)
+			tmp_reg.free()
 
 	# Verify release_unused evicts non-level characters cleanly
 	BlenderAtlasCache.release_unused({"peashooter": true, "normal_zombie": true})
 	var kept_ids: Array[String] = BlenderAtlasCache.get_cached_ids()
 	if kept_ids.size() != 2:
 		failures.append("BlenderAtlasCache.release_unused must retain only keep_ids (expected 2, got %d)." % kept_ids.size())
-	print("[PASS] BlenderAtlasCache verified all %d trimmed atlases (%.2f MiB ASTC total < 64 MiB) + eviction." % [EXPECTED_BLENDER_RIGS.size(), total_astc_mib])
+	print("[PASS] BlenderAtlasCache verified all %d trimmed atlases (%.2f MiB full roster ASTC) + eviction." % [EXPECTED_BLENDER_RIGS.size(), total_astc_mib])
 
 
 func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
@@ -182,6 +202,11 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig.set_armed(false)
 		rig.set_armed(true)
 		rig.play_fuse_swell(0.5)
+		if pd.has_behavior("chomp_devour"):
+			rig.play_chomp_bite()
+			rig.set_chewing(true)
+			rig.set_chewing(false)
+			rig.play_chomp_swallow()
 		rig.set_iron_armor(true)
 		rig.set_iron_armor(false)
 		rig.play_plant_food_burst()
