@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "character_id": "cherry_mine",
+  "display_name": "Cherry-Mine",
+  "category": "plant",
+  "blend_file": "rigs/cherry_mine.blend",
+  "armature_name": "ARM_cherry_mine",
+  "collection_name": "RIG_cherry_mine",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Idle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Idle": {
+      "action_name": "cherry_mine__Idle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        48
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PlantPop": {
+      "action_name": "cherry_mine__PlantPop",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        12
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 0,
+          "name": "plant_pop"
+        }
+      ]
+    },
+    "Explode": {
+      "action_name": "cherry_mine__Explode",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 14,
+          "name": "explode"
+        }
+      ]
+    }
+  }
+}

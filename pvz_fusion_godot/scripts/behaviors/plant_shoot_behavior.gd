@@ -2,13 +2,15 @@ class_name PlantShootBehavior
 extends EntityBehavior
 
 ## Modular plant projectile shooter reading attack_rate and projectile_id from PlantData
-## and volley/range parameters from behavior_params["shoot_projectile"].
-## Uses simulation-authoritative windup delays (0.3333s Peashooter-family, 0.75s Pea-Nut)
-## and tracks Sun-Pea's per-plant 3rd-hit sun drop counter.
+## and volley/range/bidirectional parameters from behavior_params["shoot_projectile"].
+## Supports independent forward and rear heads (Split Pea / Cherry Split),
+## simulation-authoritative windup delays (0.3333s Peashooter-family, 0.75s Pea-Nut),
+## and Sun-Pea's per-plant 3rd-hit sun drop counter.
 
 const DEFAULT_WINDUP_SEC: float = 0.3333
 const ROLLING_NUT_WINDUP_SEC: float = 0.75
 
+# Forward head state
 var _cooldown_timer: float = 0.0
 var _is_winding_up: bool = false
 var _windup_timer: float = 0.0
@@ -20,6 +22,17 @@ var _range_cells: float = 9.0
 var _detect_lane_zombies: bool = true
 var _secondary_projectile_id: String = ""
 var _secondary_chance: float = 0.0
+
+# Optional independent rear head state (Split Pea / Cherry Split)
+var _rear_shots_per_volley: int = 0
+var _rear_range_cells: float = 9.0
+var _rear_projectile_id: String = ""
+var _rear_cooldown_timer: float = 0.0
+var _rear_winding_up: bool = false
+var _rear_windup_timer: float = 0.0
+var _rear_volley_remaining: int = 0
+var _rear_volley_timer: float = 0.0
+
 var _sun_hit_counter: int = 0
 
 
@@ -30,11 +43,22 @@ func on_spawn() -> void:
 	_detect_lane_zombies = _param_bool("detect_lane_zombies", true)
 	_secondary_projectile_id = _param_string("secondary_projectile_id", "")
 	_secondary_chance = clampf(_param_float("secondary_chance", 0.0), 0.0, 1.0)
+	_rear_shots_per_volley = maxi(0, _param_int("rear_shots_per_volley", 0))
+	_rear_range_cells = maxf(0.5, _param_float("rear_range_cells", _range_cells))
+	_rear_projectile_id = _param_string("rear_projectile_id", "")
+
 	_cooldown_timer = 0.15
 	_is_winding_up = false
 	_windup_timer = 0.0
 	_volley_remaining = 0
 	_volley_timer = 0.0
+
+	_rear_cooldown_timer = 0.15
+	_rear_winding_up = false
+	_rear_windup_timer = 0.0
+	_rear_volley_remaining = 0
+	_rear_volley_timer = 0.0
+
 	_sun_hit_counter = 0
 
 
@@ -46,12 +70,18 @@ func on_sim_tick(delta: float) -> void:
 	if base_rate <= 0.0 or plant.plant_data.projectile_id.is_empty():
 		return
 
+	_tick_forward_head(plant, delta)
+	if _rear_shots_per_volley > 0:
+		_tick_rear_head(plant, delta)
+
+
+func _tick_forward_head(plant: PlantEntity, delta: float) -> void:
 	_cooldown_timer = maxf(0.0, _cooldown_timer - delta)
 
 	if _volley_remaining > 0:
 		_volley_timer -= delta
 		if _volley_timer <= 0.0:
-			_fire_one_projectile(plant)
+			_fire_one_projectile(plant, 1.0, "")
 			_volley_remaining -= 1
 			_volley_timer = _volley_interval
 		return
@@ -60,7 +90,7 @@ func on_sim_tick(delta: float) -> void:
 		_windup_timer -= delta
 		if _windup_timer <= 0.0:
 			_is_winding_up = false
-			_fire_one_projectile(plant)
+			_fire_one_projectile(plant, 1.0, "")
 			if _shots_per_volley > 1:
 				_volley_remaining = _shots_per_volley - 1
 				_volley_timer = _volley_interval
@@ -71,9 +101,12 @@ func on_sim_tick(delta: float) -> void:
 
 	var has_target: bool = true
 	if _detect_lane_zombies:
-		has_target = sim_context.has_target_in_range(
-			plant.pos_cell, LaneSimulator.Faction.ALLY, _range_cells, 1.0
-		)
+		if _rear_shots_per_volley > 0:
+			has_target = _has_bidirectional_target(plant, true, _range_cells)
+		else:
+			has_target = sim_context.has_target_in_range(
+				plant.pos_cell, LaneSimulator.Faction.ALLY, _range_cells, 1.0
+			)
 	if not has_target:
 		return
 
@@ -86,15 +119,73 @@ func on_sim_tick(delta: float) -> void:
 	plant.play_shoot(effective_rate)
 
 
-func _fire_one_projectile(plant: PlantEntity) -> void:
-	var proj_id: String = plant.plant_data.projectile_id
-	if not _secondary_projectile_id.is_empty() and _secondary_chance > 0.0 and sim_context.randf_unit() < _secondary_chance:
+func _tick_rear_head(plant: PlantEntity, delta: float) -> void:
+	_rear_cooldown_timer = maxf(0.0, _rear_cooldown_timer - delta)
+
+	if _rear_volley_remaining > 0:
+		_rear_volley_timer -= delta
+		if _rear_volley_timer <= 0.0:
+			_fire_one_projectile(plant, -1.0, _rear_projectile_id)
+			_rear_volley_remaining -= 1
+			_rear_volley_timer = _volley_interval
+		return
+
+	if _rear_winding_up:
+		_rear_windup_timer -= delta
+		if _rear_windup_timer <= 0.0:
+			_rear_winding_up = false
+			_fire_one_projectile(plant, -1.0, _rear_projectile_id)
+			if _rear_shots_per_volley > 1:
+				_rear_volley_remaining = _rear_shots_per_volley - 1
+				_rear_volley_timer = _volley_interval
+		return
+
+	if _rear_cooldown_timer > 0.0:
+		return
+
+	var has_rear_target: bool = true
+	if _detect_lane_zombies:
+		has_rear_target = _has_bidirectional_target(plant, false, _rear_range_cells)
+	if not has_rear_target:
+		return
+
+	var effective_rate: float = maxf(0.15, plant.get_effective_attack_rate())
+	var windup: float = minf(DEFAULT_WINDUP_SEC, effective_rate * 0.5)
+	_rear_winding_up = true
+	_rear_windup_timer = windup
+	_rear_cooldown_timer = effective_rate
+	if not _is_winding_up:
+		plant.play_shoot(effective_rate)
+
+
+func _has_bidirectional_target(plant: PlantEntity, forward: bool, range_cells: float) -> bool:
+	var units: Array[Dictionary] = sim_context.get_units_in_lane(plant.lane, LaneSimulator.Faction.HOSTILE)
+	for u: Dictionary in units:
+		var pos_raw: Variant = u.get("position", Vector2.INF)
+		if not (pos_raw is Vector2):
+			continue
+		var ux: float = (pos_raw as Vector2).x
+		if forward:
+			var dx_fwd: float = ux - plant.pos_cell.x
+			if dx_fwd >= -0.05 and dx_fwd <= range_cells:
+				return true
+		else:
+			var dx_back: float = plant.pos_cell.x - ux
+			if dx_back > 0.05 and dx_back <= range_cells:
+				return true
+	return false
+
+
+func _fire_one_projectile(plant: PlantEntity, direction: float, explicit_proj_id: String) -> void:
+	var proj_id: String = explicit_proj_id if not explicit_proj_id.is_empty() else plant.plant_data.projectile_id
+	if direction > 0.0 and not _secondary_projectile_id.is_empty() and _secondary_chance > 0.0 and sim_context.randf_unit() < _secondary_chance:
 		proj_id = _secondary_projectile_id
 	var proj_data: ProjectileData = sim_context.get_projectile_data(proj_id)
 	if proj_data == null:
 		return
-	var muzzle_cell: Vector2 = Vector2(plant.pos_cell.x + 0.35, plant.pos_cell.y)
-	var vel_cell: Vector2 = Vector2(proj_data.speed_cells_per_sec, 0.0)
+	var dir_sign: float = 1.0 if direction >= 0.0 else -1.0
+	var muzzle_cell: Vector2 = Vector2(plant.pos_cell.x + 0.35 * dir_sign, plant.pos_cell.y)
+	var vel_cell: Vector2 = Vector2(proj_data.speed_cells_per_sec * dir_sign, 0.0)
 	sim_context.spawn_projectile(
 		LaneSimulator.Faction.ALLY,
 		proj_id,
@@ -103,7 +194,8 @@ func _fire_one_projectile(plant: PlantEntity) -> void:
 		-1.0,
 		plant.entity_id
 	)
-	plant.play_muzzle_flash()
+	if dir_sign > 0.0:
+		plant.play_muzzle_flash()
 	sim_context.request_sfx("shoot")
 
 

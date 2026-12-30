@@ -1216,6 +1216,173 @@
           "lane_span": 1
         }
       }
+    },
+    {
+      "id": "split_pea",
+      "display_name": "Split Pea",
+      "sun_cost": 300,
+      "cooldown": 7.5,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "pea",
+      "tier": 2,
+      "damage": 20.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Split Pea (300 Sun): fires 1 Pea forward and 2 Peas backward simultaneously to shred flankers and vaulting zombies!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/split_pea.png",
+      "tags": [
+        "shooter",
+        "pea",
+        "bidirectional"
+      ],
+      "behaviors": [
+        "shoot_projectile"
+      ],
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true,
+          "rear_shots_per_volley": 2,
+          "rear_range_cells": 9.0
+        }
+      }
+    },
+    {
+      "id": "cherry_split",
+      "display_name": "Cherry Split",
+      "sun_cost": 450,
+      "cooldown": 50.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "cherry_pea",
+      "tier": 2,
+      "damage": 40.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Cherry Split (450 Sun): fires high-damage crimson Cherry Peas (40 dmg) forward and twin Cherry Peas backward; immune to friendly cherry blasts.",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/cherry_split.png",
+      "tags": [
+        "shooter",
+        "cherry",
+        "explosive",
+        "bidirectional"
+      ],
+      "behaviors": [
+        "shoot_projectile",
+        "cherry_heal"
+      ],
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 1,
+          "volley_interval": 0.16,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true,
+          "rear_shots_per_volley": 2,
+          "rear_range_cells": 9.0
+        },
+        "cherry_heal": {
+          "heal_amount": 0.0,
+          "immune_to_cherry": true
+        }
+      }
+    },
+    {
+      "id": "ultimate_gatling",
+      "display_name": "Ultimate Cherry Gatling",
+      "sun_cost": 950,
+      "cooldown": 90.0,
+      "max_hp": 300.0,
+      "attack_rate": 1.5,
+      "projectile_id": "super_cherry_bomb",
+      "tier": 3,
+      "damage": 300.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Tier-3 Odyssey turret (Super Cherry-Pea + Cherry Gatling): unleashes 4-round volleys of 300-damage explosive Super Cherries every 1.5s!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/ultimate_gatling.png",
+      "tags": [
+        "shooter",
+        "cherry",
+        "explosive",
+        "ultimate"
+      ],
+      "behaviors": [
+        "shoot_projectile",
+        "cherry_heal"
+      ],
+      "behavior_params": {
+        "shoot_projectile": {
+          "shots_per_volley": 4,
+          "volley_interval": 0.14,
+          "range_cells": 9.0,
+          "detect_lane_zombies": true
+        },
+        "cherry_heal": {
+          "heal_amount": 100.0,
+          "immune_to_cherry": true
+        }
+      }
+    },
+    {
+      "id": "ultimate_sun_nut",
+      "display_name": "Ultimate Sun-Nut",
+      "sun_cost": 200,
+      "cooldown": 50.0,
+      "max_hp": 4000.0,
+      "attack_rate": 0.0,
+      "projectile_id": "",
+      "tier": 3,
+      "damage": 45.0,
+      "is_hybrid": true,
+      "description": "Authentic PvZ Fusion Tier-3 Odyssey radiant fortress (Super Sun-Nut + Wall-nut): self-regenerates HP, drops rich sun on damage, and blasts zombies back with solar shockwaves!",
+      "scene_rig_path": "",
+      "icon_path": "res://assets/art/plants/ultimate_sun_nut.png",
+      "tags": [
+        "defensive",
+        "nut",
+        "sun",
+        "ultimate"
+      ],
+      "behaviors": [
+        "defensive_wall",
+        "produce_sun",
+        "sun_on_damage",
+        "knockback_pulse",
+        "regrow_or_heal"
+      ],
+      "behavior_params": {
+        "defensive_wall": {
+          "damage_stage_ratios": [
+            0.6667,
+            0.3333
+          ],
+          "thorns_damage": 0.0,
+          "explosion_resist_ratio": 0.5
+        },
+        "produce_sun": {
+          "sun_amount": 50,
+          "produce_interval": 15.0,
+          "initial_delay": 4.0,
+          "burst_count": 2
+        },
+        "sun_on_damage": {
+          "sun_amount": 25,
+          "hp_step": 100.0,
+          "cooldown": 0.35
+        },
+        "knockback_pulse": {
+          "push_cells": 0.45,
+          "cooldown": 3.5,
+          "range_cells": 1.25,
+          "pulse_damage": 45.0
+        },
+        "regrow_or_heal": {
+          "heal_per_sec": 35.0
+        }
+      }
     }
   ],
   "recipes": [
@@ -1403,14 +1570,14 @@
     },
     {
       "id": "recipe_gatling_pea",
-      "base_plant_id": "double_shooter",
+      "base_plant_id": "split_pea",
       "catalyst_plant_id": "peashooter",
       "result_plant_id": "gatling_pea",
       "hp_inheritance_mode": "FULL_HEAL",
       "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
       "is_symmetric": true,
       "unlock_level": 2,
-      "almanac_hint": "Tier-2 Fusion: Upgrade Repeater with another Peashooter for 4-pea Gatling barrages.",
+      "almanac_hint": "Add a 4th Peashooter onto a Split Pea (or fuse two Repeaters) for a 4-shot Gatling Pea.",
       "fusion_bonus_hp": 0.0,
       "on_fuse_event": ""
     },
@@ -1442,14 +1609,14 @@
     },
     {
       "id": "recipe_cherry_gatling",
-      "base_plant_id": "double_cherry",
+      "base_plant_id": "cherry_split",
       "catalyst_plant_id": "peashooter",
       "result_plant_id": "cherry_gatling",
       "hp_inheritance_mode": "FULL_HEAL",
       "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
       "is_symmetric": true,
       "unlock_level": 3,
-      "almanac_hint": "Tier-3 Fusion: Upgrade Double Cherry-Pea with Peashooter into the explosive 4-shot Cherry Gatling.",
+      "almanac_hint": "Upgrade a Cherry Split with one more Peashooter into the 4-shot Cherry Gatling.",
       "fusion_bonus_hp": 0.0,
       "on_fuse_event": ""
     },
@@ -1554,6 +1721,123 @@
       "is_symmetric": true,
       "unlock_level": 3,
       "almanac_hint": "Reinforce a Cherry Pea-Nut with another Wall-nut to harden it into Obsidian Wall-nut.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_split_pea",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "split_pea",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Fuse a 3rd Peashooter onto a Repeater to grow a bidirectional Split Pea.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_gatling_pea_double",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "double_shooter",
+      "result_plant_id": "gatling_pea",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_burst_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Fuse two Repeaters directly into a 4-shot Gatling Pea.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_split",
+      "base_plant_id": "double_cherry",
+      "catalyst_plant_id": "peashooter",
+      "result_plant_id": "cherry_split",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Add a Peashooter to Double Cherry-Pea to unlock bidirectional explosive Cherry Split.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_split_alt_shooter",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "cherry_shooter",
+      "result_plant_id": "cherry_split",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Fuse a Repeater with a Cherry-Pea to forge Cherry Split.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_split_alt_bomb",
+      "base_plant_id": "split_pea",
+      "catalyst_plant_id": "cherry_bomb",
+      "result_plant_id": "cherry_split",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 2,
+      "almanac_hint": "Infuse a Split Pea with Cherry Bomb for Cherry Split.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_gatling_alt_double",
+      "base_plant_id": "double_shooter",
+      "catalyst_plant_id": "double_cherry",
+      "result_plant_id": "cherry_gatling",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 3,
+      "almanac_hint": "Combine a Repeater with Double Cherry-Pea to build Cherry Gatling.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_cherry_gatling_alt_split",
+      "base_plant_id": "split_pea",
+      "catalyst_plant_id": "cherry_shooter",
+      "result_plant_id": "cherry_gatling",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 3,
+      "almanac_hint": "Combine Split Pea with Cherry-Pea to build Cherry Gatling.",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_ultimate_gatling",
+      "base_plant_id": "super_cherry_shooter",
+      "catalyst_plant_id": "cherry_gatling",
+      "result_plant_id": "ultimate_gatling",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_cherry_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 4,
+      "almanac_hint": "Fuse Super Cherry-Pea with Cherry Gatling to awaken the Tier-3 Ultimate Cherry Gatling!",
+      "fusion_bonus_hp": 0.0,
+      "on_fuse_event": ""
+    },
+    {
+      "id": "recipe_ultimate_sun_nut",
+      "base_plant_id": "super_sun_nut",
+      "catalyst_plant_id": "wall_nut",
+      "result_plant_id": "ultimate_sun_nut",
+      "hp_inheritance_mode": "FULL_HEAL",
+      "vfx_scene": "res://scenes/vfx/fusion_sun_bomb_vfx.tscn",
+      "is_symmetric": true,
+      "unlock_level": 4,
+      "almanac_hint": "Crown a Super Sun-Nut with another Wall-nut to ascend into Ultimate Sun-Nut!",
       "fusion_bonus_hp": 0.0,
       "on_fuse_event": ""
     }
@@ -2067,6 +2351,156 @@
       "threat_cost": 3,
       "scene_rig_path": "",
       "description": "Authentic PvZ Fusion golden-armored hybrid (270 HP + 1,100 Armor): shatters into a +100 Sun bounty when defeated!"
+    },
+    {
+      "id": "door_zombie",
+      "display_name": "Screen Door Zombie",
+      "max_hp": 270.0,
+      "armor_hp": 0.0,
+      "armor_type": "none",
+      "second_armor_hp": 1100.0,
+      "second_armor_type": "screen_door",
+      "move_speed": 0.1256,
+      "dps": 100.0,
+      "limb_drop_thresholds": [
+        0.6667,
+        0.3333
+      ],
+      "abilities": [
+        "eat_plant",
+        "shield_block"
+      ],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.5,
+          "bite_damage": 50.0
+        },
+        "shield_block": {
+          "blocks_linear": true,
+          "pierced_by_splash": true
+        }
+      },
+      "is_hybrid": false,
+      "fusion_parents": [],
+      "tags": [
+        "shielded"
+      ],
+      "almanac_category": "classic",
+      "spawn_weight": 3500,
+      "min_wave": 2,
+      "threat_cost": 4,
+      "scene_rig_path": "",
+      "description": "Carries a 1,100 HP metallic Screen Door that blocks linear peas but is pierced by explosive splash and Cherry blasts!"
+    },
+    {
+      "id": "cherry_paper_zombie",
+      "display_name": "Cherry Newspaper Zombie",
+      "max_hp": 1500.0,
+      "armor_hp": 0.0,
+      "armor_type": "none",
+      "second_armor_hp": 200.0,
+      "second_armor_type": "newspaper",
+      "move_speed": 0.132,
+      "dps": 100.0,
+      "limb_drop_thresholds": [
+        0.6667,
+        0.3333
+      ],
+      "abilities": [
+        "eat_plant",
+        "armor_absorb",
+        "enrage_on_armor_break"
+      ],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.5,
+          "bite_damage": 50.0
+        },
+        "armor_absorb": {
+          "armor_stage_ratios": [
+            0.6667,
+            0.3333
+          ],
+          "blocks_chill": false,
+          "blocks_splash": false,
+          "cherry_damage_mult": 0.5
+        },
+        "enrage_on_armor_break": {
+          "speed_multiplier": 2.4,
+          "dps_multiplier": 2.0,
+          "armor_layer": "second"
+        }
+      },
+      "is_hybrid": true,
+      "fusion_parents": [
+        "normal_zombie",
+        "cherry_bomb"
+      ],
+      "tags": [
+        "elite",
+        "shielded",
+        "enrage"
+      ],
+      "almanac_category": "hybrid",
+      "spawn_weight": 1000,
+      "min_wave": 6,
+      "threat_cost": 7,
+      "scene_rig_path": "",
+      "description": "Authentic PvZ Fusion Elite (1,500 HP + 200 Newspaper Shield): resists Cherry damage (0.5x) and flies into a blinding 2.4x speed, 2.0x DPS berserk rage when his paper shreds!"
+    },
+    {
+      "id": "bucket_polevaulter_zombie",
+      "display_name": "Bucket Pole Vaulter",
+      "max_hp": 720.0,
+      "armor_hp": 1100.0,
+      "armor_type": "bucket",
+      "second_armor_hp": 0.0,
+      "second_armor_type": "none",
+      "move_speed": 0.275,
+      "dps": 100.0,
+      "limb_drop_thresholds": [
+        0.6667,
+        0.3333
+      ],
+      "abilities": [
+        "eat_plant",
+        "armor_absorb",
+        "vault_first_plant"
+      ],
+      "ability_params": {
+        "eat_plant": {
+          "bite_interval": 0.5,
+          "bite_damage": 50.0
+        },
+        "armor_absorb": {
+          "armor_stage_ratios": [
+            0.6667,
+            0.3333
+          ],
+          "blocks_chill": false,
+          "blocks_splash": false,
+          "cherry_damage_mult": 1.0
+        },
+        "vault_first_plant": {
+          "vault_speed_mult": 0.52,
+          "can_vault_tall": false
+        }
+      },
+      "is_hybrid": true,
+      "fusion_parents": [
+        "polevaulter_zombie",
+        "bucket_zombie"
+      ],
+      "tags": [
+        "armored",
+        "vaulter"
+      ],
+      "almanac_category": "hybrid",
+      "spawn_weight": 1000,
+      "min_wave": 4,
+      "threat_cost": 5,
+      "scene_rig_path": "",
+      "description": "Authentic PvZ Fusion athletic hybrid (720 HP + 1,100 Bucket Armor): sprints and pole-vaults past low defenses \u2014 counter with Split Pea or tall Obsidian Wall-nut!"
     }
   ],
   "levels": [
@@ -4813,6 +5247,570 @@
               "lane": -1,
               "delay_offset": 1.0,
               "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level_number": 7,
+      "level_id": "adventure_1_7",
+      "display_name": "Adventure 1-7: Shield & Fury",
+      "biome": "day_lawn",
+      "lane_count": 5,
+      "col_count": 9,
+      "starting_sun": 500,
+      "wave_count": 20,
+      "difficulty_multiplier": 1.5,
+      "first_wave_delay": 15.0,
+      "wave_advance_hp_ratio": 0.4,
+      "wave_advance_hp_ratio_max": 0.65,
+      "wave_min_interval": 4.2,
+      "wave_early_advance_delay": 1.8,
+      "wave_max_interval": 30.0,
+      "flag_wave_delay": 5.0,
+      "sun_drop_interval": 7.5,
+      "second_armor_hp_weight": 0.2,
+      "unlocked_plants": [
+        "peashooter",
+        "sunflower",
+        "wall_nut",
+        "potato_mine",
+        "cherry_bomb"
+      ],
+      "allowed_zombies": [
+        "normal_zombie",
+        "flag_zombie",
+        "cone_zombie",
+        "bucket_zombie",
+        "door_zombie",
+        "cherry_paper_zombie",
+        "bucket_polevaulter_zombie"
+      ],
+      "plant_food_waves": [
+        2,
+        5,
+        8,
+        10,
+        13,
+        16,
+        19,
+        20
+      ],
+      "spawn_timeline": [
+        {
+          "wave_index": 1,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 4,
+          "spawns": [
+            {
+              "zombie_id": "normal_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.1
+            }
+          ]
+        },
+        {
+          "wave_index": 2,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "cone_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 1.5,
+              "spawn_interval": 0.0
+            }
+          ]
+        },
+        {
+          "wave_index": 3,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.2
+            },
+            {
+              "zombie_id": "normal_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 1.0,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 4,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 0.9
+            }
+          ]
+        },
+        {
+          "wave_index": 5,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 6,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.0
+            }
+          ]
+        },
+        {
+          "wave_index": 6,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 0.7
+            }
+          ]
+        },
+        {
+          "wave_index": 7,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.1
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 1.0,
+              "spawn_interval": 0.9
+            }
+          ]
+        },
+        {
+          "wave_index": 8,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 8,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.9
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.0
+            }
+          ]
+        },
+        {
+          "wave_index": 9,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 1,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 1.2,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 10,
+          "is_flag_wave": true,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 22,
+          "spawns": [
+            {
+              "zombie_id": "flag_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.4,
+              "spawn_interval": 1.2
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.9
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 1.0,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 1.4,
+              "spawn_interval": 0.6
+            }
+          ]
+        },
+        {
+          "wave_index": 11,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.9
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 0.9
+            }
+          ]
+        },
+        {
+          "wave_index": 12,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.2
+            },
+            {
+              "zombie_id": "cone_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.7,
+              "spawn_interval": 0.7
+            }
+          ]
+        },
+        {
+          "wave_index": 13,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.9
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 14,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 15,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.7,
+              "spawn_interval": 0.9
+            }
+          ]
+        },
+        {
+          "wave_index": 16,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.8
+            }
+          ]
+        },
+        {
+          "wave_index": 17,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 10,
+          "spawns": [
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 1.0
+            }
+          ]
+        },
+        {
+          "wave_index": 18,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 14,
+          "spawns": [
+            {
+              "zombie_id": "door_zombie",
+              "count": 4,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.7
+            },
+            {
+              "zombie_id": "bucket_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.7
+            }
+          ]
+        },
+        {
+          "wave_index": 19,
+          "is_flag_wave": false,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": 0.0,
+          "points_budget": 14,
+          "spawns": [
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.9
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 2,
+              "lane": -1,
+              "delay_offset": 1.0,
+              "spawn_interval": 0.7
+            }
+          ]
+        },
+        {
+          "wave_index": 20,
+          "is_flag_wave": true,
+          "delay_seconds": 0.0,
+          "hp_advance_threshold": -1.0,
+          "points_budget": 28,
+          "spawns": [
+            {
+              "zombie_id": "flag_zombie",
+              "count": 1,
+              "lane": 2,
+              "delay_offset": 0.0,
+              "spawn_interval": 0.0
+            },
+            {
+              "zombie_id": "cherry_paper_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.4,
+              "spawn_interval": 1.0
+            },
+            {
+              "zombie_id": "bucket_polevaulter_zombie",
+              "count": 3,
+              "lane": -1,
+              "delay_offset": 0.6,
+              "spawn_interval": 0.8
+            },
+            {
+              "zombie_id": "door_zombie",
+              "count": 4,
+              "lane": -1,
+              "delay_offset": 0.8,
+              "spawn_interval": 0.7
             },
             {
               "zombie_id": "bucket_zombie",

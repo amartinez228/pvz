@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "character_id": "gatling_pea",
+  "display_name": "Gatling Pea",
+  "category": "plant",
+  "blend_file": "rigs/gatling_pea.blend",
+  "armature_name": "ARM_gatling_pea",
+  "collection_name": "RIG_gatling_pea",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Idle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Idle": {
+      "action_name": "gatling_pea__Idle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PlantPop": {
+      "action_name": "gatling_pea__PlantPop",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        14
+      ],
+      "sample_step": 1,
+      "events": []
+    },
+    "BurstShoot": {
+      "action_name": "gatling_pea__BurstShoot",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        24
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 4,
+          "name": "fire"
+        },
+        {
+          "frame": 9,
+          "name": "fire"
+        },
+        {
+          "frame": 14,
+          "name": "fire"
+        }
+      ]
+    },
+    "Hit": {
+      "action_name": "gatling_pea__Hit",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        8
+      ],
+      "sample_step": 1,
+      "events": []
+    }
+  }
+}

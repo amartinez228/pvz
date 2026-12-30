@@ -36,7 +36,8 @@ func setup(
 	visual.name = "Visual"
 	add_child(visual)
 	var faction_str: String = "PLANT" if faction == LaneSimulator.Faction.ALLY else "ZOMBIE"
-	visual.setup(projectile_id, faction_str)
+	var dir_x: float = vel_cell.x if absf(vel_cell.y) <= 0.01 else 1.0
+	visual.setup(projectile_id, faction_str, dir_x)
 
 	if absf(vel_cell.y) > 0.01:
 		rotation = vel_cell.angle()

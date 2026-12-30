@@ -56,4 +56,4 @@ func on_damaged(_amount: float, _damage_type: String) -> void:
 		_was_broken = broken_now
 		zombie.set_armor_stage(stage, broken_now)
 		if just_broke:
-			zombie.notify_armor_broken()
+			zombie.notify_armor_broken("first")

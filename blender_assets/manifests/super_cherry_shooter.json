@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "character_id": "super_cherry_shooter",
+  "display_name": "Super Cherry-Pea",
+  "category": "plant",
+  "blend_file": "rigs/super_cherry_shooter.blend",
+  "armature_name": "ARM_super_cherry_shooter",
+  "collection_name": "RIG_super_cherry_shooter",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Idle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Idle": {
+      "action_name": "super_cherry_shooter__Idle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PlantPop": {
+      "action_name": "super_cherry_shooter__PlantPop",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        14
+      ],
+      "sample_step": 1,
+      "events": []
+    },
+    "Shoot": {
+      "action_name": "super_cherry_shooter__Shoot",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        18
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 7,
+          "name": "fire"
+        }
+      ]
+    },
+    "Hit": {
+      "action_name": "super_cherry_shooter__Hit",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        8
+      ],
+      "sample_step": 1,
+      "events": []
+    }
+  }
+}

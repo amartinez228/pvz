@@ -54,8 +54,8 @@ func on_projectile_hit_target(_target_sim_id: int, _projectile_id: String, _hit_
 	pass
 
 
-## Invoked when primary or secondary armor breaks (transitions from > 0 to <= 0).
-func on_armor_broken() -> void:
+## Invoked when primary ("first") or secondary ("second") armor breaks (transitions from > 0 to <= 0).
+func on_armor_broken(_armor_layer: String = "any") -> void:
 	pass
 
 

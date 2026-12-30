@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "character_id": "ultimate_sun_nut",
+  "display_name": "Ultimate Sun-Nut",
+  "category": "plant",
+  "blend_file": "rigs/ultimate_sun_nut.blend",
+  "armature_name": "ARM_ultimate_sun_nut",
+  "collection_name": "RIG_ultimate_sun_nut",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Idle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Idle": {
+      "action_name": "ultimate_sun_nut__Idle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        48
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PlantPop": {
+      "action_name": "ultimate_sun_nut__PlantPop",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        12
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 0,
+          "name": "plant_pop"
+        }
+      ]
+    },
+    "ProduceSun": {
+      "action_name": "ultimate_sun_nut__ProduceSun",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        24
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 10,
+          "name": "spawn_sun"
+        }
+      ]
+    },
+    "SolarPulse": {
+      "action_name": "ultimate_sun_nut__SolarPulse",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 6,
+          "name": "solar_pulse"
+        }
+      ]
+    },
+    "Hit": {
+      "action_name": "ultimate_sun_nut__Hit",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        10
+      ],
+      "sample_step": 1,
+      "events": []
+    }
+  }
+}

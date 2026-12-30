@@ -925,17 +925,17 @@ func _test_pvz2_intro_sun_arc_and_plant_food(lawn: LawnController, bus: Node) ->
 func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	lawn.set_deterministic_mode(true, 900)
 
-	# 0. Unlock-level gating for Tier-2 and Tier-3 expansion fusions
+	# 0. Unlock-level gating for Tier-2 and Tier-3 authentic expansion fusions
 	lawn.start_level(1)
 	lawn.add_sun(5000)
 	lawn.try_place_or_fuse(0, 1, "peashooter")
 	lawn._seed_cooldowns.clear()
 	lawn.try_place_or_fuse(0, 1, "peashooter") # Repeater unlocks Lv 1
 	lawn._seed_cooldowns.clear()
-	var locked_gat: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter") # Gatling unlocks Lv 2
-	var locked_gat_ok: bool = (locked_gat.get("ok", false) == true)
-	_check(not locked_gat_ok and lawn.get_plant_at(0, 1).plant_data.id == "double_shooter",
-		"Tier-2 Gatling Pea fusion must be rejected on Level 1 (unlock_level=2)")
+	var locked_sp: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter") # Split Pea unlocks Lv 2
+	var locked_sp_ok: bool = (locked_sp.get("ok", false) == true)
+	_check(not locked_sp_ok and lawn.get_plant_at(0, 1).plant_data.id == "double_shooter",
+		"Tier-2 Split Pea fusion must be rejected on Level 1 (unlock_level=2)")
 
 	lawn.start_level(2)
 	lawn.add_sun(5000)
@@ -944,9 +944,13 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	lawn._seed_cooldowns.clear()
 	lawn.try_place_or_fuse(0, 1, "peashooter") # Double Cherry-Pea unlocks Lv 2
 	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 1, "peashooter") # Cherry Split unlocks Lv 2
+	_check(lawn.get_plant_at(0, 1).plant_data.id == "cherry_split",
+		"Double Cherry-Pea + Peashooter must fuse into authentic cherry_split on Level 2")
+	lawn._seed_cooldowns.clear()
 	var locked_cg: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter") # Cherry Gatling unlocks Lv 3
 	var locked_cg_ok: bool = (locked_cg.get("ok", false) == true)
-	_check(not locked_cg_ok and lawn.get_plant_at(0, 1).plant_data.id == "double_cherry",
+	_check(not locked_cg_ok and lawn.get_plant_at(0, 1).plant_data.id == "cherry_split",
 		"Tier-3 Cherry Gatling fusion must be rejected on Level 2 (unlock_level=3)")
 
 	# 1. Self-Fusions: Repeater (peashooter+peashooter), Twin Sunflower (sunflower+sunflower), Giant Wall-nut (wall_nut+wall_nut)
@@ -973,12 +977,17 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	_check(str(f_bwn.get("action", "")) == "fused" and bwn != null and bwn.plant_data.id == "big_wall_nut" and is_equal_approx(bwn.max_hp, 8000.0),
 		"Wall-nut + Wall-nut must fuse into 8000 HP big_wall_nut")
 
-	# 2. Tier-2 Gatling Pea (double_shooter + peashooter) -> exact 4-hit volley & 1.50s cadence!
+	# 2. Authentic 4-tier Pea Chain: Repeater -> Split Pea -> Gatling Pea (exact 4-hit volley & 1.50s cadence!)
+	lawn._seed_cooldowns.clear()
+	var f_sp: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var sp: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_sp.get("action", "")) == "fused" and sp != null and sp.plant_data.id == "split_pea",
+		"Repeater + Peashooter must fuse into authentic Tier-2 split_pea")
 	lawn._seed_cooldowns.clear()
 	var f_gat: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
 	var gat: PlantEntity = lawn.get_plant_at(0, 1)
 	_check(str(f_gat.get("action", "")) == "fused" and gat != null and gat.plant_data.id == "gatling_pea",
-		"Repeater + Peashooter must fuse into Tier-2 gatling_pea")
+		"Split Pea + Peashooter must fuse into authentic Tier-2 gatling_pea")
 	var z_gat: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 0, 5.2, 1)
 	lawn.step_simulation(1.65) # First 4-shot volley (4 x 20 = 80 dmg -> 1020 armor)
 	_check(is_equal_approx(z_gat.armor_hp, 1020.0),
@@ -999,7 +1008,7 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	_check(is_equal_approx(z_biter.armor_hp, 1075.0) and is_equal_approx(z_rear.armor_hp, 1100.0),
 		"Giant Wall-nut reflection must hit only the closest biter (biter=%.1f, rear=%.1f)" % [z_biter.armor_hp, z_rear.armor_hp])
 
-	# 3. Tier-2 Double Cherry-Pea & Tier-3 Cherry Gatling (both upgrade routes!)
+	# 3. Tier-2 Double Cherry-Pea -> Cherry Split -> Tier-3 Cherry Gatling (all authentic routes!)
 	lawn.start_level(5)
 	lawn.add_sun(9000)
 	lawn.try_place_or_fuse(0, 1, "peashooter")
@@ -1010,12 +1019,17 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	_check(str(f_dc1.get("action", "")) == "fused" and dc1 != null and dc1.plant_data.id == "double_cherry",
 		"Cherry-Pea + Peashooter must fuse into Tier-2 double_cherry")
 	lawn._seed_cooldowns.clear()
+	var f_cs1: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
+	var cs1: PlantEntity = lawn.get_plant_at(0, 1)
+	_check(str(f_cs1.get("action", "")) == "fused" and cs1 != null and cs1.plant_data.id == "cherry_split",
+		"Double Cherry-Pea + Peashooter must fuse into authentic Tier-2 cherry_split")
+	lawn._seed_cooldowns.clear()
 	var f_cg1: Dictionary = lawn.try_place_or_fuse(0, 1, "peashooter")
 	var cg1: PlantEntity = lawn.get_plant_at(0, 1)
 	_check(str(f_cg1.get("action", "")) == "fused" and cg1 != null and cg1.plant_data.id == "cherry_gatling",
-		"Double Cherry-Pea + Peashooter must fuse into Tier-3 cherry_gatling")
+		"Cherry Split + Peashooter must fuse into Tier-3 cherry_gatling")
 
-	# Alternate route: Repeater + Cherry Bomb -> double_cherry, Gatling Pea + Cherry Bomb -> cherry_gatling
+	# Alternate routes: Repeater + Cherry Bomb -> double_cherry, Split Pea + Cherry Bomb -> cherry_split, Gatling Pea + Cherry Bomb -> cherry_gatling
 	lawn._seed_cooldowns.clear()
 	lawn.try_place_or_fuse(1, 1, "peashooter")
 	lawn._seed_cooldowns.clear()
@@ -1030,7 +1044,9 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	lawn._seed_cooldowns.clear()
 	lawn.try_place_or_fuse(2, 1, "peashooter")
 	lawn._seed_cooldowns.clear()
-	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn.try_place_or_fuse(2, 1, "peashooter") # split_pea
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter") # gatling_pea
 	lawn._seed_cooldowns.clear()
 	var f_cg2: Dictionary = lawn.try_place_or_fuse(2, 1, "cherry_bomb")
 	_check(str(f_cg2.get("action", "")) == "fused" and lawn.get_plant_at(2, 1).plant_data.id == "cherry_gatling",
@@ -1130,9 +1146,11 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	lawn.try_place_or_fuse(2, 1, "peashooter")
 	lawn.try_place_or_fuse(2, 1, "cherry_bomb")
 	lawn._seed_cooldowns.clear()
-	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn.try_place_or_fuse(2, 1, "peashooter") # double_cherry
 	lawn._seed_cooldowns.clear()
-	lawn.try_place_or_fuse(2, 1, "peashooter")
+	lawn.try_place_or_fuse(2, 1, "peashooter") # cherry_split
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(2, 1, "peashooter") # cherry_gatling
 	var cg_pf: PlantEntity = lawn.get_plant_at(2, 1)
 	var z_cg_pf: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 2, 5.0, 1)
 	var z_cg_adj: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 3, 5.0, 1)
@@ -1180,6 +1198,89 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	var bnz: ZombieEntity = lawn.spawn_zombie_direct("bucket_nut_zombie", 4, 7.0, 1)
 	_check(is_equal_approx(bnz.max_armor_hp, 2200.0) and is_equal_approx(bnz.max_hp, 270.0),
 		"Bucket-Nut Zombie must have authentic 270 HP + 2200 Armor HP")
+
+	# 8. Wave B: Split Pea bidirectional volleys, Ultimate Sun-Nut, Screen Door shield-vs-splash, Cherry Paper enrage & Level 1-7!
+	lawn.set_deterministic_mode(true, 907)
+	lawn.start_level(7)
+	lawn.add_sun(9000)
+	_check(lawn.get_current_level_number() == 7, "Level 1-7 (Shield & Fury) must start cleanly")
+	# Place Split Pea at col 4 -> verify simultaneous forward (1 pea) AND rear (2 peas) hits!
+	lawn.try_place_or_fuse(0, 4, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 4, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 4, "peashooter") # split_pea
+	var z_front_sp: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 0, 6.5, 1)
+	var z_back_sp: ZombieEntity = lawn.spawn_zombie_direct("bucket_zombie", 0, 1.5, 1)
+	lawn.step_simulation(1.75)
+	_check(z_front_sp.armor_hp <= 1080.0 and z_back_sp.armor_hp <= 1060.0,
+		"Split Pea must hit BOTH forward (1 pea) and rear (2 peas) zombies (front=%.1f, rear=%.1f)" % [z_front_sp.armor_hp, z_back_sp.armor_hp])
+
+	# Ultimate Sun-Nut (super_sun_nut + wall_nut -> 4000 HP + regrow_or_heal)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 3, "sunflower")
+	lawn.try_place_or_fuse(1, 3, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(1, 3, "wall_nut") # super_sun_nut
+	lawn._seed_cooldowns.clear()
+	var f_usn: Dictionary = lawn.try_place_or_fuse(1, 3, "wall_nut") # ultimate_sun_nut
+	var usn: PlantEntity = lawn.get_plant_at(1, 3)
+	_check(str(f_usn.get("action", "")) == "fused" and usn != null and usn.plant_data.id == "ultimate_sun_nut",
+		"Super Sun-Nut + Wall-nut must fuse into Tier-3 ultimate_sun_nut")
+
+	# Screen Door Zombie: linear damage hits second_armor first, splash/explosion bypasses second_armor to body HP!
+	var dz: ZombieEntity = lawn.spawn_zombie_direct("door_zombie", 2, 5.5, 1)
+	lawn._handle_apply_direct_damage(dz.entity_id, 100.0, "normal", -1, false, false)
+	_check(is_equal_approx(dz.second_armor_hp, 1000.0) and is_equal_approx(dz.current_hp, 270.0),
+		"Screen Door must absorb linear damage before body HP (door=%.1f, hp=%.1f)" % [dz.second_armor_hp, dz.current_hp])
+	lawn._handle_apply_direct_damage(dz.entity_id, 50.0, "splash", -1, false, false)
+	_check(is_equal_approx(dz.second_armor_hp, 1000.0) and is_equal_approx(dz.current_hp, 220.0),
+		"Splash damage must pierce Screen Door shield directly into body HP (door=%.1f, hp=%.1f)" % [dz.second_armor_hp, dz.current_hp])
+
+	# Cherry Newspaper Zombie: breaking 200 HP second_armor triggers 2.4x speed & 2.0x DPS berserk rage
+	# AND preserves ShieldBreak playback -> transitions cleanly into paperless WalkNoProp!
+	var cpz: ZombieEntity = lawn.spawn_zombie_direct("cherry_paper_zombie", 3, 6.0, 1)
+	var pre_speed: float = cpz.get_effective_move_speed()
+	lawn._handle_apply_direct_damage(cpz.entity_id, 200.0, "normal", -1, false, false)
+	_check(cpz.second_armor_hp <= 0.0 and cpz.get_effective_move_speed() > pre_speed * 2.1 and is_equal_approx(cpz.dps_multiplier, 2.0),
+		"Breaking Cherry Newspaper second_armor must trigger 2.4x speed + 2.0x DPS enrage (spd %.3f -> %.3f)" % [pre_speed, cpz.get_effective_move_speed()])
+	if cpz.rig != null and cpz.rig.get_blender_sprite() != null:
+		_check(cpz.rig.get_blender_sprite().animation == &"ShieldBreak",
+			"Enrage speed sync must NOT interrupt Cherry Newspaper ShieldBreak animation (got %s)" % String(cpz.rig.get_blender_sprite().animation))
+		cpz.rig._on_blender_animation_finished()
+		_check(cpz.rig.get_blender_sprite().animation == &"WalkNoProp",
+			"Cherry Newspaper must transition to paperless WalkNoProp after ShieldBreak (got %s)" % String(cpz.rig.get_blender_sprite().animation))
+
+	# Split Pea non-overlapping bidirectional partition: zombie 0.25 cells behind triggers ONLY rear shots (0 forward)
+	lawn.start_level(7)
+	lawn.add_sun(5000)
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 4, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 4, "peashooter")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 4, "peashooter") # split_pea at col 4
+	var z_behind: ZombieEntity = lawn.spawn_zombie_direct("wall_nut_zombie", 0, 3.75, 1)
+	var behind_hp_before: float = z_behind.current_hp + z_behind.armor_hp
+	lawn.step_simulation(0.75)
+	var fwd_shots: int = 0
+	for p_ent: ProjectileEntity in lawn.get_active_projectiles():
+		if p_ent.vel_cell.x > 0.0:
+			fwd_shots += 1
+	var behind_damaged: bool = (z_behind.current_hp + z_behind.armor_hp) < behind_hp_before
+	_check(behind_damaged and fwd_shots == 0,
+		"Split Pea must hit zombie strictly behind it with rear volley and waste 0 forward shots (damaged=%s fwd=%d)" % [str(behind_damaged), fwd_shots])
+
+	# Bucket Pole Vaulter: spawns with 720 HP + 1100 Bucket Armor, mid-vault bucket break swaps cleanly to poleless polevaulter on land!
+	var bpv: ZombieEntity = lawn.spawn_zombie_direct("bucket_polevaulter_zombie", 4, 5.2, 1)
+	_check(is_equal_approx(bpv.max_hp, 720.0) and is_equal_approx(bpv.max_armor_hp, 1100.0),
+		"Bucket Pole Vaulter must have authentic 720 HP + 1100 Bucket Armor")
+	if bpv.rig != null and bpv.rig.get_blender_sprite() != null:
+		bpv.rig.play_vault(0.6)
+		bpv.rig.set_armor_stage(2, true)
+		bpv.rig._on_vault_finished()
+		_check(bpv.rig.get_blender_sprite().animation == &"WalkNoProp",
+			"Bucket Pole Vaulter losing bucket mid-vault must land into poleless WalkNoProp (got %s)" % String(bpv.rig.get_blender_sprite().animation))
 	BlenderAtlasCache.clear_cache()
 
 

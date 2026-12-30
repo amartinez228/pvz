@@ -292,6 +292,77 @@ def build_weighted_plant(plant_id: str, cfg: dict, force: bool) -> dict:
         lib.finalize_action(act, slot)
         action_meta["Shoot"] = {"action_name": act_name, "fps": 24, "loop": False, "source_range": [1, 16], "sample_step": 1, "events": [{"frame": 6, "name": "fire"}]}
 
+    # --- Action 3b: BurstShoot (4-shot heavy recoil for Ultimate Gatling!) ---
+    if "BurstShoot" in cfg["actions"]:
+        act_name = f"{plant_id}__BurstShoot"
+        act, slot = lib.begin_action(arm, act_name)
+        bkeys = [
+            (1, (1.0, 1.0), 0.0, 0.0),
+            (3, (0.86, 1.15), 9.0, 7.0),
+            (5, (1.18, 0.85), -9.0, -7.0),
+            (8, (0.88, 1.13), 8.5, 6.5),
+            (10, (1.18, 0.85), -9.5, -7.5),
+            (13, (0.88, 1.13), 8.5, 6.5),
+            (15, (1.18, 0.85), -9.5, -7.5),
+            (19, (0.96, 1.04), 2.5, 2.0),
+            (24, (1.0, 1.0), 0.0, 0.0),
+        ]
+        for f, rsc, b_r, m_r in bkeys:
+            lib.key_all_rest(arm, ctrl_names, f)
+            lib.key_bone(arm, "ROOT", f, scale=rsc)
+            lib.key_bone(arm, "CTRL_base", f, rot_deg=b_r)
+            lib.key_bone(arm, "CTRL_mid", f, rot_deg=m_r)
+            lib.key_bone(arm, "CTRL_top", f, rot_deg=m_r * 0.8)
+        lib.finalize_action(act, slot)
+        action_meta["BurstShoot"] = {"action_name": act_name, "fps": 24, "loop": False, "source_range": [1, 24], "sample_step": 1, "events": [{"frame": 4, "name": "fire"}, {"frame": 9, "name": "fire"}, {"frame": 14, "name": "fire"}]}
+
+    # --- Action 3c: Chomper Devour / Chew / Swallow / Spit actions (for Wave C!) ---
+    if "Bite" in cfg["actions"]:
+        act_name = f"{plant_id}__Bite"
+        act, slot = lib.begin_action(arm, act_name)
+        for f, rsc, b_r, m_r, t_r, dx in [
+            (1, (1.0, 1.0), 0.0, 0.0, 0.0, 0.0),
+            (4, (0.84, 1.18), 16.0, 14.0, 10.0, -8.0),
+            (7, (1.24, 0.82), -18.0, -14.0, -10.0, 14.0),
+            (11, (0.96, 1.06), 4.0, 3.0, 2.0, -2.0),
+            (16, (1.0, 1.0), 0.0, 0.0, 0.0, 0.0),
+        ]:
+            lib.key_all_rest(arm, ctrl_names, f)
+            lib.key_bone(arm, "ROOT", f, loc_px=(dx, 0.0), scale=rsc)
+            lib.key_bone(arm, "CTRL_base", f, rot_deg=b_r)
+            lib.key_bone(arm, "CTRL_mid", f, rot_deg=m_r)
+            lib.key_bone(arm, "CTRL_top", f, rot_deg=t_r)
+        lib.finalize_action(act, slot)
+        action_meta["Bite"] = {"action_name": act_name, "fps": 24, "loop": False, "source_range": [1, 16], "sample_step": 1, "events": [{"frame": 6, "name": "chomp"}]}
+
+    if "Chew" in cfg["actions"]:
+        act_name = f"{plant_id}__Chew"
+        act, slot = lib.begin_action(arm, act_name)
+        for f in range(1, 26, 3):
+            p = ((f - 1) / 24.0) * math.tau
+            ch = math.sin(p * 2.0)
+            lib.key_all_rest(arm, ctrl_names, f)
+            lib.key_bone(arm, "ROOT", f, scale=(1.08 + ch * 0.08, 0.94 - ch * 0.07))
+            lib.key_bone(arm, "CTRL_mid", f, rot_deg=math.sin(p) * 5.0)
+            lib.key_bone(arm, "CTRL_top", f, rot_deg=ch * 6.0)
+        lib.finalize_action(act, slot)
+        action_meta["Chew"] = {"action_name": act_name, "fps": 24, "loop": True, "source_range": [1, 24], "sample_step": 2, "events": []}
+
+    if "Swallow" in cfg["actions"]:
+        act_name = f"{plant_id}__Swallow"
+        act, slot = lib.begin_action(arm, act_name)
+        for f, rsc, m_r in [
+            (1, (1.14, 0.88), -4.0),
+            (5, (0.86, 1.18), 8.0),
+            (10, (1.06, 0.94), -3.0),
+            (14, (1.0, 1.0), 0.0),
+        ]:
+            lib.key_all_rest(arm, ctrl_names, f)
+            lib.key_bone(arm, "ROOT", f, scale=rsc)
+            lib.key_bone(arm, "CTRL_mid", f, rot_deg=m_r)
+        lib.finalize_action(act, slot)
+        action_meta["Swallow"] = {"action_name": act_name, "fps": 24, "loop": False, "source_range": [1, 14], "sample_step": 1, "events": []}
+
     # --- Action 4: ProduceSun (for sun_nut, super_sun_nut!) ---
     if "ProduceSun" in cfg["actions"]:
         act_name = f"{plant_id}__ProduceSun"
@@ -350,8 +421,8 @@ def build_weighted_plant(plant_id: str, cfg: dict, force: bool) -> dict:
         lib.finalize_action(act, slot)
         action_meta["Hit"] = {"action_name": act_name, "fps": 24, "loop": False, "source_range": [1, 10], "sample_step": 1, "events": []}
 
-    # --- Action 7: Explosive / Blast Swell (DeathBlast / BlastPulse / Explode) ---
-    for exp_name in ("DeathBlast", "BlastPulse", "Explode"):
+    # --- Action 7: Explosive / Blast Swell (DeathBlast / BlastPulse / Explode / FuseSwell) ---
+    for exp_name in ("DeathBlast", "BlastPulse", "Explode", "FuseSwell"):
         if exp_name in cfg["actions"]:
             act_name = f"{plant_id}__{exp_name}"
             act, slot = lib.begin_action(arm, act_name)

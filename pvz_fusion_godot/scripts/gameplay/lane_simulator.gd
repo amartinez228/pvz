@@ -672,12 +672,13 @@ func _resolve_projectile_explosion(shot: CombatProjectile, impact: Vector2, time
 func _splash(shot: CombatProjectile, primary_id: int, impact: Vector2, time: float) -> void:
 	if shot.splash_radius <= 0.0 or shot.splash_ratio <= 0.0:
 		return
+	var splash_type: String = shot.damage_type if shot.damage_type.contains("explode") else "splash"
 	for unit: CombatUnit in _units:
 		if unit.dead or unit.faction == shot.faction or unit.id == primary_id:
 			continue
 		if unit.position_at(time).distance_to(impact) <= shot.splash_radius:
 			_apply_damage_to_unit(
-				unit, shot.damage * shot.splash_ratio, shot.id, time, shot.damage_type, true, false, true
+				unit, shot.damage * shot.splash_ratio, shot.id, time, splash_type, false, false, true
 			)
 
 

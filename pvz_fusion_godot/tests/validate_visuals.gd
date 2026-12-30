@@ -9,13 +9,14 @@ const EXPECTED_PLANTS: PackedStringArray = [
 	"sun_nut", "sun_bomb", "pea_mine", "sun_mine", "cherry_mine", "super_cherry_shooter",
 	"double_shooter", "twin_sunflower", "big_wall_nut", "gatling_pea",
 	"double_cherry", "cherry_gatling", "super_sun_nut", "twin_sun_pea", "cherry_pea_nut",
-	"obsidian_wall_nut",
+	"obsidian_wall_nut", "split_pea", "cherry_split", "ultimate_gatling", "ultimate_sun_nut",
 ]
 
 const EXPECTED_ZOMBIES: PackedStringArray = [
 	"normal_zombie", "flag_zombie", "cone_zombie", "bucket_zombie",
 	"polevaulter_zombie", "peashooter_zombie", "wall_nut_zombie", "cherry_nut_zombie",
 	"cherry_shooter_zombie", "bucket_nut_zombie", "sun_nut_zombie",
+	"door_zombie", "cherry_paper_zombie", "bucket_polevaulter_zombie",
 ]
 
 const EXPECTED_PROJECTILES: PackedStringArray = [
@@ -28,8 +29,14 @@ const EXPECTED_BLENDER_RIGS: PackedStringArray = [
 	"pea_sunflower", "cherry_shooter", "cherry_gatling", "pea_nut", "cherry_nut",
 	"sun_nut", "super_sun_nut", "potato_nut", "pea_mine", "twin_sun_pea",
 	"cherry_pea_nut", "obsidian_wall_nut",
-	"normal_zombie", "bucket_zombie", "peashooter_zombie", "cherry_shooter_zombie",
-	"wall_nut_zombie", "bucket_nut_zombie", "sun_nut_zombie",
+	"split_pea", "cherry_split", "ultimate_gatling", "ultimate_sun_nut",
+	"sun_bomb", "sun_mine", "cherry_mine", "twin_sunflower", "big_wall_nut",
+	"double_shooter", "gatling_pea", "double_cherry", "super_cherry_shooter",
+	"normal_zombie", "flag_zombie", "cone_zombie", "bucket_zombie",
+	"polevaulter_zombie", "bucket_polevaulter_zombie",
+	"peashooter_zombie", "cherry_shooter_zombie", "wall_nut_zombie",
+	"cherry_nut_zombie", "bucket_nut_zombie", "sun_nut_zombie",
+	"door_zombie", "cherry_paper_zombie",
 ]
 
 const EXPECTED_VFX_SCENES: PackedStringArray = [

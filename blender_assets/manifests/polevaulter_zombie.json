@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "character_id": "polevaulter_zombie",
+  "display_name": "Pole Vaulting Zombie",
+  "category": "zombie",
+  "blend_file": "rigs/polevaulter_zombie.blend",
+  "armature_name": "ARM_polevaulter_zombie",
+  "collection_name": "RIG_polevaulter_zombie",
+  "canvas": [
+    256,
+    256
+  ],
+  "pivot": [
+    96,
+    212
+  ],
+  "ground_offset": [
+    0,
+    46
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "Walk",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "Walk": {
+      "action_name": "polevaulter_zombie__Walk",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "Eat": {
+      "action_name": "polevaulter_zombie__Eat",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        20
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 4,
+          "name": "bite"
+        },
+        {
+          "frame": 14,
+          "name": "bite"
+        }
+      ]
+    },
+    "Hit": {
+      "action_name": "polevaulter_zombie__Hit",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        8
+      ],
+      "sample_step": 1,
+      "events": []
+    },
+    "Vault": {
+      "action_name": "polevaulter_zombie__Vault",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": []
+    },
+    "WalkNoProp": {
+      "action_name": "polevaulter_zombie__WalkNoProp",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "EatNoProp": {
+      "action_name": "polevaulter_zombie__EatNoProp",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        20
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 4,
+          "name": "bite"
+        },
+        {
+          "frame": 14,
+          "name": "bite"
+        }
+      ]
+    },
+    "Death": {
+      "action_name": "polevaulter_zombie__Death",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        24
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 18,
+          "name": "fall_thud"
+        }
+      ]
+    }
+  }
+}

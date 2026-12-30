@@ -179,14 +179,15 @@ func sync_damage_state(new_hp: float, new_armor: float, new_second_armor: float,
 			break
 		b.on_damaged(amount, damage_type)
 	if prev_second > 0.0 and second_armor_hp <= 0.0:
-		notify_armor_broken()
+		set_second_armor_stage(2, true)
+		notify_armor_broken("second")
 
 
-func notify_armor_broken() -> void:
+func notify_armor_broken(armor_layer: String = "any") -> void:
 	for b: EntityBehavior in behaviors:
 		if is_dead:
 			break
-		b.on_armor_broken()
+		b.on_armor_broken(armor_layer)
 
 
 func notify_death(reason: String, ash_burned: bool = false) -> void:
@@ -257,6 +258,11 @@ func play_hit_flash() -> void:
 func set_armor_stage(stage: int, armor_broken: bool) -> void:
 	if rig != null:
 		rig.set_armor_stage(stage, armor_broken)
+
+
+func set_second_armor_stage(stage: int, broken: bool) -> void:
+	if rig != null and rig.has_method(&"set_second_armor_stage"):
+		rig.call(&"set_second_armor_stage", stage, broken)
 
 
 func set_has_plant_food(enabled: bool) -> void:

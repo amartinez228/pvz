@@ -70,6 +70,8 @@ var _blender_atlas: BlenderCharacterAtlas = null
 var _blender_sprite: AnimatedSprite2D = null
 var _blender_display_scale: float = 1.0
 var _blender_default_action: StringName = &"Walk"
+var _prop_lost: bool = false
+var _pending_atlas_swap_id: String = ""
 var _jaw_pivot: Node2D = null
 var _head_sprite: Sprite2D = null
 var _armor_sprite: Sprite2D = null
@@ -139,6 +141,8 @@ func setup(zombie_data: ZombieData) -> void:
 	_blender_sprite = null
 	_blender_display_scale = 1.0
 	_blender_default_action = &"Walk"
+	_prop_lost = false
+	_pending_atlas_swap_id = ""
 	_jaw_pivot = null
 	_head_sprite = null
 	_armor_sprite = null
@@ -202,10 +206,13 @@ func set_walking(is_walking: bool, speed_scale: float = 1.0) -> void:
 	if is_walking:
 		_is_eating = false
 	if _using_blender_atlas and not _is_dead and not _is_vaulting:
+		if _is_playing_break_action():
+			return
+		var walk_act: StringName = _get_walk_action()
 		if is_walking:
-			if _blender_sprite != null and _blender_sprite.animation != &"Shoot" and _blender_sprite.animation != &"BucketBreak":
-				_play_blender_action(&"Walk", _walk_speed_scale)
-		elif not _is_eating and _blender_sprite != null and _blender_sprite.animation == &"Walk":
+			if _blender_sprite != null and _blender_sprite.animation != &"Shoot":
+				_play_blender_action(walk_act, _walk_speed_scale)
+		elif not _is_eating and _blender_sprite != null and (_blender_sprite.animation == &"Walk" or _blender_sprite.animation == &"WalkNoProp"):
 			_blender_sprite.speed_scale = 0.35
 
 
@@ -214,11 +221,13 @@ func set_eating(is_eating: bool) -> void:
 	if is_eating:
 		_is_walking = false
 	if _using_blender_atlas and not _is_dead and not _is_vaulting:
+		if _is_playing_break_action():
+			_flush_pending_atlas_swap()
 		if is_eating:
-			_play_blender_action(&"Eat", 1.0)
+			_play_blender_action(_get_eat_action(), 1.0)
 		else:
 			_is_walking = true
-			_play_blender_action(&"Walk", _walk_speed_scale)
+			_play_blender_action(_get_walk_action(), _walk_speed_scale)
 
 
 func play_bite_lunge() -> void:
@@ -226,8 +235,9 @@ func play_bite_lunge() -> void:
 		return
 	if _using_blender_atlas:
 		_trigger_crumb_burst(Vector2(-34.0, -32.0), Color(0.84, 1.0, 0.72, 0.96))
-		if _blender_sprite != null and _blender_sprite.animation != &"Eat":
-			_play_blender_action(&"Eat", 1.0)
+		var eat_act: StringName = _get_eat_action()
+		if _blender_sprite != null and _blender_sprite.animation != eat_act and not _is_playing_break_action():
+			_play_blender_action(eat_act, 1.0)
 		return
 	_kill_action_tween()
 	var base_head_x: float = -4.0 if _using_articulated_puppet else -2.0
@@ -285,9 +295,14 @@ func play_shoot() -> void:
 
 func play_vault(duration: float) -> void:
 	_ensure_skeleton_nodes()
+	if _using_blender_atlas and not _pending_atlas_swap_id.is_empty():
+		_flush_pending_atlas_swap()
 	_is_vaulting = true
 	var dur: float = maxf(duration, 0.35)
+	if _using_blender_atlas:
+		_play_blender_action(&"Vault", 1.0)
 	if not is_inside_tree():
+		_prop_lost = true
 		prop_pivot.visible = false
 		_is_vaulting = false
 		return
@@ -310,7 +325,7 @@ func play_hit_flash() -> void:
 	if armor_pivot != null and armor_pivot.visible and not _armor_broken:
 		_hat_rattle_timer = 0.26
 	if _using_blender_atlas and not _is_dead and _blender_sprite != null:
-		if _blender_sprite.animation == &"Walk" and _blender_atlas != null and _blender_atlas.has_action(&"Hit"):
+		if (_blender_sprite.animation == &"Walk" or _blender_sprite.animation == &"WalkNoProp") and _blender_atlas != null and _blender_atlas.has_action(&"Hit") and not _prop_lost:
 			_play_blender_action(&"Hit", 1.0)
 	_update_shader_uniforms()
 
@@ -337,10 +352,18 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 		_armor_broken = true
 		if _using_blender_atlas:
 			_spawn_painted_armor_pop_off()
-			if _blender_atlas != null and _blender_atlas.has_action(&"BucketBreak"):
+			var swap_target: String = ""
+			if _zombie_id == "cone_zombie" or _zombie_id == "bucket_zombie":
+				swap_target = "normal_zombie"
+			elif _zombie_id == "bucket_polevaulter_zombie":
+				swap_target = "polevaulter_zombie"
+			if _is_vaulting:
+				_pending_atlas_swap_id = swap_target
+			elif _blender_atlas != null and _blender_atlas.has_action(&"BucketBreak"):
+				_pending_atlas_swap_id = swap_target
 				_play_blender_action(&"BucketBreak", 1.0)
-			elif _zombie_id == "cone_zombie" or _zombie_id == "bucket_zombie":
-				_swap_blender_to_unarmored_base()
+			elif not swap_target.is_empty():
+				_swap_blender_to_atlas(swap_target)
 			if armor_pivot != null:
 				armor_pivot.visible = false
 		elif _using_articulated_puppet:
@@ -362,6 +385,22 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 	elif not armor_broken:
 		_armor_broken = false
 		armor_pivot.visible = true
+
+
+func set_second_armor_stage(_stage: int, broken: bool) -> void:
+	if not broken:
+		return
+	if _using_blender_atlas and _blender_atlas != null:
+		if _zombie_id == "cherry_paper_zombie":
+			_prop_lost = true
+		var swap_target: String = "normal_zombie" if _zombie_id == "door_zombie" else ""
+		if _blender_atlas.has_action(&"ShieldBreak"):
+			_pending_atlas_swap_id = swap_target
+			_play_blender_action(&"ShieldBreak", 1.0)
+		elif not swap_target.is_empty():
+			_swap_blender_to_atlas(swap_target)
+		elif _prop_lost:
+			_play_blender_action(_get_eat_action() if _is_eating else _get_walk_action(), 1.0 if _is_eating else _walk_speed_scale)
 
 
 func set_limb_stage(stage: int) -> void:
@@ -610,10 +649,16 @@ func _process(delta: float) -> void:
 
 func _on_vault_finished() -> void:
 	_is_vaulting = false
+	_prop_lost = true
 	prop_pivot.visible = false
 	body_pivot.position.y = 46.0
 	body_pivot.rotation = 0.0
 	shadow_node.scale = Vector2.ONE
+	if _using_blender_atlas and not _is_dead:
+		if not _pending_atlas_swap_id.is_empty():
+			_flush_pending_atlas_swap()
+		else:
+			_play_blender_action(_get_walk_action(), _walk_speed_scale)
 
 
 func _ensure_skeleton_nodes() -> void:
@@ -970,33 +1015,70 @@ func _on_blender_frame_changed() -> void:
 	_sync_blender_anchors()
 
 
+func _is_playing_break_action() -> bool:
+	if _blender_sprite == null:
+		return false
+	var cur: StringName = _blender_sprite.animation
+	return cur == &"BucketBreak" or cur == &"ShieldBreak"
+
+
+func _get_walk_action() -> StringName:
+	if _prop_lost and _blender_atlas != null and _blender_atlas.has_action(&"WalkNoProp"):
+		return &"WalkNoProp"
+	return _blender_default_action
+
+
+func _get_eat_action() -> StringName:
+	if _prop_lost and _blender_atlas != null and _blender_atlas.has_action(&"EatNoProp"):
+		return &"EatNoProp"
+	return &"Eat"
+
+
+func _flush_pending_atlas_swap() -> void:
+	if _pending_atlas_swap_id.is_empty():
+		return
+	var target: String = _pending_atlas_swap_id
+	_pending_atlas_swap_id = ""
+	_swap_blender_to_atlas(target)
+
+
 func _on_blender_animation_finished() -> void:
 	if _blender_sprite == null or _blender_atlas == null or _is_dead:
 		return
 	var cur: StringName = _blender_sprite.animation
-	if cur == &"BucketBreak" and (_zombie_id == "bucket_zombie" or _zombie_id == "cone_zombie"):
-		_swap_blender_to_unarmored_base()
-		return
+	if cur == &"BucketBreak" or cur == &"ShieldBreak":
+		if not _pending_atlas_swap_id.is_empty():
+			_flush_pending_atlas_swap()
+			return
 	if not _blender_atlas.sprite_frames.get_animation_loop(cur):
-		if _is_eating and _blender_atlas.has_action(&"Eat"):
-			_play_blender_action(&"Eat", 1.0)
+		var eat_act: StringName = _get_eat_action()
+		if _is_eating and _blender_atlas.has_action(eat_act):
+			_play_blender_action(eat_act, 1.0)
 		else:
-			_play_blender_action(_blender_default_action, _walk_speed_scale)
+			_play_blender_action(_get_walk_action(), _walk_speed_scale)
 
 
 func _swap_blender_to_unarmored_base() -> void:
-	var base_atlas: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas("normal_zombie")
+	_swap_blender_to_atlas("normal_zombie")
+
+
+func _swap_blender_to_atlas(target_id: String) -> void:
+	var base_atlas: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas(target_id)
 	if base_atlas == null or base_atlas.sprite_frames == null or _blender_sprite == null:
 		return
 	_blender_atlas = base_atlas
+	_blender_default_action = StringName(base_atlas.default_action)
+	if not base_atlas.has_action(_blender_default_action):
+		_blender_default_action = &"Walk"
 	_blender_display_scale = 0.94 / maxf(base_atlas.runtime_scale, 0.25)
 	_blender_sprite.sprite_frames = base_atlas.sprite_frames
 	_blender_sprite.offset = -base_atlas.pivot
 	_blender_sprite.scale = Vector2(_blender_display_scale, _blender_display_scale)
-	if _is_eating and base_atlas.has_action(&"Eat"):
-		_play_blender_action(&"Eat", 1.0)
+	var eat_act: StringName = _get_eat_action()
+	if _is_eating and base_atlas.has_action(eat_act):
+		_play_blender_action(eat_act, 1.0)
 	else:
-		_play_blender_action(&"Walk", _walk_speed_scale)
+		_play_blender_action(_get_walk_action(), _walk_speed_scale)
 
 
 func _sync_blender_anchors() -> void:

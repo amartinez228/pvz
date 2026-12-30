@@ -9,6 +9,7 @@ const SOFT_SHADOW_TEX_PATH: String = "res://assets/art/props/soft_shadow.png"
 
 var _projectile_id: String = "pea"
 var _faction: String = "PLANT"
+var _dir_sign: float = 1.0
 var _spin_angle: float = 0.0
 var _pulse_time: float = 0.0
 var _using_painted_sprite: bool = false
@@ -21,9 +22,13 @@ var _main_sprite: Sprite2D = null
 var _base_sprite_scale: Vector2 = Vector2.ONE
 
 
-func setup(projectile_id: String, faction: String = "PLANT") -> void:
+func setup(projectile_id: String, faction: String = "PLANT", direction_x: float = 0.0) -> void:
 	_projectile_id = projectile_id
 	_faction = faction.to_upper()
+	if absf(direction_x) > 0.001:
+		_dir_sign = -1.0 if direction_x < 0.0 else 1.0
+	else:
+		_dir_sign = -1.0 if (_faction == "ZOMBIE" or _projectile_id.begins_with("zombie_") or _projectile_id == "iron_zombie_pea") else 1.0
 	_spin_angle = 0.0
 	_pulse_time = 0.0
 	_using_painted_sprite = _try_setup_painted_sprite()
@@ -114,7 +119,7 @@ func _try_setup_painted_sprite() -> bool:
 		add_child(_main_sprite)
 
 	_ensure_painted_trail()
-	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id.begins_with("zombie_") or _projectile_id == "iron_zombie_pea") else 1.0
+	var dir_sign: float = _dir_sign
 	var trail_col: Color = _get_trail_color(_projectile_id)
 	var trail_len: float = 42.0 if _projectile_id == "super_cherry_bomb" else (30.0 if _projectile_id != "rolling_nut" else 22.0)
 	var trail_h: float = 15.0 if _projectile_id == "super_cherry_bomb" else 9.5
@@ -157,7 +162,7 @@ func _try_setup_painted_sprite() -> bool:
 	_main_sprite.texture = tex
 	_main_sprite.scale = _base_sprite_scale
 	_main_sprite.rotation = 0.0
-	_main_sprite.flip_h = (_faction == "ZOMBIE" and _projectile_id != "zombie_pea")
+	_main_sprite.flip_h = (_dir_sign < 0.0 and _projectile_id != "zombie_pea" and _projectile_id != "iron_zombie_pea")
 	_main_sprite.visible = true
 	return true
 
@@ -199,7 +204,7 @@ func _get_trail_color(proj_id: String) -> Color:
 func _draw() -> void:
 	if _using_painted_sprite:
 		return
-	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id.begins_with("zombie_") or _projectile_id == "iron_zombie_pea") else 1.0
+	var dir_sign: float = _dir_sign
 
 	# Soft ground shadow below projectile for spatial depth.
 	draw_set_transform(Vector2(0.0, 26.0), 0.0, Vector2(1.0, 0.42))

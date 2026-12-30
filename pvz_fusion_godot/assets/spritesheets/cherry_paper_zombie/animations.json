@@ -1,0 +1,3389 @@
+{
+  "schema_version": 2,
+  "character_id": "cherry_paper_zombie",
+  "display_name": "Cherry Newspaper Zombie",
+  "category": "zombie",
+  "source_canvas": [
+    256,
+    256
+  ],
+  "runtime_scale": 0.75,
+  "canvas": [
+    192,
+    192
+  ],
+  "pivot": [
+    72,
+    159
+  ],
+  "ground_offset": [
+    0,
+    46
+  ],
+  "pixels_per_unit": 75.0,
+  "default_action": "Walk",
+  "atlases": [
+    "atlas_00.png"
+  ],
+  "stats": {
+    "total_frames": 116,
+    "unique_frames": 114,
+    "uncompressed_rgba8_mib": 5.807,
+    "estimated_astc_mip_mib": 1.935
+  },
+  "actions": {
+    "Walk": {
+      "fps": 12,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "events": [],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            365,
+            2,
+            82,
+            137
+          ],
+          "trim_origin": [
+            22,
+            36
+          ],
+          "trimmed_size": [
+            82,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              40,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            771,
+            145,
+            81,
+            136
+          ],
+          "trim_origin": [
+            23,
+            37
+          ],
+          "trimmed_size": [
+            81,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              38,
+              72
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            426,
+            81,
+            134
+          ],
+          "trim_origin": [
+            23,
+            39
+          ],
+          "trimmed_size": [
+            81,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              35,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            701,
+            82,
+            132
+          ],
+          "trim_origin": [
+            22,
+            41
+          ],
+          "trimmed_size": [
+            82,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              79
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            88,
+            701,
+            82,
+            132
+          ],
+          "trim_origin": [
+            22,
+            41
+          ],
+          "trimmed_size": [
+            82,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            174,
+            701,
+            82,
+            132
+          ],
+          "trim_origin": [
+            22,
+            41
+          ],
+          "trimmed_size": [
+            82,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              81
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            267,
+            564,
+            83,
+            133
+          ],
+          "trim_origin": [
+            21,
+            40
+          ],
+          "trimmed_size": [
+            83,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            877,
+            286,
+            83,
+            134
+          ],
+          "trim_origin": [
+            21,
+            39
+          ],
+          "trimmed_size": [
+            83,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              78
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            168,
+            145,
+            83,
+            136
+          ],
+          "trim_origin": [
+            21,
+            37
+          ],
+          "trimmed_size": [
+            83,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            255,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            22,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              37,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            263,
+            286,
+            82,
+            135
+          ],
+          "trim_origin": [
+            22,
+            38
+          ],
+          "trimmed_size": [
+            82,
+            135
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              39,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            964,
+            286,
+            82,
+            134
+          ],
+          "trim_origin": [
+            22,
+            39
+          ],
+          "trimmed_size": [
+            82,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              41,
+              73
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1050,
+            286,
+            82,
+            134
+          ],
+          "trim_origin": [
+            22,
+            39
+          ],
+          "trimmed_size": [
+            82,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              43,
+              72
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1136,
+            286,
+            82,
+            134
+          ],
+          "trim_origin": [
+            22,
+            39
+          ],
+          "trimmed_size": [
+            82,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              44,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            349,
+            286,
+            82,
+            135
+          ],
+          "trim_origin": [
+            22,
+            38
+          ],
+          "trimmed_size": [
+            82,
+            135
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              43,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            341,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            22,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              41,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "Eat": {
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        20
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "name": "bite"
+        },
+        {
+          "frame": 14,
+          "name": "bite"
+        }
+      ],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            613,
+            286,
+            84,
+            134
+          ],
+          "trim_origin": [
+            20,
+            39
+          ],
+          "trimmed_size": [
+            84,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              35,
+              75
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            435,
+            286,
+            85,
+            134
+          ],
+          "trim_origin": [
+            19,
+            39
+          ],
+          "trimmed_size": [
+            85,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            87,
+            426,
+            88,
+            133
+          ],
+          "trim_origin": [
+            16,
+            40
+          ],
+          "trimmed_size": [
+            88,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              29,
+              81
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            260,
+            701,
+            91,
+            131
+          ],
+          "trim_origin": [
+            13,
+            42
+          ],
+          "trimmed_size": [
+            91,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              86
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            355,
+            701,
+            91,
+            131
+          ],
+          "trim_origin": [
+            13,
+            42
+          ],
+          "trimmed_size": [
+            91,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              24,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            450,
+            701,
+            91,
+            131
+          ],
+          "trim_origin": [
+            13,
+            42
+          ],
+          "trimmed_size": [
+            91,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              86
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            464,
+            564,
+            90,
+            132
+          ],
+          "trim_origin": [
+            14,
+            41
+          ],
+          "trimmed_size": [
+            90,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              28,
+              83
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            452,
+            426,
+            86,
+            133
+          ],
+          "trim_origin": [
+            18,
+            40
+          ],
+          "trimmed_size": [
+            86,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              31,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            91,
+            564,
+            84,
+            133
+          ],
+          "trim_origin": [
+            20,
+            40
+          ],
+          "trimmed_size": [
+            84,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            701,
+            286,
+            84,
+            134
+          ],
+          "trim_origin": [
+            20,
+            39
+          ],
+          "trimmed_size": [
+            84,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            179,
+            564,
+            84,
+            133
+          ],
+          "trim_origin": [
+            20,
+            40
+          ],
+          "trimmed_size": [
+            84,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            179,
+            426,
+            87,
+            133
+          ],
+          "trim_origin": [
+            17,
+            40
+          ],
+          "trimmed_size": [
+            87,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              30,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            735,
+            701,
+            90,
+            131
+          ],
+          "trim_origin": [
+            14,
+            42
+          ],
+          "trimmed_size": [
+            90,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              27,
+              84
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            545,
+            701,
+            91,
+            131
+          ],
+          "trim_origin": [
+            13,
+            42
+          ],
+          "trimmed_size": [
+            91,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              24,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            568,
+            837,
+            90,
+            130
+          ],
+          "trim_origin": [
+            14,
+            43
+          ],
+          "trimmed_size": [
+            90,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              23,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            829,
+            701,
+            90,
+            131
+          ],
+          "trim_origin": [
+            14,
+            42
+          ],
+          "trimmed_size": [
+            90,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              24,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            640,
+            701,
+            91,
+            131
+          ],
+          "trim_origin": [
+            13,
+            42
+          ],
+          "trimmed_size": [
+            91,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              85
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            558,
+            564,
+            88,
+            132
+          ],
+          "trim_origin": [
+            16,
+            41
+          ],
+          "trimmed_size": [
+            88,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              28,
+              82
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            722,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              79
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            789,
+            286,
+            84,
+            134
+          ],
+          "trim_origin": [
+            20,
+            39
+          ],
+          "trimmed_size": [
+            84,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "Hit": {
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        8
+      ],
+      "events": [],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            704,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            427,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            34,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              61,
+              62
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            286,
+            78,
+            136
+          ],
+          "trim_origin": [
+            31,
+            37
+          ],
+          "trimmed_size": [
+            78,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              54,
+              64
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            787,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            513,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            22,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              37,
+              75
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            599,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            22,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              38,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            536,
+            2,
+            80,
+            137
+          ],
+          "trim_origin": [
+            24,
+            36
+          ],
+          "trimmed_size": [
+            80,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              40,
+              71
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            704,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "ShieldBreak": {
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        12
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "name": "shield_pop"
+        }
+      ],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            704,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            870,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              43,
+              69
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            620,
+            2,
+            80,
+            137
+          ],
+          "trim_origin": [
+            24,
+            36
+          ],
+          "trimmed_size": [
+            80,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              44,
+              67
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            856,
+            145,
+            81,
+            136
+          ],
+          "trim_origin": [
+            23,
+            37
+          ],
+          "trimmed_size": [
+            81,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              45,
+              65
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            953,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              44,
+              67
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1036,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            941,
+            145,
+            79,
+            136
+          ],
+          "trim_origin": [
+            25,
+            37
+          ],
+          "trimmed_size": [
+            79,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              40,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1024,
+            145,
+            79,
+            136
+          ],
+          "trim_origin": [
+            25,
+            37
+          ],
+          "trimmed_size": [
+            79,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              40,
+              75
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1107,
+            145,
+            79,
+            136
+          ],
+          "trim_origin": [
+            25,
+            37
+          ],
+          "trimmed_size": [
+            79,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              40,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1119,
+            2,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              41,
+              73
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            145,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              71
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            85,
+            145,
+            79,
+            137
+          ],
+          "trim_origin": [
+            25,
+            36
+          ],
+          "trimmed_size": [
+            79,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              42,
+              70
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "WalkNoProp": {
+      "fps": 12,
+      "loop": true,
+      "source_range": [
+        1,
+        32
+      ],
+      "events": [],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            174,
+            286,
+            85,
+            135
+          ],
+          "trim_origin": [
+            19,
+            38
+          ],
+          "trimmed_size": [
+            85,
+            135
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              73
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            811,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              31,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            942,
+            837,
+            85,
+            130
+          ],
+          "trim_origin": [
+            19,
+            43
+          ],
+          "trimmed_size": [
+            85,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              28,
+              82
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            972,
+            85,
+            128
+          ],
+          "trim_origin": [
+            19,
+            45
+          ],
+          "trimmed_size": [
+            85,
+            128
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              86
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            182,
+            972,
+            85,
+            127
+          ],
+          "trim_origin": [
+            19,
+            46
+          ],
+          "trimmed_size": [
+            85,
+            127
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              25,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            91,
+            972,
+            87,
+            127
+          ],
+          "trim_origin": [
+            17,
+            46
+          ],
+          "trimmed_size": [
+            87,
+            127
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              25,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1031,
+            837,
+            86,
+            129
+          ],
+          "trim_origin": [
+            18,
+            44
+          ],
+          "trimmed_size": [
+            86,
+            129
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              25,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            923,
+            701,
+            87,
+            131
+          ],
+          "trim_origin": [
+            17,
+            42
+          ],
+          "trimmed_size": [
+            87,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              84
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            270,
+            426,
+            87,
+            133
+          ],
+          "trim_origin": [
+            17,
+            40
+          ],
+          "trimmed_size": [
+            87,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              28,
+              81
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            361,
+            426,
+            87,
+            133
+          ],
+          "trim_origin": [
+            17,
+            40
+          ],
+          "trimmed_size": [
+            87,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              30,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            742,
+            564,
+            87,
+            132
+          ],
+          "trim_origin": [
+            17,
+            41
+          ],
+          "trimmed_size": [
+            87,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              79
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            924,
+            564,
+            86,
+            132
+          ],
+          "trim_origin": [
+            18,
+            41
+          ],
+          "trimmed_size": [
+            86,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            650,
+            564,
+            88,
+            132
+          ],
+          "trim_origin": [
+            18,
+            41
+          ],
+          "trimmed_size": [
+            88,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              36,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            833,
+            564,
+            87,
+            132
+          ],
+          "trim_origin": [
+            18,
+            41
+          ],
+          "trimmed_size": [
+            87,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              37,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            542,
+            426,
+            86,
+            133
+          ],
+          "trim_origin": [
+            18,
+            40
+          ],
+          "trimmed_size": [
+            86,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              37,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            84,
+            286,
+            86,
+            135
+          ],
+          "trim_origin": [
+            18,
+            38
+          ],
+          "trimmed_size": [
+            86,
+            135
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              73
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "EatNoProp": {
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        20
+      ],
+      "events": [
+        {
+          "frame": 4,
+          "name": "bite"
+        },
+        {
+          "frame": 14,
+          "name": "bite"
+        }
+      ],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            524,
+            286,
+            85,
+            134
+          ],
+          "trim_origin": [
+            19,
+            39
+          ],
+          "trimmed_size": [
+            85,
+            134
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              76
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            900,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              79
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            92,
+            837,
+            85,
+            131
+          ],
+          "trim_origin": [
+            19,
+            42
+          ],
+          "trimmed_size": [
+            85,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              27,
+              83
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            756,
+            837,
+            89,
+            130
+          ],
+          "trim_origin": [
+            15,
+            43
+          ],
+          "trimmed_size": [
+            89,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              24,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            376,
+            837,
+            92,
+            130
+          ],
+          "trim_origin": [
+            12,
+            43
+          ],
+          "trimmed_size": [
+            92,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              22,
+              91
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            662,
+            837,
+            90,
+            130
+          ],
+          "trim_origin": [
+            14,
+            43
+          ],
+          "trimmed_size": [
+            90,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              23,
+              89
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1105,
+            701,
+            86,
+            131
+          ],
+          "trim_origin": [
+            18,
+            42
+          ],
+          "trimmed_size": [
+            86,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              26,
+              86
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1014,
+            564,
+            85,
+            132
+          ],
+          "trim_origin": [
+            19,
+            41
+          ],
+          "trimmed_size": [
+            85,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              29,
+              82
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            989,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              78
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1078,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              34,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1167,
+            426,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              32,
+              79
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1103,
+            564,
+            85,
+            132
+          ],
+          "trim_origin": [
+            19,
+            41
+          ],
+          "trimmed_size": [
+            85,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              28,
+              82
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1014,
+            701,
+            87,
+            131
+          ],
+          "trim_origin": [
+            17,
+            42
+          ],
+          "trimmed_size": [
+            87,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              25,
+              87
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            472,
+            837,
+            92,
+            130
+          ],
+          "trim_origin": [
+            12,
+            43
+          ],
+          "trimmed_size": [
+            92,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              22,
+              91
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            181,
+            837,
+            94,
+            130
+          ],
+          "trim_origin": [
+            10,
+            43
+          ],
+          "trimmed_size": [
+            94,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              21,
+              92
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            279,
+            837,
+            93,
+            130
+          ],
+          "trim_origin": [
+            11,
+            43
+          ],
+          "trimmed_size": [
+            93,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              22,
+              91
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            849,
+            837,
+            89,
+            130
+          ],
+          "trim_origin": [
+            15,
+            43
+          ],
+          "trimmed_size": [
+            89,
+            130
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              24,
+              88
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            837,
+            86,
+            131
+          ],
+          "trim_origin": [
+            18,
+            42
+          ],
+          "trimmed_size": [
+            86,
+            131
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              27,
+              84
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            632,
+            426,
+            86,
+            133
+          ],
+          "trim_origin": [
+            18,
+            40
+          ],
+          "trimmed_size": [
+            86,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              30,
+              80
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            564,
+            85,
+            133
+          ],
+          "trim_origin": [
+            19,
+            40
+          ],
+          "trimmed_size": [
+            85,
+            133
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              33,
+              77
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        }
+      ]
+    },
+    "Death": {
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        24
+      ],
+      "events": [
+        {
+          "frame": 18,
+          "name": "fall_thud"
+        }
+      ],
+      "frames": [
+        {
+          "page": 0,
+          "rect": [
+            685,
+            145,
+            82,
+            136
+          ],
+          "trim_origin": [
+            22,
+            37
+          ],
+          "trimmed_size": [
+            82,
+            136
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              37,
+              74
+            ],
+            "vfx": [
+              72,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            451,
+            2,
+            81,
+            137
+          ],
+          "trim_origin": [
+            23,
+            36
+          ],
+          "trimmed_size": [
+            81,
+            137
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              39,
+              71
+            ],
+            "vfx": [
+              73,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            182,
+            2,
+            78,
+            139
+          ],
+          "trim_origin": [
+            26,
+            34
+          ],
+          "trimmed_size": [
+            78,
+            139
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              46,
+              66
+            ],
+            "vfx": [
+              74,
+              97
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            96,
+            2,
+            82,
+            139
+          ],
+          "trim_origin": [
+            30,
+            34
+          ],
+          "trimmed_size": [
+            82,
+            139
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              57,
+              60
+            ],
+            "vfx": [
+              77,
+              96
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            2,
+            90,
+            139
+          ],
+          "trim_origin": [
+            35,
+            34
+          ],
+          "trimmed_size": [
+            90,
+            139
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              70,
+              55
+            ],
+            "vfx": [
+              80,
+              95
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            264,
+            2,
+            97,
+            138
+          ],
+          "trim_origin": [
+            40,
+            35
+          ],
+          "trimmed_size": [
+            97,
+            138
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              83,
+              52
+            ],
+            "vfx": [
+              84,
+              94
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            354,
+            564,
+            106,
+            132
+          ],
+          "trim_origin": [
+            40,
+            41
+          ],
+          "trimmed_size": [
+            106,
+            132
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              94,
+              53
+            ],
+            "vfx": [
+              87,
+              94
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1121,
+            837,
+            112,
+            128
+          ],
+          "trim_origin": [
+            40,
+            45
+          ],
+          "trimmed_size": [
+            112,
+            128
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              104,
+              55
+            ],
+            "vfx": [
+              90,
+              94
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            271,
+            972,
+            116,
+            123
+          ],
+          "trim_origin": [
+            40,
+            50
+          ],
+          "trimmed_size": [
+            116,
+            123
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              112,
+              58
+            ],
+            "vfx": [
+              92,
+              95
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            391,
+            972,
+            119,
+            118
+          ],
+          "trim_origin": [
+            40,
+            55
+          ],
+          "trimmed_size": [
+            119,
+            118
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              118,
+              61
+            ],
+            "vfx": [
+              95,
+              96
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            514,
+            972,
+            123,
+            112
+          ],
+          "trim_origin": [
+            40,
+            61
+          ],
+          "trimmed_size": [
+            123,
+            112
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              124,
+              64
+            ],
+            "vfx": [
+              98,
+              97
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            641,
+            972,
+            126,
+            108
+          ],
+          "trim_origin": [
+            40,
+            65
+          ],
+          "trimmed_size": [
+            126,
+            108
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              129,
+              68
+            ],
+            "vfx": [
+              100,
+              98
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            771,
+            972,
+            128,
+            107
+          ],
+          "trim_origin": [
+            40,
+            66
+          ],
+          "trimmed_size": [
+            128,
+            107
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              134,
+              74
+            ],
+            "vfx": [
+              103,
+              100
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            903,
+            972,
+            130,
+            106
+          ],
+          "trim_origin": [
+            40,
+            67
+          ],
+          "trimmed_size": [
+            130,
+            106
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              140,
+              80
+            ],
+            "vfx": [
+              105,
+              102
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1037,
+            972,
+            131,
+            105
+          ],
+          "trim_origin": [
+            40,
+            68
+          ],
+          "trimmed_size": [
+            131,
+            105
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              144,
+              86
+            ],
+            "vfx": [
+              107,
+              104
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            2,
+            1104,
+            131,
+            103
+          ],
+          "trim_origin": [
+            40,
+            70
+          ],
+          "trimmed_size": [
+            131,
+            103
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              148,
+              94
+            ],
+            "vfx": [
+              109,
+              107
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            137,
+            1104,
+            132,
+            101
+          ],
+          "trim_origin": [
+            40,
+            72
+          ],
+          "trimmed_size": [
+            132,
+            101
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              152,
+              101
+            ],
+            "vfx": [
+              110,
+              110
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            273,
+            1104,
+            132,
+            99
+          ],
+          "trim_origin": [
+            40,
+            74
+          ],
+          "trimmed_size": [
+            132,
+            99
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              153,
+              109
+            ],
+            "vfx": [
+              111,
+              112
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            409,
+            1104,
+            131,
+            97
+          ],
+          "trim_origin": [
+            40,
+            76
+          ],
+          "trimmed_size": [
+            131,
+            97
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              154,
+              114
+            ],
+            "vfx": [
+              111,
+              115
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            803,
+            1104,
+            129,
+            95
+          ],
+          "trim_origin": [
+            40,
+            78
+          ],
+          "trimmed_size": [
+            129,
+            95
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              153,
+              118
+            ],
+            "vfx": [
+              111,
+              116
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            1066,
+            1104,
+            128,
+            94
+          ],
+          "trim_origin": [
+            40,
+            79
+          ],
+          "trimmed_size": [
+            128,
+            94
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              153,
+              121
+            ],
+            "vfx": [
+              111,
+              118
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            936,
+            1104,
+            126,
+            95
+          ],
+          "trim_origin": [
+            40,
+            79
+          ],
+          "trimmed_size": [
+            126,
+            95
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              152,
+              122
+            ],
+            "vfx": [
+              110,
+              118
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            544,
+            1104,
+            126,
+            96
+          ],
+          "trim_origin": [
+            40,
+            79
+          ],
+          "trimmed_size": [
+            126,
+            96
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              152,
+              123
+            ],
+            "vfx": [
+              110,
+              118
+            ]
+          }
+        },
+        {
+          "page": 0,
+          "rect": [
+            674,
+            1104,
+            125,
+            96
+          ],
+          "trim_origin": [
+            40,
+            79
+          ],
+          "trimmed_size": [
+            125,
+            96
+          ],
+          "duration": 1,
+          "anchors": {
+            "muzzle": [
+              152,
+              124
+            ],
+            "vfx": [
+              110,
+              118
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -48,6 +48,9 @@ const PLANT_BEHAVIOR_SCHEMAS: Dictionary = {
 		"detect_lane_zombies": "bool",
 		"secondary_projectile_id": "string",
 		"secondary_chance": "float",
+		"rear_shots_per_volley": "int",
+		"rear_range_cells": "float",
+		"rear_projectile_id": "string",
 	},
 	"produce_sun": {
 		"sun_amount": "int",
@@ -211,6 +214,7 @@ const ZOMBIE_ABILITY_SCHEMAS: Dictionary = {
 	"enrage_on_armor_break": {
 		"speed_multiplier": "float",
 		"dps_multiplier": "float",
+		"armor_layer": "string",
 	},
 	"shield_block": {
 		"blocks_linear": "bool",
@@ -650,6 +654,14 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 				result.add_error(
 					pl_path + ".behavior_params.shoot_projectile.secondary_projectile_id",
 					"References unknown projectile_id '%s'." % sec_proj_id
+				)
+		var rear_proj: Variant = plant.get_behavior_param("shoot_projectile", "rear_projectile_id", "")
+		if rear_proj is String:
+			var rear_proj_id: String = rear_proj
+			if not rear_proj_id.is_empty() and not projectile_ids.has(rear_proj_id):
+				result.add_error(
+					pl_path + ".behavior_params.shoot_projectile.rear_projectile_id",
+					"References unknown projectile_id '%s'." % rear_proj_id
 				)
 		var burst_proj: Variant = plant.get_behavior_param("radial_burst_on_death", "projectile_id", "")
 		if burst_proj is String:
