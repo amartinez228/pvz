@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "character_id": "potato_mine",
+  "display_name": "Potato Mine",
+  "category": "plant",
+  "blend_file": "rigs/potato_mine.blend",
+  "armature_name": "ARM_potato_mine",
+  "collection_name": "RIG_potato_mine",
+  "canvas": [
+    224,
+    224
+  ],
+  "pivot": [
+    112,
+    194
+  ],
+  "ground_offset": [
+    0,
+    42
+  ],
+  "pixels_per_unit": 100,
+  "default_action": "ArmedIdle",
+  "sockets": {
+    "muzzle": "SOCKET_muzzle",
+    "vfx": "SOCKET_vfx"
+  },
+  "actions": {
+    "ArmedIdle": {
+      "action_name": "potato_mine__ArmedIdle",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        36
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "Buried": {
+      "action_name": "potato_mine__Buried",
+      "fps": 24,
+      "loop": true,
+      "source_range": [
+        1,
+        36
+      ],
+      "sample_step": 2,
+      "events": []
+    },
+    "PopUp": {
+      "action_name": "potato_mine__PopUp",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        16
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 6,
+          "name": "armed"
+        }
+      ]
+    },
+    "Explode": {
+      "action_name": "potato_mine__Explode",
+      "fps": 24,
+      "loop": false,
+      "source_range": [
+        1,
+        14
+      ],
+      "sample_step": 1,
+      "events": [
+        {
+          "frame": 12,
+          "name": "detonate"
+        }
+      ]
+    }
+  }
+}

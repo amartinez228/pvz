@@ -15,6 +15,13 @@ ios_demo/
 pvz_fusion_godot/.godot/
 *.translation
 
+# Blender backup files, intermediate render caches & local generated sprite-sheet exports/previews
+*.blend[0-9]*
+*.blend@
+blender_assets/cache/
+blender_assets/exports/
+blender_assets/previews/
+
 # Agent / IDE / Python / Node / OS artifacts
 .serena/
 __pycache__/

@@ -69,6 +69,9 @@ extends Resource
 ## Whitelist of ZombieData IDs allowed to appear in this level (used by preview & procedural waves).
 @export var allowed_zombies: Array[String] = []
 
+## Optional 1-based wave indices that guarantee a glowing Plant Food zombie (supports levels > 20 waves).
+@export var plant_food_waves: Array[int] = []
+
 
 func get_wave(one_based_wave_index: int) -> WaveData:
 	var idx: int = one_based_wave_index - 1

@@ -9,6 +9,7 @@ extends Control
 const ALMANAC_SAVE_PATH: String = "user://almanac_save.json"
 
 var _active_tab: String = "fusions"
+var _zombie_filter: String = "all"
 var _selected_id: String = ""
 var _show_all_spoilers: bool = false
 var _paused_by_self: bool = false
@@ -98,6 +99,11 @@ func set_active_tab(tab_name: String, focus_id: String = "") -> void:
 		normalized = "fusions"
 	_active_tab = normalized
 	_selected_id = focus_id
+	if _active_tab == "zombies" and not focus_id.is_empty():
+		var focused_z: ZombieData = UiTheme.reg_get_zombie(self, focus_id)
+		if focused_z != null:
+			if (_zombie_filter == "hybrid" and not focused_z.is_hybrid) or (_zombie_filter == "classic" and focused_z.is_hybrid):
+				_zombie_filter = "all"
 	_refresh_tab_styles()
 	_refresh_progress_header()
 	_rebuild_active_tab()
@@ -824,14 +830,72 @@ func _render_plant_detail(plant: PlantData) -> void:
 # TAB 3: ZOMBIES
 # ------------------------------------------------------------------------------
 
+func set_zombie_filter(filter_name: String) -> void:
+	var norm: String = filter_name.to_lower().strip_edges()
+	if norm != "all" and norm != "classic" and norm != "hybrid":
+		norm = "all"
+	_zombie_filter = norm
+	if _ui_built and _active_tab == "zombies":
+		_rebuild_active_tab()
+
+
+func get_zombie_filter() -> String:
+	return _zombie_filter
+
+
 func _build_zombies_tab() -> void:
-	var zombies: Array[ZombieData] = UiTheme.reg_get_all_zombies(self)
+	var all_zombies: Array[ZombieData] = UiTheme.reg_get_all_zombies(self)
+	var zombies: Array[ZombieData] = []
+	for z: ZombieData in all_zombies:
+		if _zombie_filter == "hybrid" and not z.is_hybrid:
+			continue
+		if _zombie_filter == "classic" and z.is_hybrid:
+			continue
+		zombies.append(z)
 	_listed_item_count = zombies.size()
+
+	# Filter strip (All / Classic / Hybrid) for browsing expanded Day 1-9 zombie roster
+	var filter_row: HBoxContainer = HBoxContainer.new()
+	filter_row.name = "ZombieFilterRow"
+	filter_row.add_theme_constant_override(&"separation", 8)
+	_list_container.add_child(filter_row)
+
+	var classic_cnt: int = 0
+	var hybrid_cnt: int = 0
+	for zc: ZombieData in all_zombies:
+		if zc.is_hybrid:
+			hybrid_cnt += 1
+		else:
+			classic_cnt += 1
+
+	var filter_specs: Array[Array] = [
+		["all", "All (%d)" % all_zombies.size()],
+		["classic", "Classic (%d)" % classic_cnt],
+		["hybrid", "Hybrids (%d)" % hybrid_cnt],
+	]
+	for spec: Array in filter_specs:
+		var f_key: String = str(spec[0])
+		var f_lbl: String = str(spec[1])
+		var f_btn: Button = Button.new()
+		f_btn.name = "ZombieFilter_%s" % f_key
+		f_btn.text = f_lbl
+		f_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		f_btn.custom_minimum_size = Vector2(0.0, 50.0)
+		f_btn.focus_mode = Control.FOCUS_NONE
+		var is_active_f: bool = (_zombie_filter == f_key)
+		var btn_bg: Color = UiTheme.HYBRID_PURPLE if (is_active_f and f_key == "hybrid") else (UiTheme.EMERALD_MAIN if is_active_f else UiTheme.WOOD_MID)
+		UiTheme.style_button(f_btn, btn_bg, UiTheme.GOLD_BRIGHT if is_active_f else UiTheme.GOLD_TRIM, Color.WHITE, 10, 16)
+		f_btn.pressed.connect(func() -> void:
+			UiTheme.emit_bus1(self, &"sfx_requested", "ui_click")
+			set_zombie_filter(f_key)
+		)
+		filter_row.add_child(f_btn)
+
 	if zombies.is_empty():
 		return
 
 	var selected_zombie: ZombieData = UiTheme.reg_get_zombie(self, _selected_id) if not _selected_id.is_empty() else null
-	if selected_zombie == null:
+	if selected_zombie == null or not zombies.has(selected_zombie):
 		selected_zombie = zombies[0]
 	_selected_id = selected_zombie.id
 
@@ -952,6 +1016,39 @@ func _render_zombie_detail(zombie: ZombieData) -> void:
 		tags_flow.add_child(_make_pill_tag("Standard Zombie", UiTheme.WOOD_MID))
 	if zombie.armor_hp > 0.0:
 		tags_flow.add_child(_make_pill_tag("Armor: %s" % UiTheme.format_identifier(zombie.armor_type), Color(0.32, 0.42, 0.52, 1.0)))
+	if zombie.second_armor_hp > 0.0:
+		tags_flow.add_child(_make_pill_tag("Shield: %s" % UiTheme.format_identifier(zombie.second_armor_type), Color(0.34, 0.36, 0.56, 1.0)))
+	if zombie.has_tag("elite"):
+		tags_flow.add_child(_make_pill_tag("ELITE", UiTheme.CRIMSON_MAIN))
+
+	# Visual Fusion Lineage Card for Hybrid Zombies (Zombie + Plant = Hybrid Zombie)
+	if zombie.is_hybrid and zombie.fusion_parents.size() >= 2:
+		var lin_panel: PanelContainer = PanelContainer.new()
+		lin_panel.name = "ZombieLineagePanel"
+		lin_panel.add_theme_stylebox_override(&"panel", UiTheme.make_panel_style(Color(0.95, 0.90, 0.99, 1.0), UiTheme.HYBRID_PURPLE, 2, 12, 2, 12, 10))
+		_detail_container.add_child(lin_panel)
+
+		var lin_vbox: VBoxContainer = VBoxContainer.new()
+		lin_vbox.add_theme_constant_override(&"separation", 6)
+		lin_panel.add_child(lin_vbox)
+
+		var lin_title: Label = Label.new()
+		lin_title.text = "ZOMBIE FUSION LINEAGE"
+		UiTheme.style_label(lin_title, 13, UiTheme.HYBRID_PURPLE, 0)
+		lin_vbox.add_child(lin_title)
+
+		var lin_row: HBoxContainer = HBoxContainer.new()
+		lin_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		lin_row.add_theme_constant_override(&"separation", 10)
+		lin_vbox.add_child(lin_row)
+
+		for p_i: int in range(zombie.fusion_parents.size()):
+			if p_i > 0:
+				lin_row.add_child(_make_operator_label("+", 24))
+			var par_id: String = zombie.fusion_parents[p_i]
+			lin_row.add_child(_make_lineage_entity_badge(par_id))
+		lin_row.add_child(_make_operator_label("=", 24))
+		lin_row.add_child(_make_lineage_entity_badge(zombie.id))
 
 	if not zombie.description.is_empty():
 		var desc_lbl: Label = Label.new()
@@ -1172,6 +1269,53 @@ func _make_operator_label(symbol: String, font_size: int = 24) -> Label:
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTheme.style_label(lbl, font_size, UiTheme.WOOD_MID, 0)
 	return lbl
+
+
+func _make_lineage_entity_badge(entity_id: String) -> Button:
+	var p_data: PlantData = UiTheme.reg_get_plant(self, entity_id)
+	var z_data: ZombieData = UiTheme.reg_get_zombie(self, entity_id)
+	var is_plant: bool = (p_data != null)
+	var disp: String = p_data.display_name if p_data != null else (z_data.display_name if z_data != null else UiTheme.format_identifier(entity_id))
+
+	var btn: Button = Button.new()
+	btn.custom_minimum_size = Vector2(118.0, 96.0)
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.mouse_filter = Control.MOUSE_FILTER_PASS
+	UiTheme.style_button(btn, UiTheme.PARCHMENT_CARD, UiTheme.HYBRID_PURPLE if not is_plant else UiTheme.GOLD_TRIM, UiTheme.INK_DARK, 10, 12)
+	var target_id: String = entity_id
+	var target_tab: String = "plants" if is_plant else "zombies"
+	btn.pressed.connect(func() -> void:
+		UiTheme.emit_bus1(self, &"sfx_requested", "ui_click")
+		if target_tab == "zombies":
+			_zombie_filter = "all"
+		set_active_tab(target_tab, target_id)
+	)
+
+	var vb: VBoxContainer = VBoxContainer.new()
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override(&"separation", 3)
+	btn.add_child(vb)
+
+	var icon: TextureRect = TextureRect.new()
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.texture = UiTheme.get_plant_icon(entity_id, 64) if is_plant else UiTheme.get_zombie_icon(entity_id, 64)
+	icon.custom_minimum_size = Vector2(56.0, 56.0)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(icon)
+
+	var lbl: Label = Label.new()
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lbl.text = disp.replace(" Zombie", "")
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.clip_text = true
+	lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiTheme.style_label(lbl, 11, UiTheme.INK_DARK, 0)
+	vb.add_child(lbl)
+	return btn
 
 
 func _describe_hp_inheritance(mode: FusionRecipe.HpInheritanceMode) -> String:

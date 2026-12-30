@@ -65,6 +65,11 @@ var _pea_snout: Node2D = null
 var _main_sprite: Sprite2D = null
 var _using_painted_sprite: bool = false
 var _using_articulated_puppet: bool = false
+var _using_blender_atlas: bool = false
+var _blender_atlas: BlenderCharacterAtlas = null
+var _blender_sprite: AnimatedSprite2D = null
+var _blender_display_scale: float = 1.0
+var _blender_default_action: StringName = &"Walk"
 var _jaw_pivot: Node2D = null
 var _head_sprite: Sprite2D = null
 var _armor_sprite: Sprite2D = null
@@ -129,6 +134,11 @@ func setup(zombie_data: ZombieData) -> void:
 	_main_sprite = null
 	_using_painted_sprite = false
 	_using_articulated_puppet = false
+	_using_blender_atlas = false
+	_blender_atlas = null
+	_blender_sprite = null
+	_blender_display_scale = 1.0
+	_blender_default_action = &"Walk"
 	_jaw_pivot = null
 	_head_sprite = null
 	_armor_sprite = null
@@ -164,9 +174,10 @@ func setup(zombie_data: ZombieData) -> void:
 	shadow_node.scale = Vector2.ONE
 	prop_pivot.z_index = 0
 
-	if not _try_build_articulated_painted_zombie(_zombie_id, _armor_type):
-		if not _try_build_painted_zombie(_zombie_id, _armor_type):
-			_build_zombie_artwork(_zombie_id, _armor_type)
+	if not _try_build_blender_zombie(_zombie_id, _armor_type):
+		if not _try_build_articulated_painted_zombie(_zombie_id, _armor_type):
+			if not _try_build_painted_zombie(_zombie_id, _armor_type):
+				_build_zombie_artwork(_zombie_id, _armor_type)
 	_armor_base_pos = armor_pivot.position
 	_armor_base_rot = armor_pivot.rotation
 	_apply_parent_material_recursive(body_pivot)
@@ -177,21 +188,46 @@ func is_articulated_puppet() -> bool:
 	return _using_articulated_puppet
 
 
+func is_blender_atlas() -> bool:
+	return _using_blender_atlas
+
+
+func get_blender_sprite() -> AnimatedSprite2D:
+	return _blender_sprite
+
+
 func set_walking(is_walking: bool, speed_scale: float = 1.0) -> void:
 	_is_walking = is_walking
 	_walk_speed_scale = clampf(speed_scale, 0.25, 3.0)
 	if is_walking:
 		_is_eating = false
+	if _using_blender_atlas and not _is_dead and not _is_vaulting:
+		if is_walking:
+			if _blender_sprite != null and _blender_sprite.animation != &"Shoot" and _blender_sprite.animation != &"BucketBreak":
+				_play_blender_action(&"Walk", _walk_speed_scale)
+		elif not _is_eating and _blender_sprite != null and _blender_sprite.animation == &"Walk":
+			_blender_sprite.speed_scale = 0.35
 
 
 func set_eating(is_eating: bool) -> void:
 	_is_eating = is_eating
 	if is_eating:
 		_is_walking = false
+	if _using_blender_atlas and not _is_dead and not _is_vaulting:
+		if is_eating:
+			_play_blender_action(&"Eat", 1.0)
+		else:
+			_is_walking = true
+			_play_blender_action(&"Walk", _walk_speed_scale)
 
 
 func play_bite_lunge() -> void:
 	if _is_dead or not is_inside_tree():
+		return
+	if _using_blender_atlas:
+		_trigger_crumb_burst(Vector2(-34.0, -32.0), Color(0.84, 1.0, 0.72, 0.96))
+		if _blender_sprite != null and _blender_sprite.animation != &"Eat":
+			_play_blender_action(&"Eat", 1.0)
 		return
 	_kill_action_tween()
 	var base_head_x: float = -4.0 if _using_articulated_puppet else -2.0
@@ -218,6 +254,9 @@ func play_bite_lunge() -> void:
 
 func play_shoot() -> void:
 	if _is_dead or not is_inside_tree():
+		return
+	if _using_blender_atlas:
+		_play_blender_action(&"Shoot", 1.0)
 		return
 	_kill_action_tween()
 	if _using_painted_sprite and not _using_articulated_puppet:
@@ -270,6 +309,9 @@ func play_hit_flash() -> void:
 	_hit_recoil_impulse = 1.0
 	if armor_pivot != null and armor_pivot.visible and not _armor_broken:
 		_hat_rattle_timer = 0.26
+	if _using_blender_atlas and not _is_dead and _blender_sprite != null:
+		if _blender_sprite.animation == &"Walk" and _blender_atlas != null and _blender_atlas.has_action(&"Hit"):
+			_play_blender_action(&"Hit", 1.0)
 	_update_shader_uniforms()
 
 
@@ -293,7 +335,15 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 		_armor_dent_2.visible = (_armor_stage >= 2) and not _using_articulated_puppet
 	if armor_broken and not _armor_broken:
 		_armor_broken = true
-		if _using_articulated_puppet:
+		if _using_blender_atlas:
+			_spawn_painted_armor_pop_off()
+			if _blender_atlas != null and _blender_atlas.has_action(&"BucketBreak"):
+				_play_blender_action(&"BucketBreak", 1.0)
+			elif _zombie_id == "cone_zombie" or _zombie_id == "bucket_zombie":
+				_swap_blender_to_unarmored_base()
+			if armor_pivot != null:
+				armor_pivot.visible = false
+		elif _using_articulated_puppet:
 			if armor_pivot.visible and armor_pivot.get_child_count() > 0:
 				_spawn_pop_off_debris(armor_pivot, Vector2(28.0, -54.0), 5.2)
 				armor_pivot.visible = false
@@ -316,6 +366,13 @@ func set_armor_stage(stage: int, armor_broken: bool) -> void:
 
 func set_limb_stage(stage: int) -> void:
 	var clamped: int = clampi(stage, 0, 2)
+	if _using_blender_atlas:
+		if clamped >= 1 and _limb_stage < 1:
+			_spawn_painted_limb_debris(false)
+		if clamped >= 2 and _limb_stage < 2:
+			_spawn_painted_limb_debris(true)
+		_limb_stage = clamped
+		return
 	if _using_painted_sprite and not _using_articulated_puppet:
 		if clamped >= 1 and _limb_stage < 1:
 			_spawn_painted_limb_debris(false)
@@ -342,6 +399,8 @@ func play_death(ash_burned: bool = false) -> void:
 	if ash_burned:
 		# On explosive ash-kills, restore silhouette head/front_arm & drop fresh same-tick pop-offs
 		# so the iconic charcoal zombie with wide white cartoon eyes always appears!
+		if _using_blender_atlas and _blender_sprite != null:
+			_blender_sprite.pause()
 		head_pivot.visible = true
 		front_arm.visible = true
 		var d_idx: int = _debris_entries.size() - 1
@@ -373,6 +432,17 @@ func play_death(ash_burned: bool = false) -> void:
 			_active_tween.parallel().tween_property(body_pivot, "modulate:a", 0.0, 0.36)
 			_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.34)
 	else:
+		if _using_blender_atlas:
+			_play_blender_action(&"Death", 1.0)
+			if is_inside_tree():
+				_active_tween = create_tween()
+				_active_tween.tween_interval(0.46)
+				_active_tween.tween_callback(func() -> void:
+					_trigger_crumb_burst(Vector2(24.0, 32.0), Color(0.76, 0.72, 0.64, 0.78))
+				)
+				_active_tween.tween_property(body_pivot, "modulate:a", 0.0, 0.34)
+				_active_tween.parallel().tween_property(shadow_node, "modulate:a", 0.0, 0.32)
+			return
 		if is_inside_tree():
 			_active_tween = create_tween()
 			# Weighty stumble-back, limp arms, and bounce collapse with turf dust puff!
@@ -427,6 +497,11 @@ func _process(delta: float) -> void:
 		_pf_sparkle_overlay.queue_redraw()
 
 	if _is_dead or _is_vaulting:
+		return
+
+	if _using_blender_atlas:
+		if _blender_sprite != null:
+			_blender_sprite.position.x = _hit_recoil_impulse * 4.0
 		return
 
 	var recoil_head_kick: float = _hit_recoil_impulse * 0.22
@@ -671,6 +746,9 @@ func _clear_visual_layers() -> void:
 	for child: Node in head_pivot.get_children():
 		if child != armor_pivot:
 			child.queue_free()
+	for child: Node in body_pivot.get_children():
+		if child != legs_pivot and child != torso_pivot:
+			child.queue_free()
 	front_arm.visible = true
 	head_pivot.visible = true
 	armor_pivot.visible = true
@@ -833,6 +911,107 @@ func _apply_parent_material_recursive(node: Node) -> void:
 		if child is CanvasItem:
 			(child as CanvasItem).use_parent_material = true
 		_apply_parent_material_recursive(child)
+
+
+# ------------------------------------------------------------------------------
+# Blender 5.3.1 Trimmed Sprite-Sheet Atlas Zombie Builder (Zero-Jitter Pivot)
+# ------------------------------------------------------------------------------
+
+func _try_build_blender_zombie(zombie_id: String, _armor_type: String) -> bool:
+	var atlas_data: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas(zombie_id)
+	if atlas_data == null or atlas_data.sprite_frames == null:
+		return false
+
+	_using_blender_atlas = true
+	_blender_atlas = atlas_data
+	_blender_default_action = StringName(atlas_data.default_action)
+	if not atlas_data.has_action(_blender_default_action):
+		_blender_default_action = &"Walk"
+	# Preserve authentic PvZ2 zombie height (~156-175px tall on 175px lane from 256px Blender render)
+	_blender_display_scale = 0.94 / maxf(atlas_data.runtime_scale, 0.25)
+
+	# Keep head_pivot positioned over head region so AshCartoonEyes align on explosive kills!
+	torso_pivot.position = Vector2(0.0, -48.0)
+	head_pivot.position = Vector2(-4.0, -56.0)
+
+	_blender_sprite = AnimatedSprite2D.new()
+	_blender_sprite.name = "BlenderAnimatedSprite"
+	_blender_sprite.sprite_frames = atlas_data.sprite_frames
+	_blender_sprite.centered = false
+	_blender_sprite.offset = -atlas_data.pivot
+	_blender_sprite.scale = Vector2(_blender_display_scale, _blender_display_scale)
+	_blender_sprite.position = Vector2.ZERO
+	_blender_sprite.use_parent_material = true
+	_blender_sprite.frame_changed.connect(_on_blender_frame_changed)
+	_blender_sprite.animation_finished.connect(_on_blender_animation_finished)
+	body_pivot.add_child(_blender_sprite)
+	# Keep torso_pivot/head_pivot layered above _blender_sprite so AshCartoonEyes stay on top!
+	body_pivot.move_child(_blender_sprite, 0)
+
+	_play_blender_action(_blender_default_action, _walk_speed_scale)
+	_sync_blender_anchors()
+	return true
+
+
+func _play_blender_action(action_name: StringName, speed_scale: float = 1.0) -> void:
+	if _blender_sprite == null or _blender_atlas == null:
+		return
+	var target: StringName = action_name
+	if not _blender_atlas.has_action(target):
+		target = _blender_default_action
+		if not _blender_atlas.has_action(target):
+			return
+	_blender_sprite.speed_scale = maxf(0.1, speed_scale)
+	_blender_sprite.play(target)
+	_sync_blender_anchors()
+
+
+func _on_blender_frame_changed() -> void:
+	_sync_blender_anchors()
+
+
+func _on_blender_animation_finished() -> void:
+	if _blender_sprite == null or _blender_atlas == null or _is_dead:
+		return
+	var cur: StringName = _blender_sprite.animation
+	if cur == &"BucketBreak" and (_zombie_id == "bucket_zombie" or _zombie_id == "cone_zombie"):
+		_swap_blender_to_unarmored_base()
+		return
+	if not _blender_atlas.sprite_frames.get_animation_loop(cur):
+		if _is_eating and _blender_atlas.has_action(&"Eat"):
+			_play_blender_action(&"Eat", 1.0)
+		else:
+			_play_blender_action(_blender_default_action, _walk_speed_scale)
+
+
+func _swap_blender_to_unarmored_base() -> void:
+	var base_atlas: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas("normal_zombie")
+	if base_atlas == null or base_atlas.sprite_frames == null or _blender_sprite == null:
+		return
+	_blender_atlas = base_atlas
+	_blender_display_scale = 0.94 / maxf(base_atlas.runtime_scale, 0.25)
+	_blender_sprite.sprite_frames = base_atlas.sprite_frames
+	_blender_sprite.offset = -base_atlas.pivot
+	_blender_sprite.scale = Vector2(_blender_display_scale, _blender_display_scale)
+	if _is_eating and base_atlas.has_action(&"Eat"):
+		_play_blender_action(&"Eat", 1.0)
+	else:
+		_play_blender_action(&"Walk", _walk_speed_scale)
+
+
+func _sync_blender_anchors() -> void:
+	if _blender_sprite == null or _blender_atlas == null:
+		return
+	var aname: String = String(_blender_sprite.animation)
+	var fidx: int = _blender_sprite.frame
+	var muzzle_raw: Variant = _blender_atlas.get_anchor_offset(aname, fidx, "muzzle")
+	if muzzle_raw is Vector2:
+		var local_m: Vector2 = _blender_sprite.position + (muzzle_raw as Vector2) * _blender_display_scale
+		muzzle_marker.position = body_pivot.position + Vector2(local_m.x * body_pivot.scale.x, local_m.y * body_pivot.scale.y)
+	var vfx_raw: Variant = _blender_atlas.get_anchor_offset(aname, fidx, "vfx")
+	if vfx_raw is Vector2:
+		var local_v: Vector2 = _blender_sprite.position + (vfx_raw as Vector2) * _blender_display_scale
+		vfx_anchor.position = body_pivot.position + Vector2(local_v.x * body_pivot.scale.x, local_v.y * body_pivot.scale.y)
 
 
 # ------------------------------------------------------------------------------

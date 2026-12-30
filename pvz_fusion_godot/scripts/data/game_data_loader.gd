@@ -458,6 +458,9 @@ static func _parse_zombies(root: Dictionary, catalog: GameCatalog, result: DataV
 		zombie.threat_cost = _read_int(d, "threat_cost", item_path + ".threat_cost", result, false, 1)
 		zombie.scene_rig_path = _read_string(d, "scene_rig_path", item_path + ".scene_rig_path", result, false, true, false)
 		zombie.description = _read_string(d, "description", item_path + ".description", result, false, true, false)
+		zombie.fusion_parents = _read_string_array(d, "fusion_parents", item_path + ".fusion_parents", result, false, true)
+		zombie.tags = _read_string_array(d, "tags", item_path + ".tags", result, false, true)
+		zombie.almanac_category = _read_string(d, "almanac_category", item_path + ".almanac_category", result, false, true, false)
 		catalog.zombies.append(zombie)
 
 
@@ -502,6 +505,7 @@ static func _parse_levels(root: Dictionary, catalog: GameCatalog, result: DataVa
 		level.sun_drop_interval = _read_float(d, "sun_drop_interval", item_path + ".sun_drop_interval", result, false, 7.5)
 		level.second_armor_hp_weight = _read_float(d, "second_armor_hp_weight", item_path + ".second_armor_hp_weight", result, false, 0.2)
 		level.allowed_zombies = _read_string_array(d, "allowed_zombies", item_path + ".allowed_zombies", result, false, true)
+		level.plant_food_waves = _read_int_array(d, "plant_food_waves", item_path + ".plant_food_waves", result, false, 1, 999)
 		_parse_waves(d, level, item_path, result)
 		catalog.levels.append(level)
 
@@ -763,6 +767,9 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 			result
 		)
 		_validate_optional_asset_path(zombie.scene_rig_path, SCENE_ASSET_EXTS, z_path + ".scene_rig_path", result)
+		for zt_idx: int in range(zombie.tags.size()):
+			if zombie.tags[zt_idx].strip_edges().is_empty():
+				result.add_error("%s.tags[%d]" % [z_path, zt_idx], "String element must not be empty.")
 
 	# Zombies pass 2: cross-references inside ability_params (projectile_id, summon zombie_id)
 	for i: int in range(catalog.zombies.size()):
@@ -785,6 +792,13 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 				result.add_error(
 					z_path + ".ability_params.summon_on_death.zombie_id",
 					"References unknown zombie_id '%s'." % summon_id
+				)
+		for fp_idx: int in range(zombie.fusion_parents.size()):
+			var fp_id: String = zombie.fusion_parents[fp_idx]
+			if not plant_ids.has(fp_id) and not zombie_ids.has(fp_id):
+				result.add_error(
+					"%s.fusion_parents[%d]" % [z_path, fp_idx],
+					"References unknown plant or zombie ID '%s'." % fp_id
 				)
 
 	# 5. Validate Levels & Waves
@@ -875,6 +889,14 @@ static func _validate_catalog_into(catalog: GameCatalog, result: DataValidationR
 				)
 			else:
 				allowed_set[zid] = true
+
+		for pfw_idx: int in range(level.plant_food_waves.size()):
+			var pfw: int = level.plant_food_waves[pfw_idx]
+			if pfw < 1 or pfw > level.wave_count:
+				result.add_error(
+					"%s.plant_food_waves[%d]" % [l_path, pfw_idx],
+					"Plant Food wave %d out of range [1, %d]." % [pfw, level.wave_count]
+				)
 
 		for w: int in range(level.spawn_timeline.size()):
 			var w_path: String = "%s.spawn_timeline[%d]" % [l_path, w]
@@ -1249,6 +1271,46 @@ static func _read_float_array(
 			result.add_error("%s[%d]" % [path, i], "Value %.4f out of range [%.4f, %.4f]." % [fv, min_val, max_val])
 			continue
 		out.append(fv)
+	return out
+
+
+static func _read_int_array(
+	dict: Dictionary,
+	key: String,
+	path: String,
+	result: DataValidationResult,
+	required: bool,
+	min_val: int,
+	max_val: int
+) -> Array[int]:
+	var out: Array[int] = []
+	if not dict.has(key):
+		if required:
+			result.add_error(path, "Missing required int array field.")
+		return out
+	var raw: Variant = dict.get(key, null)
+	if not (raw is Array):
+		result.add_error(path, "Expected Array of integers.")
+		return out
+	var arr: Array = raw
+	for i: int in range(arr.size()):
+		var elem: Variant = arr[i]
+		var iv: int = 0
+		if elem is int:
+			iv = elem
+		elif elem is float:
+			var fv: float = elem
+			if not is_finite(fv) or floorf(fv) != fv or absf(fv) > MAX_SAFE_JSON_INT:
+				result.add_error("%s[%d]" % [path, i], "Expected exact integer.")
+				continue
+			iv = int(fv)
+		else:
+			result.add_error("%s[%d]" % [path, i], "Expected integer element.")
+			continue
+		if iv < min_val or iv > max_val:
+			result.add_error("%s[%d]" % [path, i], "Value %d out of range [%d, %d]." % [iv, min_val, max_val])
+			continue
+		out.append(iv)
 	return out
 
 

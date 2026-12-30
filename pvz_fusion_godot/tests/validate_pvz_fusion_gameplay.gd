@@ -1141,6 +1141,47 @@ func _test_new_fusions_expansion(lawn: LawnController, _reg: Node) -> void:
 	_check(str(pf_cg_res.get("super_type", "")) == "gatling" and z_cg_pf.is_dead and z_cg_adj.armor_hp < 1100.0,
 		"Cherry Gatling Plant Food must fire 20-shot barrage including explosive Super Cherries splashing adjacent lane (adj armor=%.1f)" % z_cg_adj.armor_hp)
 
+	# 7. Wave A: Obsidian Wall-nut (both routes + tall Pole Vaulter block), Wave-2 Hybrid Zombies & Level 1-6!
+	lawn.set_deterministic_mode(true, 906)
+	lawn.start_level(6)
+	lawn.add_sun(9000)
+	_check(lawn.get_current_level_number() == 6, "Level 1-6 (Hybrid Bastion) must start cleanly")
+	_check(BlenderAtlasCache.get_cached_estimated_astc_mib() < 64.0, "Level 1-6 preloaded Blender ASTC VRAM must stay < 64 MiB")
+	# Route 1: Big Wall-nut + Cherry-Nut -> Obsidian Wall-nut (via Cherry Pea-Nut + Wall-nut alt route too!)
+	lawn.try_place_or_fuse(0, 3, "peashooter")
+	lawn.try_place_or_fuse(0, 3, "wall_nut")
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(0, 3, "cherry_bomb")
+	lawn._seed_cooldowns.clear()
+	var f_obs: Dictionary = lawn.try_place_or_fuse(0, 3, "wall_nut")
+	var obs: PlantEntity = lawn.get_plant_at(0, 3)
+	_check(str(f_obs.get("action", "")) == "fused" and obs != null and obs.plant_data.id == "obsidian_wall_nut" and is_equal_approx(obs.max_hp, 12000.0),
+		"Cherry Pea-Nut + Wall-nut must fuse into 12000 HP tall obsidian_wall_nut")
+	# Verify tall tag blocks Pole Vaulter AND damage_reflect hurts biting zombie!
+	var pv_obs: ZombieEntity = lawn.spawn_zombie_direct("polevaulter_zombie", 0, 4.1, 1)
+	lawn.step_simulation(3.5)
+	_check(pv_obs.pos_cell.x > 3.15 and pv_obs.current_hp < pv_obs.max_hp,
+		"Obsidian Wall-nut must block Pole Vaulter (tall tag) AND reflect magma thorns (x=%.2f, hp=%.1f)" % [pv_obs.pos_cell.x, pv_obs.current_hp])
+	# Verify Sun-Nut Zombie drops +100 Sun orb on death!
+	var orbs_before_snz: int = lawn.get_active_sun_orbs().size()
+	var snz: ZombieEntity = lawn.spawn_zombie_direct("sun_nut_zombie", 2, 5.0, 1)
+	lawn._handle_apply_direct_damage(snz.entity_id, 5000.0, "normal", -1, true, false)
+	_check(snz.is_dead and lawn.get_active_sun_orbs().size() == orbs_before_snz + 1,
+		"Sun-Nut Zombie must spawn +100 Sun bounty orb on death")
+	# Verify Cherry-Shooter Zombie fires explosive zombie_cherry_pea at plants!
+	lawn._seed_cooldowns.clear()
+	lawn.try_place_or_fuse(3, 1, "wall_nut")
+	var wn_target: PlantEntity = lawn.get_plant_at(3, 1)
+	var _csz: ZombieEntity = lawn.spawn_zombie_direct("cherry_shooter_zombie", 3, 6.5, 1)
+	lawn.step_simulation(4.0)
+	_check(wn_target.current_hp < wn_target.max_hp,
+		"Cherry-Shooter Zombie must shoot explosive Cherry Peas damaging lane plants (hp=%.1f)" % wn_target.current_hp)
+	# Verify Bucket-Nut Zombie spawns with 2200 Armor HP!
+	var bnz: ZombieEntity = lawn.spawn_zombie_direct("bucket_nut_zombie", 4, 7.0, 1)
+	_check(is_equal_approx(bnz.max_armor_hp, 2200.0) and is_equal_approx(bnz.max_hp, 270.0),
+		"Bucket-Nut Zombie must have authentic 270 HP + 2200 Armor HP")
+	BlenderAtlasCache.clear_cache()
+
 
 # ------------------------------------------------------------------------------
 # EventBus Signal Listeners & Helpers

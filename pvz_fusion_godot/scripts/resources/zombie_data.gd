@@ -57,6 +57,15 @@ extends Resource
 ## Almanac description.
 @export_multiline var description: String = ""
 
+## Optional fusion lineage parents for Hybrid Zombies shown in the Almanac (e.g. ["bucket_zombie", "wall_nut"]).
+@export var fusion_parents: Array[String] = []
+
+## Optional semantic tags (e.g. "elite", "shielded", "ranged", "boss").
+@export var tags: Array[String] = []
+
+## Optional Almanac grouping category ("classic", "hybrid", "elite").
+@export var almanac_category: String = ""
+
 
 func get_total_effective_hp() -> float:
 	return max_hp + armor_hp + second_armor_hp
@@ -74,3 +83,7 @@ func get_ability_param(ability_id: String, param_key: String, default_value: Var
 
 func has_ability(ability_id: String) -> bool:
 	return abilities.has(ability_id)
+
+
+func has_tag(tag_name: String) -> bool:
+	return tags.has(tag_name)

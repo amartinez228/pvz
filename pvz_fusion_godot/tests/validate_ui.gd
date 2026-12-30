@@ -543,6 +543,14 @@ func _test_fusion_almanac(registry: Node) -> void:
 	_expect(almanac.get_active_tab() == "zombies" and almanac.get_selected_id() == "peashooter_zombie", "Zombies tab must focus requested zombie")
 	var expected_zombies: Array = registry.call(&"get_all_zombies") as Array
 	_expect(almanac.get_listed_item_count() == expected_zombies.size(), "Zombies tab must list all %d zombies" % expected_zombies.size())
+	var lineage_panel: Node = almanac.find_child("ZombieLineagePanel", true, false)
+	_expect(lineage_panel != null, "Hybrid zombie detail must display ZombieLineagePanel")
+	almanac.set_zombie_filter("hybrid")
+	_expect(almanac.get_zombie_filter() == "hybrid" and almanac.get_listed_item_count() >= 6, "Hybrid zombie filter must list >= 6 hybrid zombies, got %d" % almanac.get_listed_item_count())
+	almanac.set_zombie_filter("classic")
+	_expect(almanac.get_zombie_filter() == "classic" and almanac.get_listed_item_count() >= 5, "Classic zombie filter must list >= 5 classic zombies, got %d" % almanac.get_listed_item_count())
+	almanac.set_zombie_filter("all")
+	_expect(almanac.get_listed_item_count() == expected_zombies.size(), "All zombie filter must restore full zombie roster")
 
 	# Discovery + Atomic Save/Overwrite/Load roundtrip via user://almanac_save.json
 	var newly_disc_raw: Variant = registry.call(&"mark_fusion_discovered", "recipe_pea_sunflower")

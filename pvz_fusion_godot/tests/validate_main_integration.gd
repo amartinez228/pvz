@@ -74,8 +74,8 @@ func _process(_delta: float) -> bool:
 		if lawn != null and lawn.get_sun() != 500:
 			failures.append("Expected initial sun 500 on Level 1, got %d." % lawn.get_sun())
 
-		# 2. Switch through all 5 Adventure Levels via EventBus.level_start_requested
-		for lv: int in range(1, 6):
+		# 2. Switch through all 6 Adventure Levels via EventBus.level_start_requested
+		for lv: int in range(1, 7):
 			_bus.emit_signal(&"level_start_requested", lv)
 			if _main_ctrl.get_current_level_number() != lv:
 				failures.append("level_start_requested(%d) did not switch MainController." % lv)
@@ -157,6 +157,8 @@ func _process(_delta: float) -> bool:
 		root.remove_child(_main_ctrl)
 		_main_ctrl.free()
 		_main_ctrl = null
+	BlenderAtlasCache.clear_cache()
+	ProceduralIconFactory.clear_cache()
 
 	if _created_reg != null:
 		root.remove_child(_created_reg)

@@ -138,6 +138,7 @@ func _is_gameplay_paused() -> bool:
 func _exit_tree() -> void:
 	_disconnect_event_bus()
 	stop_level()
+	BlenderAtlasCache.clear_cache()
 
 
 func _notification(what: int) -> void:
@@ -206,6 +207,7 @@ func start_level(level_number: int) -> void:
 
 	_current_level = level
 	_current_level_number = level.level_number
+	BlenderAtlasCache.preload_for_level(level, _get_registry())
 	_level_active = true
 	_level_ended = false
 	_schedule_finished = false
@@ -1728,7 +1730,7 @@ func _on_wave_spawn_requested(zombie_id: String, lane: int, wave_index: int) -> 
 		_emit_bus(&"final_wave_approaching", [])
 
 	var grant_pf: bool = false
-	if PLANT_FOOD_WAVES.has(wave_index) and not _wave_plant_food_spawned.has(wave_index):
+	if _is_plant_food_wave(wave_index) and not _wave_plant_food_spawned.has(wave_index):
 		if zombie_id != "flag_zombie":
 			grant_pf = true
 
@@ -1739,6 +1741,19 @@ func _on_wave_spawn_requested(zombie_id: String, lane: int, wave_index: int) -> 
 
 func _on_wave_schedule_finished() -> void:
 	_schedule_finished = true
+
+
+func _is_plant_food_wave(wave_index: int) -> bool:
+	if _current_level != null and not _current_level.plant_food_waves.is_empty():
+		return _current_level.plant_food_waves.has(wave_index)
+	if PLANT_FOOD_WAVES.has(wave_index):
+		return true
+	if wave_index > 20:
+		if _current_level != null and wave_index == _current_level.wave_count:
+			return true
+		if (wave_index % 3) == 0 or (wave_index % 10) == 0:
+			return true
+	return false
 
 
 func _compute_wave_total_weighted_hp(wave_data: WaveData) -> float:

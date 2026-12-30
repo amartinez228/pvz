@@ -45,9 +45,10 @@ void fragment() {
 		vec3 col = mix(_AuraColor.rgb, _CoreColor.rgb, clamp(ring * 0.6 + rays * 0.25, 0.0, 1.0));
 		COLOR = vec4(col * _Intensity, mask * _AuraColor.a * _GhostAlpha * COLOR.a);
 	} else {
-		// Ghost preview shimmer tint over polygon/sprite geometry.
+		// Ghost preview shimmer tint over polygon/sprite or trimmed AtlasTexture geometry.
+		// Uses SCREEN_UV so trimmed sprite-sheet frames never show UV shimmer jumps.
 		vec4 base = COLOR;
-		float sweep = 0.5 + 0.5 * sin((UV.x * 4.0 - UV.y * 3.0) + TIME * _ShimmerSpeed * 1.5);
+		float sweep = 0.5 + 0.5 * sin((SCREEN_UV.x * 26.0 - SCREEN_UV.y * 16.0) + TIME * _ShimmerSpeed * 1.5);
 		vec3 tint = mix(_AuraColor.rgb, _CoreColor.rgb, 0.35 + 0.45 * sweep);
 		vec3 out_rgb = mix(base.rgb, base.rgb * tint * _Intensity, 0.55 + 0.20 * pulse);
 		COLOR = vec4(out_rgb, base.a * _GhostAlpha);

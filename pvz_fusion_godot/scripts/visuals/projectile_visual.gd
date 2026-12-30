@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 			_main_sprite.rotation = _spin_angle
 			var sun_pulse: float = 1.0 + sin(_pulse_time * 12.0) * 0.06
 			_main_sprite.scale = _base_sprite_scale * sun_pulse
-		elif _projectile_id == "cherry_pea" or _projectile_id == "potato_pea":
+		elif _projectile_id == "cherry_pea" or _projectile_id == "zombie_cherry_pea" or _projectile_id == "potato_pea":
 			_main_sprite.rotation = sin(_pulse_time * 9.0) * 0.12
 		if _trail_root != null and _trail_root.visible:
 			var shimmer: float = 0.88 + 0.16 * sin(_pulse_time * 24.0)
@@ -75,7 +75,16 @@ func _process(delta: float) -> void:
 
 
 func _try_setup_painted_sprite() -> bool:
-	var png_path: String = "res://assets/art/projectiles/%s.png" % _projectile_id
+	var art_id: String = _projectile_id
+	if art_id == "zombie_cherry_pea":
+		art_id = "cherry_pea"
+	elif art_id == "iron_zombie_pea":
+		art_id = "zombie_pea"
+	elif art_id == "chomper_pea":
+		art_id = "pea"
+	elif art_id == "super_chomp_bolt":
+		art_id = "rolling_nut"
+	var png_path: String = "res://assets/art/projectiles/%s.png" % art_id
 	if not ResourceLoader.exists(png_path):
 		return false
 	var loaded: Resource = ResourceLoader.load(png_path)
@@ -105,7 +114,7 @@ func _try_setup_painted_sprite() -> bool:
 		add_child(_main_sprite)
 
 	_ensure_painted_trail()
-	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id == "zombie_pea") else 1.0
+	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id.begins_with("zombie_") or _projectile_id == "iron_zombie_pea") else 1.0
 	var trail_col: Color = _get_trail_color(_projectile_id)
 	var trail_len: float = 42.0 if _projectile_id == "super_cherry_bomb" else (30.0 if _projectile_id != "rolling_nut" else 22.0)
 	var trail_h: float = 15.0 if _projectile_id == "super_cherry_bomb" else 9.5
@@ -136,9 +145,9 @@ func _try_setup_painted_sprite() -> bool:
 			target_px = 54.0
 		"small_sun_pea":
 			target_px = 46.0
-		"cherry_pea", "potato_pea":
+		"cherry_pea", "zombie_cherry_pea", "potato_pea":
 			target_px = 46.0
-		"zombie_pea":
+		"zombie_pea", "iron_zombie_pea":
 			target_px = 42.0
 		_:
 			target_px = 42.0
@@ -171,7 +180,7 @@ func _get_trail_color(proj_id: String) -> Color:
 	match proj_id:
 		"small_sun_pea":
 			return Color(1.0, 0.86, 0.16, 1.0)
-		"cherry_pea":
+		"cherry_pea", "zombie_cherry_pea":
 			return Color(1.0, 0.24, 0.36, 1.0)
 		"super_cherry_bomb":
 			return Color(1.0, 0.38, 0.12, 1.0)
@@ -190,7 +199,7 @@ func _get_trail_color(proj_id: String) -> Color:
 func _draw() -> void:
 	if _using_painted_sprite:
 		return
-	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id == "zombie_pea") else 1.0
+	var dir_sign: float = -1.0 if (_faction == "ZOMBIE" or _projectile_id.begins_with("zombie_") or _projectile_id == "iron_zombie_pea") else 1.0
 
 	# Soft ground shadow below projectile for spatial depth.
 	draw_set_transform(Vector2(0.0, 26.0), 0.0, Vector2(1.0, 0.42))

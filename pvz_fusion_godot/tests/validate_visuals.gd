@@ -9,16 +9,27 @@ const EXPECTED_PLANTS: PackedStringArray = [
 	"sun_nut", "sun_bomb", "pea_mine", "sun_mine", "cherry_mine", "super_cherry_shooter",
 	"double_shooter", "twin_sunflower", "big_wall_nut", "gatling_pea",
 	"double_cherry", "cherry_gatling", "super_sun_nut", "twin_sun_pea", "cherry_pea_nut",
+	"obsidian_wall_nut",
 ]
 
 const EXPECTED_ZOMBIES: PackedStringArray = [
 	"normal_zombie", "flag_zombie", "cone_zombie", "bucket_zombie",
 	"polevaulter_zombie", "peashooter_zombie", "wall_nut_zombie", "cherry_nut_zombie",
+	"cherry_shooter_zombie", "bucket_nut_zombie", "sun_nut_zombie",
 ]
 
 const EXPECTED_PROJECTILES: PackedStringArray = [
 	"pea", "small_sun_pea", "cherry_pea", "rolling_nut", "rolling_cherry_nut",
-	"potato_pea", "super_cherry_bomb", "zombie_pea",
+	"potato_pea", "super_cherry_bomb", "zombie_pea", "zombie_cherry_pea",
+]
+
+const EXPECTED_BLENDER_RIGS: PackedStringArray = [
+	"peashooter", "sunflower", "wall_nut", "potato_mine", "cherry_bomb",
+	"pea_sunflower", "cherry_shooter", "cherry_gatling", "pea_nut", "cherry_nut",
+	"sun_nut", "super_sun_nut", "potato_nut", "pea_mine", "twin_sun_pea",
+	"cherry_pea_nut", "obsidian_wall_nut",
+	"normal_zombie", "bucket_zombie", "peashooter_zombie", "cherry_shooter_zombie",
+	"wall_nut_zombie", "bucket_nut_zombie", "sun_nut_zombie",
 ]
 
 const EXPECTED_VFX_SCENES: PackedStringArray = [
@@ -44,6 +55,7 @@ func _initialize() -> void:
 	root.add_child(root_holder)
 
 	_test_shaders(failures)
+	_test_blender_atlas_cache(failures)
 	_test_plant_rigs(root_holder, failures)
 	_test_zombie_rigs(root_holder, failures)
 	_test_projectile_sun_mower(root_holder, failures)
@@ -57,6 +69,7 @@ func _initialize() -> void:
 		child.free()
 	root_holder.free()
 	ProceduralIconFactory.clear_cache()
+	BlenderAtlasCache.clear_cache()
 
 	if failures.is_empty():
 		print("=== ALL PHASE 3 VISUALS VALIDATION CHECKS PASSED ===")
@@ -91,6 +104,45 @@ func _test_shaders(failures: Array[String]) -> void:
 		aura_mat.set_shader_parameter(&"_Mode", 0)
 		aura_mat.set_shader_parameter(&"_Intensity", 1.25)
 	print("[PASS] Shaders loaded & Vulkan/Metal GLSL safety verified.")
+
+
+func _test_blender_atlas_cache(failures: Array[String]) -> void:
+	BlenderAtlasCache.clear_cache()
+	for cid: String in EXPECTED_BLENDER_RIGS:
+		if not BlenderAtlasCache.has_atlas(cid):
+			failures.append("Missing synced Blender spritesheet animations.json for '%s'." % cid)
+			continue
+		var adata: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas(cid)
+		if adata == null or adata.sprite_frames == null:
+			failures.append("BlenderAtlasCache failed to load SpriteFrames for '%s'." % cid)
+			continue
+		var def_sn: StringName = StringName(adata.default_action)
+		if not adata.has_action(def_sn):
+			failures.append("Blender atlas '%s' missing default_action '%s'." % [cid, adata.default_action])
+			continue
+		var frame_tex: Texture2D = adata.sprite_frames.get_frame_texture(def_sn, 0)
+		if not (frame_tex is AtlasTexture):
+			failures.append("Blender atlas '%s' frame 0 must be AtlasTexture." % cid)
+		else:
+			var atex: AtlasTexture = frame_tex as AtlasTexture
+			if not atex.filter_clip:
+				failures.append("Blender atlas '%s' AtlasTexture must enable filter_clip=true." % cid)
+			if atex.region.size.x <= 0.0 or atex.region.size.y <= 0.0:
+				failures.append("Blender atlas '%s' invalid region size." % cid)
+			var virtual_size: Vector2 = atex.region.size + atex.margin.size
+			if absf(virtual_size.x - adata.canvas.x) > 1.5 or absf(virtual_size.y - adata.canvas.y) > 1.5:
+				failures.append("Blender atlas '%s' margin+region (%s) does not reconstruct canvas (%s)." % [cid, str(virtual_size), str(adata.canvas)])
+
+	var total_astc_mib: float = BlenderAtlasCache.get_cached_estimated_astc_mib()
+	if total_astc_mib <= 0.0 or total_astc_mib >= 64.0:
+		failures.append("BlenderAtlasCache estimated ASTC VRAM out of budget (0 < %.2f < 64 MiB)." % total_astc_mib)
+
+	# Verify release_unused evicts non-level characters cleanly
+	BlenderAtlasCache.release_unused({"peashooter": true, "normal_zombie": true})
+	var kept_ids: Array[String] = BlenderAtlasCache.get_cached_ids()
+	if kept_ids.size() != 2:
+		failures.append("BlenderAtlasCache.release_unused must retain only keep_ids (expected 2, got %d)." % kept_ids.size())
+	print("[PASS] BlenderAtlasCache verified all %d trimmed atlases (%.2f MiB ASTC total < 64 MiB) + eviction." % [EXPECTED_BLENDER_RIGS.size(), total_astc_mib])
 
 
 func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
@@ -135,8 +187,10 @@ func _test_plant_rigs(holder: Node2D, failures: Array[String]) -> void:
 			"peashooter", "sunflower", "pea_sunflower", "cherry_shooter", "super_cherry_shooter",
 			"double_shooter", "gatling_pea", "double_cherry", "cherry_gatling",
 		]:
-			if not rig.is_articulated_puppet() or rig.base_leaves.get_child_count() == 0 or rig.stem_node.get_child_count() == 0:
-				failures.append("PlantRig '%s' must build as an articulated multi-part puppet (base_leaves + stem + head)." % pid)
+			if not rig.is_blender_atlas() and (not rig.is_articulated_puppet() or rig.base_leaves.get_child_count() == 0 or rig.stem_node.get_child_count() == 0):
+				failures.append("PlantRig '%s' must build as either a Blender atlas or articulated multi-part puppet." % pid)
+		if EXPECTED_BLENDER_RIGS.has(pid) and not rig.is_blender_atlas():
+			failures.append("PlantRig '%s' must render via synced Blender 5.3 SpriteFrames atlas." % pid)
 		rig.free()
 
 	# Verify exact Phase 0 hit-flash decay curve & per-entity material isolation!
@@ -214,17 +268,22 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig.set_armor_stage(1, false)
 		rig.set_armor_stage(2, true)
 		rig.set_limb_stage(1)
-		if rig.is_articulated_puppet() and rig.front_arm.visible:
-			failures.append("ZombieRig '%s' must hide front_arm on limb_stage 1 (<2/3 HP)." % zid)
-		rig.set_limb_stage(2)
-		if rig.is_articulated_puppet() and rig.head_pivot.visible:
-			failures.append("ZombieRig '%s' must hide head_pivot on limb_stage 2 (<1/3 HP)." % zid)
-		if not rig.is_articulated_puppet():
-			failures.append("ZombieRig '%s' must build as an articulated multi-part puppet." % zid)
+		if EXPECTED_BLENDER_RIGS.has(zid) and not rig.is_blender_atlas():
+			failures.append("ZombieRig '%s' must render via synced Blender 5.3 SpriteFrames atlas." % zid)
+		if not rig.is_blender_atlas():
+			if rig.is_articulated_puppet() and rig.front_arm.visible:
+				failures.append("ZombieRig '%s' must hide front_arm on limb_stage 1 (<2/3 HP)." % zid)
+			rig.set_limb_stage(2)
+			if rig.is_articulated_puppet() and rig.head_pivot.visible:
+				failures.append("ZombieRig '%s' must hide head_pivot on limb_stage 2 (<1/3 HP)." % zid)
+			if not rig.is_articulated_puppet():
+				failures.append("ZombieRig '%s' must build as an articulated multi-part puppet." % zid)
+		else:
+			rig.set_limb_stage(2)
 		if zid == "polevaulter_zombie":
 			rig.play_vault(0.6)
 		rig.play_death(zid == "normal_zombie")
-		if zid == "normal_zombie" and rig.is_articulated_puppet():
+		if zid == "normal_zombie":
 			if not rig.head_pivot.visible or rig.head_pivot.get_node_or_null("AshCartoonEyes") == null:
 				failures.append("Ash-burned ZombieRig must restore silhouette head and spawn AshCartoonEyes even after lethal limb_stage 2.")
 			rig._process(0.12)
@@ -240,11 +299,12 @@ func _test_zombie_rigs(holder: Node2D, failures: Array[String]) -> void:
 		rig.setup(zd)
 		if absf(rig.shadow_node.modulate.a - 1.0) > 0.01:
 			failures.append("ZombieRig.setup() did not reset shadow_node.modulate for '%s'." % zid)
-		var probe_debris: Node2D = Node2D.new()
-		rig._copy_visual_subtree_for_debris(rig.torso_pivot, probe_debris)
-		if rig.get_node_or_null("RigRoot/BodyPivot/TorsoPivot/MainSprite") == null and probe_debris.get_child_count() == 0:
-			failures.append("ZombieRig '%s' missing painted MainSprite and fallback geometry." % zid)
-		probe_debris.free()
+		if not rig.is_blender_atlas():
+			var probe_debris: Node2D = Node2D.new()
+			rig._copy_visual_subtree_for_debris(rig.torso_pivot, probe_debris)
+			if rig.get_node_or_null("RigRoot/BodyPivot/TorsoPivot/MainSprite") == null and probe_debris.get_child_count() == 0:
+				failures.append("ZombieRig '%s' missing painted MainSprite and fallback geometry." % zid)
+			probe_debris.free()
 		rig.free()
 	print("[PASS] ZombieRig verified across all %d zombies." % EXPECTED_ZOMBIES.size())
 
@@ -253,7 +313,7 @@ func _test_projectile_sun_mower(holder: Node2D, failures: Array[String]) -> void
 	for proj_id: String in EXPECTED_PROJECTILES:
 		var pv: ProjectileVisual = ProjectileVisual.new()
 		holder.add_child(pv)
-		pv.setup(proj_id, "ZOMBIE" if proj_id == "zombie_pea" else "PLANT")
+		pv.setup(proj_id, "ZOMBIE" if (proj_id == "zombie_pea" or proj_id == "zombie_cherry_pea") else "PLANT")
 		if not pv.is_using_painted_sprite():
 			failures.append("ProjectileVisual '%s' must render with its painted Sprite2D asset." % proj_id)
 		pv._process(0.05)

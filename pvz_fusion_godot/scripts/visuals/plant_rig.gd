@@ -65,6 +65,11 @@ var _halo_petals: Node2D = null
 var _main_sprite: Sprite2D = null
 var _using_painted_sprite: bool = false
 var _using_articulated_puppet: bool = false
+var _using_blender_atlas: bool = false
+var _blender_atlas: BlenderCharacterAtlas = null
+var _blender_sprite: AnimatedSprite2D = null
+var _blender_display_scale: float = 1.0
+var _blender_default_action: StringName = &"Idle"
 var _head_base_pos: Vector2 = Vector2.ZERO
 var _blink_timer: float = 2.8
 var _blink_pulse: float = 0.0
@@ -129,6 +134,11 @@ func setup(plant_data: PlantData) -> void:
 	_main_sprite = null
 	_using_painted_sprite = false
 	_using_articulated_puppet = false
+	_using_blender_atlas = false
+	_blender_atlas = null
+	_blender_sprite = null
+	_blender_display_scale = 1.0
+	_blender_default_action = &"Idle"
 	_head_base_pos = Vector2.ZERO
 	_blink_timer = 2.0 + fmod(float(get_instance_id() % 311) * 0.013, 2.6)
 	_blink_pulse = 0.0
@@ -159,10 +169,12 @@ func setup(plant_data: PlantData) -> void:
 		_tier = 0
 
 	_configure_hybrid_aura()
-	if not _try_build_articulated_painted_plant(_plant_id, plant_data):
-		if not _try_build_painted_plant(_plant_id, plant_data):
-			_build_plant_artwork(_plant_id, plant_data)
-	_build_painted_blink_lids(_plant_id)
+	if not _try_build_blender_plant(_plant_id, plant_data):
+		if not _try_build_articulated_painted_plant(_plant_id, plant_data):
+			if not _try_build_painted_plant(_plant_id, plant_data):
+				_build_plant_artwork(_plant_id, plant_data)
+	if not _using_blender_atlas:
+		_build_painted_blink_lids(_plant_id)
 	# Keep eyes, highlights/crests, and damage crack overlays layered above head silhouettes.
 	head_pivot.move_child(eyes_node, head_pivot.get_child_count() - 1)
 	head_pivot.move_child(details_node, head_pivot.get_child_count() - 1)
@@ -179,8 +191,18 @@ func is_articulated_puppet() -> bool:
 	return _using_articulated_puppet
 
 
+func is_blender_atlas() -> bool:
+	return _using_blender_atlas
+
+
+func get_blender_sprite() -> AnimatedSprite2D:
+	return _blender_sprite
+
+
 func play_plant_pop() -> void:
 	_ensure_skeleton_nodes()
+	if _using_blender_atlas:
+		_play_blender_action(&"PlantPop", 1.0)
 	if not is_inside_tree():
 		if not _is_swelling:
 			body_pivot.scale = Vector2.ONE
@@ -202,6 +224,8 @@ func play_produce_sun() -> void:
 	_ensure_skeleton_nodes()
 	_sun_glow_timer = 0.56
 	_update_shader_uniforms()
+	if _using_blender_atlas:
+		_play_blender_action(&"ProduceSun", 1.0)
 	if not is_inside_tree():
 		return
 	_kill_active_tween()
@@ -240,6 +264,14 @@ func play_muzzle_flash() -> void:
 
 func play_shoot(attack_rate: float) -> void:
 	_ensure_skeleton_nodes()
+	if _using_blender_atlas:
+		var spd: float = 1.6 if (attack_rate > 0.0 and attack_rate < 0.45) else 1.0
+		if _blender_atlas != null and _blender_atlas.has_action(&"BurstShoot"):
+			_play_blender_action(&"BurstShoot", spd)
+		else:
+			_play_blender_action(&"Shoot", spd)
+		_leaf_ripple_impulse = 1.0
+		return
 	if not is_inside_tree():
 		return
 	if _shoot_tween != null and _shoot_tween.is_valid():
@@ -302,6 +334,9 @@ func play_hit_flash() -> void:
 	_flash_timer = HIT_FLASH_DURATION
 	_chew_shudder_timer = 0.22
 	_trigger_crumb_burst(Vector2(14.0, -14.0), -14.0, Color(0.96, 1.0, 0.86, 0.94))
+	if _using_blender_atlas and _blender_sprite != null and not _is_swelling:
+		if _blender_sprite.animation == _blender_default_action:
+			_play_blender_action(&"Hit", 1.0)
 	_update_shader_uniforms()
 
 
@@ -383,7 +418,27 @@ func set_damage_stage(stage: int) -> void:
 func set_armed(is_armed: bool) -> void:
 	var changed: bool = (_is_armed != is_armed)
 	_is_armed = is_armed
-	if _buried_group != null:
+	if _using_blender_atlas and _blender_atlas != null:
+		if not is_armed:
+			if _blender_atlas.has_action(&"Buried"):
+				_blender_default_action = &"Buried"
+				_play_blender_action(&"Buried", 1.0)
+			elif _buried_group != null:
+				_buried_group.visible = true
+				if _blender_sprite != null:
+					_blender_sprite.visible = false
+		else:
+			if _buried_group != null:
+				_buried_group.visible = false
+			if _blender_sprite != null:
+				_blender_sprite.visible = true
+			var armed_idle: StringName = &"ArmedIdle" if _blender_atlas.has_action(&"ArmedIdle") else &"Idle"
+			_blender_default_action = armed_idle
+			if changed and _blender_atlas.has_action(&"PopUp"):
+				_play_blender_action(&"PopUp", 1.0)
+			else:
+				_play_blender_action(armed_idle, 1.0)
+	if _buried_group != null and not _using_blender_atlas:
 		_buried_group.visible = not is_armed
 	if _armed_group != null:
 		_armed_group.visible = is_armed
@@ -403,6 +458,8 @@ func play_fuse_swell(duration: float) -> void:
 	_is_swelling = true
 	_swell_elapsed = 0.0
 	_swell_duration = maxf(duration, 0.15)
+	if _using_blender_atlas:
+		_play_blender_action(&"FuseSwell", 1.0)
 
 
 func set_ghost_mode(enabled: bool, tint: Color = Color(1.0, 0.92, 0.35, 0.65)) -> void:
@@ -487,6 +544,14 @@ func _process(delta: float) -> void:
 	# Grounded base-leaf ripple impulse on spit / plant pop
 	if _leaf_ripple_impulse > 0.0:
 		_leaf_ripple_impulse = maxf(_leaf_ripple_impulse - delta * 4.2, 0.0)
+
+	if _using_blender_atlas:
+		if _blender_sprite != null:
+			_blender_sprite.position.x = shudder_x
+		if _iron_armor_node != null and _iron_armor_node.visible:
+			var glint_b: float = 1.0 + maxf(0.0, sin(_idle_time * 2.6 + _idle_phase) - 0.72) * 0.85
+			_iron_armor_node.modulate = Color(glint_b, glint_b, minf(glint_b * 1.04, 1.3), 1.0)
+		return
 
 	# Authentic PvZ2 organic figure-8 idle groove, stem-to-head follow-through lag, & painted eye blinks!
 	_blink_timer -= delta
@@ -818,6 +883,129 @@ func _apply_parent_material_recursive(node: Node) -> void:
 		if child is CanvasItem:
 			(child as CanvasItem).use_parent_material = true
 		_apply_parent_material_recursive(child)
+
+
+# ------------------------------------------------------------------------------
+# Blender 5.3.1 Trimmed Sprite-Sheet Atlas Plant Builder (Zero-Jitter Pivot)
+# ------------------------------------------------------------------------------
+
+func _try_build_blender_plant(plant_id: String, plant_data: PlantData) -> bool:
+	var atlas_data: BlenderCharacterAtlas = BlenderAtlasCache.get_character_atlas(plant_id)
+	if atlas_data == null or atlas_data.sprite_frames == null:
+		return false
+
+	_using_blender_atlas = true
+	_blender_atlas = atlas_data
+	_blender_default_action = StringName(atlas_data.default_action)
+	if not atlas_data.has_action(_blender_default_action):
+		_blender_default_action = &"Idle"
+	# Preserve authentic PvZ2 cell proportion (source 224px at 100ppu scaled cleanly to ~0.92x on 142x175 cell)
+	var base_scale: float = 0.92 / maxf(atlas_data.runtime_scale, 0.25)
+	if plant_id == "big_wall_nut" or plant_id == "super_sun_nut" or plant_id == "obsidian_wall_nut" or plant_id == "ultimate_sun_nut" or plant_id == "ultimate_chomper":
+		base_scale = 0.98 / maxf(atlas_data.runtime_scale, 0.25)
+	_blender_display_scale = base_scale
+
+	_blender_sprite = AnimatedSprite2D.new()
+	_blender_sprite.name = "BlenderAnimatedSprite"
+	_blender_sprite.sprite_frames = atlas_data.sprite_frames
+	_blender_sprite.centered = false
+	_blender_sprite.offset = -atlas_data.pivot
+	_blender_sprite.scale = Vector2(_blender_display_scale, _blender_display_scale)
+	_blender_sprite.position = Vector2.ZERO
+	_blender_sprite.use_parent_material = true
+	_blender_sprite.frame_changed.connect(_on_blender_frame_changed)
+	_blender_sprite.animation_finished.connect(_on_blender_animation_finished)
+	body_node.add_child(_blender_sprite)
+
+	# Build buried mound fallback for mine hybrids without a dedicated Buried Blender clip (e.g. pea_mine)
+	if _is_landmine and not atlas_data.has_action(&"Buried"):
+		_buried_group = Node2D.new()
+		_buried_group.name = "BuriedState"
+		_buried_group.visible = false
+		head_pivot.add_child(_buried_group)
+		var buried_tex: Texture2D = _load_optional_texture(BURIED_MINE_TEX_PATH)
+		if buried_tex != null:
+			var mound_sp: Sprite2D = Sprite2D.new()
+			mound_sp.name = "BuriedMineSprite"
+			mound_sp.texture = buried_tex
+			var mound_scale: float = 96.0 / float(maxi(buried_tex.get_width(), buried_tex.get_height()))
+			mound_sp.scale = Vector2(mound_scale, mound_scale)
+			mound_sp.position = Vector2(0.0, -34.0)
+			_buried_group.add_child(mound_sp)
+		else:
+			_add_outlined_ellipse(_buried_group, Vector2(0.0, -8.0), 42.0, 18.0, Color(0.44, 0.29, 0.16), OUTLINE_WARM, 3.0)
+			_add_outlined_ellipse(_buried_group, Vector2(0.0, -24.0), 6.0, 6.0, Color(0.66, 0.22, 0.18), OUTLINE_WARM, 2.0)
+
+	# Build damage crack overlays for defensive/nut species layered cleanly above _blender_sprite
+	var is_defensive: bool = (plant_data != null and (plant_data.has_tag("defensive") or plant_data.has_tag("nut")))
+	if is_defensive or plant_id.ends_with("_nut") or plant_id == "wall_nut":
+		var crack_col: Color = OUTLINE_CRIMSON if plant_id.contains("cherry") else OUTLINE_WARM
+		_crack_stage_1 = Node2D.new()
+		_crack_stage_1.name = "CrackStage1"
+		_crack_stage_1.visible = false
+		overlay_node.add_child(_crack_stage_1)
+		_add_crack_line(_crack_stage_1, PackedVector2Array([
+			Vector2(-26.0, -82.0), Vector2(-15.0, -68.0), Vector2(-20.0, -54.0), Vector2(-10.0, -44.0),
+		]), crack_col, 3.6)
+		_add_crack_line(_crack_stage_1, PackedVector2Array([
+			Vector2(22.0, -76.0), Vector2(15.0, -62.0), Vector2(24.0, -48.0),
+		]), crack_col, 3.2)
+		_crack_stage_2 = Node2D.new()
+		_crack_stage_2.name = "CrackStage2"
+		_crack_stage_2.visible = false
+		overlay_node.add_child(_crack_stage_2)
+		_add_crack_line(_crack_stage_2, PackedVector2Array([
+			Vector2(-4.0, -104.0), Vector2(2.0, -82.0), Vector2(-12.0, -64.0), Vector2(-4.0, -34.0), Vector2(-14.0, -16.0),
+		]), crack_col, 4.4)
+		_add_crack_line(_crack_stage_2, PackedVector2Array([
+			Vector2(28.0, -52.0), Vector2(14.0, -38.0), Vector2(24.0, -20.0),
+		]), crack_col, 3.8)
+
+	_play_blender_action(_blender_default_action, 1.0)
+	_sync_blender_anchors()
+	return true
+
+
+func _play_blender_action(action_name: StringName, speed_scale: float = 1.0) -> void:
+	if _blender_sprite == null or _blender_atlas == null:
+		return
+	var target: StringName = action_name
+	if not _blender_atlas.has_action(target):
+		target = _blender_default_action
+		if not _blender_atlas.has_action(target):
+			return
+	_blender_sprite.speed_scale = maxf(0.1, speed_scale)
+	_blender_sprite.play(target)
+	_sync_blender_anchors()
+
+
+func _on_blender_frame_changed() -> void:
+	_sync_blender_anchors()
+
+
+func _on_blender_animation_finished() -> void:
+	if _blender_sprite == null or _blender_atlas == null:
+		return
+	if _is_swelling:
+		return
+	var cur: StringName = _blender_sprite.animation
+	if not _blender_atlas.sprite_frames.get_animation_loop(cur):
+		_play_blender_action(_blender_default_action, 1.0)
+
+
+func _sync_blender_anchors() -> void:
+	if _blender_sprite == null or _blender_atlas == null:
+		return
+	var aname: String = String(_blender_sprite.animation)
+	var fidx: int = _blender_sprite.frame
+	var muzzle_raw: Variant = _blender_atlas.get_anchor_offset(aname, fidx, "muzzle")
+	if muzzle_raw is Vector2:
+		var local_m: Vector2 = _blender_sprite.position + (muzzle_raw as Vector2) * _blender_display_scale
+		muzzle_marker.position = body_pivot.position + Vector2(local_m.x * body_pivot.scale.x, local_m.y * body_pivot.scale.y)
+	var vfx_raw: Variant = _blender_atlas.get_anchor_offset(aname, fidx, "vfx")
+	if vfx_raw is Vector2:
+		var local_v: Vector2 = _blender_sprite.position + (vfx_raw as Vector2) * _blender_display_scale
+		vfx_anchor.position = body_pivot.position + Vector2(local_v.x * body_pivot.scale.x, local_v.y * body_pivot.scale.y)
 
 
 # ------------------------------------------------------------------------------
